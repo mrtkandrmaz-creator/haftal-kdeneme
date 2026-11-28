@@ -345,3 +345,11 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Rapor ekranı zaten çok kapsamlıydı (trend, ders karşılaştırma, ısı haritası, zayıf kazanım, hedef net, yanlış nedenleri, veli PDF'i, haftalık plan). Eksik olan kazanım düzeyinde ilerleme: yeni **Kazanım karnesi** (`coach.mastery`, Performans → Kazanım Analizi sekmesi): her kazanım için Ustalaştı / Gelişiyor / Zayıf / Yeni durumu, son 3 sınav başarısı ve ilk sınavlara göre değişim.
 - Yeni test `tools/tests/test_gelisim.py` (run_checks 15/15).
 - Sınır: Streamlit bu ortamda çalıştırılamadığı için ekran görünümü denenmedi (mantık testli, tablo mevcut `theme.html_table` ile çiziliyor). Planın "yaprak test" düğmesi hâlâ zayıf kazanımı önceden seçmiyor; yalnızca yaprak test sayfasını açıyor.
+
+## Türkçe paragraf soruları genişletmesi (2026-11-28)
+- Önceki durum: paragraf soruları yalnızca 31 paragraftan üretiliyordu ve yalnız Oyun Dünyası ile Sağlıklı Yaşıyorum'a gidiyordu; Atatürk'ü Tanımak, Duygularımı Tanıyorum, Geleneklerimiz, İletişim ve Sosyal İlişkiler üniteleri için paragraf sorusu yoktu.
+- Eklenen: altı üniteye özgün, 4–5 cümlelik **34 paragraf** (`_TR_PAR2`: Atatürk 7, Duygular 7, Gelenekler 7, İletişim 6, Oyun 4, Sağlık 4). Her paragrafın ana fikri, konusu, parçadan çıkarılabilecek tek yargı ve parçayla çelişen yanlış yargıları var; yanlışlar parçayla doğrudan çelişir (belirsiz bırakılmadı).
+- Ünite başına 5 kalıp (`_tf_p2_ana/konu/cikarim/oncul/akis_<ünite>`, toplam 30): ana fikir, konu, çıkarım, öncüllü çıkarım (zorluk 5) ve yeni **"anlatım akışını bozan cümle"** (numaralı cümlelerden biri başka alandan gelir; araya giren cümle yalnız tarih olayı ya da sağlık cümlesi olduğu için konu belirsizliği yok).
+- Havuzda dikkat edilen hata: "Metnin yüzey anlamı" etiketi yalnız Oyun Dünyası'nın kazanımı olduğundan diğer ünitelerde akış sorusu reddediliyordu; etiket diğer ünitelerde "Çıkarım" yapıldı.
+- Türkçe 5. sınıf havuzu 5258 → 6130. Sınav benzerlik testi (6×20): iç/arası tekrar 0, eksik soru 0, en çok aynı kalıp 5, cevap harfleri dengeli; run_checks 15/15.
+- Sınır: ünite başına 4–7 paragraf var; öncüllü soru her paragraftan farklı yargı dizilimleri çıkardığı için benzer görünebilir. Daha fazla çeşit için yeni paragraf yazmak gerekir (`_TR_PAR2` listesine eklenir, başka kod gerekmez).

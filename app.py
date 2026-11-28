@@ -18893,6 +18893,193 @@ _TF_GENS.append((_tf_par_oncul, ("okuma", "paragraf", "sebep", "neden", "yüzey 
 _DIFF_OF["_tf_par_oncul"] = 5
 
 
+# ---- Türkçe paragraf soruları: ünite başına özgün paragraflar (ana fikir, konu, çıkarım, öncüllü, akışı bozan cümle)
+# (paragraf, konu, ana fikir, [3 yanlış ana fikir], parçadan çıkarılabilecek yargı, [3 parçayla çelişen/dayanaksız yargı])
+_TR_PAR2 = {
+    "atatürk": [
+        ("Mustafa Kemal küçüklüğünden beri okumayı çok severdi. Boş zamanlarında kitap okur, öğrendiklerini arkadaşlarına anlatırdı. Askerî okullarda başarılı bir öğrenci oldu. Bu başarısında çalışkanlığının ve merak duygusunun büyük payı vardı.",
+         "Atatürk’ün öğrencilik yılları", "Merak ve çalışkanlık, insanı başarıya götürür.", ["Başarılı olmak için yalnızca askerî okullarda okumak gerekir.", "Kitaplar yalnızca boş zamanlarda okunmalıdır.", "Öğrendiklerini arkadaşlarına anlatmak zordur."],
+         "Mustafa Kemal’in başarısında çalışkanlığı etkili olmuştur.", ["Mustafa Kemal kitap okumayı sevmezdi.", "Mustafa Kemal yalnızca sivil okullarda okumuştur.", "Mustafa Kemal’in arkadaşları ona kitap okuyup anlatırdı."]),
+        ("Mustafa Kemal 19 Mayıs 1919’da Samsun’a çıktı. Bu tarihte Millî Mücadele başlamış oldu. Halk, vatanın işgalden kurtulması için birlik olmaya çağrıldı. Bu yüzden 19 Mayıs, bugün Atatürk’ü Anma, Gençlik ve Spor Bayramı olarak kutlanıyor.",
+         "19 Mayıs 1919", "19 Mayıs, Millî Mücadele’nin başlangıcıdır ve vatan sevgisini simgeler.", ["19 Mayıs yalnızca Samsun halkının bayramıdır.", "Millî Mücadele yalnızca askerlerin işidir.", "Bayramlar spor yapmak için kutlanır."],
+         "Mustafa Kemal 19 Mayıs 1919’da Samsun’a çıkmıştır.", ["Mustafa Kemal 19 Mayıs 1919’da Samsun’dan İstanbul’a gitmiştir.", "Halk, vatanın işgalini kabul etmek için birleşmiştir.", "19 Mayıs bugün Zafer Bayramı olarak kutlanmaktadır."]),
+        ("23 Nisan 1920’de Ankara’da Türkiye Büyük Millet Meclisi açıldı. Meclis, ülkenin halkın seçtiği temsilciler tarafından yönetilmesi için kuruldu. Atatürk bu bayramı dünya çocuklarına armağan etti. Bu yüzden 23 Nisan’da çocuklar bayramı coşkuyla kutlar.",
+         "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı", "23 Nisan, hem millî egemenliğin hem de çocukların bayramıdır.", ["23 Nisan yalnızca yetişkinlerin bayramıdır.", "Meclis yalnızca çocuklar için kurulmuştur.", "Bayramlar yalnızca Ankara’da kutlanır."],
+         "Türkiye Büyük Millet Meclisi Ankara’da açılmıştır.", ["Türkiye Büyük Millet Meclisi İstanbul’da açılmıştır.", "Meclis, padişahın seçtiği kişilerden oluşmuştur.", "Atatürk 23 Nisan’ı yalnızca yetişkinlere armağan etmiştir."]),
+        ("29 Ekim 1923’te Cumhuriyet ilan edildi. Mustafa Kemal Türkiye Cumhuriyeti’nin ilk cumhurbaşkanı seçildi. Cumhuriyet ile ülkeyi yönetme hakkı halka verildi. Bu önemli gün her yıl Cumhuriyet Bayramı olarak kutlanıyor.",
+         "Cumhuriyet’in ilanı", "Cumhuriyet, halkın kendi kendini yönetmesini sağlayan yönetim biçimidir.", ["Cumhuriyet yalnızca bir bayramın adıdır.", "Ülkeyi tek bir kişi yönetmelidir.", "İlk cumhurbaşkanı seçmek zor bir iştir."],
+         "Türkiye Cumhuriyeti’nin ilk cumhurbaşkanı Mustafa Kemal’dir.", ["Türkiye Cumhuriyeti’nin ilk cumhurbaşkanı bir padişahtır.", "Cumhuriyet 23 Nisan 1923’te ilan edilmiştir.", "Cumhuriyet ile yönetme hakkı tek bir kişiye verilmiştir."]),
+        ("İstiklal Marşı’nı Mehmet Akif Ersoy yazdı. Şair, marşı yazdığı için verilen ödülü kabul etmedi. Marş, 12 Mart 1921’de Türkiye Büyük Millet Meclisinde kabul edildi. Bugün İstiklal Marşı, bağımsızlığımızın simgelerinden biridir.",
+         "İstiklal Marşı", "İstiklal Marşı, milletimizin bağımsızlık azmini anlatan önemli bir değerdir.", ["Marşlar yalnızca ödül almak için yazılır.", "Şairler yazdıkları şiirlerden para kazanmalıdır.", "Meclis yalnızca marş kabul etmek için toplanmıştır."],
+         "Mehmet Akif Ersoy, marş için verilen ödülü kabul etmemiştir.", ["İstiklal Marşı’nı Atatürk yazmıştır.", "Marş, Meclis’te kabul edilmemiştir.", "Mehmet Akif Ersoy ödül parasıyla ev almıştır."]),
+        ("1928’de Latin harflerine dayanan yeni Türk alfabesi kabul edildi. Atatürk yurdu dolaşarak halka yeni harfleri öğretti. Millet mektepleri açıldı ve yetişkinler de okuma yazma öğrendi. Böylece okuma yazma bilenlerin sayısı hızla arttı.",
+         "Harf Devrimi", "Yeni harfler, okuma yazmayı kolaylaştırmış ve yaygınlaştırmıştır.", ["Okuma yazmayı yalnızca çocuklar öğrenmelidir.", "Alfabeler hiç değiştirilmemelidir.", "Yurdu dolaşmak okuma yazma öğretmenin tek yoludur."],
+         "Yetişkinlerin okuma yazma öğrenmesi için millet mektepleri açılmıştır.", ["Yeni harfleri yalnızca çocuklar öğrenmiştir.", "Atatürk yeni harfleri evinden çıkmadan öğretmiştir.", "Yeni alfabeden sonra okuma yazma bilenlerin sayısı azalmıştır."]),
+        ("Atatürk çocukları çok severdi. Onların ülkenin geleceği olduğuna inanırdı. Bu yüzden eğitime büyük önem verdi. Okullar açtırdı ve çocukların iyi yetişmesi için çaba gösterdi.",
+         "Atatürk’ün çocuklara ve eğitime verdiği önem", "Atatürk, çocukların iyi eğitilmesini geleceğin güvencesi sayardı.", ["Çocuklar yalnızca bayramlarda eğitim almalıdır.", "Okullar yalnızca büyük şehirlerde açılmalıdır.", "Atatürk yalnızca kendi çocukları için çaba göstermiştir."],
+         "Atatürk, geleceğin çocuklara bağlı olduğuna inanıyordu.", ["Atatürk çocukları sevmezdi.", "Atatürk okulları kapattırmıştır.", "Atatürk eğitime önem vermemiştir."]),
+    ],
+    "duygular": [
+        ("Can maçta yenilince çok öfkelendi. Önce bağırmak ve topu tekmelemek istedi. Sonra derin bir nefes alıp sakinleşmeye çalıştı. Birkaç dakika sonra arkadaşlarının yanına gidip “Güzel oynadınız.” dedi.",
+         "öfkeyi yönetme", "Öfkeyi sakin kalarak yönetmek, hem bize hem çevremize yarar.", ["Maçlarda yenilmemek için hiç oynamamak gerekir.", "Öfkelenince bağırmak sorunu çözer.", "Arkadaşlarla her zaman oynamak şarttır."],
+         "Can sakinleştikten sonra arkadaşlarını tebrik etmiştir.", ["Can topu tekmeleyip oyundan ayrılmıştır.", "Can maçı kazandığı için öfkelenmiştir.", "Can’ı arkadaşları sakinleştirmiştir."]),
+        ("Elif yarınki sınav için çok heyecanlıydı. Kalbi hızlı atıyor, elleri soğuyordu. Annesi ona derin nefes almasını önerdi. Elif nefes egzersizi yapınca kendini daha sakin hissetti.",
+         "sınav heyecanı", "Heyecanlandığımızda sakinleşmek için yöntemler kullanabiliriz.", ["Sınavlardan hiç heyecanlanılmaz.", "Heyecan yalnızca yetişkinlerde görülür.", "Anne babalar her zaman öğüt vermelidir."],
+         "Elif nefes egzersizi yapınca sakinleşmiştir.", ["Elif sınavdan hiç heyecanlanmamıştır.", "Annesi Elif’e çalışmamasını söylemiştir.", "Elif’in elleri heyecandan terlemiştir."]),
+        ("Selin’in en yakın arkadaşı başka bir şehre taşındı. Selin birkaç gün boyunca üzgün ve sessiz kaldı. Sınıf arkadaşları bunu fark edip yanına oturdu. Birlikte arkadaşına mektup yazmaya karar verdiler.",
+         "arkadaşından ayrılan Selin’in üzüntüsü", "Üzgün birinin yanında olmak, onu rahatlatır.", ["Arkadaşlar hiç taşınmamalıdır.", "Mektup yazmak telefonla konuşmaktan kolaydır.", "Üzüntü kendiliğinden geçer."],
+         "Selin’in arkadaşı başka bir şehre taşınmıştır.", ["Selin arkadaşının taşınmasına sevinmiştir.", "Sınıf arkadaşları Selin’in üzüntüsünü fark etmemiştir.", "Selin arkadaşına telefonla ulaşmaya karar vermiştir."]),
+        ("Ozan karanlık odada yalnız kalmaktan korkuyordu. Babası ona korkunun herkeste olabileceğini anlattı. Odaya küçük bir gece lambası koydular. Ozan’ın korkusu zamanla azaldı.",
+         "korku duygusu", "Korku doğal bir duygudur ve çözüm bulununca azalır.", ["Karanlıktan yalnızca çocuklar korkar.", "Gece lambası her sorunu çözer.", "Babalar çocuklarla konuşmamalıdır."],
+         "Gece lambası, Ozan’ın korkusunun azalmasına yardımcı olmuştur.", ["Babası Ozan’la alay etmiştir.", "Ozan’ın korkusu zamanla artmıştır.", "Ozan odasını değiştirmiştir."]),
+        ("Defne resim yarışmasında birinci oldu. Ödülünü alınca çok sevindi. İlk iş olarak öğretmenine ve ailesine teşekkür etti. Sevincini arkadaşlarıyla paylaşınca mutluluğu daha da arttı.",
+         "bir yarışma sevinci", "Sevinci paylaşmak, mutluluğu çoğaltır.", ["Ödüller yalnızca birinci olanlara verilir.", "Resim yarışmaları herkes için zorunludur.", "Sevinç saklanmalıdır."],
+         "Defne ödülünü aldıktan sonra öğretmenine ve ailesine teşekkür etmiştir.", ["Defne yarışmada ikinci olmuştur.", "Defne sevincini kimseyle paylaşmamıştır.", "Defne ödülünü arkadaşına vermiştir."]),
+        ("Emre arkadaşının yeni bisikletini görünce kıskandı. İçinden onunla konuşmak bile istemedi. Sonra bu duygusunu annesine anlattı. Annesi dinledi ve Emre rahatladı; ertesi gün arkadaşını tebrik etti.",
+         "kıskançlık duygusu", "Duygularımızı fark edip konuşmak, olumsuz duygularla baş etmemize yardım eder.", ["Bisikletler yalnızca yeni olunca değerlidir.", "Arkadaşlarımızla hiç konuşmamalıyız.", "Annelere her şey anlatılmalıdır."],
+         "Emre duygusunu annesine anlatınca rahatlamıştır.", ["Emre arkadaşıyla küsmüştür.", "Annesi Emre’ye yeni bir bisiklet almıştır.", "Emre bisikleti arkadaşından saklamıştır."]),
+        ("Ayşe konuşurken kollarını kavuşturdu ve gözlerini kaçırdı. Arkadaşı Ali, onun üzgün olduğunu anladı. Çünkü beden dili, söylenmeyen duyguları da anlatır. Ali, Ayşe’ye ne olduğunu nazikçe sordu.",
+         "beden dili", "Beden dili, duyguları anlamamıza yardım eder.", ["Konuşurken kollar hep kavuşturulmalıdır.", "Duygular yalnızca sözle anlatılır.", "Soru sormak kaba bir davranıştır."],
+         "Ali, Ayşe’nin beden dilinden üzgün olduğunu anlamıştır.", ["Ayşe mutlu olduğunu açıkça söylemiştir.", "Ali, Ayşe’yi dinlememiştir.", "Ayşe kollarını açarak konuşmuştur."]),
+    ],
+    "gelenekler": [
+        ("Türk kültüründe misafir çok değerlidir. Kapıya gelen misafire önce çay ya da kahve ikram edilir. Ev sahibi elinden geleni misafirine sunmaya çalışır. “Misafir umduğunu değil, bulduğunu yer.” sözü de bu kültürün bir parçasıdır.",
+         "misafirperverlik", "Misafirperverlik, kültürümüzün önemli değerlerindendir.", ["Misafirler her zaman yemek getirmelidir.", "Çay yalnızca sabahları içilir.", "Ev sahibi misafire hiçbir şey sunmamalıdır."],
+         "Misafire çay ya da kahve ikram etmek yaygın bir gelenektir.", ["Misafirler ev sahibine yemek getirmek zorundadır.", "Misafire hiçbir ikramda bulunulmaz.", "Misafirlik yalnızca bayramlarda yapılır."]),
+        ("Bayramlarda büyükler ziyaret edilir. Çocuklar büyüklerinin elini öper ve harçlık alır. Komşular birbirine şeker ikram eder. Böylece küsler barışır, insanlar birbirine yakınlaşır.",
+         "bayramlar", "Bayramlar, insanları birbirine yaklaştırır.", ["Bayramlarda yalnızca çocuklar eğlenir.", "Şeker yalnızca bayramda yenir.", "Büyükler çocukları ziyaret etmelidir."],
+         "Bayramlarda çocuklar büyüklerinin elini öper.", ["Bayramlarda komşularla hiç görüşülmez.", "Bayramda küsler daha çok küser.", "Harçlığı çocuklar büyüklerine verir."]),
+        ("Kına gecesi, evlenecek gençlerin düğünden önce yapılan geleneksel bir törendir. Gelinin eline kına yakılır ve türküler söylenir. Akrabalar ve komşular bir araya gelir. Bu gece, ailelerin birbirini daha iyi tanımasını da sağlar.",
+         "kına gecesi", "Kına gecesi, akrabaları ve komşuları kaynaştıran geleneksel bir törendir.", ["Kına yalnızca gelinler için yapılır.", "Türküler yalnızca düğünde söylenir.", "Ailelerin tanışması gereksizdir."],
+         "Kına gecesinde gelinin eline kına yakılır.", ["Kına gecesi düğünden sonra yapılır.", "Kına gecesinde yalnızca erkekler bulunur.", "Kına gecesinde hiç türkü söylenmez."]),
+        ("Halk oyunları, bölgelerin kültürünü yansıtan oyunlardır. Karadeniz’de horon, Ege’de zeybek oynanır. Her oyunun kendine özgü müziği ve kıyafeti vardır. Bu oyunlar kuşaktan kuşağa aktarılarak günümüze kadar gelmiştir.",
+         "halk oyunları", "Halk oyunları, kültürümüzü yaşatır.", ["Halk oyunları yalnızca Karadeniz’de oynanır.", "Kıyafetler her oyunda aynıdır.", "Oyunlar yalnızca müzik dinlemek içindir."],
+         "Horon, Karadeniz’de oynanan bir halk oyunudur.", ["Zeybek, Karadeniz’de oynanan bir halk oyunudur.", "Bütün halk oyunlarının kıyafeti aynıdır.", "Halk oyunları yalnızca son yıllarda ortaya çıkmıştır."]),
+        ("Muharrem ayında aşure pişirilir. Aşureye buğday, nohut, fasulye ve kuru yemişler konur. Pişen aşure komşulara ve yakınlara dağıtılır. Böylece paylaşma ve dayanışma duygusu güçlenir.",
+         "aşure geleneği", "Aşure, paylaşmayı ve dayanışmayı güçlendiren bir gelenektir.", ["Aşure yalnızca kuru yemişlerden yapılır.", "Aşure yalnızca evde tüketilmelidir.", "Muharrem ayı yemek ayıdır."],
+         "Pişen aşure komşulara ve yakınlara dağıtılır.", ["Aşure yalnızca evde yenir ve kimseye verilmez.", "Aşureye hiç kuru yemiş konmaz.", "Aşure pişirmek paylaşma duygusunu azaltır."]),
+        ("Anadolu’da kilim dokumacılığı çok eskidir. Kilimlerdeki her desenin bir anlamı vardır. Dokuyan kadınlar, duygularını ve dileklerini desenlere işler. Bu yüzden kilimler yalnızca birer eşya değil, aynı zamanda birer anlatım biçimidir.",
+         "kilim dokumacılığı", "Kilimler, kültürümüzü ve duygularımızı anlatan el sanatlarıdır.", ["Kilimler yalnızca yerde kullanılır.", "Kilim yalnızca Anadolu’da bulunur.", "Desenler rastgele seçilir."],
+         "Kilim desenlerinin birer anlamı vardır.", ["Kilim desenleri rastgele seçilir.", "Kilimler yalnızca eşya olarak kullanılır.", "Kilim dokumacılığı yeni bir uğraştır."]),
+        ("Atasözleri, geçmişten bugüne gelen, kısa ve öğüt veren sözlerdir. “Damlaya damlaya göl olur.” sözü, küçük birikimlerin zamanla büyük sonuç verdiğini anlatır. Atasözlerini kullanmak anlatımı güçlendirir. Bu sözler ortak kültürümüzün hazinesidir.",
+         "atasözleri", "Atasözleri öğüt verir ve kültürümüzü yaşatır.", ["Atasözleri yalnızca yazılı metinlerde kullanılır.", "Atasözleri yeni çıkmış sözlerdir.", "Göller damlalardan oluşur."],
+         "“Damlaya damlaya göl olur.” sözü, küçük birikimlerin büyük sonuç verdiğini anlatır.", ["“Damlaya damlaya göl olur.” sözü, birikim yapmamak gerektiğini anlatır.", "Atasözleri yeni çıkmış sözlerdir.", "Atasözleri anlatımı zayıflatır."]),
+    ],
+    "sosyal": [
+        ("Ece arkadaşı konuşurken telefonuna bakıyordu. Arkadaşı bunun üzerine üzüldü ve konuşmayı bıraktı. İyi bir iletişim için karşımızdakini dinlerken gözlerine bakmak gerekir. Ece bunu fark edince özür diledi ve telefonu çantasına koydu.",
+         "dinleme kuralları", "İyi bir iletişim için karşımızdakini dikkatle dinlemeliyiz.", ["Telefonlar çantada taşınmamalıdır.", "Konuşmayı bırakmak her sorunu çözer.", "Özür dilemek zor bir iştir."],
+         "Ece telefonu çantasına koyarak arkadaşını dinlemeye başlamıştır.", ["Ece özür dilememiştir.", "Ece’nin arkadaşı ona bağırmıştır.", "Gözlerine bakmak iletişimi bozar."]),
+        ("Mert sınıfta kalemini unutunca yanındaki arkadaşından “Kalemini bir dakika alabilir miyim?” diye sordu. Arkadaşı gülümseyerek kalemi uzattı. Mert işini bitirince “Teşekkür ederim.” dedi. Nazik sözler, insanların birbirine saygı duymasını sağlar.",
+         "nazik konuşma", "Nazik sözler, saygıyı ve iyi ilişkileri güçlendirir.", ["Kalemler her zaman çantada bulunmalıdır.", "Arkadaşlardan hiçbir şey istenmemelidir.", "Gülümsemek kalem vermek demektir."],
+         "Mert kalemi aldıktan sonra teşekkür etmiştir.", ["Mert kalemi izin almadan almıştır.", "Mert’in arkadaşı kalemi vermemiştir.", "Mert işini bitirince kalemi saklamıştır."]),
+        ("Zeynep, yeni gelen öğrencinin tek başına oturduğunu gördü. Kendisi de geçen yıl yeni okula başlayınca aynı şeyleri yaşamıştı. Hemen yanına gidip kendini tanıttı. Yeni öğrenci gülümsedi ve rahatladı.",
+         "yeni gelen arkadaşa yardım", "Karşımızdakinin yerine kendimizi koymak, ilişkileri güçlendirir.", ["Yeni öğrenciler tek başına oturmalıdır.", "Okul değiştirmek kolaydır.", "Kendimizi tanıtmak gereksizdir."],
+         "Zeynep, yeni öğrenciye kendini tanıtmıştır.", ["Zeynep yeni öğrenciyi görmezden gelmiştir.", "Yeni öğrenci Zeynep’ten korkmuştur.", "Zeynep geçen yıl yeni bir okula başlamamıştır."]),
+        ("Ali, Burak’ın kendisini oyuna almadığını düşünüp küstü. Oysa Burak onu çağırmayı unutmuştu. Ertesi gün Ali kırgınlığını Burak’a açıkça söyledi. İkisi konuşunca yanlış anlaşıldıklarını fark edip barıştılar.",
+         "yanlış anlaşılma", "Sorunları konuşarak çözmek, yanlış anlaşılmaları ortadan kaldırır.", ["Oyuna herkes çağrılmalıdır.", "Küsmek en iyi çözümdür.", "Burak oyunlarda hep unutkandır."],
+         "Burak, Ali’yi oyuna çağırmayı unutmuştur.", ["Burak, Ali’yi bilerek oyuna almamıştır.", "Ali kırgınlığını kimseye söylememiştir.", "İkisi konuştuktan sonra daha çok küsmüştür."]),
+        ("Bizim sokakta komşular birbirine çok yardım eder. Biri hasta olunca diğerleri yemek yapıp götürür. Bayramlarda herkes birbirinin kapısını çalar. Böyle olunca sokakta kimse kendini yalnız hissetmez.",
+         "komşuluk ilişkileri", "İyi komşuluk, insanların yalnız kalmasını önler.", ["Komşular yalnızca bayramda görüşmelidir.", "Hasta olanlar yemek yapmalıdır.", "Sokaklarda herkes tanışmalıdır."],
+         "Hasta olan komşuya yemek götürülür.", ["Komşular birbirini hiç ziyaret etmez.", "Sokakta herkes kendini yalnız hisseder.", "Komşulara yemek yalnızca bayramlarda götürülür."]),
+        ("Mesajlaşırken yüz yüze konuşmadığımız için karşımızdakinin ses tonunu duyamayız. Bu yüzden yazdığımız bir cümle yanlış anlaşılabilir. Mesaj göndermeden önce yazdığımızı bir kez daha okumak iyi olur. Böylece kimseyi istemeden üzmemiş oluruz.",
+         "yazılı iletişim", "Yazılı iletişimde yanlış anlaşılmayı önlemek için dikkatli olmalıyız.", ["Mesajlaşmak yüz yüze konuşmaktan her zaman daha iyidir.", "Mesajlar hiç okunmadan gönderilmelidir.", "Ses tonu yalnızca yazıyla anlaşılır."],
+         "Yazılı mesajlarda ses tonu duyulmaz.", ["Mesajlarda ses tonu açıkça duyulur.", "Mesajı okumadan göndermek önerilir.", "Mesajlaşırken yanlış anlaşılma olmaz."]),
+        ("Duru, koridorda koşarken bir arkadaşına çarptı. Arkadaşının elindeki kitaplar yere düştü. Duru hemen eğilip kitapları topladı ve “Özür dilerim, dikkat etmeliydim.” dedi. Arkadaşı onu bağışladı.",
+         "özür dileme", "Hatamızı kabul edip özür dilemek, ilişkileri onarır.", ["Koridorlarda her zaman koşulmalıdır.", "Kitaplar yere düşmemelidir.", "Arkadaşlar birbirine çarpmalıdır."],
+         "Duru, düşen kitapları toplamıştır.", ["Duru özür dilememiştir.", "Duru koridorda yürüyordu.", "Arkadaşı Duru’ya kızmıştır."]),
+    ],
+    "oyun": [
+        ("Saklambaçta sayan kişi gözlerini kapatır, diğer oyuncular saklanır. Sayma bitince sayan kişi arkadaşlarını aramaya başlar. Bulunan ilk oyuncu bir sonraki oyunda sayan olur. Bu oyun, kurallarına uyulduğunda herkes için eğlencelidir.",
+         "saklambaç oyunu", "Saklambaç, kurallara göre oynandığında eğlenceli bir mahalle oyunudur.", ["Saklambaç yalnızca iki kişiyle oynanır.", "Saklanan oyuncular hep kaybeder.", "Sayma işi gereksizdir."],
+         "Saklambaçta sayan kişi gözlerini kapatır.", ["Saklambaçta herkes aynı yere saklanır.", "Sayan kişi saklananları görerek sayar.", "Saklambaç yalnızca iki kişiyle oynanır."]),
+        ("Futbol maçında hakem, kuralların uygulanmasını sağlar. Kural ihlali yapan oyuncu olursa hakem düdük çalarak oyunu durdurur. Kurallara uymak, oyunu hem adil hem de güvenli yapar. Bu yüzden her oyuncu kuralları önceden öğrenmelidir.",
+         "oyunlarda kurallar", "Oyunlarda kurallara uymak, adaleti sağlar.", ["Futbol yalnızca hakemle oynanır.", "Düdük çalmak oyunu bozar.", "Kurallar oyunculara yük olur."],
+         "Hakem, kural ihlali olduğunda düdük çalarak oyunu durdurur.", ["Hakemin oyunda hiçbir görevi yoktur.", "Kurallar oyunun güvenliğini azaltır.", "Oyuncuların kuralları öğrenmesine gerek yoktur."]),
+        ("Satranç, strateji gerektiren bir zekâ oyunudur. Oyuncular her hamleden önce rakibinin neler yapabileceğini düşünür. Acele eden oyuncu genellikle hata yapar. Bu yüzden satranç, sabırlı ve dikkatli olmayı öğretir.",
+         "satranç", "Satranç, sabır ve dikkat öğreten bir oyundur.", ["Satranç yalnızca şansa bağlı bir oyundur.", "Hamleleri çabuk yapan kazanır.", "Rakibi düşünmeden oynamak gerekir."],
+         "Satrançta acele eden oyuncu genellikle hata yapar.", ["Satranç düşünmeden oynanır.", "Satranç yalnızca şans oyunudur.", "Satranç sabırsızlığı öğretir."]),
+        ("Voleybol bir takım oyunudur. Her oyuncunun sahada belirli bir görevi vardır. Oyuncular topu birbirine pas vererek rakip sahaya göndermeye çalışır. Birlikte çalışmayan bir takım oyunu kazanamaz.",
+         "voleybol", "Takım oyunlarında başarı, iş birliğiyle gelir.", ["Voleybol yalnızca iki kişiyle oynanır.", "Her oyuncu tek başına oynamalıdır.", "Topa pas vermek yasaktır."],
+         "Voleybolda oyuncuların sahada belirli görevleri vardır.", ["Voleybol tek kişilik bir oyundur.", "Voleybolda oyuncular topa hiç pas vermez.", "Takım çalışmasının başarıya etkisi yoktur."]),
+    ],
+    "sağlıklı": [
+        ("Kahvaltı, günün en önemli öğünlerinden biridir. Gece boyunca aç kalan vücut sabah enerjiye ihtiyaç duyar. Kahvaltı yapmayan öğrenciler derste çabuk yorulur ve dikkatini toplayamaz. Bu yüzden her sabah süt, yumurta ya da peynir gibi besinlerle kahvaltı etmeliyiz.",
+         "kahvaltı", "Kahvaltı yapmak, sağlıklı ve zinde olmamızı sağlar.", ["Kahvaltı yalnızca süt ve yumurtadan oluşur.", "Öğrenciler derste yorulmalıdır.", "Gece boyunca vücut enerji depolar."],
+         "Kahvaltı yapmayan öğrenciler derste dikkatini toplamakta zorlanabilir.", ["Kahvaltı yapan öğrenciler derste çabuk yorulur.", "Kahvaltı yalnızca akşam yapılmalıdır.", "Sabahları vücut enerjiye ihtiyaç duymaz."]),
+        ("Ellerimiz gün boyunca birçok yüzeye dokunur ve mikrop taşır. Yemekten önce ve tuvaletten sonra ellerimizi sabunla en az yirmi saniye yıkamalıyız. Böylece mikropların vücudumuza girmesini engelleriz. Düzenli el yıkamak birçok hastalığı önler.",
+         "el yıkama", "El yıkamak, hastalıklardan korunmanın kolay bir yoludur.", ["Eller yalnızca yemekten önce yıkanmalıdır.", "Sabun pahalı bir üründür.", "Mikroplar yalnızca tuvalette bulunur."],
+         "Eller sabunla en az yirmi saniye yıkanmalıdır.", ["Eller yalnızca suyla yıkanmalıdır.", "Ellerimiz mikrop taşımaz.", "El yıkamak hastalıkları artırır."]),
+        ("Çocukların yeterince uyuması, büyümeleri için çok önemlidir. Uykuda vücut dinlenir ve gün boyu harcadığı enerjiyi yeniler. Yetersiz uyuyan çocuklar sabah zor uyanır ve derste dikkatini toplayamaz. Bu nedenle her gece düzenli saatlerde yatmak gerekir.",
+         "uyku düzeni", "Yeterli ve düzenli uyku, sağlığımız için gereklidir.", ["Çocuklar uykuyu bölmelidir.", "Derste dikkat yalnızca sabahları gerekir.", "Uyku yalnızca yetişkinler için önemlidir."],
+         "Yetersiz uyuyan çocuklar derste dikkatini toplayamayabilir.", ["Uykuda vücut enerji harcar.", "Çocuklar için uyku önemli değildir.", "Düzensiz uyku dikkati artırır."]),
+        ("Burnu kanayan kişiyi önce sakinleştirmek gerekir. Başı hafifçe öne eğilir ve burun kanatları on dakika kadar sıkılır. Başı geriye atmak doğru değildir, çünkü kan boğaza kaçabilir. Kanama durmazsa bir yetişkinden yardım istenmelidir.",
+         "burun kanamasında ilk yardım", "Burun kanamasında doğru ilk yardım uygulanmalı, gerekirse yetişkinden yardım istenmelidir.", ["Burnu kanayan kişi hemen koşmalıdır.", "Kan boğaza kaçınca kanama durur.", "İlk yardım yalnızca hastanede yapılır."],
+         "Burun kanamasında baş geriye atılmaz.", ["Burun kanamasında baş geriye atılmalıdır.", "Kanama durmazsa beklemek yeterlidir.", "Burun kanatları hiç sıkılmaz."]),
+    ],
+}
+_TR_PAR2_UNIT = {"atatürk": ("atatürk", "Metnin ana fikri"), "duygular": ("duygular", None), "gelenekler": ("gelenekler", None),
+                 "sosyal": ("sosyal", None), "oyun": ("oyun dünyası", "Metnin yüzey anlamı"), "sağlıklı": ("sağlıklı", "Bilgilendirici metin")}
+_TR_SPLIT = re.compile(r"(?<=[.!?])\s+")
+
+
+def _mk_par2(key, typ):
+    kw0, item = _TR_PAR2_UNIT[key]
+    pool = _TR_PAR2[key]
+
+    def f(subject):
+        p, konu, ana, wr, c, ws = random.choice(pool)
+        if typ == "ana":
+            kok = random.choice(["Bu paragrafın ana fikri aşağıdakilerden hangisidir?", "Bu parçada asıl anlatılmak istenen düşünce aşağıdakilerden hangisidir?", "Parçadan çıkarılabilecek ana düşünce aşağıdakilerden hangisidir?"])
+            return _fact_q(subject, "Ana fikir", kok, ana, wr, f"Paragrafın tamamı “{konu}” üzerinedir; bu konudan çıkan ders: {ana}", passage=p)
+        if typ == "konu":
+            others = [x[1] for x in pool if x[1] != konu]
+            if len(others) < 3:
+                return None
+            random.shuffle(others)
+            return _fact_q(subject, "Konu", "Bu parçanın konusu aşağıdakilerden hangisidir?", konu, others[:3], f"Parçanın tamamı {konu} hakkındadır.", passage=p)
+        if typ == "cikarim":
+            kok = random.choice(["Bu parçadan aşağıdakilerden hangisi çıkarılabilir?", "Parçaya göre aşağıdaki yargılardan hangisi doğrudur?"])
+            return _fact_q(subject, "Çıkarım", kok, c, ws, f"Doğru yargı doğrudan parçada anlatılanlara dayanır: {c}", passage=p)
+        if typ == "oncul":
+            st = [c] + random.sample(list(ws), 2)
+            random.shuffle(st)
+            ai_ = st.index(c)
+            rom = ["I", "II", "III"]
+            o = _yn_opts(f"Yalnız {rom[ai_]}", [f"Yalnız {rom[j]}" for j in range(3) if j != ai_] + [f"{rom[(ai_ + 1) % 3]} ve {rom[(ai_ + 2) % 3]}"])
+            if not o:
+                return None
+            q = "Aşağıdaki yargılardan hangisi ya da hangileri bu parçadan çıkarılabilir?\n" + "\n".join(f"{rom[j]}. {st[j]}" for j in range(3))
+            return _mf_raw(subject, "Çıkarım", q, o, f"Parçaya uygun olan yargı {rom[ai_]}: {c} Diğer yargılar parçada yer almaz ya da parçayla çelişir.", passage=p)
+        # akış: farklı üniteden bir cümle araya girer; hangisi akışı bozuyor?
+        ss = [x for x in _TR_SPLIT.split(p) if x]
+        if not 4 <= len(ss) <= 5:
+            return None
+        # araya giren cümle konu olarak kesin ilgisiz olmalı: tarih olayları (Atatürk) ya da — Atatürk ünitesinde — sağlık cümlesi
+        src = _TR_PAR2["sağlıklı"][:2] if key == "atatürk" else _TR_PAR2["atatürk"][1:4]
+        foreign = _TR_SPLIT.split(random.choice(src)[0])[0]
+        pos = random.randint(1, len(ss) - 1)
+        ss2 = ss[:pos] + [foreign] + ss[pos:]
+        txt = " ".join(f"({i + 1}) {x}" for i, x in enumerate(ss2))
+        nums = [i + 1 for i in range(len(ss2)) if i != pos]
+        wr_ = random.sample(nums, 3)
+        ol = [f"{n}. cümle" for n in sorted(wr_ + [pos + 1])]
+        return _mf_raw(subject, "Metnin yüzey anlamı" if key == "oyun" else "Çıkarım", "Numaralanmış cümlelerden hangisi, parçanın anlatım akışını bozmaktadır?", (ol, f"{pos + 1}. cümle"), f"{pos + 1}. cümle parçanın konusuyla ilgili değildir; diğer cümleler aynı konuyu anlatır.", passage=txt)
+    f.__name__ = f"_tf_p2_{typ}_{key}"
+    if key == "atatürk" and typ in ("ana", "konu"):
+        f.ITEM = "Metnin ana fikri"
+    elif key == "oyun" and typ in ("cikarim", "oncul", "akis"):
+        f.ITEM = "Metnin yüzey anlamı"
+    return f, (kw0,)
+
+
+for _k in _TR_PAR2:
+    for _t, _dd in (("ana", 4), ("konu", 2), ("cikarim", 4), ("oncul", 5), ("akis", 4)):
+        _f, _kw = _mk_par2(_k, _t)
+        _TF_GENS.append((_f, _kw))
+        _DIFF_OF[_f.__name__] = _dd
+
+
+
 # ================================================================ 5. SINIF DİN KÜLTÜRÜ VE AHLAK BİLGİSİ — kodla kurulan, doğru-cevaplı kalıplar
 _DIN = "Din Kültürü ve Ahlak Bilgisi"
 _DF_GENS = []
