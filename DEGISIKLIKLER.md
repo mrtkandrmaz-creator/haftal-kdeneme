@@ -353,3 +353,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Havuzda dikkat edilen hata: "Metnin yüzey anlamı" etiketi yalnız Oyun Dünyası'nın kazanımı olduğundan diğer ünitelerde akış sorusu reddediliyordu; etiket diğer ünitelerde "Çıkarım" yapıldı.
 - Türkçe 5. sınıf havuzu 5258 → 6130. Sınav benzerlik testi (6×20): iç/arası tekrar 0, eksik soru 0, en çok aynı kalıp 5, cevap harfleri dengeli; run_checks 15/15.
 - Sınır: ünite başına 4–7 paragraf var; öncüllü soru her paragraftan farklı yargı dizilimleri çıkardığı için benzer görünebilir. Daha fazla çeşit için yeni paragraf yazmak gerekir (`_TR_PAR2` listesine eklenir, başka kod gerekmez).
+- Kararsız test düzeltildi: Fen `_ff_dh_isk_sirala` ailesi yetersiz yükseklik farkında %39 oranında soru üretmeyip `aile_taramasi` eşiğinde (80/120) arada kalıyordu; artık uygun 4 yapı bulunana kadar 60 kez dener (ardışık 2 koşuda 15/15).

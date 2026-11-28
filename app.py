@@ -30707,8 +30707,11 @@ def _ff_dh_isk_gorev(subject):
 
 
 def _ff_dh_isk_sirala(subject):
-    parts = random.sample(_DH_KEM + _DH_EKL, 4)
-    if len({_DH_Y[x] for x in parts}) < 4 or any(abs(_DH_Y[a] - _DH_Y[b]) < .6 for a in parts for b in parts if a != b):
+    for _t in range(60):  # yükseklikleri yeterince farklı 4 yapı bulunana kadar dene
+        parts = random.sample(_DH_KEM + _DH_EKL, 4)
+        if len({_DH_Y[x] for x in parts}) == 4 and not any(abs(_DH_Y[a] - _DH_Y[b]) < .6 for a in parts for b in parts if a != b):
+            break
+    else:
         return None
     lb, sh = _dh_sh(parts)
     top = sorted(range(4), key=lambda j: -_DH_Y[parts[j]])
