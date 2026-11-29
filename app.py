@@ -40702,7 +40702,8 @@ def home():
              ("archive", "amber", "🗂️ Yanlış Arşivim", "Yanlış yaptığın sorulardan kişisel test", "archive"),
              ("badges", "slate", "🏅 Rozet & Sertifika", "Başarılarını topla, sertifika al", "badges"),
              ("olimp", "orange", "🏆 TÜBİTAK ve Olimpiyat", "Sınıfına uygun bilim olimpiyatları ve proje yarışmaları", "olimp"),
-             ("zihin", "teal", "🧮 Zihinden Matematik", "Hız antrenmanı: kısa yollar, süreli turlar, rekorlar", "zihin")]
+             ("zihin", "teal", "🧮 Zihinden Matematik", "Hız antrenmanı: kısa yollar, süreli turlar, rekorlar", "zihin"),
+             ("hizli", "violet", "📖 Hızlı Okuma", "Hızını ölç, teknik öğren, 14 günde gelişimini gör", "hizli")]
     theme.cells(tools, 3, lambda x: theme.card(f"tool_{x[0]}", x[1], x[2], x[3], _tool_go, (x[4],)))
 
 
@@ -44306,7 +44307,801 @@ def videos():
 '''
 
 
-ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos']
+MODULES['core/hizli'] = r'''# -*- coding: utf-8 -*-
+"""Hızlı okuma: ölçüm metinleri, puanlama, gelişim özeti ve 14 günlük program (saf mantık; Streamlit'e bağlı değildir)."""
+import random
+import datetime as _dt
+
+LEVELS = {1: "Kolay • 5. sınıf", 2: "Orta • 6-7. sınıf", 3: "Zor • 8. sınıf / LGS"}
+
+# Sınıfa göre yaklaşık sesli olmayan okuma hızı aralığı (kelime/dakika). Kaynaklara göre değişir; yalnızca yön göstericidir.
+BANDS = {4: (100, 130), 5: (120, 150), 6: (140, 170), 7: (160, 190), 8: (180, 210)}
+ADULT = (200, 250)
+
+# Her metinde doğru seçenek İLK sırada yazılır; ekranda karıştırılır.
+TEXTS = [
+    {"id": "arilar", "level": 1, "title": "Arıların Dansı",
+     "text": "Bir işçi arı çiçek bahçesinde bol nektarlı bir yer bulduğunda kovana döner. Arkadaşlarına bu yeri tarif etmesi gerekir ama konuşamaz. Bunun yerine dans eder. Bu dansa “sekiz dansı” denir. Arı, kovanın dikey duvarında sekiz şeklinde dönerken karnını sağa sola sallar. Karnını sallayarak ilerlediği düz çizginin yönü, çiçeklerin Güneş’e göre nerede olduğunu gösterir. Dansın uzun sürmesi ise çiçeklerin uzak olduğu anlamına gelir. Yakında bulunan çiçekler için arılar daha kısa dans eder. Kovandaki diğer arılar dansı dikkatle izler, sonra yola çıkar ve doğru yeri kolayca bulur. Bilim insanları bu davranışı yıllarca inceledi. Küçücük bir böceğin birbirine bu kadar ayrıntılı bilgi verebilmesi onları çok şaşırttı. Arıların dansı, canlıların konuşmadan da iletişim kurabildiğini gösteren güzel bir örnektir. Üstelik bu sayede koloni, az emekle çok yiyecek toplar.",
+     "qs": [
+         ("İşçi arı bol nektarlı bir yer bulup kovana döndüğünde ne yapar?",
+          ["Dans ederek çiçeklerin yerini arkadaşlarına tarif eder.", "Nektarı hemen yiyip dinlenir.", "Kovanı yeni bir yere taşır.", "Diğer arıları kovandan uzaklaştırır."]),
+         ("Dansın uzun sürmesi neyi gösterir?",
+          ["Çiçeklerin uzakta olduğunu.", "Çiçeklerin çok bol olduğunu.", "Arının çok yorulduğunu.", "Havanın kötüleşeceğini."]),
+         ("Metinden aşağıdaki sonuçlardan hangisi çıkarılabilir?",
+          ["Dans, koloninin az emekle çok yiyecek toplamasını sağlar.", "Yalnızca işçi arılar uçabilir.", "Arılar yalnızca geceleri dans eder.", "Arılara dansı bilim insanları öğretmiştir."]),
+         ("Bu metnin ana fikri hangisidir?",
+          ["Arılar dans ederek birbirine yiyecek yerini anlatır.", "Arılar yalnızca kovanda yaşar.", "Bilim insanları arıları yıllarca besledi.", "Çiçekler yalnızca arılar için açar."]),
+     ]},
+    {"id": "sudongusu", "level": 1, "title": "Su Hiç Bitmez",
+     "text": "Yeryüzündeki su hiç bitmeden dolaşıp durur. Buna su döngüsü denir. Döngü, Güneş’in ısıtmasıyla başlar. Deniz, göl ve nehirlerdeki su ısınınca buharlaşır ve gökyüzüne yükselir. Bitkiler de yapraklarından su buharı verir. Yükselen su buharı yukarıda soğur ve küçük su damlacıklarına dönüşür. Buna yoğuşma denir. Bu damlacıklar bir araya gelerek bulutları oluşturur. Bulutlardaki damlacıklar zamanla büyüyüp ağırlaşır. Artık havada duramazlar ve yağmur, kar ya da dolu olarak yere düşerler. Yağan suyun bir kısmı toprağın altına sızar, bir kısmı akarak nehirlere ve denizlere ulaşır. Böylece su yeniden yolculuğa hazırdır. Su döngüsü yalnızca denizlerde değil, dağlarda ve kutuplarda da sürer. Karlar ve buzullar erimeye başladığında su yeniden akarsulara karışır. Bu yüzden doğada hiçbir damla gerçekten kaybolmaz; yalnızca şekil değiştirir. Bu döngü sayesinde içtiğimiz su, binlerce yıl önce de dünyada dolaşıyordu. Bu nedenle suyu kirletmemek, geleceğe yaşanabilir bir dünya bırakmak demektir.",
+     "qs": [
+         ("Su döngüsünü başlatan etken hangisidir?",
+          ["Güneş’in ısıtması.", "Rüzgârın esmesi.", "Bulutların oluşması.", "Yağmurun yağması."]),
+         ("Su buharı soğuyup damlacıklara dönüşürken gerçekleşen olaya ne ad verilir?",
+          ["Yoğuşma.", "Buharlaşma.", "Erime.", "Donma."]),
+         ("Metne göre bulutlardaki damlacıklar neden yere düşer?",
+          ["Büyüyüp ağırlaştıkları için havada duramazlar.", "Güneş onları aşağı çektiği için.", "Soğuk hava onları kuruttuğu için.", "Rüzgâr onları ittiği için."]),
+         ("Metnin ana fikri nedir?",
+          ["Su sürekli bir döngü içinde dolaşır; bu yüzden suyu korumalıyız.", "Yağmur yalnızca bulutlardan oluşur.", "Bitkiler suyun en önemli kaynağıdır.", "Denizlerdeki su zamanla tükenir."]),
+     ]},
+    {"id": "karincalar", "level": 1, "title": "Karıncaların Dünyası",
+     "text": "Karıncalar küçük olmalarına rağmen çok güçlü bir topluluk oluşturur. Bir karınca kolonisinde her bireyin ayrı bir görevi vardır. Kraliçe karınca yumurta bırakır ve koloninin devamını sağlar. İşçi karıncalar ise yuvayı temizler, yiyecek arar ve yavruları besler. Bazı karıncalar da yuvayı düşmanlardan korur. Karıncalar yiyecek bulduklarında yuvaya dönerken yol boyunca kokulu bir iz bırakır. Arkadaşları bu kokuyu izleyerek aynı yere ulaşır. Bu yüzden karıncaların hep sıra hâlinde yürüdüğünü görürüz. Yiyeceği tek başına taşıyamayan karıncalar yardımlaşır, büyük bir parçayı birlikte yuvalarına götürür. Bazı karıncalar yuvalarında mantar yetiştirir; bazıları ise yaprak biti gibi böcekleri koruyup onlardan tatlı bir sıvı alır. Yuvalar toprağın altında, odalardan ve koridorlardan oluşan tünellerle yapılır. Bir karınca kendi ağırlığının kat kat fazlasını taşıyabilir. Karıncalar hem iş bölümü yapar hem de yardımlaşır. Bu özellikleri onları dünyanın en başarılı canlılarından biri hâline getirmiştir.",
+     "qs": [
+         ("Koloninin devamını kim sağlar?",
+          ["Kraliçe karınca.", "İşçi karıncalar.", "Yuvayı koruyan karıncalar.", "Yavru karıncalar."]),
+         ("Karıncalar neden sıra hâlinde yürür?",
+          ["Yol boyunca bırakılan kokulu izi takip ettikleri için.", "Birbirlerini görmek istedikleri için.", "Kraliçe sıra olmalarını emrettiği için.", "Rüzgârdan korunmak için."]),
+         ("Metne göre karıncaların başarılı olmasının nedeni nedir?",
+          ["İş bölümü yapmaları ve yardımlaşmaları.", "Çok büyük olmaları.", "Yalnız yaşamaları.", "Yalnızca geceleri çalışmaları."]),
+         ("Bu metin için en uygun başlık hangisidir?",
+          ["Karıncaların Düzenli ve Dayanışmacı Dünyası", "Kraliçe Karıncanın Yumurtaları", "Karıncalar Neden Isırır?", "Dünyanın En Büyük Böcekleri"]),
+     ]},
+    {"id": "zeytin", "level": 2, "title": "Zeytin Ağacı",
+     "text": "Zeytin ağacı, Akdeniz ikliminin simgesi sayılır ve Anadolu’da binlerce yıldır yetiştirilir. Yavaş büyüyen bu ağaç, uygun koşullarda yüzlerce yıl yaşayabilir. Kurak ve taşlı topraklarda bile yaşayabilmesinin sırrı, derinlere uzanan kökleri ile yapraklarının suyu az harcamasıdır. Yaprakların alt yüzü gümüşi tüylerle kaplıdır; bu tüyler sıcak günlerde suyun buharlaşmasını azaltır. Zeytin ağacı her yıl aynı miktarda ürün vermez. Bir yıl çok meyve veren ağaç, ertesi yıl daha az verir; bu durum çiftçilerin ürün planlamasını etkiler. Zeytinler genellikle sonbaharda toplanır. Hasat çoğu yerde elle ya da küçük makinelerle yapılır; ağacın altına ağlar serilir ve dallardan dökülen meyveler bu ağlarda toplanır. Hasat zamanı köyler adeta bayram yeri gibi canlanır. Bir bölümü sofralık olarak tuzlu suda bekletilir, büyük kısmı ise sıkılarak zeytinyağına dönüştürülür. Zeytinyağı, yüzyıllardır hem mutfakta hem de sabun yapımında kullanılmıştır. Bu yüzden zeytinlikler yalnızca ağaç topluluğu değil, aynı zamanda yöre insanının geçim kaynağıdır. Zeytinliklerin kesilmesinin yasalarla sınırlandırılması da bu değerin bir sonucudur. Doğaya uyum sağlamış bu ağaç, hem geçmişin hem de bugünün önemli bir mirasıdır.",
+     "qs": [
+         ("Zeytin yapraklarının alt yüzündeki gümüşi tüylerin görevi nedir?",
+          ["Suyun buharlaşmasını azaltmak.", "Yaprağı böceklerden korumak.", "Işığı daha çok toplamak.", "Meyvenin olgunlaşmasını hızlandırmak."]),
+         ("Zeytin ağacı kurak ve taşlı topraklarda nasıl yaşayabilir?",
+          ["Derin kökleri ve suyu az harcayan yaprakları sayesinde.", "Yağmurla hiç beslenmediği için.", "Yapraklarını sık sık döktüğü için.", "Meyvelerinde su depoladığı için."]),
+         ("Metne göre aşağıdakilerden hangisi zeytin ağacı için söylenemez?",
+          ["Her yıl aynı miktarda ürün verir.", "Yavaş büyür.", "Meyveleri genellikle sonbaharda toplanır.", "Yüzlerce yıl yaşayabilir."]),
+         ("Metnin ana fikri hangisidir?",
+          ["Zeytin ağacı zor koşullara uyum sağlayan, insan hayatında önemli yeri olan bir ağaçtır.", "Zeytinyağı en sağlıklı besindir.", "Akdeniz’de yalnızca zeytin yetişir.", "Zeytin ağaçları her yıl bol ürün verir."]),
+     ]},
+    {"id": "gokyuzu", "level": 2, "title": "Gökyüzü Neden Mavi?",
+     "text": "Gün ışığı beyaz görünür ama aslında birçok rengin karışımıdır. Bu renkleri yağmurdan sonra gökkuşağında ayrı ayrı görürüz. Güneş ışığı atmosfere girdiğinde havadaki gaz molekülleriyle karşılaşır ve her yöne saçılır. Mavi ışığın dalga boyu kısa olduğundan kırmızı ışığa göre çok daha fazla saçılır. Bu saçılan mavi ışık gökyüzünün her noktasından gözümüze ulaşır. Bu yüzden gökyüzünü mavi görürüz. Güneş tam tepedeyken ışık atmosferde kısa yol kat eder ve gökyüzü en parlak mavisine bürünür. Peki gün batımında gökyüzü neden turuncu ve kırmızıdır? Güneş ufka yaklaştığında ışığın atmosferde alacağı yol uzar. Mavi ışığın büyük bölümü bu uzun yolda yönünü değiştirip gözümüzden uzaklaşır. Geriye daha az saçılan kırmızı ve turuncu ışık kalır. Havada toz ya da su buharı fazla olduğunda ışığın saçılması değişir; bu yüzden bazı günler gökyüzü daha soluk ve beyazımsı görünür. Gökyüzünün en canlı mavisini genellikle havanın temiz olduğu günlerde görürüz. Uzay boşluğunda ise saçılmayı sağlayacak hava bulunmaz. Bu nedenle uzaydaki astronotlar gündüz bile gökyüzünü siyah görür.",
+     "qs": [
+         ("Mavi ışık kırmızı ışıktan neden daha çok saçılır?",
+          ["Dalga boyu daha kısa olduğu için.", "Dalga boyu daha uzun olduğu için.", "Kırmızı ışıktan daha ağır olduğu için.", "Güneş’ten daha hızlı çıktığı için."]),
+         ("Gün batımında gökyüzünün kırmızımsı görünmesinin nedeni nedir?",
+          ["Işığın atmosferde daha uzun yol alması ve mavinin büyük bölümünün gözümüzden uzaklaşması.", "Güneş’in o saatte kırmızı ışık yaymaya başlaması.", "Atmosferin gün batımında ortadan kalkması.", "Bulutların kırmızı renkli olması."]),
+         ("Astronotlar gündüz bile gökyüzünü neden siyah görür?",
+          ["Uzayda ışığı saçacak hava bulunmadığı için.", "Güneş uzayda sönük olduğu için.", "Mavi ışık uzaya ulaşmadığı için.", "Astronotlar koyu camlı gözlük taktığı için."]),
+         ("Bu metin hangi sorunun cevabını verir?",
+          ["Gökyüzü neden mavi, gün batımı neden kırmızımsıdır?", "Gökkuşağı nasıl oluşur?", "Uzaya nasıl gidilir?", "Atmosfer kaç katmandan oluşur?"]),
+     ]},
+    {"id": "sinan", "level": 2, "title": "Mimar Sinan",
+     "text": "Mimar Sinan, Osmanlı döneminin en büyük mimarı olarak bilinir. Kayseri’de doğdu ve genç yaşta devlet hizmetine girdi. Uzun yıllar ordu içinde görev yaptı; seferlerde köprü, kale ve yol yapımında çalıştı. Bu deneyimler ona sağlam yapı yapmanın inceliklerini öğretti. Çalışma ekibinde birçok usta, kalfa ve işçi bulunurdu. Sinan her yapının planını önceden hazırlar, malzemeyi titizlikle seçer ve inşaatı yakından denetlerdi. Yetiştirdiği öğrenciler de sonraki yıllarda önemli yapılara imza attı. Daha sonra saray mimarlarının başına geçti ve yaklaşık elli yıl boyunca bu görevi sürdürdü. İstanbul’daki Süleymaniye Camii’ni “kalfalık eserim” diye tanımladı. Edirne’deki Selimiye Camii ise kendi ifadesiyle “ustalık eseri”ydi. Selimiye’nin geniş ve görkemli kubbesi, Sinan’ın teknik ustalığını gösteren en önemli örneklerden biridir. Sinan yalnızca camiler yapmadı. Medreseler, köprüler, hamamlar, su kemerleri ve kervansaraylar da tasarladı. Eserlerinin birçoğu yüzyıllardır ayaktadır. Sinan’ın en büyük başarısı, yapılarında güzellikle sağlamlığı birleştirmesidir. Bu nedenle bugün hâlâ dünyanın pek çok yerinde adı saygıyla anılır.",
+     "qs": [
+         ("Sinan, İstanbul’daki Süleymaniye Camii’ni nasıl tanımlamıştır?",
+          ["Kalfalık eserim.", "Çıraklık eserim.", "Ustalık eserim.", "İlk eserim."]),
+         ("Sinan saray mimarlarının başında yaklaşık ne kadar süre kalmıştır?",
+          ["Yaklaşık elli yıl.", "Yaklaşık on yıl.", "Yaklaşık yirmi yıl.", "Yalnızca beş yıl."]),
+         ("Sinan’ın ordu içindeki görevleri ona ne kazandırmıştır?",
+          ["Sağlam yapı yapmanın inceliklerini.", "Cami planı çizmeyi.", "Yabancı dil öğrenmeyi.", "Padişahla birlikte yaşama fırsatını."]),
+         ("Metnin ana fikri hangisidir?",
+          ["Sinan, güzel ve sağlam eserleriyle Osmanlı’nın en büyük mimarı olmuştur.", "Sinan yalnızca cami yapmıştır.", "Edirne, İstanbul’dan daha önemli bir şehirdir.", "Sinan askerlik yaptığı için ünlüdür."]),
+     ]},
+    {"id": "mikroplastik", "level": 3, "title": "Gözle Görülmeyen Tehlike: Mikroplastikler",
+     "text": "Mikroplastikler, boyu beş milimetreden küçük plastik parçacıklardır. Bir kısmı kozmetik ürünlerde ve temizlik malzemelerinde zaten küçük hâlde üretilir. Büyük bir bölümü ise plastik şişe, poşet ve balık ağı gibi atıkların güneş, dalga ve sürtünme etkisiyle zamanla ufalanmasından oluşur. Mikroplastiklere kutup buzullarında ve çok derin deniz diplerinde bile rastlanmıştır; bu yüzden sorun artık tek bir ülkenin ya da denizin değil, ortak bir çevre sorunudur. Sentetik kumaşlardan yapılan giysiler de her yıkamada gözle görülmeyen lifler bırakır. Bu parçacıklar atık su ile akarsulara, oradan da denizlere taşınır. Mikroplastikler yalnızca su ortamında değil, havada ve toprakta da bulunur. Küçük deniz canlıları bunları besin sanıp yutabilir; böylece parçacıklar besin zinciri boyunca yukarı doğru ilerler. İnsan vücudunda mikroplastik bulunduğunu gösteren çalışmalar vardır, ancak bunların sağlığı tam olarak nasıl etkilediği hâlâ araştırılmaktadır. Bu belirsizlik, sorunun önemsiz olduğu anlamına gelmez; tersine önlem almak için bir nedendir. Çözüm; tek kullanımlık plastiği azaltmaktan, atıkları ayrıştırmaktan ve geri dönüşüme katkı sağlamaktan geçer. Bireysel tercihler tek başına yeterli olmasa da birçok kişinin aynı anda yaptığı küçük değişiklikler üreticiler ve yasa koyucular üzerinde etki yaratabilir.",
+     "qs": [
+         ("Metne göre mikroplastiklerin boyu nedir?",
+          ["Beş milimetreden küçüktür.", "Beş santimetreden küçüktür.", "Bir milimetreden büyüktür.", "Gözle rahatça görülebilir."]),
+         ("Aşağıdakilerden hangisi mikroplastiklerin oluşum yolları arasında verilmemiştir?",
+          ["Volkanik patlamalar.", "Sentetik kumaşların yıkanması.", "Plastik atıkların zamanla ufalanması.", "Kozmetik ürünlerin küçük parçacıklarla üretilmesi."]),
+         ("Yazar, “Bu belirsizlik, sorunun önemsiz olduğu anlamına gelmez.” derken ne anlatmak ister?",
+          ["Sağlık etkileri tam bilinmese de önlem alınmalıdır.", "Mikroplastikler tamamen zararsızdır.", "Araştırma yapmaya gerek yoktur.", "Sorun yalnızca denizlerle ilgilidir."]),
+         ("Metnin amacı hangisidir?",
+          ["Mikroplastiklerin kaynağını, yayılışını ve alınabilecek önlemleri anlatmak.", "Plastiğin ekonomik faydasını anlatmak.", "Sentetik kumaşları eleştirmek.", "Deniz canlılarını tanıtmak."]),
+     ]},
+    {"id": "uyku", "level": 3, "title": "Uyurken Öğrenmek",
+     "text": "Uykuyu çoğu zaman bir dinlenme molası sayarız; oysa beyin uyurken çalışmaya devam eder. Gün içinde öğrendiğimiz bilgiler önce kısa süreli belleğe yerleşir. Uyku sırasında beyin bu bilgileri gözden geçirir, önemli olanları uzun süreli belleğe aktarır ve gereksiz ayrıntıları ayıklar. Bu sürece bellek pekiştirmesi denir. Araştırmalar, yeni bir konuyu çalıştıktan sonra iyi uyuyanların, yeterince uyumayanlara göre bilgiyi daha iyi hatırladığını göstermiştir. Uykusuzluk ise dikkati dağıtır, tepki süresini uzatır ve öğrenmeyi zorlaştırır. Örneğin geç yatıp erken kalkan bir öğrenci uykusunu kısaltmış olur ve bunun bedelini gün içinde dikkat eksikliği olarak öder. Hafta sonu fazla uyuyarak bu açığı kapatmak da düzenli uykunun yerini tutmaz. Gençlerin vücudu büyüdüğü ve beyni geliştiği için uyku ihtiyacı yetişkinlerden fazladır; genel öneri ergenler için gecede sekiz ile on saat arasındadır. Ancak ekran ışığı, geç saatte yenen ağır yemekler ve düzensiz yatma saatleri uykuyu bölebilir. Sınav öncesi sabaha kadar ders çalışmak bu yüzden çoğu zaman ters tepki verir: Çalışılan bilgi yerleşmeden yorgun bir beyinle sınava girilir. Daha akıllıca yol, çalışmayı günlere yaymak ve her gece düzenli uyumaktır. Böylece hem dinlenmiş bir zihinle hem de pekişmiş bilgilerle sınava hazır olunur.",
+     "qs": [
+         ("Metne göre bellek pekiştirmesi nedir?",
+          ["Uyku sırasında bilgilerin uzun süreli belleğe aktarılması.", "Gün içinde bilgilerin ezberlenmesi.", "Beynin uyurken tamamen durması.", "Ekran ışığından beynin korunması."]),
+         ("Metne göre ergenler için önerilen uyku süresi ne kadardır?",
+          ["Gecede sekiz ile on saat.", "Gecede beş ile altı saat.", "Gecede altı ile yedi saat.", "Gecede on bir ile on iki saat."]),
+         ("Sınav öncesi sabaha kadar ders çalışmak neden çoğu zaman ters tepki verir?",
+          ["Bilgi yerleşmeden yorgun bir beyinle sınava girildiği için.", "Çok fazla bilgi okunduğu için.", "Geceleri ders çalışmak yasak olduğu için.", "Sabah erken kalkmak zor olduğu için."]),
+         ("Yazarın okuyucuya önerisi hangisidir?",
+          ["Çalışmayı günlere yaymak ve düzenli uyumak.", "Uykuyu azaltıp daha çok ders çalışmak.", "Sınavdan önceki gece tekrar yapmak.", "Yalnızca sabah saatlerinde çalışmak."]),
+     ]},
+    {"id": "bilgikirliligi", "level": 3, "title": "Bilgi Kirliliği",
+     "text": "İnternet çağında bilgiye ulaşmak hiç olmadığı kadar kolay; ancak doğru bilgiye ulaşmak aynı oranda kolay değil. Yanlış ya da çarpıtılmış bilgilerin hızla yayıldığı bu duruma “bilgi kirliliği” denir. Çarpıcı başlıklar, duyguları harekete geçiren paylaşımlar ve “herkes bunu paylaşıyor” baskısı yalan haberin yayılmasını kolaylaştırır. Üstelik yalan haberler çoğu zaman gerçeğe çok benzer bir dille yazılır; resmî bir kurum ya da tanınmış biri adına yayımlanmış gibi görünebilir. Bir haberin inandırıcı görünmesi, doğru olduğunu göstermez. Bir haberi paylaşmadan önce kendimize birkaç soru sormalıyız. Haberi kim yazdı ve kaynağı belli mi? Aynı bilgiyi başka güvenilir kaynaklar da veriyor mu? Haber ne zaman yayımlandı; eski bir olay yeniymiş gibi mi sunuluyor? Fotoğraf ya da video gerçekten haberin anlattığı olaya mı ait? Bu soruların yanıtı bulunamıyorsa, haber doğru olsa bile onu paylaşmak için acele etmemek gerekir. Doğrulama yapan platformlar da bu konuda yardımcı olabilir. Unutmamalıyız ki bir paylaşıma tıklamak yalnızca kişisel bir tercih değil; bilginin başkalarına ulaşmasına katkı sağlamaktır. Eleştirel düşünen bir okuyucu, okuduğunu hemen kabul etmek yerine sorgular, karşılaştırır ve ancak ondan sonra karar verir.",
+     "qs": [
+         ("Metne göre yalan haberin yayılmasını kolaylaştıran etkenlerden biri hangisidir?",
+          ["Duyguları harekete geçiren paylaşımlar.", "Haberin yazarının bilinmesi.", "Doğrulama yapan platformlar.", "Haberin kaynağının belli olması."]),
+         ("Aşağıdakilerden hangisi, metne göre bir haberi paylaşmadan önce sorulacak sorulardan biri değildir?",
+          ["Haberi kaç kişi beğendi?", "Haber ne zaman yayımlandı?", "Aynı bilgiyi başka güvenilir kaynaklar da veriyor mu?", "Haberin kaynağı belli mi?"]),
+         ("“Bir paylaşıma tıklamak yalnızca kişisel bir tercih değildir.” cümlesiyle ne anlatılmak istenir?",
+          ["Paylaşım, bilginin yayılmasına katkı sağladığı için sorumluluk gerektirir.", "Herkes her şeyi paylaşmalıdır.", "Tıklamanın hiçbir sonucu yoktur.", "Paylaşımlar yalnızca arkadaşlarımızı ilgilendirir."]),
+         ("Bu metnin ana düşüncesi hangisidir?",
+          ["Okuduğumuz bilgiyi sorgulamadan ve doğrulamadan paylaşmamalıyız.", "İnternet yalnızca yalan haber kaynağıdır.", "Haberler yalnızca başlığa göre değerlendirilmelidir.", "Doğrulama platformları gereksizdir."]),
+     ]},
+]
+
+TEXT_BY_ID = {t["id"]: t for t in TEXTS}
+
+# ---------------------------------------------------------------- teknikler (ders kartları)
+TECHNIQUES = [
+    {"id": "rehber", "ico": "☝️", "name": "Kılavuzla okuma (kalem / parmak)",
+     "why": "Gözün satırda sıçrayarak ilerlemesini ve başıboş gezmesini engeller; tek başına hızı çoğu öğrencide belirgin artırır.",
+     "how": ["Kalemin ucunu satırın hemen altından, düzgün bir hızla soldan sağa kaydır.", "Gözün kalemi bir adım önde takip etsin; kalem durursa göz de durur.", "Önce rahat hızında başla, her turda tempoyu biraz artır."],
+     "drill": "2 dakika: Bir paragrafı kalemle okuyup hızı her satırda hafifçe artır."},
+    {"id": "ic_ses", "ico": "🤫", "name": "İç sesi azaltma",
+     "why": "Her kelimeyi kafanda seslendirmek seni konuşma hızına (yaklaşık 150 kelime/dk) bağlar; gözün çok daha hızlı okuyabilir.",
+     "how": ["Okurken dişlerini hafifçe birleştir veya dilini damağına yasla; dudak kımıldamasını fark et.", "Kelimeleri seslendirmek yerine anlamına odaklan; ‘görerek’ anlamaya çalış.", "Sayı sayarak (1-2-3) okumak iç sesi meşgul eder; bunu kısa süre dene."],
+     "drill": "2 dakika: Sessizce 1-2-1-2 diye sayarak bir paragraf oku, sonra ana fikri söyle."},
+    {"id": "regresyon", "ico": "🚫", "name": "Geri dönmemek (regresyon)",
+     "why": "Okuma süresinin büyük kısmı farkında olmadan satırı geri taramakla gider. Çoğu zaman cümlenin devamı zaten anlatır.",
+     "how": ["Anlamadığın yerde durma; cümleyi bitir. Devamı çoğu zaman cevabı verir.", "Kalem ya da kâğıtla okunan satırın üstünü kapat; geri dönmek imkânsız olsun.", "Bir paragraf bitince ‘ne anlattı?’ diye kendine sor; gerçekten gerekiyorsa o zaman dön."],
+     "drill": "2 dakika: Kâğıtla okunmuş satırları kapatarak bir sayfa oku."},
+    {"id": "obek", "ico": "👀", "name": "Öbek okuma (görme alanını genişletme)",
+     "why": "Gözün bir bakışta 2-4 kelimeyi birlikte görebilir. Kelime kelime okumak yerine öbek öbek okumak sıçrama sayısını azaltır.",
+     "how": ["Cümleyi anlamlı öbeklere ayır: ‘Sabah erkenden | okula giderken | arkadaşımı gördüm’.", "Her öbeğin ortasına bak, çevresindeki kelimeleri bulanık da olsa fark et.", "Satırın ilk ve son kelimesini atlayıp ortasına bak; kenar boşlukları da görüşünde olsun."],
+     "drill": "Antrenman sekmesindeki ‘Öbek okuma’ aracını 2 dakika kullan."},
+    {"id": "on_goz", "ico": "🧭", "name": "Önce göz gezdir (ön okuma)",
+     "why": "Beyin neyle karşılaşacağını bilirse anlamak kolaylaşır; metni ikinci kez okumaya gerek kalmaz.",
+     "how": ["Başlığa, alt başlıklara, görsellere ve kalın yazılara 15 saniye bak.", "Her paragrafın ilk ve son cümlesini hızlıca gez.", "Metin hakkında ‘Bu ne anlatıyor?’ tahmini yap, sonra oku."],
+     "drill": "1 dakika: Bir ders kitabı sayfasına ön okuma yapıp 3 tahmin yaz; sonra oku ve tahminleri kontrol et."},
+    {"id": "soru", "ico": "❓", "name": "Soruyla okuma",
+     "why": "Amaçsız okuyan beyin hemen dağılır. Önce soru sorarsan dikkat avcı gibi cevabı arar.",
+     "how": ["Okumadan önce ‘Bu metin bana ne öğretecek?’ diye 1-2 soru yaz.", "Paragraf sonunda cevabı kendi cümlenle söyle.", "Sınavda paragraf sorusunu önce oku, metni sonra ‘o cevabı ararken’ oku."],
+     "drill": "3 dakika: Bir paragraf için önce 2 soru yaz, sonra oku ve cevapla."},
+    {"id": "ritim", "ico": "🎵", "name": "Ritim ve kademeli hız",
+     "why": "Hızlı okuma bir kas gibi gelişir. Küçük artışlar anlamayı bozmadan hızı yükseltir; ani sıçrama ise anlamayı çökertir.",
+     "how": ["Rahat hızını bul (Ölç sekmesi), sonra pacer’ı bu hızın %10 üstüne ayarla.", "Anlama %80’in altına düşerse bir kademe yavaşla; üstündeyse %5-10 artır.", "Günde 10 dakika, her gün; uzun ama seyrek çalışmadan çok daha etkilidir."],
+     "drill": "4 dakika: Pacer aracıyla kendi hızının %10 üstünde bir paragraf oku."},
+    {"id": "dinlen", "ico": "💡", "name": "Göz sağlığı ve çalışma düzeni",
+     "why": "Yorgun göz hızlı ve doğru odaklanamaz. İyi ışık, doğru mesafe ve mola performansı gerçekten değiştirir.",
+     "how": ["Kitabı göz hizasının biraz altında, yaklaşık 35-40 cm uzakta tut; ışık ön/yan taraftan gelsin.", "Her 20 dakikada bir 20 saniye uzağa bak (20-20-20 kuralı).", "Okumadan önce gözlerini 10 kez sağa-sola, yukarı-aşağı gezdir."],
+     "drill": "1 dakika: Göz egzersizi — 10 kez sağ-sol, 10 kez yukarı-aşağı, 10 kez çapraz bak."},
+]
+
+RULES = [
+    "Hız tek başına amaç değildir: anlama %80’in altına düşüyorsa yavaşla.",
+    "Her gün 10 dakika, haftada bir ölçüm: gelişimi görmenin tek yolu düzenli ölçmektir.",
+    "Ölçümlerde hep aynı koşul: aynı saat, aynı ışık, telefon uzakta.",
+    "Hızlı okuma ‘atlayarak okumak’ değildir; bakışını verimli kullanmaktır.",
+    "Ders kitabı ile roman aynı hızda okunmaz; tür ve amaca göre hız ayarla.",
+]
+
+
+# ---------------------------------------------------------------- yardımcılar
+def level_for_grade(g):
+    """Sınıftan ölçüm düzeyi: 4-5 → 1, 6-7 → 2, 8/LGS → 3."""
+    try:
+        n = 8 if str(g) == "LGS" else int(g)
+    except Exception:
+        n = 5
+    return 1 if n <= 5 else 2 if n <= 7 else 3
+
+
+def grade_num(g):
+    try:
+        return 8 if str(g) == "LGS" else min(8, max(4, int(g)))
+    except Exception:
+        return 5
+
+
+def band(g):
+    return BANDS.get(grade_num(g), BANDS[5])
+
+
+def count_words(t):
+    return len(str(t).split())
+
+
+def shuffled(tid, qi, opts, salt=0):
+    """Seçenekleri karıştırır (doğru seçenek ilk sırada gelir). (liste, doğru_indeks) döner."""
+    rnd = random.Random(f"{tid}|{qi}|{salt}")
+    idx = list(range(len(opts)))
+    rnd.shuffle(idx)
+    return [opts[i] for i in idx], idx.index(0)
+
+
+def score(words, seconds, correct, total):
+    """Hız (kelime/dk), anlama (%) ve etkin hız (hız × anlama)."""
+    seconds = max(1.0, float(seconds))
+    wpm = round(words * 60.0 / seconds)
+    comp = round(100.0 * correct / max(1, total))
+    eff = round(wpm * comp / 100.0)
+    return {"wpm": wpm, "comp": comp, "eff": eff}
+
+
+def valid(wpm):
+    """Çok düşük/çok yüksek hız gerçek okuma değildir (metni atlamış ya da ara vermiş olabilir)."""
+    return 40 <= wpm <= 1200
+
+
+def verdict(wpm, comp):
+    """(simge, başlık, öneri) döner."""
+    if comp >= 80:
+        return ("🟢", "Anlama güçlü", "Anlaman yüksek; pacer hızını %10 artırabilirsin.")
+    if comp >= 60:
+        return ("🟡", "Dengeli", "Hızı koru; soruyla okuma ve ön okuma tekniğiyle anlamayı yukarı çek.")
+    return ("🔴", "Çok hızlı / dikkat dağınık", "Anlama düştü: bir kademe yavaşla, kılavuzla okumayı kullan ve geri dönmeden anlamaya odaklan.")
+
+
+def pick_text(level, log):
+    """Düzeydeki, en uzun süredir okunmamış metni seçer (ezber olmasın diye)."""
+    pool = [t for t in TEXTS if t["level"] == level] or TEXTS
+    last = {}
+    for i, r in enumerate(log or []):
+        last[r.get("tid")] = i
+    return sorted(pool, key=lambda t: (last.get(t["id"], -1), t["id"]))[0]
+
+
+def add(log, rec, keep=300):
+    """Kayıt listesine ekler (en yeni sonda), son `keep` kaydı tutar."""
+    log = list(log or [])
+    log.append(dict(rec))
+    return log[-keep:]
+
+
+def summary(log):
+    """İlk / son / en iyi ölçüm ve gelişim (neydik ne olduk). Kayıt yoksa None."""
+    log = [r for r in (log or []) if isinstance(r, dict) and r.get("wpm")]
+    if not log:
+        return None
+    first, last = log[0], log[-1]
+    best = max(log, key=lambda r: r.get("eff", 0))
+    out = {"n": len(log), "first": first, "last": last, "best": best,
+           "d_wpm": last["wpm"] - first["wpm"], "d_comp": last["comp"] - first["comp"], "d_eff": last["eff"] - first["eff"],
+           "pct_eff": round(100.0 * (last["eff"] - first["eff"]) / first["eff"]) if first["eff"] else 0}
+    if len(log) >= 4:
+        a = sum(r["eff"] for r in log[-3:]) / 3.0
+        b = sum(r["eff"] for r in log[-6:-3]) / max(1, len(log[-6:-3]))
+        out["trend"] = "up" if a > b * 1.03 else "down" if a < b * 0.97 else "flat"
+    else:
+        out["trend"] = "new"
+    return out
+
+
+def story(sm):
+    """'Neydik, ne olduk' cümlesi."""
+    if not sm:
+        return "Henüz ölçüm yok. İlk ölçümünü yap; bugünkü hızın ‘başlangıç noktan’ olacak."
+    f, l = sm["first"], sm["last"]
+    if sm["n"] == 1:
+        return f"Başlangıç noktan: dakikada {f['wpm']} kelime, %{f['comp']} anlama, etkin hız {f['eff']}. Bir hafta çalışıp yeniden ölç."
+    sign = "+" if sm["d_eff"] >= 0 else "−"
+    return (f"Neydik: {f['wpm']} kelime/dk, %{f['comp']} anlama (etkin {f['eff']}). "
+            f"Ne olduk: {l['wpm']} kelime/dk, %{l['comp']} anlama (etkin {l['eff']}). "
+            f"Etkin hız değişimi: {sign}{abs(sm['d_eff'])} (%{abs(sm['pct_eff'])}).")
+
+
+def position(wpm, g):
+    """Sınıf aralığına göre konum: (etiket, düşük, yüksek)."""
+    lo, hi = band(g)
+    lab = "Hedef aralığın altında" if wpm < lo else "Hedef aralığında" if wpm <= hi else "Hedef aralığın üstünde"
+    return lab, lo, hi
+
+
+def target(sm, g):
+    """Bir sonraki hedef (kelime/dk): son hızın +%15'i; sınıf aralığının altındaysa en az alt sınır."""
+    lo, hi = band(g)
+    base = sm["last"]["wpm"] if sm else lo
+    return int(round(max(base * 1.15, lo) / 5.0) * 5)
+
+
+# ---------------------------------------------------------------- 14 günlük program
+_MULT = [1.00, 1.03, 1.06, 1.09, 1.12, 1.15, 1.15, 1.18, 1.21, 1.24, 1.27, 1.30, 1.30, 1.30]
+_FOCUS = ["rehber", "ic_ses", "regresyon", "obek", "on_goz", "soru", "ritim", "rehber", "ic_ses", "obek", "regresyon", "soru", "dinlen", "ritim"]
+_TEST_DAYS = (1, 7, 14)
+
+
+def plan(base_wpm):
+    """14 günlük program: her gün ~10 dk. Günlerin pacer hızı `base_wpm` üzerinden kademeli artar."""
+    tech = {t["id"]: t for t in TECHNIQUES}
+    base = max(60, int(base_wpm or 120))
+    days = []
+    for i in range(14):
+        d = i + 1
+        tg = int(round(base * _MULT[i] / 5.0) * 5)
+        t = tech[_FOCUS[i]]
+        steps = [("👁️", "2 dk", "Göz ısınma: Schulte tablosu (Antrenman sekmesi)"),
+                 ("📚", "3 dk", f"Teknik: {t['name']} — {t['drill']}"),
+                 ("🎯", "4 dk", f"Pacer okuma: {tg} kelime/dk"),
+                 ("📝", "1 dk", "Okuduğunu 2 cümleyle özetle")]
+        if d in _TEST_DAYS:
+            steps = [("📏", "4 dk", "Ölçüm: Ölç sekmesinde yeni bir metin oku ve soruları çöz")] + steps[1:3]
+        days.append({"day": d, "focus": t["name"], "pacer": tg, "test": d in _TEST_DAYS, "steps": steps})
+    return days
+
+
+def current_day(start_iso, today=None):
+    """Programın başladığı güne göre bugünün numarası (1-14). Başlamadıysa 0."""
+    if not start_iso:
+        return 0
+    try:
+        s = _dt.date.fromisoformat(start_iso)
+    except Exception:
+        return 0
+    t = today or _dt.date.today()
+    return max(1, min(14, (t - s).days + 1))
+
+
+def streak(days_iso, today=None):
+    """Art arda çalışılan gün sayısı (bugün çalışılmadıysa dünden sayar)."""
+    ds = set()
+    for x in days_iso or []:
+        try:
+            ds.add(_dt.date.fromisoformat(x))
+        except Exception:
+            pass
+    t = today or _dt.date.today()
+    if t not in ds:
+        t = t - _dt.timedelta(days=1)
+    n = 0
+    while t in ds:
+        n += 1
+        t = t - _dt.timedelta(days=1)
+    return n
+'''
+
+MODULES['ui/hizli'] = r'''# -*- coding: utf-8 -*-
+"""Hızlı Okuma Teknikleri: ölçüm (hız + anlama), antrenman araçları, teknik dersleri, 14 günlük program, gelişim ("neydik ne olduk")."""
+import html
+import json
+import time
+import datetime as dt
+import streamlit as st
+import streamlit.components.v1 as components
+from core import hizli as hz, store
+from .state import nav
+
+_CSS = ("font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f8fc;color:#1b2430;border-radius:14px;"
+        "padding:12px 14px;border:1px solid #d9e0ee;")
+
+
+# ------------------------------------------------------------------ veri
+def _log():
+    try:
+        return list(store.settings().get("hz_log", []) or [])
+    except Exception:
+        return []
+
+
+def _save(**kw):
+    try:
+        store.save_settings(**kw)
+    except Exception:
+        pass
+
+
+def _grade():
+    g = st.session_state.get("hz_g") or st.session_state.get("grade") or "5"
+    return str(hz.grade_num(g))
+
+
+# ------------------------------------------------------------------ JS araçları
+_STOPWATCH = """
+<div style="__CSS__text-align:center"><span style="font-size:.9rem;opacity:.7">⏱️ Süre</span>
+<b id="t" style="font-size:1.5rem;margin-left:8px">00:00</b></div>
+<script>
+const off=__OFF__*1000, t0=Date.now()-off;
+function f(){const s=Math.floor((Date.now()-t0)/1000);document.getElementById("t").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+f();setInterval(f,500);
+</script>
+"""
+
+_PACER = """
+<div style="__CSS__">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:.9rem">
+ <label>Metin <select id="src"></select></label>
+ <label>Mod <select id="mode"><option value="hl">Vurgulu satır</option><option value="fl">Tek öbek (flaş)</option></select></label>
+ <label>Öbek <select id="k"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> kelime</label>
+ <label>Hız <input id="wpm" type="number" min="60" max="900" step="10" value="__WPM__" style="width:70px"> kelime/dk</label>
+ <label><input id="ramp" type="checkbox"> Kademeli hızlan (20 sn’de +%5)</label>
+</div>
+<textarea id="own" placeholder="Kendi metnini buraya yapıştır (ders kitabı, makale...)" style="display:none;width:100%;height:90px;margin-bottom:8px"></textarea>
+<div style="display:flex;gap:8px;margin-bottom:8px">
+ <button id="go" style="padding:6px 14px;border-radius:8px;border:0;background:#2b6cb0;color:#fff;font-weight:600;cursor:pointer">▶ Başlat</button>
+ <button id="rs" style="padding:6px 14px;border-radius:8px;border:1px solid #9aa7bd;background:#fff;cursor:pointer">↺ Sıfırla</button>
+ <span id="info" style="align-self:center;font-size:.85rem;opacity:.8"></span>
+</div>
+<div id="box" style="position:relative;min-height:150px;max-height:260px;overflow:auto;line-height:2;font-size:1.1rem;background:#fff;border-radius:10px;padding:10px 12px;border:1px solid #e1e6f0"></div>
+</div>
+<script>
+const TX=__TEXTS__;
+let W=[],S=[],pos=0,tm=null,run=false,t0=0,lastRamp=0;
+const $=id=>document.getElementById(id);
+const src=$("src");
+TX.forEach((t,i)=>{const o=document.createElement("option");o.value=i;o.textContent=t.title;src.appendChild(o);});
+const oo=document.createElement("option");oo.value="own";oo.textContent="✍️ Kendi metnim";src.appendChild(oo);
+function load(){
+  stop();pos=0;
+  const own=src.value==="own";$("own").style.display=own?"block":"none";
+  const txt=own?$("own").value:TX[+src.value].text;
+  W=txt.split(/\\s+/).filter(Boolean);
+  $("info").textContent=W.length+" kelime";
+  paint();
+}
+function paint(){
+  const k=+$("k").value, box=$("box");
+  if($("mode").value==="fl"){
+    box.style.textAlign="center";
+    const ch=W.slice(pos,pos+k).join(" ");
+    box.innerHTML="<div style='font-size:2rem;font-weight:700;padding:50px 0'>"+(ch||(pos>=W.length&&W.length?"✔":"…"))+"</div>";
+    return;
+  }
+  box.style.textAlign="left";
+  if(!S.length||S.length!==W.length){
+    box.innerHTML="";S=W.map((w,i)=>{const s=document.createElement("span");s.textContent=w+" ";s.style.padding="2px 0";box.appendChild(s);return s;});
+  }
+  S.forEach((s,i)=>{const on=i>=pos&&i<pos+k;s.style.background=on?"#ffe08a":"transparent";s.style.borderRadius="4px";});
+  if(S[pos]&&pos<S.length){const e=S[pos];box.scrollTop=Math.max(0,e.offsetTop-80);}
+}
+function tick(){
+  if(!run)return;
+  const k=+$("k").value;
+  pos+=k;
+  if($("ramp").checked&&Date.now()-lastRamp>20000){$("wpm").value=Math.round(+$("wpm").value*1.05/5)*5;lastRamp=Date.now();}
+  if(pos>=W.length){
+    run=false;const sec=(Date.now()-t0)/1000;paint();
+    $("go").textContent="▶ Başlat";
+    $("info").textContent="Bitti • "+Math.round(W.length*60/sec)+" kelime/dk ortalama • şimdi 2 cümleyle özetle!";
+    return;
+  }
+  paint();
+  tm=setTimeout(tick,Math.max(60,k*60000/Math.max(40,+$("wpm").value)));
+}
+function stop(){run=false;if(tm)clearTimeout(tm);$("go").textContent="▶ Başlat";S=[];}
+$("go").onclick=()=>{
+  if(run){run=false;clearTimeout(tm);$("go").textContent="▶ Devam";return;}
+  if(src.value==="own"&&!W.length)load();
+  if(pos>=W.length)pos=0;
+  run=true;if(!t0||pos===0){t0=Date.now();}lastRamp=Date.now();$("go").textContent="⏸ Duraklat";tick();
+};
+$("rs").onclick=load;src.onchange=load;$("mode").onchange=()=>{S=[];paint();};$("k").onchange=paint;
+$("own").oninput=()=>{if(src.value==="own"){W=$("own").value.split(/\\s+/).filter(Boolean);$("info").textContent=W.length+" kelime";S=[];pos=0;paint();}};
+load();
+</script>
+"""
+
+_SCHULTE = """
+<div style="__CSS__text-align:center">
+<div style="margin-bottom:6px;font-size:.95rem">Merkezdeki noktaya bak; 1’den 25’e kadar sayıları <b>sırayla</b> bul. Gözünü kıpırdatmadan çevre görüşünü kullanmaya çalış.</div>
+<div style="margin-bottom:8px">⏱️ <b id="t">0.0</b> sn • Sıradaki: <b id="nx">1</b> • En iyi: <b id="bs">—</b></div>
+<div id="g" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:330px;margin:0 auto"></div>
+<button id="rs" style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1px solid #9aa7bd;background:#fff;cursor:pointer">↺ Yeni tablo</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let nx=1,t0=0,iv=null;
+function best(){try{return parseFloat(localStorage.getItem("hz_sch_best"))||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem("hz_sch_best",v)}catch(e){}}
+function show(){const b=best();$("bs").textContent=b?b.toFixed(1)+" sn":"—";}
+function build(){
+  clearInterval(iv);nx=1;t0=0;$("t").textContent="0.0";$("nx").textContent="1";
+  const a=[...Array(25).keys()].map(i=>i+1);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  const g=$("g");g.innerHTML="";
+  a.forEach((n,i)=>{
+    const d=document.createElement("div");d.textContent=n;
+    d.style.cssText="background:#fff;border:1px solid #cfd8e8;border-radius:8px;padding:12px 0;font-size:1.3rem;font-weight:600;cursor:pointer;user-select:none;position:relative";
+    if(i===12){d.style.boxShadow="inset 0 0 0 3px #f6ad55";}
+    d.onclick=()=>{
+      if(n!==nx){d.style.background="#fed7d7";setTimeout(()=>d.style.background="#fff",250);return;}
+      if(nx===1){t0=Date.now();iv=setInterval(()=>$("t").textContent=((Date.now()-t0)/1000).toFixed(1),100);}
+      d.style.background="#c6f6d5";d.style.opacity=.45;nx++;$("nx").textContent=nx>25?"✔":nx;
+      if(nx>25){clearInterval(iv);const s=(Date.now()-t0)/1000;$("t").textContent=s.toFixed(1);const b=best();if(!b||s<b){setBest(s);}show();}
+    };
+    g.appendChild(d);
+  });
+}
+$("rs").onclick=build;show();build();
+</script>
+"""
+
+_EYE = """
+<div style="__CSS__text-align:center">
+<div style="margin-bottom:6px;font-size:.95rem">Başını sabit tut, yalnızca gözlerinle noktayı takip et. 30-60 saniye yeterli.</div>
+<canvas id="c" width="640" height="190" style="width:100%;max-width:640px;background:#fff;border-radius:10px;border:1px solid #e1e6f0"></canvas>
+<div style="margin-top:6px;font-size:.9rem">Hız <input id="sp" type="range" min="1" max="10" value="4"></div>
+<div style="margin-top:6px"><label><input type="radio" name="p" value="inf" checked> ∞ Sekiz</label>
+<label style="margin-left:10px"><input type="radio" name="p" value="lr"> ↔ Sağ-sol</label>
+<label style="margin-left:10px"><input type="radio" name="p" value="ud"> ↕ Yukarı-aşağı</label></div>
+</div>
+<script>
+const c=document.getElementById("c"),x=c.getContext("2d");let t=0,last=performance.now();
+function path(){return document.querySelector("input[name=p]:checked").value;}
+function draw(now){
+  const dt=(now-last)/1000;last=now;t+=dt*(+document.getElementById("sp").value)*0.35;
+  x.clearRect(0,0,640,190);
+  let px,py;const p=path();
+  if(p==="inf"){px=320+270*Math.sin(t);py=95+60*Math.sin(2*t);}
+  else if(p==="lr"){px=320+270*Math.sin(t);py=95;}
+  else{px=320;py=95+75*Math.sin(t);}
+  x.beginPath();x.arc(px,py,13,0,7);x.fillStyle="#e53e3e";x.fill();
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+"""
+
+
+def _pyramid_html():
+    lines = ["Ay", "Ay ışığı", "Gece ay ışığı", "Gece parlayan ay ışığı", "Gece boyunca parlayan ay ışığı", "Gece boyunca denize yansıyan ay ışığı",
+             "Gece boyunca sakin denize yansıyan ay ışığı", "Gece boyunca sakin ve kıpırtısız denize yansıyan ay ışığı"]
+    rows = "".join(f"<div style='margin:6px 0;font-size:1.1rem;letter-spacing:.2px'>{html.escape(x)}</div>" for x in lines)
+    return (f"<div style=\"{_CSS}text-align:center\"><div style='font-size:.95rem;margin-bottom:6px'>Gözünü <b>ortadaki sarı noktaya</b> sabitle; satırın tamamını "
+            f"gözünü oynatmadan görmeye çalış. Rahatlayınca bir alt satıra in.</div><div style='position:relative;display:inline-block;min-width:60%'>"
+            f"{rows}<div style='position:absolute;left:50%;top:0;bottom:0;width:0;border-left:2px dashed #f6ad55'></div></div></div>")
+
+
+# ------------------------------------------------------------------ ölçüm akışı
+def _start(level, g):
+    for k in [k for k in st.session_state if str(k).startswith("hzq_")]:
+        del st.session_state[k]
+    log = _log()
+    t = hz.pick_text(level, log)
+    st.session_state.hz = {"phase": "read", "tid": t["id"], "t0": time.time(), "n": len(log), "lv": level, "g": g}
+
+
+def _finish():
+    S = st.session_state.hz
+    S["sec"] = time.time() - S["t0"]
+    S["phase"] = "quiz"
+
+
+def _cancel():
+    st.session_state.hz = None
+
+
+def _again():
+    st.session_state.hz = None
+
+
+def _flow(S):
+    t = hz.TEXT_BY_ID[S["tid"]]
+    if S["phase"] == "read":
+        st.markdown(f"### 📖 {t['title']}")
+        st.caption("Normal hızında, **anlayarak** oku. Bitirince aşağıdaki düğmeye bas; metin gizlenir ve 4 soru gelir.")
+        st.markdown(f"<div style='font-size:1.18rem;line-height:1.95;padding:.9rem 1.1rem;border:1px solid rgba(128,128,128,.35);border-radius:14px'>"
+                    f"{html.escape(t['text'])}</div>", unsafe_allow_html=True)
+        components.html(_STOPWATCH.replace("__CSS__", _CSS).replace("__OFF__", f"{max(0.0, time.time() - S['t0']):.1f}"), height=62)
+        c1, c2 = st.columns([3, 1])
+        c1.button("✅ Bitirdim — soruları göster", key="hz_done", type="primary", use_container_width=True, on_click=_finish)
+        c2.button("✖ İptal", key="hz_cancel", use_container_width=True, on_click=_cancel)
+        return
+    if S["phase"] == "quiz":
+        st.markdown(f"### ❓ Anlama soruları — {t['title']}")
+        st.caption(f"Okuma süren: {int(S['sec'])} sn. Metne bakmadan cevapla.")
+        with st.form("hz_quiz"):
+            picks = []
+            for i, (q, opts) in enumerate(t["qs"]):
+                sh, ci = hz.shuffled(t["id"], i, opts, S["n"])
+                picks.append((sh, ci, st.radio(f"{i + 1}. {q}", sh, index=None, key=f"hzq_{i}")))
+            ok = st.form_submit_button("📊 Sonucu göster", type="primary")
+        if ok:
+            if any(p[2] is None for p in picks):
+                st.warning("Lütfen tüm soruları cevapla.")
+                return
+            correct = sum(1 for sh, ci, p in picks if sh.index(p) == ci)
+            words = hz.count_words(t["text"])
+            sc = hz.score(words, S["sec"], correct, len(picks))
+            sc["valid"] = hz.valid(sc["wpm"])
+            sc["review"] = [(t["qs"][i][0], p, sh[ci], sh.index(p) == ci) for i, (sh, ci, p) in enumerate(picks)]
+            sc["correct"], sc["total"], sc["words"], sc["sec"] = correct, len(picks), words, round(S["sec"])
+            S["res"] = sc
+            S["phase"] = "done"
+            if sc["valid"]:
+                _save(hz_log=hz.add(_log(), {"d": dt.date.today().isoformat(), "tid": t["id"], "lv": S["lv"], "g": S["g"], "wpm": sc["wpm"],
+                                             "comp": sc["comp"], "eff": sc["eff"], "words": words, "sec": sc["sec"]}))
+            st.rerun()
+        st.button("✖ İptal", key="hz_cancel2", on_click=_cancel)
+        return
+    _result(S, t)
+
+
+def _result(S, t):
+    r = S["res"]
+    st.markdown("### 🏁 Ölçüm sonucu")
+    if not r["valid"]:
+        st.error(f"Bu ölçüm kaydedilmedi: {r['wpm']} kelime/dk gerçekçi bir okuma hızı değil (metni atlamış ya da uzun ara vermiş olabilirsin). Dürüstçe, kesintisiz yeniden dene.")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("⚡ Okuma hızı", f"{r['wpm']} kelime/dk")
+    c2.metric("🧠 Anlama", f"%{r['comp']}", f"{r['correct']}/{r['total']} doğru", delta_color="off")
+    c3.metric("🎯 Etkin hız", f"{r['eff']}", help="Etkin hız = hız × anlama. Anlamadan okunan kelimeler sayılmaz.")
+    ico, ttl, tip = hz.verdict(r["wpm"], r["comp"])
+    st.markdown(f"**{ico} {ttl}** — {tip}")
+    if r["valid"]:
+        lab, lo, hi = hz.position(r["wpm"], S["g"])
+        st.caption(f"{S['g']}. sınıf için yaklaşık hedef aralığı {lo}-{hi} kelime/dk (kaynaklara göre değişir, yalnızca yön gösterir) • Konum: {lab}")
+        sm = hz.summary(_log())
+        if sm and sm["n"] >= 2:
+            st.info("📈 " + hz.story(sm))
+    with st.expander("Soruların cevapları", expanded=r["comp"] < 100):
+        for q, p, c, okk in r["review"]:
+            st.markdown(f"{'✅' if okk else '❌'} **{q}**  \nSenin cevabın: {p}" + ("" if okk else f"  \nDoğru cevap: **{c}**"))
+    b1, b2 = st.columns(2)
+    b1.button("🔁 Yeniden ölç", key="hz_again", use_container_width=True, on_click=_again)
+    b2.button("🏋️ Antrenmana dön", key="hz_back", use_container_width=True, on_click=_again)
+
+
+# ------------------------------------------------------------------ sekmeler
+def _top():
+    log = _log()
+    sm = hz.summary(log)
+    st.markdown(f"<div style='border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:.7rem 1rem;margin:.4rem 0 .8rem'>"
+                f"<b>📊 Neydik → Ne olduk</b><div style='opacity:.85;font-size:.95rem;margin-top:.2rem'>{html.escape(hz.story(sm))}</div></div>", unsafe_allow_html=True)
+    if sm:
+        f, l = sm["first"], sm["last"]
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("⚡ Son hız", f"{l['wpm']}", f"{sm['d_wpm']:+d} (ilk ölçüme göre)" if sm["n"] > 1 else None)
+        c2.metric("🧠 Anlama", f"%{l['comp']}", f"{sm['d_comp']:+d}" if sm["n"] > 1 else None)
+        c3.metric("🎯 Etkin hız", f"{l['eff']}", f"{sm['d_eff']:+d}" if sm["n"] > 1 else None)
+        c4.metric("🏆 En iyi etkin", f"{sm['best']['eff']}", f"{sm['n']} ölçüm", delta_color="off")
+
+
+def _tab_measure():
+    st.markdown("**1) Ölç → 2) Çalış → 3) Tekrar ölç.** Metni normal hızında, anlayarak oku; süren ve 4 sorunun sonucu *etkin hızını* verir "
+                "(hız × anlama). Düzenli ölçüm, gelişimini sayılarla görmenin tek yoludur.")
+    gs = ["4", "5", "6", "7", "8"]
+    cur = _grade()
+    g = st.radio("Sınıf düzeyi", gs, index=gs.index(cur) if cur in gs else 1, horizontal=True, format_func=lambda x: f"{x}. sınıf", key="hz_gsel")
+    st.session_state.hz_g = g
+    lv_def = hz.level_for_grade(g)
+    lv = st.radio("Metin zorluğu", [1, 2, 3], index=lv_def - 1, horizontal=True, format_func=lambda x: hz.LEVELS[x], key=f"hz_lv_{g}",
+                  help="Gelişimi adil karşılaştırmak için hep aynı düzeyde ölç.")
+    sm = hz.summary(_log())
+    st.caption(f"🎯 Sıradaki hedef: dakikada ≈ {hz.target(sm, g)} kelime (ve anlama %80+).")
+    st.button("▶ Ölçümü başlat", key="hz_start", type="primary", use_container_width=True, on_click=_start, args=(lv, g))
+    with st.expander("Ölçüm nasıl yapılır?"):
+        st.markdown("- Sessiz bir ortamda, telefon uzakta oku.\n- Metni **ne hızlı ne yavaş**, normal okuma hızında oku; amaç anlamak.\n"
+                    "- Bitirince hemen düğmeye bas; metin kaybolur, sorular gelir.\n- Soruları metne bakmadan cevapla.\n- Haftada 1-2 ölçüm yeterli; her ölçümde farklı metin gelir.")
+
+
+def _tab_train():
+    tool = st.radio("Araç", ["🎯 Pacer / öbek okuma", "🔢 Schulte tablosu", "👁️ Göz takibi", "🔺 Genişleyen satırlar"], horizontal=True, key="hz_tool")
+    if tool.startswith("🎯"):
+        st.caption("Vurgu ya da flaş seçtiğin hızda ilerler; gözün vurguyu takip eder. Rahat hızının **%10 üstünde** başla, anlama %80’in altına düşerse yavaşla. "
+                   "Kendi ders metnini de yapıştırabilirsin.")
+        sm = hz.summary(_log())
+        base = int(round((sm["last"]["wpm"] * 1.1 if sm else hz.band(_grade())[0]) / 10.0) * 10)
+        texts = [{"title": t["title"], "text": t["text"]} for t in hz.TEXTS]
+        js = json.dumps(texts, ensure_ascii=False).replace("</", "<\\/")
+        components.html(_PACER.replace("__CSS__", _CSS).replace("__TEXTS__", js).replace("__WPM__", str(base)), height=520, scrolling=True)
+    elif tool.startswith("🔢"):
+        st.caption("Çevre görüşünü ve görsel taramayı geliştirir. Hedef: 25 sayıyı hatasız ve giderek daha kısa sürede bulmak.")
+        components.html(_SCHULTE.replace("__CSS__", _CSS), height=470)
+    elif tool.startswith("👁️"):
+        st.caption("Göz kaslarını ısıtır; okumadan önce 30-60 saniye yap.")
+        components.html(_EYE.replace("__CSS__", _CSS), height=330)
+    else:
+        components.html(_pyramid_html(), height=420)
+    st.divider()
+    days = list(store.settings().get("hz_days", []) or [])
+    today = dt.date.today().isoformat()
+    st.caption(f"🔥 {hz.streak(days)} günlük seri • toplam {len(days)} antrenman günü")
+    if today in days:
+        st.success("✅ Bugünkü antrenman işaretlendi.")
+    else:
+        if st.button("✅ Bugünkü antrenmanı yaptım", key="hz_day_ok"):
+            _save(hz_days=sorted(set(days + [today]))[-400:])
+            st.rerun()
+
+
+def _tab_lessons():
+    st.markdown("Hızlı okuma bir **beceridir**: doğru teknikle çalışıldığında hızlanır, ama anlama korunmadıkça hız bir işe yaramaz. "
+                "Aşağıdaki 8 tekniği sırayla dene; her birinin 1-4 dakikalık egzersizi var.")
+    for t in hz.TECHNIQUES:
+        with st.expander(f"{t['ico']} {t['name']}"):
+            st.markdown(f"**Neden işe yarar?** {t['why']}")
+            st.markdown("**Nasıl yapılır?**\n" + "\n".join(f"{i}. {s}" for i, s in enumerate(t["how"], 1)))
+            st.success(f"⏱️ Egzersiz: {t['drill']}")
+    st.markdown("#### 🧭 Altın kurallar")
+    st.markdown("\n".join(f"- {r}" for r in hz.RULES))
+    rows = "".join(f"<tr><td>{g}. sınıf</td><td>{lo}–{hi}</td></tr>" for g, (lo, hi) in sorted(hz.BANDS.items()))
+    st.markdown("#### 📏 Yaklaşık okuma hızı aralıkları (kelime/dk)")
+    st.markdown(f"<table style='width:100%;max-width:360px'><tr><th align=left>Düzey</th><th align=left>Aralık</th></tr>{rows}"
+                f"<tr><td>Yetişkin ortalaması</td><td>{hz.ADULT[0]}–{hz.ADULT[1]}</td></tr></table>", unsafe_allow_html=True)
+    st.caption("Bu aralıklar yaklaşık ve yön göstericidir; metin türüne ve ölçüm yöntemine göre değişir. Asıl önemli olan kendi başlangıcına göre gelişimindir.")
+
+
+def _start_plan():
+    sm = hz.summary(_log())
+    base = sm["last"]["wpm"] if sm else hz.band(_grade())[0]
+    _save(hz_plan={"start": dt.date.today().isoformat(), "base": int(base), "done": []})
+
+
+def _plan_done(d):
+    p = dict(store.settings().get("hz_plan", {}) or {})
+    p["done"] = sorted(set(list(p.get("done", [])) + [d]))
+    _save(hz_plan=p)
+
+
+def _plan_reset():
+    _save(hz_plan={})
+
+
+def _tab_plan():
+    p = store.settings().get("hz_plan", {}) or {}
+    if not p.get("start"):
+        st.markdown("**14 günde ölç → çalış → tekrar ölç.** Her gün yaklaşık 10 dakika; 1., 7. ve 14. günlerde ölçüm yapılır. "
+                    "Pacer hızı, ilk ölçümüne göre kademeli artar (en fazla %30).")
+        st.button("🚀 Programı bugün başlat", key="hz_plan_start", type="primary", use_container_width=True, on_click=_start_plan)
+        return
+    days = hz.plan(p.get("base", 120))
+    done = set(p.get("done", []))
+    cd = hz.current_day(p["start"])
+    st.progress(len(done) / 14.0)
+    st.caption(f"{len(done)}/14 gün tamamlandı • Başlangıç hızı: {p.get('base')} kelime/dk")
+    today = days[cd - 1]
+    st.markdown(f"#### 📅 Bugün: {cd}. gün — {today['focus']}" + (" • 📏 ölçüm günü" if today["test"] else ""))
+    st.markdown("\n".join(f"- {i} **{m}** — {s}" for i, m, s in today["steps"]))
+    if cd in done:
+        st.success("✅ Bugünü tamamladın.")
+    else:
+        st.button(f"✅ {cd}. günü tamamladım", key=f"hz_pd_{cd}", on_click=_plan_done, args=(cd,))
+    with st.expander("14 günün tamamı"):
+        for d in days:
+            mark = "✅" if d["day"] in done else "▶️" if d["day"] == cd else "⬜"
+            st.markdown(f"{mark} **{d['day']}. gün** — {d['focus']} • pacer {d['pacer']} kelime/dk" + (" • 📏 ölçüm" if d["test"] else ""))
+    st.button("↺ Programı sıfırla", key="hz_plan_reset", on_click=_plan_reset)
+
+
+def _tab_progress():
+    log = _log()
+    sm = hz.summary(log)
+    if not sm:
+        st.info("Henüz ölçüm yok. ‘Ölç’ sekmesinden ilk ölçümünü yap.")
+        return
+    st.markdown("**" + hz.story(sm) + "**")
+    try:
+        import pandas as pd
+        df = pd.DataFrame({"Hız (kelime/dk)": [r["wpm"] for r in log], "Etkin hız": [r["eff"] for r in log]}, index=range(1, len(log) + 1))
+        df.index.name = "Ölçüm no"
+        st.line_chart(df)
+        st.line_chart(pd.DataFrame({"Anlama (%)": [r["comp"] for r in log]}, index=range(1, len(log) + 1)))
+        st.dataframe(pd.DataFrame([{"Tarih": r.get("d", ""), "Metin": hz.TEXT_BY_ID.get(r.get("tid"), {}).get("title", "-"), "Hız": r["wpm"],
+                                    "Anlama %": r["comp"], "Etkin": r["eff"]} for r in reversed(log)]), use_container_width=True, hide_index=True)
+    except Exception:
+        for r in reversed(log):
+            st.write(f"{r.get('d', '')} • {r['wpm']} kelime/dk • %{r['comp']} • etkin {r['eff']}")
+    trend = {"up": "📈 Son ölçümlerinde etkin hızın yükseliyor.", "down": "📉 Son ölçümlerde etkin hız biraz düştü; anlamaya odaklan, yorgun olabilirsin.",
+             "flat": "➖ Son ölçümlerde hız sabit; pacer hızını %10 artırmayı dene.", "new": "Trend için en az 4 ölçüm gerekir."}[sm["trend"]]
+    st.caption(trend)
+    if st.checkbox("Ölçüm geçmişini silmek istiyorum", key="hz_del_ok"):
+        if st.button("🗑️ Geçmişi sil", key="hz_del"):
+            _save(hz_log=[])
+            st.rerun()
+
+
+# ------------------------------------------------------------------ sayfa
+def home():
+    st.button("⬅ Ana sayfa", key="back_hizli", on_click=nav, args=("home",))
+    st.markdown("<div class='hero'><h1>📖 Hızlı Okuma Teknikleri</h1><p>Önce ölç • sonra çalış • tekrar ölç — neydik, ne olduk gör</p></div>", unsafe_allow_html=True)
+    S = st.session_state.get("hz")
+    if S and S.get("phase") in ("read", "quiz", "done"):
+        _flow(S)
+        return
+    _top()
+    t1, t2, t3, t4, t5 = st.tabs(["📏 Ölç", "🏋️ Antrenman", "📚 Teknikler", "🗓️ 14 Gün", "📈 Gelişimim"])
+    with t1:
+        _tab_measure()
+    with t2:
+        _tab_train()
+    with t3:
+        _tab_lessons()
+    with t4:
+        _tab_plan()
+    with t5:
+        _tab_progress()
+'''
+
+ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli']
 
 
 def _load_modules():
@@ -44341,7 +45136,7 @@ try:  # veri klasörü boşsa (Streamlit Cloud yeniden başlatması) GitHub yede
 except Exception:
     pass
 from core import ai_engine, curriculum as cur, meb_live
-from ui import theme, state, setup, wizard, exam, reports, extras, study, videos
+from ui import theme, state, setup, wizard, exam, reports, extras, study, videos, hizli as hizli_ui
 
 theme.inject()
 
@@ -44517,6 +45312,7 @@ with st.sidebar:
     st.button("🗂️ Yanlış Arşivim", key="nv_arc", use_container_width=True, on_click=state.nav, args=("archive",))
     st.button("🏅 Rozet & Sertifika", key="nv_bdg", use_container_width=True, on_click=state.nav, args=("badges",))
     st.button("🧮 Zihinden Matematik", key="nv_zihin", use_container_width=True, on_click=state.nav, args=("zihin",))
+    st.button("📖 Hızlı Okuma", key="nv_hizli", use_container_width=True, on_click=state.nav, args=("hizli",))
     st.button("🏆 TÜBİTAK ve Olimpiyat", key="nv_olimp", use_container_width=True, on_click=state.nav, args=("olimp",))
     try:
         from core import store as _gstore
@@ -44700,7 +45496,7 @@ if PAGE in ("exam", "ready", "sess_break"):  # soru çözerken dikkat dağıtan 
 ROUTES = {
     "home": setup.home, "modes": setup.modes, "setup": wizard.run, "ready": setup.ready, "pre": setup.pre,
     "exam": exam.exam, "sess_break": exam.sess_break, "selfscore": exam.selfscore, "result": exam.result,
-    "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
+    "hizli": hizli_ui.home, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
 }
 _t_page = time.time()
 try:

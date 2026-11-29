@@ -358,3 +358,13 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Türkçe 5. sınıf havuzu 6130 → 6482; ünite başına paragraf soruları 190–210; sınav benzerlik testinde tekrar 0, eksik soru 0. run_checks 15/15.
 - Çalışma notu: kaynak dosya `/home/claude/app.py`; depodaki kopyaya yapılan düzeltmeler kaynağa da uygulanmalı (bir düzeltme bir kopyalamayla geri alındı, fark edilip yeniden uygulandı).
 - Yeni paragraf eklemek için yalnızca `_TR_PAR2["<ünite>"]` listesine (paragraf, konu, ana fikir, 3 yanlış ana fikir, doğru çıkarım, 3 yanlış çıkarım) demeti eklenir; başka kod gerekmez.
+
+## Hızlı Okuma Teknikleri (sol menü + ana sayfa kartı)
+- Yeni modüller: `core/hizli` (saf mantık: metinler, puanlama, gelişim özeti, 14 günlük program) ve `ui/hizli` (sayfa). Rota: `hizli`; sol menüde "📖 Hızlı Okuma", ana sayfa araçlarında kart.
+- **Ölç**: 9 özgün metin (3 düzey: 5. / 6-7. / 8-LGS), her metinde 4 anlama sorusu (ayrıntı, "söylenemez/verilmemiştir", çıkarım, ana fikir); doğru şık her zaman var, sırası karıştırılır. Okuma süresi sunucuda ölçülür, ekranda kronometre görünür. Çıktı: hız (kelime/dk), anlama %, **etkin hız = hız × anlama**. Gerçekçi olmayan hızlar (40–1200 dışı) kaydedilmez. Aynı düzeyde en uzun süredir okunmayan metin gelir.
+- **Gelişimim ("neydik, ne olduk")**: ilk / son / en iyi ölçüm, değişim, trend (son 3 ölçüm vs önceki 3), çizgi grafikler, tablo. Kayıt `store.settings()` içinde `hz_log` (profil verisi).
+- **Antrenman** (tarayıcıda çalışan JS araçları): Pacer/öbek okuma (vurgulu satır veya tek öbek flaş, hız ayarı, kademeli hızlanma, kendi metnini yapıştırma), Schulte tablosu, göz takibi, genişleyen satırlar. Günlük antrenman serisi `hz_days`.
+- **Teknikler**: 8 ders kartı (kılavuzla okuma, iç ses, geri dönmeme, öbek okuma, ön okuma, soruyla okuma, ritim, göz sağlığı) + altın kurallar + sınıfa göre yaklaşık hız aralıkları (yön gösterici).
+- **14 Gün**: ilk ölçüme göre kademeli (en fazla %30) pacer hedefi; 1-7-14. günler ölçüm; `hz_plan`.
+- Test: `tools/tests/test_hizli.py` (içerik tutarlılığı, puanlama, özet, program). Arayüz Streamlit olmadan sahte Streamlit ile duman testinden geçti; JS araçları Chromium'da denendi (pacer kaydırma hatası bulunup düzeltildi). Gerçek Streamlit ekranında ayrıca bakılmalı.
+- Öğretmen gözden geçirmeli: metinlerdeki olgular (Mimar Sinan, uyku süresi, mikroplastik) ve yaklaşık hız aralıkları.
