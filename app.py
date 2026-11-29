@@ -40416,7 +40416,7 @@ def extra_badges(hist=None, s=None):
 
 
 MAJOR = {"Deneme Şampiyonu", "Tam Puan", "30 Gün Seri", "100 Gün Seri", "Okuma Gelişimi", "14 Gün Okuma", "Zihin Ustası", "Kazanım Profesörü",
-         "Efsane Seviye", "Bin Soru Avcısı", "Kusursuz Üçlü", "Çok Yönlü"}
+         "Efsane Seviye", "Bin Soru Avcısı", "Kusursuz Üçlü", "Çok Yönlü", "Meydan Okuma Ustası", "Meydan Okuma Efsanesi", "Sezon Altını", "Sezon Elması"}
 
 
 def is_major(title):
@@ -40483,12 +40483,24 @@ def new_awards(badges, hist=None, s=None, save=True):
     for h in H:
         if h.get("mode") in ("topic", "leaf") and float(h.get("pct", 0) or 0) >= 85 and int(h.get("total", 0) or 0) >= 8 and h.get("id"):
             items["c:" + str(h["id"])] = ("📜", "Başarı sertifikası", f"{h.get('title', '')} — %{float(h.get('pct', 0)):.0f}", True)
+    chk, cht = {}, set()
+    try:
+        from . import challenge as _ch
+        chk = _ch.award_items(H, s)
+        cht = {"b:" + b[1] for b in _ch.badges(H, s)}
+        items.update(chk)
+    except Exception:
+        pass
     seen = s.get("bd_seen")
     if seen is None:
         if save:
-            store.save_settings(bd_seen=sorted(items))
+            store.save_settings(bd_seen=sorted(items), ch_init=True)
         return []
     seen = set(seen)
+    if not s.get("ch_init"):  # meydan okuma özelliği ilk kez geldi: geçmiş haftalar/sezonlar toplu kutlanmasın
+        seen |= set(chk) | (cht & set(items))
+        if save:
+            store.save_settings(bd_seen=sorted(seen), ch_init=True)
     new = [v for k, v in items.items() if k not in seen]
     if new and save:
         store.save_settings(bd_seen=sorted(seen | set(items)))
@@ -41054,7 +41066,8 @@ def home():
              ("badges", "slate", "🏅 Rozet & Sertifika", "Başarılarını topla, sertifika al", "badges"),
              ("olimp", "orange", "🏆 TÜBİTAK ve Olimpiyat", "Sınıfına uygun bilim olimpiyatları ve proje yarışmaları", "olimp"),
              ("zihin", "teal", "🧮 Zihinden Matematik", "Hız antrenmanı: kısa yollar, süreli turlar, rekorlar", "zihin"),
-             ("hizli", "violet", "📖 Hızlı Okuma", "Hızını ölç, teknik öğren, 14 günde gelişimini gör", "hizli")]
+             ("hizli", "violet", "📖 Hızlı Okuma", "Hızını ölç, teknik öğren, 14 günde gelişimini gör", "hizli"),
+             ("challenge", "amber", "🏁 Meydan Okuma", "Haftalık hedefler, aylık sezon, madalya ve aile sıralaması", "challenge")]
     theme.cells(tools, 3, lambda x: theme.card(f"tool_{x[0]}", x[1], x[2], x[3], _tool_go, (x[4],)))
 
 
@@ -44154,6 +44167,8 @@ def _badges(H):
         from core import coach
         out += coach.extra_badges(H)
         out += coach.new_badges(H)
+        from core import challenge as _ch
+        out += _ch.badges(H, store.settings())
     except Exception:
         pass
     return out
@@ -44172,7 +44187,7 @@ def _award_body(new):
     if len(new) > 4:
         st.caption(f"... ve {len(new) - 4} ödül daha. Hepsi Rozetlerim sayfasında.")
     if any(x[3] for x in new):
-        st.caption("📜 Sertifikanı Rozetlerim sayfasından indirebilirsin.")
+        st.caption("📜 Sertifikanı Rozetlerim ya da Meydan Okuma sayfasından indirebilirsin.")
     c1, c2 = st.columns(2)
     c1.button("🏅 Rozetlerime git", key="aw_go", on_click=nav, args=("badges",), use_container_width=True, type="primary")
     c2.button("Devam et", key="aw_ok", use_container_width=True)
@@ -44385,6 +44400,12 @@ def today():
     with k[2]:
         theme.kpi("Kalan süre", f"≈ {left} dk")
     st.progress(done / max(1, total))
+    try:
+        from core import challenge as _ch
+        _w = _ch.summary(store.history(), store.settings())
+        st.caption(f"🏁 Haftalık meydan okuma ({_w['week']['ch']['title']}): {_w['week']['n_done']}/{len(_w['week']['goals'])} hedef • bu hafta ⭐ {_w['week_pts']} puan")
+    except Exception:
+        pass
     if done == total:
         st.success("🎉 Bugünün görevlerini bitirdin! Seri devam ediyor; istersen aşağıdan ek çalışabilirsin.")
     for i, t in enumerate(tasks):
@@ -45733,7 +45754,409 @@ def home():
         _tab_progress()
 '''
 
-ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli']
+MODULES['core/challenge'] = r'''# -*- coding: utf-8 -*-
+"""Meydan okuma: haftalık hedefler, puan, aylık sezon ve aile sıralaması.
+Hepsi mevcut kayıtlardan (sınav geçmişi + ayarlar) hesaplanır; ayrıca veri saklanmaz, bu yüzden geçmiş haftalar/sezonlar da doğru görünür.
+Saf fonksiyonlar: hist (sınav listesi) ve s (ayarlar) verilir, store'a dokunmaz (aile sıralaması hariç)."""
+import datetime as _dt
+from . import store
+
+MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+TIERS = [("Bronz", "🥉", 500), ("Gümüş", "🥈", 1500), ("Altın", "🥇", 3000), ("Elmas", "💎", 5000)]
+BONUS = 100  # haftalık meydan okumayı bitirene puan
+
+LABEL = {"days": "Çalışılan gün", "q": "Çözülen soru", "exams": "Çözülen test", "high": "%85 üstü test", "rev": "Günlük Tekrar sorusu",
+         "zm": "Zihinden Matematik sorusu", "hz": "Hızlı Okuma çalışması", "sim": "Hata telafisi sorusu", "subj": "Farklı ders"}
+GO = {"days": "today", "q": "leaf", "exams": "leaf", "high": "leaf", "rev": "review", "zm": "zihin", "hz": "hizli", "sim": "archive", "subj": "leaf"}
+
+CHALLENGES = [
+    {"id": "duzenli", "ico": "📆", "title": "Düzenli Çalışan", "tip": "Her gün biraz, haftada çok.", "goals": [("days", 5), ("q", 60), ("rev", 10)]},
+    {"id": "hata", "ico": "🩹", "title": "Hata Avcısı", "tip": "Yanlışlar en iyi öğretmendir.", "goals": [("sim", 5), ("rev", 15), ("high", 1)]},
+    {"id": "cok", "ico": "🧭", "title": "Çok Yönlü Hafta", "tip": "Farklı derslerde dene kendini.", "goals": [("subj", 3), ("exams", 4), ("days", 4)]},
+    {"id": "hiz", "ico": "⚡", "title": "Hız ve Zihin", "tip": "Hızlı oku, hızlı hesapla.", "goals": [("zm", 50), ("hz", 2), ("days", 4)]},
+    {"id": "yuksek", "ico": "🎯", "title": "Yüksek Hedef", "tip": "Az ama güçlü: %85 üstü testler.", "goals": [("high", 2), ("exams", 3), ("q", 50)]},
+    {"id": "makine", "ico": "🚀", "title": "Soru Makinesi", "tip": "Bol soru, bol pratik.", "goals": [("q", 100), ("days", 5), ("exams", 5)]},
+    {"id": "tekrar", "ico": "🔁", "title": "Tekrar Haftası", "tip": "Unutmamanın sırrı tekrar.", "goals": [("rev", 25), ("sim", 3), ("days", 5)]},
+    {"id": "okuma", "ico": "📖", "title": "Okuma Haftası", "tip": "Okuma hızın her gün biraz artar.", "goals": [("hz", 3), ("zm", 30), ("q", 40)]},
+]
+
+
+def _tr(ts):
+    from . import coach
+    return coach._tr_day(ts)
+
+
+def _n(x):
+    try:
+        return int(float(x))
+    except Exception:
+        return 0
+
+
+def day_stats(hist, s):
+    """ISO gün -> {q, correct, exams, high, rev, zm, hz, sim, subj(set), active}"""
+    D = {}
+
+    def get(k):
+        return D.setdefault(k, {"q": 0, "correct": 0, "exams": 0, "high": 0, "rev": 0, "zm": 0, "hz": 0, "sim": 0, "subj": set(), "active": False})
+    for h in hist or []:
+        if not isinstance(h, dict) or not h.get("ts"):
+            continue
+        d = get(_tr(h["ts"]).isoformat())
+        t = _n(h.get("total"))
+        d["q"] += t
+        d["correct"] += _n(h.get("correct"))
+        d["exams"] += 1
+        if float(h.get("pct", 0) or 0) >= 85 and t >= 8:
+            d["high"] += 1
+        d["subj"] |= set((h.get("per") or {}).keys())
+        d["active"] = d["active"] or t > 0
+    s = s or {}
+    for k, v in (s.get("reviews") or {}).items():
+        if _n(v):
+            d = get(str(k))
+            d["rev"] += _n(v)
+            d["active"] = True
+    for k, v in (s.get("zm_daily") or {}).items():
+        if isinstance(v, dict) and (v.get("q") or v.get("sec")):
+            d = get(str(k))
+            d["zm"] += _n(v.get("q"))
+            d["active"] = True
+    logd = {}
+    for r in (s.get("hz_log") or []):
+        if isinstance(r, dict) and r.get("d"):
+            logd[str(r["d"])] = logd.get(str(r["d"]), 0) + 1
+    for k in {str(x) for x in (s.get("hz_days") or [])} | set(logd):
+        d = get(k)
+        d["hz"] += max(logd.get(k, 0), 1)
+        d["active"] = True
+    for k, v in (s.get("sim_days") or {}).items():
+        if _n(v):
+            d = get(str(k))
+            d["sim"] += _n(v)
+            d["active"] = True
+    return D
+
+
+def day_points(d):
+    return d["correct"] * 10 + d["q"] * 2 + d["rev"] * 5 + d["zm"] + d["hz"] * 20 + d["sim"] * 10 + (15 if d["active"] else 0)
+
+
+def monday(day):
+    return day - _dt.timedelta(days=day.weekday())
+
+
+def pick(start):
+    return CHALLENGES[(start.toordinal() // 7) % len(CHALLENGES)]
+
+
+def week_totals(D, start):
+    tot = {"days": 0, "q": 0, "exams": 0, "high": 0, "rev": 0, "zm": 0, "hz": 0, "sim": 0}
+    subj = set()
+    pts = 0
+    for i in range(7):
+        d = D.get((start + _dt.timedelta(days=i)).isoformat())
+        if not d:
+            continue
+        for k in ("q", "exams", "high", "rev", "zm", "hz", "sim"):
+            tot[k] += d[k]
+        tot["days"] += 1 if d["active"] else 0
+        subj |= d["subj"]
+        pts += day_points(d)
+    tot["subj"] = len(subj)
+    tot["pts"] = pts
+    return tot
+
+
+def progress(D, start):
+    """Bir haftanın meydan okuması: {ch, goals:[{metric,label,target,value,pct,done}], n_done, done, points}"""
+    ch = pick(start)
+    tot = week_totals(D, start)
+    goals = []
+    for m, t in ch["goals"]:
+        v = tot[m]
+        goals.append({"metric": m, "label": LABEL[m], "target": t, "value": v, "pct": min(1.0, v / t), "done": v >= t})
+    nd = sum(1 for g in goals if g["done"])
+    return {"ch": ch, "start": start, "goals": goals, "n_done": nd, "done": nd == len(goals), "points": tot["pts"]}
+
+
+def point_map(D, today):
+    """ISO gün -> puan (haftalık meydan okuma bonusu dahil; bonus haftanın son gününe, gelecekteyse bugüne yazılır)."""
+    P = {k: day_points(v) for k, v in D.items()}
+    if not D:
+        return P
+    first = monday(_dt.date.fromisoformat(min(D)))
+    st = first
+    while st <= today:
+        if progress(D, st)["done"]:
+            k = min(st + _dt.timedelta(days=6), today).isoformat()
+            P[k] = P.get(k, 0) + BONUS
+        st += _dt.timedelta(days=7)
+    return P
+
+
+def done_weeks(D, today):
+    if not D:
+        return []
+    out, st = [], monday(_dt.date.fromisoformat(min(D)))
+    while st <= today:
+        if progress(D, st)["done"]:
+            out.append(st)
+        st += _dt.timedelta(days=7)
+    return out
+
+
+def tier_of(points):
+    """-> en yüksek ulaşılan basamağın indeksi (yoksa -1)"""
+    t = -1
+    for i, (_n_, _i, need) in enumerate(TIERS):
+        if points >= need:
+            t = i
+    return t
+
+
+def season_points(P, y, m):
+    pre = "%04d-%02d-" % (y, m)
+    return sum(v for k, v in P.items() if k.startswith(pre))
+
+
+def season_info(P, today):
+    """Bu ayın sezonu: puan, basamak, sıradaki basamak, kalan gün."""
+    pts = season_points(P, today.year, today.month)
+    t = tier_of(pts)
+    nxt = TIERS[t + 1] if t + 1 < len(TIERS) else None
+    base = TIERS[t][2] if t >= 0 else 0
+    pct = 1.0 if nxt is None else (pts - base) / max(1, nxt[2] - base)
+    nm = _dt.date(today.year + (today.month == 12), today.month % 12 + 1, 1)
+    return {"name": "%s %d Sezonu" % (MONTHS[today.month - 1], today.year), "points": pts, "tier": t, "next": nxt, "pct": min(1.0, max(0.0, pct)),
+            "days_left": (nm - today).days - 1, "y": today.year, "m": today.month}
+
+
+def past_seasons(P, today, limit=6):
+    """Etkinlik olan aylar (yeniden eskiye): [{name, points, tier, y, m}]"""
+    ms = sorted({k[:7] for k in P if P[k] > 0}, reverse=True)
+    out = []
+    for k in ms[:limit]:
+        y, m = int(k[:4]), int(k[5:7])
+        pts = season_points(P, y, m)
+        out.append({"name": "%s %d" % (MONTHS[m - 1], y), "points": pts, "tier": tier_of(pts), "y": y, "m": m, "current": (y, m) == (today.year, today.month)})
+    return out
+
+
+def streak_from(D, today):
+    n, d = 0, today
+    if not (D.get(d.isoformat()) or {}).get("active"):
+        d -= _dt.timedelta(days=1)
+    while (D.get(d.isoformat()) or {}).get("active"):
+        n += 1
+        d -= _dt.timedelta(days=1)
+    return n
+
+
+def summary(hist, s, today=None):
+    today = today or store._today()
+    D = day_stats(hist, s)
+    P = point_map(D, today)
+    st = monday(today)
+    prev = st - _dt.timedelta(days=7)
+    wk = progress(D, st)
+    wk_pts = week_totals(D, st)["pts"] + (BONUS if wk["done"] else 0)
+    pv = progress(D, prev)
+    pv_pts = week_totals(D, prev)["pts"] + (BONUS if pv["done"] else 0)
+    return {"D": D, "P": P, "week": wk, "week_pts": wk_pts, "prev_pts": pv_pts, "prev_done": pv["done"], "days_left": 6 - today.weekday(),
+            "season": season_info(P, today), "seasons": past_seasons(P, today), "done_weeks": done_weeks(D, today), "streak": streak_from(D, today)}
+
+
+def last_weeks(D, today, n=8):
+    """Son n haftanın sonucu (eskiden yeniye): [(pazartesi, progress)]"""
+    st = monday(today)
+    return [(st - _dt.timedelta(days=7 * i), progress(D, st - _dt.timedelta(days=7 * i))) for i in range(n - 1, -1, -1)]
+
+
+def badges(hist, s, today=None):
+    """Rozet listesi: (simge, ad, açıklama, kazanıldı)"""
+    today = today or store._today()
+    D = day_stats(hist, s)
+    P = point_map(D, today)
+    nw = len(done_weeks(D, today))
+    best = max([tier_of(season_points(P, int(k[:4]), int(k[5:7]))) for k in {x[:7] for x in P}] or [-1])
+    return [("🏁", "İlk Meydan Okuma", "Bir haftalık meydan okumayı tamamla", nw >= 1),
+            ("🏴", "Meydan Okuma Ustası", "5 haftalık meydan okumayı tamamla", nw >= 5),
+            ("🏆", "Meydan Okuma Efsanesi", "12 haftalık meydan okumayı tamamla", nw >= 12),
+            ("🥈", "Sezon Gümüşü", "Bir ayda 1500 puana ulaş", best >= 1),
+            ("🥇", "Sezon Altını", "Bir ayda 3000 puana ulaş", best >= 2),
+            ("💎", "Sezon Elması", "Bir ayda 5000 puana ulaş", best >= 3)]
+
+
+def award_items(hist, s, today=None):
+    """Kutlanacak ödüller: anahtar -> (simge, ad, açıklama, sertifika_mı). Sertifika: Altın ve Elmas sezon."""
+    today = today or store._today()
+    D = day_stats(hist, s)
+    P = point_map(D, today)
+    out = {}
+    for st in done_weeks(D, today):
+        pg = progress(D, st)
+        out["w:" + st.isoformat()] = ("🏁", "Haftalık meydan okuma tamam", "%s — %d/%d hedef" % (pg["ch"]["title"], pg["n_done"], len(pg["goals"])), False)
+    for k in {x[:7] for x in P}:
+        y, m = int(k[:4]), int(k[5:7])
+        pts = season_points(P, y, m)
+        for i, (nm, ic, need) in enumerate(TIERS):
+            if pts >= need:
+                out["s:%s:%d" % (k, i)] = (ic, "%s %d sezonu: %s madalya" % (MONTHS[m - 1], y, nm), "%d puan" % pts, i >= 2)
+    return out
+
+
+def board(me=None, today=None):
+    """Bu cihazdaki profillerin haftalık sıralaması. Yalnızca ad ve puanlar; misafirler dahil değil."""
+    today = today or store._today()
+    prev = getattr(store._TL, "pid", None)
+    out = []
+    for pid, v in (store.profiles() or {}).items():
+        if not isinstance(v, dict) or str(pid).startswith("guest_"):
+            continue
+        try:
+            store.set_thread_profile(pid)
+            H, S = store.history(), store.settings()
+        except Exception:
+            continue
+        finally:
+            store.set_thread_profile(prev or "")
+        try:
+            sm = summary(H, S, today)
+        except Exception:
+            continue
+        out.append({"pid": pid, "name": v.get("name", pid), "week_pts": sm["week_pts"], "prev_pts": sm["prev_pts"], "season_pts": sm["season"]["points"],
+                    "tier": sm["season"]["tier"], "streak": sm["streak"], "done": sm["week"]["done"], "goals": sm["week"]["n_done"], "me": pid == me,
+                    "days": sum(1 for i in range(7) if (sm["D"].get((monday(today) + _dt.timedelta(days=i)).isoformat()) or {}).get("active"))})
+    out.sort(key=lambda r: (-r["week_pts"], -r["season_pts"], r["name"].lower()))
+    rank, last = 0, None
+    for i, r in enumerate(out):
+        if r["week_pts"] != last:
+            rank, last = i + 1, r["week_pts"]
+        r["rank"] = rank if r["week_pts"] > 0 else None
+    return out
+'''
+MODULES['ui/challenge'] = r'''# -*- coding: utf-8 -*-
+"""Meydan okuma ekranı: haftalık hedefler, aylık sezon, aile sıralaması."""
+import streamlit as st
+from core import store, challenge as ch, pdf_export
+from . import theme
+from .state import nav
+from .study import _today_go
+
+_CSS = ("<style>.chw{border-radius:16px;padding:1rem 1.2rem;margin:.4rem 0 .8rem;background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(236,72,153,.12));"
+        "border:1px solid rgba(99,102,241,.35)}.chw .t{font-size:1.35rem;font-weight:800}.chw .s{opacity:.8;font-size:.92rem}"
+        ".chk{display:inline-block;margin:2px;padding:.25rem .5rem;border-radius:10px;font-size:.78rem;text-align:center;border:1px solid rgba(128,128,128,.35)}"
+        ".chk.ok{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.6)}"
+        ".tr{display:inline-block;margin:3px;padding:.5rem .7rem;border-radius:12px;text-align:center;min-width:92px;border:1px solid rgba(128,128,128,.35);opacity:.45}"
+        ".tr.on{opacity:1;background:rgba(250,204,21,.18);border-color:rgba(250,204,21,.8)}"
+        ".lb{display:flex;align-items:center;gap:.7rem;padding:.55rem .8rem;margin:.3rem 0;border-radius:12px;border:1px solid rgba(128,128,128,.3)}"
+        ".lb.me{background:rgba(99,102,241,.14);border-color:rgba(99,102,241,.6)}.lb .r{font-size:1.5rem;width:2.2rem;text-align:center}"
+        ".lb .n{font-weight:700;flex:1}.lb .p{font-weight:800}.lb .m{font-size:.78rem;opacity:.75}</style>")
+_MEDAL = {1: "🥇", 2: "🥈", 3: "🥉"}
+
+
+def _me():
+    return st.session_state.get("profile_id") or ""
+
+
+def _week_tab(sm):
+    wk = sm["week"]
+    c = wk["ch"]
+    left = sm["days_left"]
+    st.markdown(f"<div class='chw'><div class='t'>{c['ico']} {c['title']}</div><div class='s'>{c['tip']} Hafta sonuna "
+                f"{'bugün son gün!' if left == 0 else str(left) + ' gün var.'}</div></div>", unsafe_allow_html=True)
+    k = st.columns(3)
+    with k[0]:
+        theme.kpi("Bu hafta puanın", f"⭐ {sm['week_pts']}")
+    with k[1]:
+        theme.kpi("Geçen hafta", f"{sm['prev_pts']}")
+    with k[2]:
+        theme.kpi("Çalışma serisi", f"🔥 {sm['streak']} gün")
+    if wk["done"]:
+        st.success(f"🎉 Bu haftanın meydan okumasını tamamladın! +{ch.BONUS} puan kazandın. Yine de çalışmaya devam edebilirsin.")
+    else:
+        st.caption(f"Üç hedefi de bitirirsen +{ch.BONUS} puan kazanırsın ({wk['n_done']}/{len(wk['goals'])} tamam).")
+    for i, g in enumerate(wk["goals"]):
+        a, b = st.columns([4, 1])
+        with a:
+            st.markdown(f"{'✅' if g['done'] else '🎯'} **{g['label']}:** {min(g['value'], 9999)} / {g['target']}")
+            st.progress(g["pct"])
+        with b:
+            if not g["done"]:
+                st.button("Başla →", key=f"chg_{i}", on_click=_today_go, args=(ch.GO[g["metric"]],), use_container_width=True)
+    st.markdown("<div class='sec-title'>📅 Son haftalar</div>", unsafe_allow_html=True)
+    rows = ch.last_weeks(sm["D"], store._today(), 8)
+    st.markdown("".join(f"<span class='chk {'ok' if p['done'] else ''}'>{'✅' if p['done'] else '⬜'}<br>{d.strftime('%d.%m')}<br>{p['ch']['ico']}</span>" for d, p in rows), unsafe_allow_html=True)
+    st.caption(f"Toplam tamamlanan hafta: {len(sm['done_weeks'])}. 1, 5 ve 12 haftada özel rozet kazanırsın.")
+
+
+def _season_tab(sm):
+    s = sm["season"]
+    st.markdown(f"<div class='chw'><div class='t'>🏟️ {s['name']}</div><div class='s'>Her ay yeni bir sezon başlar; puanlar sıfırdan toplanır. Bu sezonun bitmesine {s['days_left']} gün var.</div></div>", unsafe_allow_html=True)
+    st.markdown("".join(f"<span class='tr {'on' if s['tier'] >= i else ''}'>{ic}<br><b>{nm}</b><br>{need} puan</span>" for i, (nm, ic, need) in enumerate(ch.TIERS)), unsafe_allow_html=True)
+    st.markdown(f"**Sezon puanın: ⭐ {s['points']}**")
+    st.progress(s["pct"])
+    if s["next"]:
+        st.caption(f"Sıradaki: {s['next'][1]} {s['next'][0]} için {max(0, s['next'][2] - s['points'])} puan kaldı.")
+    else:
+        st.success("💎 En yüksek basamaktasın, tebrikler!")
+    st.markdown("<div class='sec-title'>🗂️ Geçmiş sezonlar</div>", unsafe_allow_html=True)
+    ps = sm["seasons"]
+    if not ps:
+        st.info("Henüz puan yok. Bir test çözünce sezon başlar.")
+    name = st.text_input("Sertifikada yazacak ad soyad", key="ch_name")
+    for p in ps:
+        tr = ch.TIERS[p["tier"]] if p["tier"] >= 0 else None
+        a, b = st.columns([3, 2])
+        a.markdown(f"**{p['name']}** — ⭐ {p['points']} puan • {(tr[1] + ' ' + tr[0]) if tr else 'Madalya yok'}{' • devam ediyor' if p['current'] else ''}")
+        if tr and p["tier"] >= 2:
+            b.download_button("📜 Sertifika", pdf_export.award_pdf(name, f"{p['name']} Sezonu: {tr[0]} Madalya", f"{p['points']} puan"),
+                              file_name=f"sezon_{p['y']}_{p['m']:02d}.pdf", mime="application/pdf", key=f"sz_{p['y']}_{p['m']}", use_container_width=True)
+    with st.expander("Puan nasıl hesaplanır?"):
+        st.markdown("- Her doğru cevap **10**, çözülen her soru **2** puan\n- Günlük Tekrar sorusu **5**, hata telafisi sorusu **10**\n- Hızlı Okuma çalışması **20**, Zihinden Matematik sorusu **1**\n"
+                    f"- Çalıştığın her gün **15**\n- Haftalık meydan okumayı bitirince **{ch.BONUS}**")
+
+
+def _board_tab(sm):
+    rows = ch.board(me=_me())
+    if st.session_state.get("is_guest") or not rows:
+        st.info("Sıralama için kayıtlı profil gerekir. Misafir modunda görünmez.")
+        return
+    top = max([r["week_pts"] for r in rows] + [1])
+    st.markdown("<div class='chw'><div class='t'>👨‍👩‍👧 Aile sıralaması</div><div class='s'>Bu cihazdaki profillerin bu haftaki puanı. Amaç yarışmak değil, birlikte çalışmak. Her hafta pazartesi sıfırlanır.</div></div>", unsafe_allow_html=True)
+    html = ""
+    for r in rows:
+        mark = _MEDAL.get(r["rank"], "•") if r["rank"] else "💤"
+        diff = r["week_pts"] - r["prev_pts"]
+        extra = f"{r['days']} gün çalıştı • {r['goals']}/3 hedef" + (" • 🏁" if r["done"] else "") + f" • geçen haftaya göre {'+' if diff >= 0 else ''}{diff}"
+        w = int(100 * r["week_pts"] / top)
+        html += (f"<div class='lb {'me' if r['me'] else ''}'><div class='r'>{mark}</div><div class='n'>{r['name']}{' (sen)' if r['me'] else ''}"
+                 f"<div class='m'>{extra}</div><div style='height:6px;border-radius:4px;background:rgba(99,102,241,.7);width:{w}%;margin-top:4px'></div></div>"
+                 f"<div class='p'>⭐ {r['week_pts']}</div></div>")
+    st.markdown(html, unsafe_allow_html=True)
+    if len(rows) < 2:
+        st.caption("Karşılaştırma için kardeşine ya da arkadaşına bu cihazda ikinci bir profil açabilirsin. Çıkış yapınca profil seçme ekranından eklenir.")
+    else:
+        best = max(rows, key=lambda r: r["week_pts"] - r["prev_pts"])
+        if best["week_pts"] > best["prev_pts"]:
+            st.caption(f"📈 Bu hafta en çok gelişen: **{best['name']}** (+{best['week_pts'] - best['prev_pts']} puan).")
+
+
+def home():
+    st.button("⬅ Ana sayfa", key="back_chal", on_click=nav, args=("home",))
+    st.markdown("<div class='hero'><h1>🏁 Meydan Okuma</h1><p>Her hafta yeni bir hedef, her ay yeni bir sezon. Hedefleri bitir, puan topla, madalya ve sertifika kazan.</p></div>", unsafe_allow_html=True)
+    st.markdown(_CSS, unsafe_allow_html=True)
+    sm = ch.summary(store.history(), store.settings())
+    t1, t2, t3 = st.tabs(["🏁 Bu Hafta", "🏟️ Sezon", "👨‍👩‍👧 Aile Sıralaması"])
+    with t1:
+        _week_tab(sm)
+    with t2:
+        _season_tab(sm)
+    with t3:
+        _board_tab(sm)
+'''
+ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli', 'core/challenge', 'ui/challenge']
 
 
 def _load_modules():
@@ -45768,7 +46191,7 @@ try:  # veri klasörü boşsa (Streamlit Cloud yeniden başlatması) GitHub yede
 except Exception:
     pass
 from core import ai_engine, curriculum as cur, meb_live
-from ui import theme, state, setup, wizard, exam, reports, extras, study, videos, hizli as hizli_ui
+from ui import theme, state, setup, wizard, exam, reports, extras, study, videos, hizli as hizli_ui, challenge as challenge_ui
 
 theme.inject()
 
@@ -45938,6 +46361,7 @@ with st.sidebar:
     st.markdown("---")
     st.button("🏠 Ana Sayfa", key="nv_home", use_container_width=True, on_click=lambda: (state.reset_exam(), state.nav("home")))
     st.button("📅 Bugün Ne Çalışayım?", key="nv_today", use_container_width=True, on_click=state.nav, args=("today",))
+    st.button("🏁 Meydan Okuma", key="nv_chal", use_container_width=True, on_click=state.nav, args=("challenge",))
     st.button("📄 Yaprak Test", key="nv_leaf", use_container_width=True, on_click=setup._tool_go, args=("leaf_start",))
     st.button("🔁 Günlük Tekrar", key="nv_rev", use_container_width=True, on_click=state.nav, args=("review",))
     st.button("🗓️ Çalışma Planım", key="nv_plan", use_container_width=True, on_click=state.nav, args=("plan",))
@@ -46129,7 +46553,7 @@ if PAGE in ("exam", "ready", "sess_break"):  # soru çözerken dikkat dağıtan 
 ROUTES = {
     "home": setup.home, "modes": setup.modes, "setup": wizard.run, "ready": setup.ready, "pre": setup.pre,
     "exam": exam.exam, "sess_break": exam.sess_break, "selfscore": exam.selfscore, "result": exam.result,
-    "today": study.today, "hizli": hizli_ui.home, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
+    "today": study.today, "hizli": hizli_ui.home, "challenge": challenge_ui.home, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
 }
 _t_page = time.time()
 try:
