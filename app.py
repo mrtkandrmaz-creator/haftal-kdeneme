@@ -6448,6 +6448,42 @@ def certificate_pdf(name, subject, grade_label, pct, topic=""):
     return buf.getvalue()
 
 
+def award_pdf(name, title, detail=""):
+    """Kilometre taşı rozeti için sertifika (seri, okuma, zihinden matematik, soru sayısı vb.)."""
+    buf = io.BytesIO()
+    W, H = landscape(A4)
+    c = rl_canvas.Canvas(buf, pagesize=landscape(A4))
+    c.setFillColor(colors.HexColor("#f0f9ff"))
+    c.rect(0, 0, W, H, fill=1, stroke=0)
+    c.setStrokeColor(BLUE)
+    c.setLineWidth(6)
+    c.rect(1 * cm, 1 * cm, W - 2 * cm, H - 2 * cm)
+    c.setStrokeColor(ORANGE)
+    c.setLineWidth(1.5)
+    c.rect(1.5 * cm, 1.5 * cm, W - 3 * cm, H - 3 * cm)
+    c.setFillColor(NAVY)
+    c.setFont("DV-B", 32)
+    c.drawCentredString(W / 2, H - 5 * cm, "BAŞARI BELGESİ")
+    c.setFont("DV", 14)
+    c.drawCentredString(W / 2, H - 7 * cm, "Bu belge, aşağıda adı yazılı öğrencinin")
+    c.setFillColor(ORANGE)
+    c.setFont("DV-B", 28)
+    c.drawCentredString(W / 2, H - 9.2 * cm, clean(name) or "Öğrenci")
+    c.setFillColor(NAVY)
+    c.setFont("DV-B", 22)
+    c.drawCentredString(W / 2, H - 11.6 * cm, clean(f"“{title}” başarısını"))
+    c.setFont("DV", 14)
+    if detail:
+        c.drawCentredString(W / 2, H - 12.8 * cm, clean(f"({detail})"))
+    c.setFont("DV-B", 16)
+    c.drawCentredString(W / 2, H - 14.2 * cm, "kazandığını belgeler. Tebrikler!")
+    c.setFont("DV", 10)
+    c.setFillColor(colors.HexColor("#64748b"))
+    c.drawCentredString(W / 2, 2.6 * cm, datetime.date.today().strftime("%d.%m.%Y") + "  •  Denemematik")
+    c.save()
+    return buf.getvalue()
+
+
 def report_pdf(name, grade_label, hist, stats, weak, streak_n, level, comment=""):
     """Veli / öğretmen için tek sayfalık gelişim raporu."""
     from reportlab.platypus import SimpleDocTemplate
@@ -40379,6 +40415,86 @@ def extra_badges(hist=None, s=None):
             ("🩹", "Hata Avcısı", "Hata telafisinde 10 benzer soru çöz", sim >= 10)]
 
 
+MAJOR = {"Deneme Şampiyonu", "Tam Puan", "30 Gün Seri", "100 Gün Seri", "Okuma Gelişimi", "14 Gün Okuma", "Zihin Ustası", "Kazanım Profesörü",
+         "Efsane Seviye", "Bin Soru Avcısı", "Kusursuz Üçlü", "Çok Yönlü"}
+
+
+def is_major(title):
+    """Sertifikası verilen kilometre taşı rozetleri (ders ustalıkları dahil)."""
+    return title in MAJOR or (str(title).endswith(" Ustası") and title not in ("AGİS Ustası",))
+
+
+def new_badges(hist=None, s=None):
+    """Soru sayısı, seri, kazanım ustalığı, seviye ve okuma başarılarına dayalı ek rozetler: (simge, ad, açıklama, kazanıldı)."""
+    H = store.history() if hist is None else hist
+    s = store.settings() if s is None else s
+    tq = sum(int(h.get("total", 0) or 0) for h in H)
+    pcts = [float(h.get("pct", 0) or 0) for h in H]
+    subj = set()
+    for h in H:
+        subj |= set((h.get("per") or {}).keys())
+    best = longest_streak(all_days(H, s))
+    try:
+        ms = mastery(H)
+        usta = sum(1 for m in ms if m.get("status") == "Ustalaştı")
+    except Exception:
+        usta = 0
+    try:
+        lvl = int(xp_level(H).get("level", 0))
+    except Exception:
+        lvl = 0
+    try:
+        goal = int(s.get("goal") or 20)
+        gdays = sum(1 for v in daily_counts(H).values() if v >= goal)
+    except Exception:
+        gdays = 0
+    hlog = [r for r in (s.get("hz_log") or []) if isinstance(r, dict) and r.get("wpm")]
+    zq = sum(int((v or {}).get("q", 0)) for v in (s.get("zm_daily") or {}).values() if isinstance(v, dict))
+    rv = sum(int(v) for v in (s.get("reviews") or {}).values())
+    return [("💯", "Yüz Soru", "Toplam 100 soru çöz", tq >= 100),
+            ("📚", "Beş Yüz Soru", "Toplam 500 soru çöz", tq >= 500),
+            ("🎓", "Bin Soru Avcısı", "Toplam 1000 soru çöz", tq >= 1000),
+            ("🌟", "Kusursuz Üçlü", "3 sınavda %90 üstü", sum(1 for x in pcts if x >= 90) >= 3),
+            ("🧭", "Çok Yönlü", "5 farklı derste sınav çöz", len(subj) >= 5),
+            ("⭐", "Yükselen Yıldız", "Üst üste 3 sınavda yükselen başarı", len(pcts) >= 3 and pcts[-3] < pcts[-2] < pcts[-1]),
+            ("🥉", "İlk Seri", "Art arda 3 gün çalış", best >= 3),
+            ("🥈", "14 Gün Seri", "Art arda 14 gün çalış", best >= 14),
+            ("👑", "100 Gün Seri", "Art arda 100 gün çalış", best >= 100),
+            ("🎯", "Hedef Avcısı", "Günlük hedefi 7 gün tamamla", gdays >= 7),
+            ("🧩", "Kazanım Ustası", "5 kazanımda Ustalaştı", usta >= 5),
+            ("🎖️", "Kazanım Profesörü", "20 kazanımda Ustalaştı", usta >= 20),
+            ("🛡️", "Seviye 5", "5. seviyeye ulaş", lvl >= 5),
+            ("🏛️", "Efsane Seviye", "8. seviyeye ulaş", lvl >= 8),
+            ("⏱️", "Dakikada 200", "Dakikada 200 kelime ve %80 anlama", any(r.get("wpm", 0) >= 200 and r.get("comp", 0) >= 80 for r in hlog)),
+            ("🔭", "Etkin 150", "Okuma etkin hızı 150", any(r.get("eff", 0) >= 150 for r in hlog)),
+            ("🧮", "Bin İşlem", "Zihinden Matematik'te 1000 soru", zq >= 1000),
+            ("🔂", "Tekrar Çırağı", "10 tekrar sorusu çöz", rv >= 10)]
+
+
+def new_awards(badges, hist=None, s=None, save=True):
+    """Henüz kutlanmamış rozet ve sertifikalar: [(simge, ad, açıklama, sertifika_mı)].
+    İlk çalıştığında mevcut kazanımlar sessizce 'görüldü' sayılır (eski öğrenciye toplu kutlama çıkmasın)."""
+    H = store.history() if hist is None else hist
+    s = store.settings() if s is None else s
+    items = {}
+    for b in badges:
+        if b[3]:
+            items["b:" + b[1]] = (b[0], b[1], b[2], is_major(b[1]))
+    for h in H:
+        if h.get("mode") in ("topic", "leaf") and float(h.get("pct", 0) or 0) >= 85 and int(h.get("total", 0) or 0) >= 8 and h.get("id"):
+            items["c:" + str(h["id"])] = ("📜", "Başarı sertifikası", f"{h.get('title', '')} — %{float(h.get('pct', 0)):.0f}", True)
+    seen = s.get("bd_seen")
+    if seen is None:
+        if save:
+            store.save_settings(bd_seen=sorted(items))
+        return []
+    seen = set(seen)
+    new = [v for k, v in items.items() if k not in seen]
+    if new and save:
+        store.save_settings(bd_seen=sorted(seen | set(items)))
+    return new
+
+
 def week_summary(hist=None, s=None, today=None):
     """Son 7 günün bir bakışta özeti (veli/öğretmen)."""
     hist = store.history() if hist is None else hist
@@ -44037,9 +44153,52 @@ def _badges(H):
     try:
         from core import coach
         out += coach.extra_badges(H)
+        out += coach.new_badges(H)
     except Exception:
         pass
     return out
+
+
+_AWARD_CSS = ("<style>@keyframes awpop{0%{transform:scale(.3) rotate(-12deg);opacity:0}60%{transform:scale(1.25) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(0)}}"
+              ".aw{text-align:center;padding:.6rem 0;border-bottom:1px dashed rgba(128,128,128,.35)}.aw-ic{font-size:3.4rem;animation:awpop .8s ease-out}"
+              ".aw-k{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.aw-t{font-size:1.25rem;font-weight:800}.aw-s{opacity:.8;font-size:.92rem}</style>")
+
+
+def _award_body(new):
+    from .state import nav
+    rows = "".join(f"<div class='aw'><div class='aw-ic'>{ic}</div><div class='aw-k'>{'Yeni sertifika' if cert else 'Yeni rozet'}</div>"
+                   f"<div class='aw-t'>{t}</div><div class='aw-s'>{d}</div></div>" for ic, t, d, cert in new[:4])
+    st.markdown(_AWARD_CSS + rows, unsafe_allow_html=True)
+    if len(new) > 4:
+        st.caption(f"... ve {len(new) - 4} ödül daha. Hepsi Rozetlerim sayfasında.")
+    if any(x[3] for x in new):
+        st.caption("📜 Sertifikanı Rozetlerim sayfasından indirebilirsin.")
+    c1, c2 = st.columns(2)
+    c1.button("🏅 Rozetlerime git", key="aw_go", on_click=nav, args=("badges",), use_container_width=True, type="primary")
+    c2.button("Devam et", key="aw_ok", use_container_width=True)
+
+
+def celebrate():
+    """Yeni rozet ya da sertifika kazanıldıysa kutlama: balonlar + bildirim + tebrik penceresi. Her ödül yalnızca bir kez kutlanır."""
+    import time as _t
+    from core import coach
+    S = st.session_state
+    now = _t.time()
+    if S.get("_cel_t") and now - S["_cel_t"] < 6 and S.get("_cel_p") == S.get("page"):
+        return
+    S["_cel_t"], S["_cel_p"] = now, S.get("page")
+    new = coach.new_awards(_badges(store.history()))
+    if not new:
+        return
+    st.balloons()
+    try:
+        st.toast(("📜 Yeni sertifika kazandın: " if new[0][3] else f"{new[0][0]} Yeni rozet: ") + new[0][1], icon="🎉")
+    except Exception:
+        pass
+    try:
+        st.dialog("🎉 Tebrikler!")(_award_body)(new)
+    except Exception:
+        st.success("🎉 " + ", ".join(f"{x[0]} {x[1]}" for x in new))
 
 
 def badges():
@@ -44048,12 +44207,21 @@ def badges():
     bd = _badges(H)
     st.markdown(f"**Kazanılan rozet: {sum(1 for b in bd if b[3])} / {len(bd)}**")
     theme.cells(bd, 4, lambda b: st.markdown(f"<div class='rozet {'' if b[3] else 'locked'}'><div class='ic'>{b[0]}</div><div class='t'>{b[1]}</div><div class='s'>{b[2]}</div></div><br>", unsafe_allow_html=True))
+    name = st.text_input("Sertifikada yazacak ad soyad", key="cert_name")
+    try:
+        from core import coach
+        miles = [b for b in bd if b[3] and coach.is_major(b[1])]
+    except Exception:
+        miles = []
+    if miles:
+        st.markdown("<div class='sec-title'>🏆 Kilometre taşı sertifikaları</div>", unsafe_allow_html=True)
+        theme.cells(miles, 3, lambda b: st.download_button(f"{b[0]} {b[1]}", pdf_export.award_pdf(name, b[1], b[2]), file_name=f"sertifika_{b[1]}.pdf",
+                                                            mime="application/pdf", key=f"ms_{b[1]}", use_container_width=True))
     st.markdown("<div class='sec-title'>📜 Sertifikalar</div>", unsafe_allow_html=True)
     cert = [h for h in H if h["mode"] in ("topic", "leaf") and h["pct"] >= 85 and h["total"] >= 8]
     if not cert:
         st.info("Konu tarama veya yaprak testte en az 8 soruda %85 başarıya ulaşınca sertifikan burada görünür.")
         return
-    name = st.text_input("Sertifikada yazacak ad soyad", key="cert_name")
     for i, h in enumerate(reversed(cert[-10:])):
         ti = h.get("topic_info") or {}
         subj = ti.get("subject") or next(iter(h["per"]), "")
@@ -45980,6 +46148,11 @@ except Exception as e:  # sayfa çökmesin: nazik hata + ana sayfaya dön
     with st.expander("Teknik ayrıntı"):
         st.code(f"{type(e).__name__}: {e}")
     st.button("🏠 Ana sayfaya dön", key="err_home", type="primary", on_click=lambda: (state.reset_exam(), state.nav("home")))
+if PAGE not in ("exam", "ready", "sess_break", "zihin_play", "olimp_play", "selfscore"):
+    try:
+        extras.celebrate()
+    except Exception:
+        pass
 
 try:  # sayfa çizimi 0,5 sn'den uzun sürdüyse kaydet (?admin=1 ekranında görünür)
     if time.time() - _t_page >= 0.5:
