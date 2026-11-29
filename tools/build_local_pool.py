@@ -74,7 +74,7 @@ def _bkey(ai, q):
     return "k:" + hashlib.md5((core + "|" + ans + "|" + words + "|" + rows).encode()).hexdigest()[:16]
 
 
-_CONTENT_TITLES = {"Grup, rol ve görev", "Kurum ve görevi", "Davranışlar", "Vatandaşlık durumları", "Olay ve tarihi", "Dinleme davranışları", "Oyun sırasındaki davranışlar", "Namaz ve kılınma zamanı", "Caminin bölümü ve işlevi", "Kur'an'la ilgili kavramlar", "Peygamber, olay ve öğüt", "Kur'an'a karşı davranışlar", "Nimetlere karşı davranışlar"}
+_CONTENT_TITLES = {"Grup, rol ve görev", "Kurum ve görevi", "Davranışlar", "Vatandaşlık durumları", "Olay ve tarihi", "Dinleme davranışları", "Oyun sırasındaki davranışlar", "Namaz ve kılınma zamanı", "Caminin bölümü ve işlevi", "Kur'an'la ilgili kavramlar", "Peygamber, olay ve öğüt", "Kur'an'a karşı davranışlar", "Nimetlere karşı davranışlar", "Teknolojik ürün, kullanım alanı ve katkısı", "Eski ve yeni teknolojiler", "Teknoloji kullanım davranışları", "Ortak miras ögesi, türü ve açıklaması", "Anadolu'daki tarihî yerler", "Ortak mirası koruma davranışları", "Cami ve özelliği"}
 
 
 def _mask(q):

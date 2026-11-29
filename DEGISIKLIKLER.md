@@ -397,3 +397,10 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - **Kutlama güvenliği:** özellik ilk geldiğinde geçmiş haftalar/sezonlar toplu kutlanmasın diye `ch_init` ile sessizce "görüldü" işaretlenir (`coach.new_awards`).
 - Bugün Ne Çalışayım? sayfasında haftalık meydan okuma ilerlemesi tek satır olarak görünür.
 - Test: `tools/tests/test_meydan.py` (19/19 run_checks); tanımsız ad taraması temiz; arayüz sahte Streamlit ile duman testinden geçti, gerçek ekranda ayrıca bakılmalı.
+
+## 5. sınıf soru sayıları ve eksik ünitelerin güçlendirilmesi (2026-11-30)
+- Kapsam raporu yenilendi (`KAPSAM_RAPORU_5.md`). Ders toplamları (güncelleme öncesi): Matematik 18 674 · Fen 15 892 · Türkçe 6 481 · İngilizce 4 966 · Sosyal Bilgiler 4 358 · Din Kültürü 3 706. En ince üniteler: Sosyal "Teknoloji ve Sosyal Bilimler" 397 (şekilli %22), Sosyal "Ortak Mirasımız" 499, Din "Mimarimizde Dinî Motifler" 650.
+- 7 yeni tablolu kalıp (her biri zor sürümüyle birlikte): Teknolojik ürün–alan–katkı, eski/yeni teknoloji eşleştirme, teknoloji kullanım davranışları, ortak miras ögesi–tür–açıklama, Anadolu'daki tarihî yerler, ortak mirası koruma davranışları (Sosyal); cami–yer–özellik (Din). Şıklar satır harfidir, cevap tabloda tek başına yazılmaz; doğru şık her zaman vardır.
+- Havuz kurucusunda (`_CONTENT_TITLES`) bu tabloların satır içeriği yineleme anahtarına eklendi; aksi halde farklı içerikli sorular "aynı" sayılıp 3 ile sınırlanıyordu (ilk denemede +30 soru, düzeltmeden sonra +300).
+- Sonuç: Ortak Mirasımız 499 → 860, Teknoloji ve Sosyal Bilimler 397 → 757, Mimarimizde Dinî Motifler 650 → 771. Sosyal 4 358 → 5 077, Din 3 706 → 3 827. run_checks 19/19; tutarlılık taramasında Sosyal/Din temiz.
+- Öğretmen gözden geçirmeli: Selimiye/Süleymaniye/Eşrefoğlu/Divriği/Ayasofya açıklamaları, Göbeklitepe–Çatalhöyük–Alacahöyük–Efes–Nemrut–Truva eşleştirmeleri, ortak miras ögeleri (ebru, Nevruz, keşkek, Zeybek, Karagöz).

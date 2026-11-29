@@ -38858,6 +38858,33 @@ _mk_behav("_tf_oyun_kural", "Türkçe", "Kurallı oyunlar", "Oyun sırasındaki 
           ["Oyun kurallarına uymak", "Sırasını sabırla beklemek", "Kaybeden arkadaşını üzmeden kazandığını kutlamak", "Hakemin kararına saygı göstermek"],
           ["Oyunda hile yapmak", "Kaybedince oyunu bozmak", "Sırasını beklemeden oynamak", "Rakibine kötü sözler söylemek", "Kuralları kendine göre değiştirmek"],
           "Aşağıdakilerden hangisi kurallı bir oyunda olumlu bir davranıştır?", "Aşağıdakilerden hangisi kurallı bir oyunda olumlu bir davranış DEĞİLDİR?", "olumlu bir oyun davranışıdır.", "olumlu bir oyun davranışı değildir.", ("oyun dünyası",), _TFN)
+
+# ---- 5. sınıf Sosyal Bilgiler: Teknoloji ve Sosyal Bilimler + Ortak Mirasımız tablolu soruları (2026-11-30)
+_mk_swap("_sf_tk_urun_katki", "Sosyal Bilgiler", "Teknolojik gelişmelerin toplum hayatına etkisi", "Teknolojik ürün, kullanım alanı ve katkısı", ("Teknolojik ürün", "Kullanım alanı", "Toplum hayatına katkısı"),
+         [("Telefon", "İletişim", "Uzaktaki kişilerle hızlıca konuşmayı sağlamak"), ("Bilgisayar", "Eğitim ve iş", "Bilgiye ulaşmayı ve belge hazırlamayı kolaylaştırmak"), ("Buzdolabı", "Ev", "Yiyeceklerin bozulmadan saklanmasını sağlamak"),
+          ("Çamaşır makinesi", "Ev", "Çamaşır yıkama işini kolaylaştırmak"), ("Güneş paneli", "Enerji", "Güneş ışığından elektrik üretilmesine yardımcı olmak"), ("Tren", "Ulaşım", "Çok sayıda yolcuyu uzak yerlere taşımak"),
+          ("Radyo", "Haberleşme", "Haberlerin aynı anda çok kişiye ulaşmasını sağlamak"), ("Tomografi cihazı", "Sağlık", "Vücudun içini görüntüleyerek hastalıkların teşhisine yardımcı olmak")], ("teknoloji",), _SFN)
+_mk_swap("_sf_tk_eski_yeni", "Sosyal Bilgiler", "Teknolojik gelişmelerin toplum hayatına etkisi", "Eski ve yeni teknolojiler", ("Eskiden kullanılan", "Bugün kullanılan", "Ortak amaç"),
+         [("Mektup", "E-posta", "Haberleşme"), ("Kandil", "Elektrikli ampul", "Aydınlanma"), ("Daktilo", "Bilgisayar", "Yazı yazma"), ("At arabası", "Otomobil", "Ulaşım"),
+          ("Elde çamaşır yıkama", "Çamaşır makinesi", "Temizlik"), ("Ansiklopedi", "İnternet arama motoru", "Bilgiye ulaşma")], ("teknoloji",), _SFN)
+_mk_behav("_sf_tk_bilinc", "Sosyal Bilgiler", "Teknolojik ürünlerin bilinçli kullanımı", "Teknoloji kullanım davranışları", "Davranış",
+          ["Tablet kullanma süresini ailesiyle birlikte belirlemek", "Cihazı kullanmadan önce kullanım kılavuzunu okumak", "Kişisel bilgilerini tanımadığı kişilerle paylaşmamak", "Ödevi için internette güvenilir kaynakları araştırmak",
+           "Ders sırasında telefonunu kapalı tutmak", "Uyumadan önce ekran kullanımını bırakmak"],
+          ["Bütün gün ara vermeden oyun oynamak", "Şifresini arkadaşlarıyla paylaşmak", "Tanımadığı kişilerin gönderdiği bağlantılara tıklamak", "Ders sırasında telefonla oyun oynamak", "İnternetteki her bilgiyi kontrol etmeden doğru kabul etmek"],
+          "Aşağıdakilerden hangisi teknolojik ürünlerin bilinçli kullanımına örnektir?", "Aşağıdakilerden hangisi teknolojik ürünlerin bilinçli kullanımına örnek DEĞİLDİR?",
+          "teknolojik ürünlerin bilinçli kullanımına örnektir.", "teknolojik ürünlerin bilinçli kullanımıyla bağdaşmaz.", ("teknoloji",), _SFN)
+_mk_swap("_sf_om_miras_oge", "Sosyal Bilgiler", "Ortak miras ögeleri", "Ortak miras ögesi, türü ve açıklaması", ("Miras ögesi", "Türü", "Açıklaması"),
+         [("Selimiye Camii", "Mimari eser", "Mimar Sinan tarafından Edirne'de yapılmıştır"), ("Karagöz", "Gölge oyunu", "Işıklı perde arkasında figürlerle oynatılır"), ("Ebru", "El sanatı", "Su yüzeyine damlatılan boyalarla desen oluşturma sanatıdır"),
+          ("Nevruz", "Bayram", "Baharın gelişi olarak kutlanır"), ("Zeybek", "Halk oyunu", "Ege Bölgesi'nde oynanan geleneksel bir oyundur"), ("Keşkek", "Geleneksel yemek", "Düğün ve törenlerde ortak pişirilen bir yemektir"),
+          ("Kilim", "El dokuması", "Desenleriyle kültürümüzü yansıtan bir dokumadır")], ("ortak mirasımız",), _SFN)
+_mk_swap("_sf_om_tarihi_yer", "Sosyal Bilgiler", "Ortak miras ögeleri", "Anadolu'daki tarihî yerler", ("Tarihî yer", "İl", "Özelliği"),
+         [("Göbeklitepe", "Şanlıurfa", "T biçimli dikili taşlarıyla bilinir"), ("Çatalhöyük", "Konya", "Evleri birbirine bitişiktir ve girişi çatıdan yapılırdı"), ("Alacahöyük", "Çorum", "Sfenksli kapısı ve Hitit güneş kurslarıyla bilinir"),
+          ("Efes", "İzmir", "Artemis Tapınağı ve Celsus Kütüphanesi ile bilinir"), ("Nemrut Dağı", "Adıyaman", "Dev heykellerle çevrili bir tümülüse sahiptir"), ("Truva", "Çanakkale", "Ahşap at efsanesiyle anılan antik kenttir")], ("ortak mirasımız",), _SFN)
+_mk_behav("_sf_om_koruma", "Sosyal Bilgiler", "Ortak miras ögeleri", "Ortak mirası koruma davranışları", "Davranış",
+          ["Tarihî eserlerin üzerine yazı yazmamak", "Müzedeki eserlere dokunmadan ziyaret etmek", "Yöresel el sanatlarını öğrenip yaşatmaya çalışmak", "Geleneksel bayramlarımızı kutlamak", "Tarihî yerleri gezerken çöp bırakmamak", "Büyüklerden geleneksel oyunları öğrenmek"],
+          ["Tarihî duvarlara adını kazımak", "Müzedeki eserlere izinsiz dokunmak", "El sanatlarını modası geçmiş sayıp unutturmak", "Tarihî alanlara çöp atmak", "Geleneksel bayramları önemsememek"],
+          "Aşağıdakilerden hangisi ortak mirasımızı korumaya yönelik bir davranıştır?", "Aşağıdakilerden hangisi ortak mirasımızı korumaya yönelik bir davranış DEĞİLDİR?",
+          "ortak mirasımızı korumaya yöneliktir.", "ortak mirasımızı korumayla bağdaşmaz.", ("ortak mirasımız",), _SFN)
 _SF_GENS += _SFN
 _TF_GENS += _TFN
 
@@ -38884,6 +38911,11 @@ _mk_behav("_df_tab_sukur", "Din Kültürü ve Ahlak Bilgisi", "Allah'ın varlı�
           ["Yemekten sonra Allah'a hamdetmek", "Sahip olduğu nimetlerin kıymetini bilmek", "Yiyecek ve içecekleri israf etmemek", "Elindekini ihtiyacı olanlarla paylaşmak"],
           ["Yiyecekleri israf etmek", "Sahip olduklarını küçümsemek", "Her zaman yalnızca şikâyet etmek", "Verilen nimetlere değer vermemek"],
           "Aşağıdaki davranışlardan hangisi Allah'ın verdiği nimetlere şükretmenin bir örneğidir?", "Aşağıdaki davranışlardan hangisi Allah'ın verdiği nimetlere şükretmenin bir örneği DEĞİLDİR?", "nimetlere şükretmenin göstergesidir.", "nimetlere şükretmekle bağdaşmaz.", ("evrendeki",), _DFN)
+
+# ---- 5. sınıf Din Kültürü: Mimarimizde Dinî Motifler tablolu soru (2026-11-30)
+_mk_swap("_df_tab_cami_ornek", "Din Kültürü ve Ahlak Bilgisi", "Cami örnekleri", "Cami ve özelliği", ("Cami", "Yeri", "Özelliği"),
+         [("Selimiye Camii", "Edirne", "Mimar Sinan'ın ustalık eseri olarak anılır"), ("Süleymaniye Camii", "İstanbul", "Kanuni Sultan Süleyman adına yaptırılmıştır"), ("Eşrefoğlu Camii", "Beyşehir", "Ahşap direkleri ve ahşap tavanıyla bilinir"),
+          ("Divriği Ulu Camii", "Sivas", "Taç kapısındaki taş işlemeleriyle ünlüdür"), ("Ayasofya", "İstanbul", "Büyük kubbesiyle bilinen tarihî bir yapıdır")], ("mimarimizde",), _DFN)
 _DF_GENS += _DFN
 
 for _h in list(_HARD_ARGS):
