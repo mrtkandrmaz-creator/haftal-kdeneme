@@ -1,8 +1,1 @@
-{
- "aden": {
-  "name": "Aden",
-  "salt": "bb45f311",
-  "pin": "",
-  "created": 1794064866
- }
-}
+{"aden": {"name": "Aden", "salt": "bb45f311", "pin": "", "created": 1794064866}, "test": {"name": "Test", "salt": "6c0e6fe1", "pin": "", "created": 1795914435}}
