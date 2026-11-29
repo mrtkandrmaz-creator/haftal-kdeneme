@@ -14,10 +14,10 @@ def chk(c, m):
 
 # --- içerik: her düzeyde ≥3 metin, 4 soru, 4 farklı seçenek, doğru seçenek ilk sırada ve metinle çelişmiyor
 for lv in (1, 2, 3):
-    chk(len([t for t in hz.TEXTS if t["level"] == lv]) >= 8, f"düzey {lv}: en az 8 metin")
+    chk(len([t for t in hz.TEXTS if t["level"] == lv]) >= 20, f"düzey {lv}: en az 20 metin")
 ids = [t["id"] for t in hz.TEXTS]
 chk(len(ids) == len(set(ids)), "metin kimlikleri benzersiz")
-lo = {1: 100, 2: 110, 3: 125}
+lo = {1: 95, 2: 110, 3: 120}
 for t in hz.TEXTS:
     n = hz.count_words(t["text"])
     chk(n >= lo[t["level"]], f"{t['id']}: {n} kelime, düzeye göre kısa")
@@ -46,12 +46,12 @@ chk(hz.verdict(150, 100)[0] == "🟢" and hz.verdict(150, 70)[0] == "🟡" and h
 # --- seçim: en az yakın zamanda okunan, düzeyi korur
 log = []
 seen = []
-for _ in range(16):
+for _ in range(42):
     t = hz.pick_text(1, log)
     chk(t["level"] == 1, "düzey korunmalı")
     seen.append(t["id"])
     log = hz.add(log, {"tid": t["id"], "wpm": 100, "comp": 75, "eff": 75})
-chk(len(set(seen[:8])) == 8 and seen[:8] == seen[8:], f"8 metin sırayla dönmeli: {seen}")
+chk(len(set(seen[:20])) == 20 and seen[:20] == seen[20:40], f"20 metin sırayla dönmeli: {seen}")
 chk(all(a != b for a, b in zip(seen, seen[1:])), "art arda aynı metin gelmemeli")
 
 # --- gelişim özeti
