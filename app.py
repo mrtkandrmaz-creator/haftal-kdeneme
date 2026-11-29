@@ -19924,6 +19924,49 @@ for _f, _kw in _HOPS + _CMPS:
     _EF_GENS.append((_f, _kw))
     _DIFF_OF[_f.__name__] = 4
 
+# ---- İngilizce: Nature / Universe / World / School Life / Personal Life için ek tablolu "NOT true" ve iki tablolu okuma (2026-11-30)
+_NEG3 = [
+    ("neg_animal_food", "Types of animals", ("types of animals", "life in nature"), "WHAT DO ANIMALS EAT?", ["Animal", "Food"],
+     [("rabbit", "carrots"), ("cow", "grass"), ("lion", "meat"), ("monkey", "bananas"), ("bear", "fish"), ("bird", "seeds")], "A {a} eats {b}.", "leaves"),
+    ("neg_animal_move", "Types of animals", ("types of animals", "life in nature"), "WHAT CAN ANIMALS DO?", ["Animal", "It can..."],
+     [("fish", "swim"), ("bird", "fly"), ("horse", "run"), ("frog", "jump"), ("snake", "crawl")], "A {a} can {b}.", "leaves"),
+    ("neg_animal_body", "Wild animals", ("wild animals", "life in nature"), "ANIMAL BODIES", ["Animal", "It has..."],
+     [("elephant", "a long trunk"), ("giraffe", "a long neck"), ("kangaroo", "a pouch"), ("peacock", "colourful feathers"), ("snake", "no legs")], "A {a} has {b}.", "leaves"),
+    ("neg_planet", "Planet Earth", ("planet earth", "life in the universe"), "THE SOLAR SYSTEM", ["Planet", "Fact"],
+     [("Jupiter", "the biggest planet"), ("Mercury", "the closest planet to the Sun"), ("Mars", "the red planet"), ("Saturn", "the planet with rings"), ("Earth", "the planet with life")], "{A} is {b}.", "stars"),
+    ("neg_weather", "Continents and climate", ("continents and climate", "life in the universe"), "WEATHER REPORT", ["City", "Weather"],
+     [("Antalya", "sunny"), ("Trabzon", "rainy"), ("Erzurum", "snowy"), ("Konya", "windy"), ("İzmir", "cloudy")], "It is {b} in {a}.", "balloons"),
+    ("neg_countable", "Countable/uncountable nouns", ("countable", "life in the world"), "A, AN OR SOME?", ["Noun", "Word"],
+     [("apple", "an"), ("egg", "an"), ("orange", "an"), ("banana", "a"), ("pizza", "a"), ("rice", "some"), ("milk", "some"), ("water", "some"), ("bread", "some")], "We say {b} {a}.", "stars"),
+    ("neg_havegot", "Have got", ("have got", "life in the world"), "OUR PETS", ["Name", "Pet"],
+     [("Ali", "a dog"), ("Ayşe", "a cat"), ("Mert", "a bird"), ("Elif", "a rabbit"), ("Cem", "a fish")], "{a} has got {b}.", "balloons"),
+    ("neg_rules2", "School places and rules", ("school places", "school life"), "SCHOOL RULES", ["Place", "Rule"],
+     [("library", "be quiet"), ("gym", "wear sports shoes"), ("science lab", "wear goggles"), ("classroom", "raise your hand"), ("corridor", "walk slowly")], "You must {b} in the {a}.", "books"),
+    ("neg_cant", "Mustn't/can't", ("mustn't/can't", "school life"), "WHAT MUSTN'T WE DO?", ["Place", "We mustn't..."],
+     [("library", "shout"), ("classroom", "run"), ("exam room", "talk"), ("science lab", "eat"), ("cinema", "use your phone")], "You mustn't {b} in the {a}.", "books"),
+    ("neg_adverb", "Adverbs of frequency", ("adverbs of frequency", "personal life"), "BREAKFAST HABITS", ["Name", "Breakfast"],
+     [("Ali", "always"), ("Ayşe", "sometimes"), ("Mert", "never"), ("Elif", "always"), ("Cem", "sometimes"), ("Zeynep", "never")], "{a} {b} eats breakfast.", "stars"),
+]
+_HOPS3 = [
+    _mk_hop("hop_pet_food", "Types of animals", ("types of animals", "life in nature"), "MY PETS", ["Name", "Pet"], "WHAT DO THEY EAT?", ["Pet", "Food"],
+            [("rabbit", "carrots"), ("fish", "fish food"), ("bird", "seeds"), ("cat", "milk"), ("dog", "bones")], None,
+            lambda n, p, ps: (f"What does {n}'s pet eat?", p[1][0].upper() + p[1][1:], [x[1][0].upper() + x[1][1:] for x in ps if x[1] != p[1]], f"{n} → {p[0]}; tabloya göre {p[0]} {p[1]} yer."), "leaves"),
+    _mk_hop("hop_weather", "Continents and climate", ("continents and climate", "life in the universe"), "MY HOLIDAY", ["Name", "City"], "WEATHER TODAY", ["City", "Weather"],
+            [("Antalya", "sunny"), ("Trabzon", "rainy"), ("Erzurum", "snowy"), ("Konya", "windy"), ("İzmir", "cloudy")], None,
+            lambda n, p, ps: (f"What is the weather like in {n}'s city?", f"It is {p[1]}.", [f"It is {x[1]}." for x in ps if x[1] != p[1]], f"{n} → {p[0]}; tabloya göre {p[0]} şehrinde hava {p[1]}."), "balloons"),
+]
+_CMPS3 = [
+    _mk_cmp("neg_weight", "Comparatives and superlatives", ("comparatives and superlatives", "life in nature"), "HOW HEAVY?", "Animal", "Weight (kg)",
+            [("elephant", 5000), ("horse", 500), ("lion", 190), ("dog", 20), ("cat", 4), ("rabbit", 2)], "heavier", "leaves"),
+]
+for _sc in _NEG3:
+    _f, _kw = _mk_neg2(_sc)
+    _EF_GENS.append((_f, _kw))
+    _DIFF_OF[_f.__name__] = 4
+for _f, _kw in _HOPS3 + _CMPS3:
+    _EF_GENS.append((_f, _kw))
+    _DIFF_OF[_f.__name__] = 4
+
 _NAMES = ["Ali", "Ayşe", "Mert", "Elif", "Cem", "Zeynep", "Emre", "Deniz"]
 _FEM = {"Ayşe", "Elif", "Zeynep"}
 
@@ -38885,7 +38928,78 @@ _mk_behav("_sf_om_koruma", "Sosyal Bilgiler", "Ortak miras ögeleri", "Ortak mir
           ["Tarihî duvarlara adını kazımak", "Müzedeki eserlere izinsiz dokunmak", "El sanatlarını modası geçmiş sayıp unutturmak", "Tarihî alanlara çöp atmak", "Geleneksel bayramları önemsememek"],
           "Aşağıdakilerden hangisi ortak mirasımızı korumaya yönelik bir davranıştır?", "Aşağıdakilerden hangisi ortak mirasımızı korumaya yönelik bir davranış DEĞİLDİR?",
           "ortak mirasımızı korumaya yöneliktir.", "ortak mirasımızı korumayla bağdaşmaz.", ("ortak mirasımız",), _SFN)
+
+# ---- Sosyal Bilgiler: ekonomi, afet, komşu devletler, birlikte yaşamak, demokrasi için ek tablolu kalıplar (2026-11-30)
+_mk_swap("_sf_ek_il_faaliyet", "Sosyal Bilgiler", "Yaşadığı ildeki ekonomik faaliyetler", "İl, ekonomik faaliyet ve açıklaması", ("İl", "Öne çıkan faaliyet", "Açıklaması"),
+         [("Rize", "Çay tarımı", "Çay yetiştirilir ve çay fabrikalarında işlenir"), ("Giresun", "Fındık tarımı", "Fındık üretilir ve yurt dışına satılır"), ("Malatya", "Kayısı üretimi", "Kayısı kurutulup yurt içinde ve dışında satılır"),
+          ("Gaziantep", "Antep fıstığı", "Fıstık yetiştirilir ve baklava yapımında kullanılır"), ("Antalya", "Turizm", "Deniz ve tarihî yerleri görmeye gelen turistlere hizmet verilir")], ("hayatımızdaki ekonomi",), _SFN)
+_mk_behav("_sf_ek_ihtiyac_istek", "Sosyal Bilgiler", "İhtiyaç, istek ve bütçe", "İhtiyaç ve istekler", "Durum",
+          ["Yemek yemek", "Temiz su içmek", "Barınmak", "Okul kıyafeti", "Ders kitabı", "Sağlık hizmetinden yararlanmak"],
+          ["Yeni model oyun konsolu", "Pahalı markalı ayakkabı", "Oyuncak koleksiyonu", "Üçüncü bir cep telefonu", "Her gün çikolata yemek"],
+          "Aşağıdakilerden hangisi temel bir İHTİYAÇTIR?", "Aşağıdakilerden hangisi bir İSTEKTİR?", "temel bir ihtiyaçtır.", "bir istektir; yaşamak için zorunlu değildir.", ("hayatımızdaki ekonomi",), _SFN)
+_mk_behav("_sf_ek_tasarruf", "Sosyal Bilgiler", "Kaynakların verimli kullanımı", "Bütçe ve tasarruf davranışları", "Davranış",
+          ["Harçlığının bir kısmını biriktirmek", "Alışverişe çıkmadan önce liste yapmak", "İhtiyacı olmayan şeyleri satın almamak", "Gelirine göre harcama yapmak", "Fiyatları karşılaştırarak alışveriş yapmak", "Suyu ve elektriği gereksiz kullanmamak"],
+          ["Aldığı her şeyi hemen harcamak", "Gelirinden fazla borçlanarak harcama yapmak", "Reklamı görünce hemen satın almak", "Suyu ve elektriği israf etmek", "Plansız alışveriş yapmak"],
+          "Aşağıdakilerden hangisi tasarruf bilincine uygun bir davranıştır?", "Aşağıdakilerden hangisi tasarruf bilincine uygun bir davranış DEĞİLDİR?", "tasarruf bilincine uygundur.", "tasarruf bilincine uygun değildir.", ("hayatımızdaki ekonomi",), _SFN)
+_mk_behav("_sf_ed_deprem", "Sosyal Bilgiler", "Afetler ve farkındalık", "Deprem anındaki davranışlar", "Davranış",
+          ["Çök-Kapan-Tutun hareketini yapmak", "Sağlam bir masanın yanında ya da altında korunmak", "Pencere ve camlardan uzak durmak", "Başını ve boynunu korumak", "Sarsıntı bitince merdivenlerden açık alana çıkmak"],
+          ["Asansörle aşağı inmeye çalışmak", "Balkona çıkmak", "Pencerenin önünde durmak", "Kibrit çakarak etrafı aydınlatmak", "Panikle bağırarak koşmak"],
+          "Aşağıdakilerden hangisi deprem sırasında ya da hemen sonrasında yapılması gereken doğru bir davranıştır?", "Aşağıdakilerden hangisi deprem sırasında ya da hemen sonrasında yapılması gereken doğru bir davranış DEĞİLDİR?",
+          "doğru bir davranıştır.", "tehlikelidir, doğru bir davranış değildir.", ("evimiz dünya",), _SFN)
+_mk_swap("_sf_ed_komsu", "Sosyal Bilgiler", "Komşu devletler", "Komşu devlet, konumu ve başkenti", ("Komşu devlet", "Türkiye'ye göre konumu", "Başkenti"),
+         [("Yunanistan", "Batı komşumuz", "Atina"), ("Bulgaristan", "Kuzeybatı komşumuz", "Sofya"), ("Gürcistan", "Kuzeydoğu komşumuz", "Tiflis"), ("İran", "Doğu komşumuz", "Tahran"), ("Suriye", "Güney komşumuz", "Şam")], ("evimiz dünya",), _SFN)
+_mk_behav("_sf_by_dayanisma", "Sosyal Bilgiler", "Yardımlaşma ve dayanışma", "Yardımlaşma ve dayanışma davranışları", "Davranış",
+          ["Afetzedelere yardım kampanyasına katılmak", "Komşusunun ağır alışveriş poşetlerini taşımaya yardım etmek", "Konuyu anlamayan arkadaşına ders çalışırken yardım etmek", "Ortak alanları birlikte temizlemek", "Yardıma ihtiyacı olan birine el uzatmak"],
+          ["Yardıma ihtiyacı olan arkadaşını görmezden gelmek", "Yalnızca kendi çıkarını düşünmek", "Grup çalışmasında görevini başkasına yaptırmak", "Komşusunun sorununa kayıtsız kalmak", "Ortak alanları kirletmek"],
+          "Aşağıdakilerden hangisi yardımlaşma ve dayanışmaya örnektir?", "Aşağıdakilerden hangisi yardımlaşma ve dayanışmaya örnek DEĞİLDİR?", "yardımlaşma ve dayanışmaya örnektir.", "yardımlaşma ve dayanışmayla bağdaşmaz.", ("birlikte yaşamak",), _SFN)
+_mk_behav("_sf_yd_etkin", "Sosyal Bilgiler", "Etkin vatandaş", "Vatandaşlık davranışları", "Davranış",
+          ["Sınıf başkanı seçiminde oy kullanmak", "Mahalledeki bir sorunu muhtara bildirmek", "Çevre temizliği etkinliğine katılmak", "Okul kurallarına uymak", "Kamu malını korumak"],
+          ["Sorun gördüğünde hiçbir şey yapmamak", "Kamu malına zarar vermek", "Çevreye çöp atmak", "Okul kurallarını çiğnemek", "Ortak kararlara hiç katılmamak"],
+          "Aşağıdakilerden hangisi etkin bir vatandaşın davranışıdır?", "Aşağıdakilerden hangisi etkin bir vatandaşın davranışı DEĞİLDİR?", "etkin vatandaşlık davranışıdır.", "etkin vatandaşlıkla bağdaşmaz.", ("yaşayan demokrasimiz",), _SFN)
+_mk_swap("_sf_yd_kavram", "Sosyal Bilgiler", "Demokrasi ve cumhuriyet", "Kavram ve açıklaması", ("Kavram", "Türü", "Açıklaması"),
+         [("Demokrasi", "Yönetim biçimi", "Halkın yönetime katıldığı yönetim biçimidir"), ("Cumhuriyet", "Yönetim biçimi", "Devlet başkanının halk adına seçimle belirlendiği yönetim biçimidir"),
+          ("Seçim", "Oylama", "Vatandaşların yöneticilerini oy vererek belirlemesidir"), ("Anayasa", "Temel yasa", "Devletin yönetimini ve vatandaşların hak ve sorumluluklarını düzenleyen en önemli yasadır"),
+          ("Muhtar", "Mahalle yöneticisi", "Mahalle halkı tarafından seçilir")], ("yaşayan demokrasimiz",), _SFN)
 _SF_GENS += _SFN
+
+# ---- Fen Bilimleri: tablolu eşleştirme ve davranış soruları (2026-11-30)
+_FFN = []
+_mk_swap("_ff_tb_hal", "Fen Bilimleri", "Hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama)", "Olay ve hâl değişimi", ("Olay", "Hâl değişimi yönü", "Hâl değişiminin adı"),
+         [("Buzun eriyip su olması", "Katı → Sıvı", "Erime"), ("Suyun buzdolabında buza dönüşmesi", "Sıvı → Katı", "Donma"), ("Çamaşırların açık havada kuruması", "Sıvı → Gaz (yüzeyden)", "Buharlaşma"),
+          ("Soğuk bardağın dışında su damlaları oluşması", "Gaz → Sıvı", "Yoğuşma"), ("Tencerede suyun kabarcıklar çıkararak buhara dönüşmesi", "Sıvı → Gaz (kabarcıklarla)", "Kaynama")], ("hâl değişim", "sıcaklık"), _FFN)
+_mk_behav("_ff_tb_yalitim", "Fen Bilimleri", "Isı yalıtımı", "Isı yalıtımı örnekleri", "Uygulama",
+          ["Kışın kalın mont giymek", "Evin dış duvarlarına yalıtım malzemesi eklemek", "Sıcak çayı termos içinde tutmak", "Pencereleri çift cam yapmak", "Soğuk içeceği strafor kapta taşımak"],
+          ["Kışın pencereleri açık bırakmak", "Sıcak yemeği metal kapta açıkta bırakmak", "Evin duvarlarını yalıtımsız bırakmak", "Kışın ince giysiyle dışarı çıkmak", "Isıtılan odanın kapısını açık bırakmak"],
+          "Aşağıdakilerden hangisi ısı yalıtımına örnektir?", "Aşağıdakilerden hangisi ısı yalıtımına örnek DEĞİLDİR?", "ısı kaybını azaltır, ısı yalıtımına örnektir.", "ısı kaybını artırır, ısı yalıtımına örnek değildir.", ("hâl değişim", "sıcaklık"), _FFN)
+_mk_swap("_ff_tb_olcme", "Fen Bilimleri", "Kütle, yer çekimi ve ağırlık", "Büyüklük, birimi ve ölçü aracı", ("Büyüklük", "Birimi", "Ölçü aracı"),
+         [("Kütle", "kilogram (kg)", "Eşit kollu terazi ya da tartı"), ("Ağırlık", "newton (N)", "Dinamometre"), ("Uzunluk", "metre (m)", "Cetvel ya da metre"), ("Zaman", "saniye (s)", "Kronometre"),
+          ("Sıcaklık", "santigrat derece (°C)", "Termometre")], ("kuvvet", "dinamometre", "sürtünme"), _FFN)
+_mk_behav("_ff_tb_surtunme", "Fen Bilimleri", "Sürtünme kuvveti ve etkileri", "Sürtünme ile ilgili uygulamalar", "Uygulama",
+          ["Buzlu yola kum serpmek", "Ayakkabı tabanını girintili çıkıntılı yapmak", "Araç lastiğinin yüzeyine diş açmak", "Merdiven basamağına kaymaz şerit yapıştırmak", "Eldivenin avuç içini tırtıklı yapmak"],
+          ["Bisiklet zincirini yağlamak", "Kapı menteşesini yağlamak", "Kayak tabanını kaygan tutmak", "Buz pateni bıçağını kaygan tutmak", "Kızağın altını yağlamak"],
+          "Aşağıdakilerden hangisi sürtünmeyi artırmaya yönelik bir uygulamadır?", "Aşağıdakilerden hangisi sürtünmeyi artırmaya yönelik bir uygulama DEĞİLDİR?", "yüzeyler arasındaki sürtünmeyi artırır.", "sürtünmeyi azaltır; artırmaya yönelik değildir.", ("kuvvet", "dinamometre", "sürtünme"), _FFN)
+_mk_swap("_ff_tb_devre", "Fen Bilimleri", "Devre elemanları ve sembolleri", "Devre elemanı, türü ve görevi", ("Devre elemanı", "Devredeki rolü", "Görevi"),
+         [("Pil", "Enerji kaynağı", "Devreye elektrik enerjisi sağlar"), ("Ampul", "Alıcı", "Elektrik enerjisini ışık enerjisine dönüştürür"), ("Anahtar", "Kontrol elemanı", "Devreyi açıp kapatır"),
+          ("Bağlantı kablosu", "İletken", "Elektriğin devrede dolaşmasını sağlar"), ("Zil", "Alıcı", "Elektrik enerjisini ses enerjisine dönüştürür")], ("elektrik", "devre"), _FFN)
+_mk_behav("_ff_tb_tasarruf", "Fen Bilimleri", "Elektrik tasarrufu ve güvenliği", "Elektrik kullanım davranışları", "Davranış",
+          ["Odadan çıkarken ışığı kapatmak", "Kullanılmayan cihazı prizden çekmek", "Enerji tasarruflu ampul kullanmak", "Gün ışığı yeterliyken lambayı kapatmak", "Televizyonu izlemediğinde kapatmak"],
+          ["Boş odada ışığı yanık bırakmak", "Kullanılmayan cihazları prizde açık bırakmak", "Gündüz perdeleri kapatıp lambaları yakmak", "Gece boyunca televizyonu açık bırakmak", "Gereksiz yere bütün lambaları yakmak"],
+          "Aşağıdakilerden hangisi elektrik tasarrufuna yönelik bir davranıştır?", "Aşağıdakilerden hangisi elektrik tasarrufuna yönelik bir davranış DEĞİLDİR?", "elektrik tasarrufu sağlar.", "elektrik israfına yol açar.", ("elektrik", "devre"), _FFN)
+_mk_behav("_ff_tb_guvenlik", "Fen Bilimleri", "Elektrik tasarrufu ve güvenliği", "Elektrik güvenliği davranışları", "Davranış",
+          ["Prize ıslak elle dokunmamak", "Kablosu açıkta kalan cihazı kullanmamak", "Prizlere metal cisim sokmamak", "Elektrikli aleti kullanmadan önce kullanım kılavuzunu okumak", "Arızalı cihazı yetişkine göstermek"],
+          ["Fişi ıslak elle takmak", "Kablosu kopuk cihazı kullanmak", "Prize tel sokmak", "Tek prize çok sayıda cihaz takmak", "Elektrikli aleti suyun yanında kullanmak"],
+          "Aşağıdakilerden hangisi elektrik güvenliği bakımından doğru bir davranıştır?", "Aşağıdakilerden hangisi elektrik güvenliği bakımından doğru bir davranış DEĞİLDİR?", "elektrik güvenliği için doğrudur.", "tehlikelidir, güvenli değildir.", ("elektrik", "devre"), _FFN)
+_mk_swap("_ff_tb_isik_kaynak", "Fen Bilimleri", "Işık kaynakları ve ışığın doğrusal yayılması", "Işık kaynağı ve açıklaması", ("Cisim", "Işık kaynağı mı?", "Açıklaması"),
+         [("Güneş", "Doğal ışık kaynağı", "Kendi ışığını yayar"), ("Ay", "Işık kaynağı değil", "Güneş'ten gelen ışığı yansıtır"), ("Ampul", "Yapay ışık kaynağı", "Elektrik enerjisiyle ışık yayar"),
+          ("Ateşböceği", "Doğal ışık kaynağı", "Vücudunda ışık üretir"), ("Mum", "Yapay ışık kaynağı", "Yanarak ışık yayar")], ("gölge", "saydam"), _FFN)
+_mk_swap("_ff_tb_atik", "Fen Bilimleri", "Geri dönüşüm ve geri dönüştürülebilen maddeler", "Atık, maddesi ve geri dönüşümü", ("Atık", "Yapıldığı madde", "Geri dönüşümle elde edilen"),
+         [("Gazete", "Kâğıt", "Yeni defter ve kâğıt"), ("Cam şişe", "Cam", "Yeni cam ürünler"), ("Teneke kutu", "Metal", "Yeni metal eşyalar"), ("Plastik şişe", "Plastik", "Polar kumaş gibi yeni ürünler"),
+          ("Eski pil", "Pil", "Özel kutularda toplanıp içindeki maddeler geri kazanılır")], ("atık", "geri dönüşüm"), _FFN)
+_mk_behav("_ff_tb_atik_azalt", "Fen Bilimleri", "Evsel atıklar ve atık azaltma", "Atık azaltma davranışları", "Davranış",
+          ["Alışverişe bez torba götürmek", "Çok kez kullanılabilen su şişesi kullanmak", "Kâğıdın iki yüzünü de kullanmak", "Yiyecekleri ihtiyaç kadar almak", "Eski kıyafetleri ihtiyacı olanlara vermek"],
+          ["Her alışverişte yeni poşet almak", "Tek kullanımlık ürünleri tercih etmek", "Yenilebilir yiyecekleri çöpe atmak", "Kâğıtların yalnızca bir yüzünü kullanıp atmak", "Çalışan eşyaları sırf yeni model için atmak"],
+          "Aşağıdakilerden hangisi evsel atığı azaltmaya yönelik bir davranıştır?", "Aşağıdakilerden hangisi evsel atığı azaltmaya yönelik bir davranış DEĞİLDİR?", "atık miktarını azaltır.", "atık miktarını artırır.", ("atık", "geri dönüşüm"), _FFN)
+_FF_GENS += _FFN
 _TF_GENS += _TFN
 
 
@@ -38919,7 +39033,7 @@ _mk_swap("_df_tab_cami_ornek", "Din Kültürü ve Ahlak Bilgisi", "Cami örnekle
 _DF_GENS += _DFN
 
 for _h in list(_HARD_ARGS):
-    _reg5 = {"Sosyal Bilgiler": _SF_GENS, "Türkçe": _TF_GENS, "Din Kültürü ve Ahlak Bilgisi": _DF_GENS}[_h[2]]
+    _reg5 = {"Fen Bilimleri": _FF_GENS, "Sosyal Bilgiler": _SF_GENS, "Türkçe": _TF_GENS, "Din Kültürü ve Ahlak Bilgisi": _DF_GENS}[_h[2]]
     if _h[0] == "swap":
         _mk_swap5(_h[1] + "_5", _h[2], _h[3], _h[4], _h[5], _h[6], _h[7], _reg5)
     else:
