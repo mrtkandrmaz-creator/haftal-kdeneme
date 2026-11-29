@@ -6491,7 +6491,7 @@ def report_pdf(name, grade_label, hist, stats, weak, streak_n, level, comment=""
     return buf.getvalue()
 
 
-def weekly_report_pdf(name, grade_label, hist, wrongs, target_net=0.0, comment=""):
+def weekly_report_pdf(name, grade_label, hist, wrongs, target_net=0.0, comment="", extra=None):
     """Veli için haftalık rapor: bu hafta vs geçen hafta net, çalışılan dersler/konular, yanlış nedenleri."""
     from reportlab.platypus import SimpleDocTemplate
     import time as _t
@@ -6571,6 +6571,20 @@ def weekly_report_pdf(name, grade_label, hist, wrongs, target_net=0.0, comment="
         tot = sum(rc.values())
         for k, v in sorted(rc.items(), key=lambda kv: -kv[1])[:5]:
             el.append(Paragraph(clean(f"• {k}: {v} soru (%{100 * v / tot:.0f})"), P))
+    if extra:
+        el.append(Paragraph("Diğer çalışmalar (son 7 gün)", H2))
+        zm = f"{extra.get('zm_min', 0)} dk • {extra.get('zm_q', 0)} soru" + (f" • %{extra['zm_acc']:.0f} doğru" if extra.get("zm_acc") is not None else "")
+        kp2 = [["Çalışılan gün", "Çalışma serisi", "Tekrar sorusu", "Zihinden Matematik", "Benzer soru"],
+               [f"{extra.get('active_days', 0)}/7", f"{extra.get('streak', 0)} gün", str(extra.get("reviews", 0)), zm, str(extra.get("sim", 0))]]
+        t3 = Table(kp2, colWidths=[3.2 * cm, 3.2 * cm, 3.0 * cm, 4.6 * cm, 2.8 * cm])
+        t3.setStyle(TableStyle([("FONT", (0, 0), (-1, 0), "DV", 7.5), ("FONT", (0, 1), (-1, 1), "DV-B", 9.5), ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#64748b")),
+                                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f0fdfa")), ("BOX", (0, 0), (-1, -1), .8, colors.HexColor("#99f6e4")),
+                                ("ALIGN", (0, 0), (-1, -1), "CENTER"), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
+        el.append(t3)
+        hzx = extra.get("hz")
+        if hzx:
+            el.append(Spacer(1, 4))
+            el.append(Paragraph(clean(f"Hızlı okuma: bu hafta {hzx.get('n_week', 0)} ölçüm. {hzx.get('story', '')}"), P))
     el.append(Paragraph("Velimize öneri", H2))
     tips = []
     if diff < -0.05:
@@ -6581,6 +6595,10 @@ def weekly_report_pdf(name, grade_label, hist, wrongs, target_net=0.0, comment="
         tips.append(f"Hedef nete {target_net - n_c:.1f} net kaldı; haftalık plandaki zayıf kazanımlara öncelik verilmeli.")
     if len(cur_) < 2:
         tips.append("Haftada en az 2–3 deneme çözülmesi önerilir.")
+    if extra and extra.get("active_days", 7) < 4:
+        tips.append("Bu hafta yalnızca %d gün çalışıldı; günde kısa ama düzenli çalışma (15-20 dakika) uzun ve seyrek çalışmadan daha etkilidir." % extra.get("active_days", 0))
+    if extra and extra.get("hz") and extra["hz"].get("n_week", 0) == 0:
+        tips.append("Hızlı okuma ölçümü bu hafta yapılmadı; haftada bir ölçüm gelişimi görmeyi sağlar.")
     el.append(Paragraph(clean(comment or " ".join(tips) or "Düzenli çalışma ve yanlış arşivi tekrarı sürdürülmelidir."), P))
     el += [Spacer(1, 10), Paragraph("Bu rapor Denemematik tarafından öğrencinin son 7 günlük verilerinden otomatik üretilmiştir.", sm)]
     doc.build(el)
@@ -39780,6 +39798,45 @@ def like_similar_local(q, grade_label, difficulty, n=8):
         return 0
 
 
+def similar_questions(q, grade_label="", n=3):
+    """Yanlış yapılan sorunun benzerleri: önce aynı kalıptan (farklı değerlerle, yapay zekâsız), yoksa aynı kazanımın havuz sorularından."""
+    outs = []
+    try:
+        fam = str(q.get("fam") or "")
+        subj = q.get("subject") or ""
+        fn = _fam_fn(fam) if fam else None
+        seen = {str(q.get("question")) + str(q.get("options"))}
+        seen_ans = {str((q.get("options") or {}).get(q.get("answer"), ""))}
+        if fn and subj:
+            for _ in range(n * 40):
+                try:
+                    x = _norm_q(fn(subj), subj)
+                except Exception:
+                    x = None
+                if not x:
+                    continue
+                k = str(x.get("question")) + str(x.get("options"))
+                a = str((x.get("options") or {}).get(x.get("answer"), ""))
+                if k in seen or (a in seen_ans and len(outs) < n - 1 and len(seen_ans) < 3):
+                    continue
+                seen.add(k)
+                seen_ans.add(a)
+                x["fam"] = fam
+                x.setdefault("subject", subj)
+                outs.append(x)
+                if len(outs) >= n:
+                    break
+        if len(outs) < n and subj and grade_label:
+            have = {str(o.get("question")) for o in outs} | {str(q.get("question"))}
+            for x in pool_questions(subj, grade_label, str(q.get("topic") or ""), n=n + 3, seen=()) or []:
+                if str(x.get("question")) not in have and len(outs) < n:
+                    outs.append(x)
+                    have.add(str(x.get("question")))
+    except Exception:
+        pass
+    return outs[:n]
+
+
 def like_refill_async(grade_label, difficulty, per_src=5, max_src=2):
     """Beğenilen soruların benzer havuzunu büyütür: havuzda en az benzeri kalan beğenilenler için 2'şer soru daha üretir."""
     try:
@@ -40163,16 +40220,193 @@ def daily_counts(hist=None):
     return d
 
 
-def streak(counts=None):
+def other_days(s=None):
+    """Sınav dışı çalışma günleri (ISO): Zihinden Matematik, Hızlı Okuma, benzer soru çalışması. Seriye ve rozetlere sayılır."""
+    s = store.settings() if s is None else s
+    out = set()
+    for k, v in (s.get("zm_daily") or {}).items():
+        if isinstance(v, dict) and (v.get("q") or v.get("sec")):
+            out.add(str(k))
+    out |= {str(x) for x in (s.get("hz_days") or [])}
+    for r in (s.get("hz_log") or []):
+        if isinstance(r, dict) and r.get("d"):
+            out.add(str(r["d"]))
+    for k, v in (s.get("sim_days") or {}).items():
+        if v:
+            out.add(str(k))
+    return out
+
+
+def streak(counts=None, extra=None):
+    """Art arda çalışılan gün sayısı. `counts` verilmezse tüm araçlar (sınav, tekrar, Zihinden Matematik, Hızlı Okuma) birlikte sayılır."""
     c = daily_counts() if counts is None else counts
+    ex = other_days() if (extra is None and counts is None) else set(extra or ())
+    active = lambda d: c.get(d.isoformat(), 0) > 0 or d.isoformat() in ex
     day = _dt.date.today()
-    if c.get(day.isoformat(), 0) == 0:
+    if not active(day):
         day -= _dt.timedelta(days=1)  # bugün henüz çalışılmadıysa seri dünden sayılır
     n = 0
-    while c.get(day.isoformat(), 0) > 0:
+    while active(day):
         n += 1
         day -= _dt.timedelta(days=1)
     return n
+
+
+def longest_streak(days):
+    """ISO gün kümesindeki en uzun ardışık gün sayısı."""
+    ds = set()
+    for d in days or []:
+        try:
+            ds.add(_dt.date.fromisoformat(str(d)))
+        except Exception:
+            pass
+    best = cur = 0
+    prev = None
+    for d in sorted(ds):
+        cur = cur + 1 if (prev is not None and (d - prev).days == 1) else 1
+        best = max(best, cur)
+        prev = d
+    return best
+
+
+def _tr_day(ts):
+    try:
+        from zoneinfo import ZoneInfo
+        return _dt.datetime.fromtimestamp(ts, ZoneInfo("Europe/Istanbul")).date()
+    except Exception:
+        return _dt.date.fromtimestamp(ts)
+
+
+def all_days(hist=None, s=None):
+    """Herhangi bir araçta çalışılan günler (ISO kümesi)."""
+    s = store.settings() if s is None else s
+    d = {k for k, v in daily_counts(hist).items() if v > 0}
+    return d | other_days(s)
+
+
+def daily_plan(hist=None, s=None, today=None):
+    """Bugünün görev listesi (≈15-25 dk): tekrar, zayıf kazanım(lar), hata telafisi, Zihinden Matematik, Hızlı Okuma.
+    Her görev: id, ico, title, desc, min, action, done."""
+    hist = store.history() if hist is None else hist
+    s = store.settings() if s is None else s
+    today = today or store._today()
+    iso = today.isoformat()
+    tasks = []
+    due = len(due_items())
+    rv = int((s.get("reviews") or {}).get(iso, 0))
+    if due or rv:
+        tasks.append({"id": "review", "ico": "🔁", "title": f"Günlük Tekrar ({due} soru)" if due else "Günlük Tekrar",
+                      "desc": "Unutmadan tam zamanında geri gelen sorular; doğru bildikçe aralık uzar." if due else "Bugünlük tekrar tamam.",
+                      "min": max(3, min(10, due)), "action": "review", "done": due == 0 and rv > 0})
+    today_leaf = [h for h in hist if h.get("ts") and _tr_day(h["ts"]) == today and h.get("mode") in ("leaf", "topic") and int(h.get("total", 0)) >= 5]
+    weak = weak_topics(hist)
+    if weak:
+        for i, (sj, t, p, _n) in enumerate(weak[:2]):
+            tasks.append({"id": f"weak{i}", "ico": "🎯", "title": f"{sj}: {t}",
+                          "desc": f"Bu kazanımda başarın %{p:.0f}. Yaprak testte {sj} dersini ve bu kazanımı seçip 10 soru çöz.",
+                          "min": 8, "action": "leaf", "done": len(today_leaf) >= i + 1})
+    elif not hist:
+        tasks.append({"id": "first", "ico": "📝", "title": "İlk deneme: Konu tarama", "desc": "Bir ders ve ünite seç, 15 soruluk konu tarama çöz; plan buna göre kişiselleşir.",
+                      "min": 15, "action": "topic", "done": False})
+    wr = [w for w in store.wrong() if w.get("kind") == "mc"]
+    if wr:
+        tasks.append({"id": "sim", "ico": "🩹", "title": "Hata telafisi", "desc": "Yanlış Arşivim'den bir soru aç, 'Bana anlat' ile incele ve aynı tarzdan 3 benzer soru çöz.",
+                      "min": 5, "action": "archive", "done": int((s.get("sim_days") or {}).get(iso, 0)) >= 1})
+    goal = int(s.get("zm_goal") or 5)
+    zs = int(((s.get("zm_daily") or {}).get(iso) or {}).get("sec", 0))
+    tasks.append({"id": "zihin", "ico": "🧮", "title": "Zihinden Matematik",
+                  "desc": f"Günlük hedef {goal} dk (bugün {zs // 60} dk). Hız ve işlem doğruluğu için.", "min": goal, "action": "zihin", "done": zs >= goal * 60})
+    try:
+        from . import hizli as hz
+        hlog = [r for r in (s.get("hz_log") or []) if isinstance(r, dict)]
+        hdays = {str(x) for x in (s.get("hz_days") or [])}
+        pl = s.get("hz_plan") or {}
+        measured = any(r.get("d") == iso for r in hlog)
+        if pl.get("start"):
+            cd = hz.current_day(pl["start"], today)
+            d = hz.plan(pl.get("base", 120))[cd - 1]
+            tasks.append({"id": "hizli", "ico": "📖", "title": f"Hızlı Okuma • {cd}. gün: {d['focus']}",
+                          "desc": "14 günlük programın bugünkü adımı (≈10 dk)." + (" Bugün ölçüm günü." if d["test"] else f" Pacer hedefi {d['pacer']} kelime/dk."),
+                          "min": 10, "action": "hizli", "done": cd in (pl.get("done") or []) or iso in hdays or measured})
+        else:
+            last = None
+            try:
+                last = _dt.date.fromisoformat(hlog[-1]["d"]) if hlog else None
+            except Exception:
+                last = None
+            if last is None or (today - last).days >= 7:
+                tasks.append({"id": "hizli", "ico": "📖", "title": "Hızlı Okuma ölçümü", "desc": "Okuma hızını ve anlamanı ölç; gelişimini sayılarla gör (≈5 dk).",
+                              "min": 5, "action": "hizli", "done": measured})
+            else:
+                tasks.append({"id": "hizli", "ico": "📖", "title": "Hızlı Okuma antrenmanı", "desc": "Pacer ya da Schulte ile 5 dakika çalış.",
+                              "min": 5, "action": "hizli", "done": iso in hdays or measured})
+    except Exception:
+        pass
+    return tasks
+
+
+def plan_progress(tasks):
+    """(biten, toplam, kalan_dakika)"""
+    return sum(1 for t in tasks if t["done"]), len(tasks), sum(t["min"] for t in tasks if not t["done"])
+
+
+def extra_badges(hist=None, s=None):
+    """Araçlar arası rozetler: (simge, ad, açıklama, kazanıldı)."""
+    hist = store.history() if hist is None else hist
+    s = store.settings() if s is None else s
+    days = all_days(hist, s)
+    best = longest_streak(days)
+    hlog = [r for r in (s.get("hz_log") or []) if isinstance(r, dict) and r.get("wpm")]
+    pct = 0
+    try:
+        from . import hizli as hz
+        sm = hz.summary(hlog)
+        pct = sm["pct_eff"] if sm and sm["n"] >= 2 else 0
+    except Exception:
+        pass
+    zq = sum(int((v or {}).get("q", 0)) for v in (s.get("zm_daily") or {}).values() if isinstance(v, dict))
+    rv = sum(int(v) for v in (s.get("reviews") or {}).values())
+    sim = sum(int(v) for v in (s.get("sim_days") or {}).values())
+    return [("📅", "7 Gün Seri", "Art arda 7 gün çalış", best >= 7),
+            ("🏔️", "30 Gün Seri", "Art arda 30 gün çalış", best >= 30),
+            ("📖", "Hızlı Okuyucu", "İlk okuma ölçümünü yap", bool(hlog)),
+            ("📈", "Okuma Gelişimi", "Etkin okuma hızını ilk ölçüme göre %20 artır", pct >= 20),
+            ("🎯", "Tam Anlama", "Bir okuma ölçümünde %100 anlama", any(r.get("comp", 0) >= 100 for r in hlog)),
+            ("⚡", "14 Gün Okuma", "14 günlük okuma programını bitir", len((s.get("hz_plan") or {}).get("done") or []) >= 14),
+            ("🧮", "Zihin Çırağı", "Zihinden Matematik'te 100 soru çöz", zq >= 100),
+            ("🧠", "Zihin Ustası", "Zihinden Matematik'te 5 rekor kır", len(s.get("zm_best") or {}) >= 5),
+            ("🔁", "Tekrar Kahramanı", "50 tekrar sorusu çöz", rv >= 50),
+            ("🩹", "Hata Avcısı", "Hata telafisinde 10 benzer soru çöz", sim >= 10)]
+
+
+def week_summary(hist=None, s=None, today=None):
+    """Son 7 günün bir bakışta özeti (veli/öğretmen)."""
+    hist = store.history() if hist is None else hist
+    s = store.settings() if s is None else s
+    today = today or store._today()
+    d0 = today - _dt.timedelta(days=6)
+    p0 = today - _dt.timedelta(days=13)
+    cur_ = [h for h in hist if h.get("ts") and d0 <= _tr_day(h["ts"]) <= today]
+    prv = [h for h in hist if h.get("ts") and p0 <= _tr_day(h["ts"]) < d0]
+    avg = lambda L: (sum(float(h.get("pct", 0) or 0) for h in L) / len(L)) if L else None
+    days = all_days(hist, s)
+    rng = [(today - _dt.timedelta(days=i)).isoformat() for i in range(7)]
+    zd = s.get("zm_daily") or {}
+    zsec = sum(int((zd.get(k) or {}).get("sec", 0)) for k in rng)
+    zq = sum(int((zd.get(k) or {}).get("q", 0)) for k in rng)
+    zok = sum(int((zd.get(k) or {}).get("ok", 0)) for k in rng)
+    out = {"exams": len(cur_), "questions": sum(int(h.get("total", 0) or 0) for h in cur_), "avg_pct": avg(cur_), "prev_pct": avg(prv),
+           "active_days": sum(1 for k in rng if k in days), "streak": streak(), "reviews": sum(int((s.get("reviews") or {}).get(k, 0)) for k in rng),
+           "zm_min": zsec // 60, "zm_q": zq, "zm_acc": (100 * zok / zq) if zq else None, "sim": sum(int((s.get("sim_days") or {}).get(k, 0)) for k in rng), "hz": None}
+    try:
+        from . import hizli as hz
+        hlog = [r for r in (s.get("hz_log") or []) if isinstance(r, dict) and r.get("wpm")]
+        sm = hz.summary(hlog)
+        if sm:
+            out["hz"] = {"n_week": sum(1 for r in hlog if r.get("d") in rng), "story": hz.story(sm), "last": sm["last"], "n": sm["n"]}
+    except Exception:
+        pass
+    return out
 
 
 def today_count():
@@ -40695,7 +40929,8 @@ def home():
     st.markdown("<div class='sec-title'>🎓 Sınıfını Seç</div>", unsafe_allow_html=True)
     theme.cells(GRADE_CARDS, 3, lambda c: theme.card(f"g{c[0]}", c[1], f"{c[2]} {c[3]}", c[4], pick_grade, (c[0],)))
     st.markdown("<div class='sec-title'>🧰 Araçlar</div>", unsafe_allow_html=True)
-    tools = [("leaf", "green", "📄 Yaprak Test", "Tek kazanımlık hızlı çalışma kâğıdı + PDF", "leaf_start"),
+    tools = [("today", "indigo", "📅 Bugün Ne Çalışayım?", "Sana özel günlük görev listesi: tekrar, zayıf konu, hız, okuma", "today"),
+             ("leaf", "green", "📄 Yaprak Test", "Tek kazanımlık hızlı çalışma kâğıdı + PDF", "leaf_start"),
              ("review", "teal", "🔁 Günlük Tekrar", "Yanlışların tam zamanında geri gelir (aralıklı tekrar)", "review"),
              ("plan", "violet", "🗓️ Çalışma Planım", "Zayıf kazanımlarına göre 7 günlük kişisel plan", "plan"),
              ("reports", "indigo", "📊 Performans & Raporlar", "Grafikler, ders karşılaştırmaları", "reports"),
@@ -43647,10 +43882,24 @@ def _parent_report(hist):
     if st.session_state.get("rp_pdf"):
         st.download_button("⬇️ Raporu indir (PDF)", st.session_state["rp_pdf"], file_name="gelisim_raporu.pdf", mime="application/pdf", key="rp_dl")
         st.caption("İpucu: Çalışma Planım sayfasında 'Öğretmen yorumu al' dersen yorum rapora da eklenir.")
+    try:
+        ws = coach.week_summary(hist)
+        st.markdown("**📅 Bu hafta bir bakışta (son 7 gün)**")
+        c = st.columns(4)
+        c[0].metric("Çalışılan gün", f"{ws['active_days']}/7")
+        c[1].metric("Sınav / soru", f"{ws['exams']} / {ws['questions']}")
+        dl = (ws["avg_pct"] - ws["prev_pct"]) if (ws["avg_pct"] is not None and ws["prev_pct"] is not None) else None
+        c[2].metric("Ort. başarı", f"%{ws['avg_pct']:.0f}" if ws["avg_pct"] is not None else "—", f"{dl:+.0f} puan" if dl is not None else None)
+        c[3].metric("Çalışma serisi", f"{ws['streak']} gün")
+        st.caption(f"🔁 {ws['reviews']} tekrar sorusu • 🧮 Zihinden Matematik {ws['zm_min']} dk / {ws['zm_q']} soru • 🩹 {ws['sim']} benzer soru" +
+                   (f" • 📖 {ws['hz']['story']}" if ws.get("hz") else ""))
+    except Exception:
+        pass
     if st.button("📅 Haftalık veli raporu (son 7 gün)", key="rp_week"):
         try:
             st.session_state["rp_wpdf"] = pdf_export.weekly_report_pdf(name, hist[-1].get("grade_label", "") if hist else "", hist, store.wrong(),
-                                                                       float(store.settings().get("target_net") or 0.0), st.session_state.get("plan_comment") or "")
+                                                                       float(store.settings().get("target_net") or 0.0), st.session_state.get("plan_comment") or "",
+                                                                       extra=coach.week_summary(hist))
         except Exception as e:
             st.error(f"Rapor hazırlanamadı: {e}")
     if st.session_state.get("rp_wpdf"):
@@ -43755,8 +44004,9 @@ def archive():
             else:
                 st.success(f"Beklenen cevap: {q.get('answer', '')}")
             if w.get("kind") == "mc":
-                from .study import explain_box, reason_pick, WRONG_REASONS
+                from .study import explain_box, reason_pick, WRONG_REASONS, practice_similar
                 explain_box(q, w.get("user"), f"ar_{w['key']}", w.get("grade_label", ""))
+                practice_similar(q, f"ar_{w['key']}", w.get("grade_label", ""))
                 if w.get("reason") in WRONG_REASONS:
                     st.caption(f"🧭 Nedenin: {w['reason']}")
                 else:
@@ -43784,6 +44034,11 @@ def _badges(H):
     for s in cur.SUBJECT_ICONS:
         v = sv.get(s, [])
         out.append((cur.SUBJECT_ICONS[s], f"{s} Ustası", "3+ sınav, ortalama %80", len(v) >= 3 and sum(v) / len(v) >= 80))
+    try:
+        from core import coach
+        out += coach.extra_badges(H)
+    except Exception:
+        pass
     return out
 
 
@@ -43809,7 +44064,7 @@ MODULES['ui/study'] = r'''# -*- coding: utf-8 -*-
 """Öğrenci koçu ekranları: günlük tekrar, çalışma planı, 'bana anlat', seri/hedef şeridi."""
 import time
 import streamlit as st
-from core import curriculum as cur, store, coach
+from core import curriculum as cur, store, coach, ai_engine as ai
 from . import theme
 from .state import nav
 from . import setup as su
@@ -43868,6 +44123,109 @@ def strip():
         f"<div class='sc'><div class='sv'>🔁 {due}</div><div class='sl'>bugünkü tekrar</div></div></div>", unsafe_allow_html=True)
 
 
+# ------------------------------------------------------------------ yanlış sonrası: aynı tarzdan benzer sorular
+def _render_q(x):
+    if str(x.get("passage") or "").strip() not in ("", "null"):
+        st.markdown(f"<div class='passage-box'><b>📖</b> {ai.fmt_roman_list(x['passage']).replace(chr(10), '<br>')}</div>", unsafe_allow_html=True)
+    if isinstance(x.get("shape"), dict):
+        from core.visuals import draw_geometry_shape
+        draw_geometry_shape(x["shape"])
+    st.markdown(f"<p class='question-title'>{ai.fmt_roman_list(x['question']).replace(chr(10), '<br>')}</p>", unsafe_allow_html=True)
+
+
+def _sim_done(sk, picks):
+    D = st.session_state[sk]
+    D["picks"] = picks
+    D["done"] = True
+    try:
+        s = store.settings()
+        sd = dict(s.get("sim_days", {}) or {})
+        k = str(store._today())
+        sd[k] = int(sd.get(k, 0)) + len(D["qs"])
+        for old in sorted(sd)[:-90]:
+            sd.pop(old, None)
+        store.save_settings(sim_days=sd)
+    except Exception:
+        pass
+
+
+def practice_similar(q, key, grade_label=""):
+    """Yanlış yapılan sorunun aynı kalıbından 3 benzer soru (yapay zekâsız, anında); çözüm kontrolü ve açıklama."""
+    S = st.session_state
+    sk = f"sim_{key}"
+    if S.get(sk) is None:
+        if st.button("🎯 Aynı tarzdan 3 benzer soru çöz", key=f"btn_{sk}"):
+            S[sk] = {"qs": ai.similar_questions(q, grade_label, 3), "done": False, "picks": []}
+            st.rerun()
+        return
+    D = S[sk]
+    if not D["qs"]:
+        st.caption("Bu soru için hazır benzer soru bulunamadı; 'Bana anlat' bölümündeki kolay örneği dene.")
+        S[sk] = None if st.button("↺ Tekrar dene", key=f"retry_{sk}") else D
+        return
+    st.markdown("<div class='teach ex'><div class='teach-h'>🎯 Aynı tarzdan benzer sorular</div></div>", unsafe_allow_html=True)
+    if not D["done"]:
+        with st.form(f"form_{sk}"):
+            picks = []
+            for i, x in enumerate(D["qs"]):
+                st.markdown(f"**Soru {i + 1}**")
+                _render_q(x)
+                opts = x["options"]
+                picks.append(st.radio("Cevabın", list(opts), index=None, format_func=lambda k, o=opts: f"{k}) {o[k]}", key=f"{sk}_r{i}"))
+            go = st.form_submit_button("✔️ Kontrol et", type="primary")
+        if go:
+            if any(p is None for p in picks):
+                st.warning("Lütfen üç soruyu da cevapla.")
+            else:
+                _sim_done(sk, picks)
+                st.rerun()
+        return
+    ok = 0
+    for i, (x, p) in enumerate(zip(D["qs"], D["picks"])):
+        good = p == x["answer"]
+        ok += 1 if good else 0
+        st.markdown(f"**Soru {i + 1}** — {'✅ Doğru' if good else '❌ Yanlış'}")
+        _render_q(x)
+        st.markdown(f"Senin cevabın: **{p})** {x['options'].get(p, '')}" + ("" if good else f"  \nDoğru cevap: **{x['answer']})** {x['options'].get(x['answer'], '')}"))
+        if x.get("explanation"):
+            st.info(f"💡 {x['explanation']}")
+    (st.success if ok == len(D["qs"]) else st.warning)(
+        f"{ok}/{len(D['qs'])} doğru. " + ("Harika! Bu tarzı kavramışsın; soruyu arşivden çıkarabilirsin." if ok == len(D["qs"]) else "Açıklamaları oku, sonra yeni bir set dene."))
+    if st.button("↺ Yeni 3 soru", key=f"again_{sk}"):
+        S[sk] = None
+        st.rerun()
+
+
+# ------------------------------------------------------------------ BUGÜN NE ÇALIŞAYIM
+def _today_go(action):
+    if action in ("review", "archive", "leaf", "topic", "weekly"):
+        _plan_go(action)
+    else:
+        nav(action)
+
+
+def today():
+    st.button("⬅ Ana sayfa", key="back_today", on_click=nav, args=("home",))
+    st.markdown("<div class='hero'><h1>📅 Bugün Ne Çalışayım?</h1><p>Sana özel, kısa ve net bir günlük görev listesi. Sırayla yap, seri bozulmasın.</p></div>", unsafe_allow_html=True)
+    tasks = coach.daily_plan()
+    done, total, left = coach.plan_progress(tasks)
+    k = st.columns(3)
+    with k[0]:
+        theme.kpi("Çalışma serisi", f"🔥 {coach.streak()} gün")
+    with k[1]:
+        theme.kpi("Tamamlanan", f"{done}/{total}")
+    with k[2]:
+        theme.kpi("Kalan süre", f"≈ {left} dk")
+    st.progress(done / max(1, total))
+    if done == total:
+        st.success("🎉 Bugünün görevlerini bitirdin! Seri devam ediyor; istersen aşağıdan ek çalışabilirsin.")
+    for i, t in enumerate(tasks):
+        st.markdown(f"<div class='plan-card {'' if t['done'] else 'today'}'><div class='pd'>{'✅ Tamam' if t['done'] else '⏱️ ≈ ' + str(t['min']) + ' dk'}</div>"
+                    f"<div class='pt'>{t['ico']} {t['title']}</div><div class='pi'>{t['desc']}</div></div>", unsafe_allow_html=True)
+        st.button("Yine de aç →" if t["done"] else "Başla →", key=f"today_go_{t['id']}_{i}", on_click=_today_go, args=(t["action"],), use_container_width=True,
+                  type="secondary" if t["done"] else "primary")
+
+
 # ------------------------------------------------------------------ GÜNLÜK TEKRAR
 def _answer_review(key, ok):
     days = coach.review_result(key, ok)
@@ -43919,6 +44277,7 @@ def review():
     st.info(f"💡 {q.get('explanation') or 'Açıklama yok.'}")
     if not ok:
         explain_box(q, opts.get(pick), f"rev_{w['key']}", w.get("grade_label", ""))
+        practice_similar(q, f"rev_{w['key']}", w.get("grade_label", ""))
 
     def nxt(ok=ok, key=w["key"]):
         _answer_review(key, ok)
@@ -44759,6 +45118,13 @@ import streamlit.components.v1 as components
 from core import hizli as hz, store
 from .state import nav
 
+def _tod():
+    try:
+        return store._today()
+    except Exception:
+        return dt.date.today()
+
+
 _CSS = ("font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f8fc;color:#1b2430;border-radius:14px;"
         "padding:12px 14px;border:1px solid #d9e0ee;")
 
@@ -44995,7 +45361,7 @@ def _flow(S):
             S["res"] = sc
             S["phase"] = "done"
             if sc["valid"]:
-                _save(hz_log=hz.add(_log(), {"d": dt.date.today().isoformat(), "tid": t["id"], "lv": S["lv"], "g": S["g"], "wpm": sc["wpm"],
+                _save(hz_log=hz.add(_log(), {"d": _tod().isoformat(), "tid": t["id"], "lv": S["lv"], "g": S["g"], "wpm": sc["wpm"],
                                              "comp": sc["comp"], "eff": sc["eff"], "words": words, "sec": sc["sec"]}))
             st.rerun()
         st.button("✖ İptal", key="hz_cancel2", on_click=_cancel)
@@ -45081,8 +45447,8 @@ def _tab_train():
         components.html(_pyramid_html(), height=420)
     st.divider()
     days = list(store.settings().get("hz_days", []) or [])
-    today = dt.date.today().isoformat()
-    st.caption(f"🔥 {hz.streak(days)} günlük seri • toplam {len(days)} antrenman günü")
+    today = _tod().isoformat()
+    st.caption(f"🔥 {hz.streak(days, _tod())} günlük seri • toplam {len(days)} antrenman günü")
     if today in days:
         st.success("✅ Bugünkü antrenman işaretlendi.")
     else:
@@ -45111,7 +45477,7 @@ def _tab_lessons():
 def _start_plan():
     sm = hz.summary(_log())
     base = sm["last"]["wpm"] if sm else hz.band(_grade())[0]
-    _save(hz_plan={"start": dt.date.today().isoformat(), "base": int(base), "done": []})
+    _save(hz_plan={"start": _tod().isoformat(), "base": int(base), "done": []})
 
 
 def _plan_done(d):
@@ -45133,7 +45499,7 @@ def _tab_plan():
         return
     days = hz.plan(p.get("base", 120))
     done = set(p.get("done", []))
-    cd = hz.current_day(p["start"])
+    cd = hz.current_day(p["start"], _tod())
     st.progress(len(done) / 14.0)
     st.caption(f"{len(done)}/14 gün tamamlandı • Başlangıç hızı: {p.get('base')} kelime/dk")
     today = days[cd - 1]
@@ -45403,6 +45769,7 @@ with st.sidebar:
         _profile_delete_ui(st.session_state["profile_id"], "sb")
     st.markdown("---")
     st.button("🏠 Ana Sayfa", key="nv_home", use_container_width=True, on_click=lambda: (state.reset_exam(), state.nav("home")))
+    st.button("📅 Bugün Ne Çalışayım?", key="nv_today", use_container_width=True, on_click=state.nav, args=("today",))
     st.button("📄 Yaprak Test", key="nv_leaf", use_container_width=True, on_click=setup._tool_go, args=("leaf_start",))
     st.button("🔁 Günlük Tekrar", key="nv_rev", use_container_width=True, on_click=state.nav, args=("review",))
     st.button("🗓️ Çalışma Planım", key="nv_plan", use_container_width=True, on_click=state.nav, args=("plan",))
@@ -45594,7 +45961,7 @@ if PAGE in ("exam", "ready", "sess_break"):  # soru çözerken dikkat dağıtan 
 ROUTES = {
     "home": setup.home, "modes": setup.modes, "setup": wizard.run, "ready": setup.ready, "pre": setup.pre,
     "exam": exam.exam, "sess_break": exam.sess_break, "selfscore": exam.selfscore, "result": exam.result,
-    "hizli": hizli_ui.home, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
+    "today": study.today, "hizli": hizli_ui.home, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
 }
 _t_page = time.time()
 try:
