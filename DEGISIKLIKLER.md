@@ -438,3 +438,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Düzeltme: kalıplar müfredattaki dört kazanıma ayrı ayrı bağlandı (`_DH_ITEM`). Tüm kazanımlar seçilince 19/19 kalıp tutuluyor (önce 3). "Kasların çalışması" tek başına seçilirse yalnız `_ff_dh_kas_tab` kalıyor; bu kazanım için ek kalıp yazılabilir.
 - run_checks 19/19.
 - Çalışma notu: havuz/test çalıştırmaları /tmp'de `dm_pkg_*` klasörleri bırakıyor (binlerce); disk dolmuştu. Temizlik: `find /tmp -maxdepth 1 -name 'dm_pkg_*' -print0 | xargs -0 rm -rf`.
+- **Disk dolmasına karşı otomatik temizlik (2026-11-30):** `tools/build_pool.load_pkg` artık her çalıştırmanın geçici `dm_pkg_*` kopyasını süreç bitince siler (`atexit`) ve 1 saatten eski artıkları açılışta temizler. Test sonrası /tmp'de 0 klasör kalıyor (önceden her çalıştırma ~3 MB bırakıyordu, binlerce birikmişti).

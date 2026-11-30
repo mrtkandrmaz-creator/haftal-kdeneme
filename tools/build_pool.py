@@ -21,7 +21,15 @@ def load_pkg(app_py):
     import tempfile
     sys.modules.setdefault("streamlit", types.SimpleNamespace(secrets={}))
     src = open(app_py, encoding="utf-8").read()
+    import atexit, glob, shutil, time
+    for d in glob.glob(os.path.join(tempfile.gettempdir(), "dm_pkg_*")):  # önceki çalıştırmalardan kalan eski kopyalar (disk dolmasın)
+        try:
+            if time.time() - os.path.getmtime(d) > 3600:
+                shutil.rmtree(d, ignore_errors=True)
+        except OSError:
+            pass
     tmp = tempfile.mkdtemp(prefix="dm_pkg_")
+    atexit.register(shutil.rmtree, tmp, True)  # süreç bitince bu çalıştırmanın kopyasını sil
     os.makedirs(os.path.join(tmp, "core"))
     open(os.path.join(tmp, "core", "__init__.py"), "w").write("")
     for name, body in re.findall(r"MODULES\['core/(\w+)'\] = r'''(.*?)\n'''", src, re.S):
