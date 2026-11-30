@@ -418,3 +418,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - **Yakalanan hata (testle):** Üniteye ait kalıpların çoğu kazanım etiketi (`ITEM`) taşır, etiketsiz yeni kalıp `_item_scope` süzgecinde "etiketsiz = her kazanıma uyar" sayılır. Hücre ünitesinde mevcut etiketler ünite kazanım metniyle birebir eşleşmediği için süzgeç normalde boş kalıp yedek olarak tüm aileleri kullanıyordu; etiketsiz yeni aileler eklenince yalnızca onlar kaldı ve 12 soruluk sınav 7–8 soruya düştü (`kazanim_kapsami` testi). Çözüm: yeni ailelere mevcut hücre ailelerinin etiketi verildi (zor sürümler dahil).
 - Kural: yeni kalıbı kazanım etiketi (`ITEM`) olan bir ünite için ekliyorsan aynı etiketi ver; ünite kapsam süzgecinin etkisini `kazanim_kapsami` testi ve bu notlar yakalar. Bilinen önceden var olan durum: Destek ve Hareket Sistemi'nde süzgeç 20 aileden 3'ünü tutuyor (yedek olarak tümünü kullanıyor; sınavı etkilemiyor).
 - run_checks 19/19. Öğretmen gözden geçirmeli: sistem–organ–görev ve organel benzetmeleri.
+
+## 2026-11-30 — Türkçe tablolu aileler
+- Geleneklerimiz, İletişim ve Sosyal İlişkiler, Atatürk'ü Tanımak ve Duygularımı Tanıyorum için 14 yeni tablolu aile: halk oyunu–yöre, el sanatı–malzeme, yemek–yöre, deyim–anlam, atasözü–ders, misafirperverlik, bayram gelenekleri, empati, olumlu dil, komşuluk, aile içi iletişim, millî bayramlar, tören davranışları, öfke yönetimi.
+- Türkçe havuzu 6481 → 6626 soru; şekilli/tablolu oran %39 → %40. 19/19 test geçti.
+- Öğretmen kontrolü önerilir: yöre–halk oyunu, yöre–yemek eşleştirmeleri ve atasözü dersleri.
