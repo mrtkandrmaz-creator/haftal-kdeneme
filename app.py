@@ -38999,6 +38999,29 @@ _mk_behav("_ff_tb_atik_azalt", "Fen Bilimleri", "Evsel atıklar ve atık azaltma
           ["Alışverişe bez torba götürmek", "Çok kez kullanılabilen su şişesi kullanmak", "Kâğıdın iki yüzünü de kullanmak", "Yiyecekleri ihtiyaç kadar almak", "Eski kıyafetleri ihtiyacı olanlara vermek"],
           ["Her alışverişte yeni poşet almak", "Tek kullanımlık ürünleri tercih etmek", "Yenilebilir yiyecekleri çöpe atmak", "Kâğıtların yalnızca bir yüzünü kullanıp atmak", "Çalışan eşyaları sırf yeni model için atmak"],
           "Aşağıdakilerden hangisi evsel atığı azaltmaya yönelik bir davranıştır?", "Aşağıdakilerden hangisi evsel atığı azaltmaya yönelik bir davranış DEĞİLDİR?", "atık miktarını azaltır.", "atık miktarını artırır.", ("atık", "geri dönüşüm"), _FFN)
+
+# ---- Fen: Hücre ve Yapı Düzeyleri + Hücre Organelleri için ek tablolu eşleştirmeler (2026-11-30)
+_mk_swap("_ff_tb_hc_yapi", "Fen Bilimleri", "Bitki ve hayvan hücresi", "Hücre yapısı ve görevi", ("Yapı", "Hücredeki yeri", "Görevi"),
+         [("Hücre zarı", "Hücrenin dış sınırı", "Madde giriş çıkışını kontrol eder"), ("Çekirdek", "Hücrenin merkezi", "Hücrenin yönetim merkezidir"), ("Sitoplazma", "Hücrenin içi", "Organellerin içinde bulunduğu sıvı ortamdır"),
+          ("Hücre duvarı", "Yalnızca bitki hücresinde", "Hücreye şekil verir ve korur"), ("Kloroplast", "Yalnızca bitki hücresinde", "Fotosentez yaparak besin üretir")], _HC_KW, _FFN)
+_mk_swap("_ff_tb_hc_bh", "Fen Bilimleri", "Bitki ve hayvan hücresi", "Yapı, bulunduğu hücre ve görevi", ("Yapı", "Bulunduğu hücre", "Görevi"),
+         [("Hücre duvarı", "Yalnızca bitki hücresi", "Hücreyi korur ve ona şekil verir"), ("Kloroplast", "Yalnızca bitki hücresi", "Güneş ışığıyla besin üretir"), ("Mitokondri", "Bitki ve hayvan hücresi", "Besinden enerji elde edilmesini sağlar"),
+          ("Çekirdek", "Bitki ve hayvan hücresi", "Hücre etkinliklerini yönetir"), ("Hücre zarı", "Bitki ve hayvan hücresi", "Hücreye giren çıkan maddeleri denetler")], _HC_KW, _FFN)
+_mk_swap("_ff_tb_hc_duzey", "Fen Bilimleri", "Hücre, doku, organ, sistem ve organizma", "Yapı düzeyi ve tanımı", ("Yapı düzeyi", "Neyden oluşur?", "Tanımı"),
+         [("Hücre", "Canlının en küçük birimi", "Canlının temel yapı ve görev birimidir"), ("Doku", "Aynı görevi yapan hücreler", "Benzer hücrelerin bir araya gelmesiyle oluşur"), ("Organ", "Farklı dokular", "Belirli bir görevi yapan doku topluluğudur"),
+          ("Sistem", "Birlikte çalışan organlar", "Ortak bir görev için çalışan organların oluşturduğu yapıdır"), ("Organizma", "Tüm sistemler", "Bütün sistemlerin birleşmesiyle oluşan canlının kendisidir")], _HC_KW, _FFN)
+_mk_swap("_ff_tb_hc_sistem", "Fen Bilimleri", "Hücre, doku, organ, sistem ve organizma", "Sistem, organları ve görevi", ("Sistem", "Organ örneği", "Görevi"),
+         [("Sindirim sistemi", "Mide, bağırsak", "Besinleri parçalayarak vücuda yarar hâle getirir"), ("Solunum sistemi", "Akciğer", "Oksijen alınmasını ve karbondioksit verilmesini sağlar"), ("Dolaşım sistemi", "Kalp, damarlar", "Kanı vücutta dolaştırır"),
+          ("Boşaltım sistemi", "Böbrek", "Kandaki zararlı atıkları süzer"), ("Sinir sistemi", "Beyin, omurilik", "Vücudun yönetimini ve duyuları sağlar")], _HC_KW, _FFN)
+_mk_swap("_ff_tb_og_gorev", "Fen Bilimleri", "Hücre organelleri", "Organel ve görevi", ("Organel", "Benzetme", "Görevi"),
+         [("Mitokondri", "Enerji santrali", "Besinlerden enerji elde edilmesini sağlar"), ("Ribozom", "Protein üreticisi", "Protein yapar"), ("Lizozom", "Sindirim görevlisi", "Yaşlanmış yapıları ve besinleri parçalar"),
+          ("Golgi aygıtı", "Paketleme birimi", "Proteinleri paketleyip hücre dışına gönderir"), ("Endoplazmik retikulum", "Taşıma ağı", "Hücre içinde madde taşınmasına yardımcı olur"), ("Kloroplast", "Besin fabrikası", "Fotosentez yapar")], _OG_KW, _FFN)
+_TB_ITEM = {"_ff_tb_hc_yapi": "Bitki ve hayvan hücresi", "_ff_tb_hc_bh": "Bitki ve hayvan hücresi", "_ff_tb_hc_duzey": "Hücre, doku, organ, sistem ve organizma",
+            "_ff_tb_hc_sistem": "Hücre, doku, organ, sistem ve organizma", "_ff_tb_og_gorev": "Organeller ve görevleri"}
+for _f, _k in _FFN:  # kazanım etiketi: mevcut hücre ailelerindekiyle aynı (etiketsiz aile, ünite kapsamı süzgecinde yedek geri dönüşü bozar)
+    _b = _f.__name__[:-2] if _f.__name__.endswith("_5") else _f.__name__
+    if _b in _TB_ITEM:
+        _f.ITEM = _TB_ITEM[_b]
 _FF_GENS += _FFN
 _TF_GENS += _TFN
 
@@ -39038,6 +39061,9 @@ for _h in list(_HARD_ARGS):
         _mk_swap5(_h[1] + "_5", _h[2], _h[3], _h[4], _h[5], _h[6], _h[7], _reg5)
     else:
         _mk_behav5(_h[1] + "_5", _h[2], _h[3], _h[4], _h[5], _h[6], _h[7], _h[8], _h[9], _h[10], _reg5)
+for _f, _k in _FF_GENS:  # zor sürümler de aynı kazanım etiketini taşısın
+    if _f.__name__.endswith("_5") and _f.__name__[:-2] in _TB_ITEM:
+        _f.ITEM = _TB_ITEM[_f.__name__[:-2]]
 
 
 
