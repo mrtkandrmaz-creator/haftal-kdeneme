@@ -428,3 +428,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - 4 yeni tablolu davranış kalıbı (her biri zor sürümüyle): abdest alırken davranışlar, namaza hazırlık/namazdaki davranışlar, peygamberlerden örnek alınan davranışlar, dua ederken davranışlar. Şıklar satır harfi; doğru şık her zaman var.
 - Din havuzu 3 822 → 4 198. run_checks 19/19, tutarlılık taraması temiz.
 - Öğretmen gözden geçirmeli: abdest ve namaz adabı maddeleri, peygamber örnekleri.
+
+## İngilizce Family Life: ek tablolu kalıplar (2026-11-30)
+- 6 yeni kalıp (zorluk 4): "NOT true" tabloları (şimdiki zaman işler, hobiler, günlük rutin/kalkış saati, temizlik günleri) ve iki tablolu okuma (hobi→yer, iş→oda). Doğru cümleler tablodan türetilir; yanlış cümle tabloyla çelişir.
+- Family Life 807 → 1096 soru, 30 → 38 aile. İngilizce toplamı 5 956. run_checks 19/19.

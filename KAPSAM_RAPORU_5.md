@@ -224,21 +224,21 @@
 | Peygamber Kıssaları · peygamber kıssaları | 459 | 18 | %13 🖼 görsel az |
 | Namaz · namaz | 585 | 21 | %4 🖼 görsel az |
 
-## İngilizce — 5673 soru, 217 kalıp, şekilli/tablolu %66
+## İngilizce — 5956 soru, 223 kalıp, şekilli/tablolu %68
 
 
 ### Ünite bazında
 
 | Ünite | Soru | Kalıp | Şekilli |
 |---|---|---|---|
-| Classroom Life | 627 | 31 | %65 |
-| Family Life | 808 | 30 | %46 |
-| Life in Nature | 666 | 25 | %90 |
-| Life in the Neighbourhood & City | 685 | 27 | %80 |
-| Life in the Universe & Future | 581 | 25 | %78 |
-| Life in the World | 605 | 28 | %63 |
+| Classroom Life | 623 | 31 | %65 |
+| Family Life | 1096 | 36 | %60 |
+| Life in Nature | 668 | 25 | %90 |
+| Life in the Neighbourhood & City | 683 | 27 | %80 |
+| Life in the Universe & Future | 584 | 25 | %78 |
+| Life in the World | 602 | 28 | %64 |
 | Personal Life | 691 | 27 | %53 |
-| School Life | 1010 | 37 | %61 |
+| School Life | 1009 | 37 | %61 |
 
 ### Alt konu etiketi bazında (yaklaşık; aynı konunun farklı yazımları birleştirildi, yalnızca ince olanlar)
 
@@ -260,7 +260,7 @@
 | Life in the Neighbourhood & City · there is/are | 21 | 2 | %100 ⚠ |
 | Classroom Life · classroom objects | 30 | 1 | %100 ⚠ |
 | Family Life · present progressive vs simple present | 34 | 2 | %53 ⚠ |
-| Classroom Life · there is / there are | 38 | 1 | %0 ⚠ |
+| Classroom Life · there is / there are | 36 | 1 | %0 ⚠ |
 | Life in the Neighbourhood & City · places in the city | 38 | 2 | %0 ⚠ |
 | Family Life · family life | 40 | 10 | %0 🖼 görsel az |
 | Life in the Neighbourhood & City · possessive ’s | 40 | 1 | %0 ⚠ |
@@ -270,25 +270,25 @@
 | Life in the Neighbourhood & City · life in the neighbourhood & city | 46 | 9 | %0 🖼 görsel az |
 | Life in the World · life in the world | 48 | 12 | %0 🖼 görsel az |
 | Life in Nature · life in nature | 54 | 10 | %0 🖼 görsel az |
+| School Life · introductions | 55 | 1 | %0 ⚠ |
 | Life in the Neighbourhood & City · comparatives and superlatives | 55 | 2 | %100 ⚠ |
 | Life in the Universe & Future · life in the universe & future | 55 | 10 | %0 🖼 görsel az |
-| School Life · introductions | 56 | 1 | %0 ⚠ |
 | Personal Life · body parts and appearance | 60 | 1 | %100 ⚠ |
 | Personal Life · dialogues | 60 | 1 | %0 ⚠ |
 | Personal Life · simple present | 60 | 1 | %0 ⚠ |
+| Family Life · family members' routines | 60 | 1 | %100 ⚠ |
 | Family Life · dialogues | 60 | 1 | %0 ⚠ |
 | Life in the World · food events | 60 | 1 | %100 ⚠ |
 | Life in the World · countable/uncountable nouns | 61 | 2 | %98 ⚠ |
 | School Life · school life | 62 | 14 | %0 🖼 görsel az |
+| Life in the Neighbourhood & City · types of houses | 62 | 2 | %94 ⚠ |
 | School Life · mustn't/can't | 63 | 2 | %100 ⚠ |
-| Life in the Neighbourhood & City · types of houses | 64 | 2 | %94 ⚠ |
 | Life in the World · can for permission | 67 | 3 | %0 🖼 görsel az |
 | School Life · dialogues | 71 | 2 | %0 ⚠ |
 | School Life · simple present | 72 | 2 | %17 ⚠ |
 | Family Life · simple present | 72 | 2 | %17 ⚠ |
-| Family Life · chores | 78 | 2 | %100 ⚠ |
-| Classroom Life · timetable | 116 | 2 | %48 ⚠ |
-| Life in the Universe & Future · planet earth | 117 | 2 | %100 ⚠ |
+| Classroom Life · timetable | 114 | 2 | %47 ⚠ |
+| Life in the Universe & Future · planet earth | 119 | 2 | %100 ⚠ |
 | School Life · countries | 120 | 2 | %100 ⚠ |
 | School Life · reading | 120 | 2 | %0 ⚠ |
 | Personal Life · reading | 120 | 2 | %0 ⚠ |
@@ -302,4 +302,4 @@
 - **Türkçe:** Geleneklerimiz · atasözleri (6); Atatürk'ü Tanımak · millî bayramlar (8); Atatürk'ü Tanımak · 23 nisan (9); Geleneklerimiz · deyimler (9); Geleneklerimiz · mutfak kültürü (9); Sağlıklı Yaşıyorum · bilgilendirici metin (9); Oyun Dünyası · konu (12); Atatürk'ü Tanımak · i̇stiklal marşı (12); Duygularımı Tanıyorum · duygu yönetimi (12); Geleneklerimiz · misafirperverlik (12); Geleneklerimiz · kutlamalar (12); Geleneklerimiz · halk oyunları (13); Atatürk'ü Tanımak · konu (15); Duygularımı Tanıyorum · konu (15); Geleneklerimiz · konu (15); İletişim ve Sosyal İlişkiler · konu (15); Geleneklerimiz · deyim ve atasözü (18); Oyun Dünyası · ana fikir (36); Duygularımı Tanıyorum · duygular (36); Sağlıklı Yaşıyorum · ana fikir (36); İletişim ve Sosyal İlişkiler · metin türleri (42); Sağlıklı Yaşıyorum · konu (43); Atatürk'ü Tanımak · ana fikir (44); Duygularımı Tanıyorum · ana fikir (45); Geleneklerimiz · ana fikir (45) … +19
 - **Sosyal Bilgiler:** Hayatımızdaki Ekonomi · i̇htiyaç, i̇stek ve bütçe (3); Yaşayan Demokrasimiz · yaşayan demokrasi (4); Ortak Mirasımız · ortak miras (9); Hayatımızdaki Ekonomi · bütçe ve tasarruf (9); Hayatımızdaki Ekonomi · i̇htiyaç ve i̇stek (36); Ortak Mirasımız · ortak mirasımız ve ilk yerleşimler (60); Teknoloji ve Sosyal Bilimler · teknoloji ve sosyal bilimler (251); Hayatımızdaki Ekonomi · hayatımızdaki ekonomi (260); Birlikte Yaşamak · birlikte yaşamak (275); Yaşayan Demokrasimiz · yaşayan demokrasimiz (313); Evimiz Dünya · evimiz dünya (316)
 - **Din Kültürü ve Ahlak Bilgisi:** Kur'an-ı Kerim · kur'an-ı kerim'in ana konuları ve sureler (4); Peygamber Kıssaları · peygamberlik ve ilahî kitaplar (4); Mimarimizde Dinî Motifler · camilerin bölümleri (36); Allah İnancı · allah inancı (65); Kur'an-ı Kerim · kur’an-ı kerim (70); Kur'an-ı Kerim · temel özellikleri (120); Allah İnancı · allah i̇nancı (407); Mimarimizde Dinî Motifler · mimarimizde dinî motifler (411); Kur'an-ı Kerim · kur'an-ı kerim (414); Peygamber Kıssaları · peygamber kıssaları (459); Namaz · namaz (585)
-- **İngilizce:** Classroom Life · vocabulary (3); Life in the Universe & Future · weather (4); School Life · question words (6); Family Life · family members (6); School Life · modals (can / must / mustn’t) (7); School Life · national days (8); School Life · places (8); Personal Life · question tags (8); Life in the World · countable / uncountable nouns (8); Classroom Life · plurals (10); Life in Nature · superlatives (10); Classroom Life · prepositions of place (15); Classroom Life · there is/are (21); Life in the Neighbourhood & City · there is/are (21); Classroom Life · classroom objects (30); Family Life · present progressive vs simple present (34); Classroom Life · there is / there are (38); Life in the Neighbourhood & City · places in the city (38); Family Life · family life (40); Life in the Neighbourhood & City · possessive ’s (40); School Life · imperatives (42); Classroom Life · classroom life (42); Personal Life · personal life (42); Life in the Neighbourhood & City · life in the neighbourhood & city (46); Life in the World · life in the world (48) … +26
+- **İngilizce:** Classroom Life · vocabulary (3); Life in the Universe & Future · weather (4); School Life · question words (6); Family Life · family members (6); School Life · modals (can / must / mustn’t) (7); School Life · national days (8); School Life · places (8); Personal Life · question tags (8); Life in the World · countable / uncountable nouns (8); Classroom Life · plurals (10); Life in Nature · superlatives (10); Classroom Life · prepositions of place (15); Classroom Life · there is/are (21); Life in the Neighbourhood & City · there is/are (21); Classroom Life · classroom objects (30); Family Life · present progressive vs simple present (34); Classroom Life · there is / there are (36); Life in the Neighbourhood & City · places in the city (38); Family Life · family life (40); Life in the Neighbourhood & City · possessive ’s (40); School Life · imperatives (42); Classroom Life · classroom life (42); Personal Life · personal life (42); Life in the Neighbourhood & City · life in the neighbourhood & city (46); Life in the World · life in the world (48) … +26

@@ -19967,6 +19967,33 @@ for _f, _kw in _HOPS3 + _CMPS3:
     _EF_GENS.append((_f, _kw))
     _DIFF_OF[_f.__name__] = 4
 
+# ---- 5. sınıf İngilizce Family Life: ek tablolu kalıplar (2026-11-30)
+_NEG4 = [
+    ("neg_fl_chore", "Chores", ("chores", "family life"), "WHO IS DOING WHAT NOW?", ["Name", "Now"],
+     [("Ali", "washing the dishes"), ("Ayşe", "cooking dinner"), ("Mert", "watering the plants"), ("Elif", "cleaning the room"), ("Cem", "making the bed"), ("Zeynep", "taking out the rubbish")], "{a} is {b}.", "balloons"),
+    ("neg_fl_hobby", "Hobbies and activities", ("hobbies", "family life"), "FAMILY HOBBIES", ["Name", "Hobby"],
+     [("Ali", "playing football"), ("Ayşe", "painting pictures"), ("Mert", "riding a bike"), ("Elif", "playing the piano"), ("Cem", "reading books"), ("Zeynep", "swimming")], "{a} likes {b}.", "stars"),
+    ("neg_fl_routine", "Family members' routines", ("family members", "family life"), "GETTING UP", ["Family member", "Time"],
+     [("mother", "six o'clock"), ("father", "seven o'clock"), ("brother", "eight o'clock"), ("sister", "half past seven"), ("grandfather", "five o'clock")], "My {a} gets up at {b}.", "balloons"),
+    ("neg_fl_day", "Chores", ("chores", "family life"), "CLEANING DAYS", ["Name", "Day"],
+     [("Ali", "Monday"), ("Ayşe", "Tuesday"), ("Mert", "Wednesday"), ("Elif", "Thursday"), ("Cem", "Friday")], "{a} cleans the house on {b}.", "leaves"),
+]
+_HOPS4 = [
+    _mk_hop("hop_fl_hobby", "Hobbies and activities", ("hobbies", "family life"), "FAMILY HOBBIES", ["Name", "Hobby"], "WHERE DO WE DO IT?", ["Hobby", "Place"],
+            [("playing football", "in the park"), ("painting pictures", "at home"), ("swimming", "at the pool"), ("reading books", "in the library"), ("riding a bike", "on the road")], None,
+            lambda n, p, ps: (f"Where does {n} do the hobby in the table?", p[1][0].upper() + p[1][1:] + ".", [x[1][0].upper() + x[1][1:] + "." for x in ps if x[1] != p[1]], f"{n} → {p[0]}; tabloya göre {p[0]} {p[1]} yapılır."), "stars"),
+    _mk_hop("hop_fl_chore", "Chores", ("chores", "family life"), "WHO DOES WHAT?", ["Name", "Chore"], "WHERE IS THE CHORE?", ["Chore", "Room"],
+            [("washing the dishes", "in the kitchen"), ("making the bed", "in the bedroom"), ("watering the plants", "in the garden"), ("cleaning the bathroom", "in the bathroom"), ("vacuuming the carpet", "in the living room")], None,
+            lambda n, p, ps: (f"Where does {n} do the chore?", p[1][0].upper() + p[1][1:] + ".", [x[1][0].upper() + x[1][1:] + "." for x in ps if x[1] != p[1]], f"{n} → {p[0]}; tabloya göre {p[0]} {p[1]} yapılır."), "balloons"),
+]
+for _sc in _NEG4:
+    _f, _kw = _mk_neg2(_sc)
+    _EF_GENS.append((_f, _kw))
+    _DIFF_OF[_f.__name__] = 4
+for _f, _kw in _HOPS4:
+    _EF_GENS.append((_f, _kw))
+    _DIFF_OF[_f.__name__] = 4
+
 _NAMES = ["Ali", "Ayşe", "Mert", "Elif", "Cem", "Zeynep", "Emre", "Deniz"]
 _FEM = {"Ayşe", "Elif", "Zeynep"}
 
