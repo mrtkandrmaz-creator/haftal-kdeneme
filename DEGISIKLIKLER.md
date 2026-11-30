@@ -423,3 +423,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Geleneklerimiz, İletişim ve Sosyal İlişkiler, Atatürk'ü Tanımak ve Duygularımı Tanıyorum için 14 yeni tablolu aile: halk oyunu–yöre, el sanatı–malzeme, yemek–yöre, deyim–anlam, atasözü–ders, misafirperverlik, bayram gelenekleri, empati, olumlu dil, komşuluk, aile içi iletişim, millî bayramlar, tören davranışları, öfke yönetimi.
 - Türkçe havuzu 6481 → 6626 soru; şekilli/tablolu oran %39 → %40. 19/19 test geçti.
 - Öğretmen kontrolü önerilir: yöre–halk oyunu, yöre–yemek eşleştirmeleri ve atasözü dersleri.
+
+## Din Kültürü: Namaz, Peygamber Kıssaları, Allah İnancı davranış tabloları (2026-11-30)
+- 4 yeni tablolu davranış kalıbı (her biri zor sürümüyle): abdest alırken davranışlar, namaza hazırlık/namazdaki davranışlar, peygamberlerden örnek alınan davranışlar, dua ederken davranışlar. Şıklar satır harfi; doğru şık her zaman var.
+- Din havuzu 3 822 → 4 198. run_checks 19/19, tutarlılık taraması temiz.
+- Öğretmen gözden geçirmeli: abdest ve namaz adabı maddeleri, peygamber örnekleri.

@@ -39109,6 +39109,24 @@ _mk_behav("_df_tab_sukur", "Din Kültürü ve Ahlak Bilgisi", "Allah'ın varlı�
 _mk_swap("_df_tab_cami_ornek", "Din Kültürü ve Ahlak Bilgisi", "Cami örnekleri", "Cami ve özelliği", ("Cami", "Yeri", "Özelliği"),
          [("Selimiye Camii", "Edirne", "Mimar Sinan'ın ustalık eseri olarak anılır"), ("Süleymaniye Camii", "İstanbul", "Kanuni Sultan Süleyman adına yaptırılmıştır"), ("Eşrefoğlu Camii", "Beyşehir", "Ahşap direkleri ve ahşap tavanıyla bilinir"),
           ("Divriği Ulu Camii", "Sivas", "Taç kapısındaki taş işlemeleriyle ünlüdür"), ("Ayasofya", "İstanbul", "Büyük kubbesiyle bilinen tarihî bir yapıdır")], ("mimarimizde",), _DFN)
+# ---- 5. sınıf Din Kültürü: Namaz, Peygamber Kıssaları, Allah İnancı davranış tabloları (2026-11-30)
+_mk_behav("_df_tab_abdest", "Din Kültürü ve Ahlak Bilgisi", "Namaz ibadeti", "Abdest alırken davranışlar", "Davranış",
+          ["Abdeste besmele ile başlamak", "Abdest alırken suyu israf etmemek", "Abdestte elleri yıkamak", "Abdestte yüzü yıkamak", "Abdestte ayakları yıkamak"],
+          ["Abdest alırken suyu gereksiz yere akıtmak", "Abdest alırken oyun oynamak", "Abdesti aceleyle yarım bırakmak", "Abdest alırken arkadaşına su sıçratıp şaka yapmak", "Abdestte yıkanması gereken bir yeri yıkamadan geçmek"],
+          "Aşağıdakilerden hangisi abdest alırken doğru bir davranıştır?", "Aşağıdakilerden hangisi abdest alırken doğru bir davranış DEĞİLDİR?", "abdest alırken doğru bir davranıştır.", "abdest alırken doğru bir davranış değildir.", ("namaz",), _DFN)
+_mk_behav("_df_tab_namaz_adap", "Din Kültürü ve Ahlak Bilgisi", "Namazın kılınışı", "Namaza hazırlık ve namazdaki davranışlar", "Davranış",
+          ["Abdestli olarak namaza durmak", "Temiz kıyafetle namaza durmak", "Kıbleye yönelerek namaz kılmak", "Namazı dikkatle ve huşu içinde kılmak", "Namazı vaktinde kılmaya özen göstermek"],
+          ["Namaz sırasında konuşmak", "Namaz sırasında etrafa bakıp gülmek", "Namaz vaktini önemsemeyip sürekli ertelemek", "Abdestsiz olarak namaza durmak", "Kirli kıyafetle namaza durmak"],
+          "Aşağıdakilerden hangisi namaz ibadetine uygun bir davranıştır?", "Aşağıdakilerden hangisi namaz ibadetine uygun bir davranış DEĞİLDİR?", "namaz ibadetine uygun bir davranıştır.", "namaz ibadetine uygun bir davranış değildir.", ("namaz",), _DFN)
+_mk_behav("_df_tab_peygamber_ornek", "Din Kültürü ve Ahlak Bilgisi", "Peygamber kıssalarındaki öğütler", "Peygamberlerden örnek alınan davranışlar", "Davranış",
+          ["Hz. Muhammed gibi doğru sözlü olmak", "Hz. Eyüp gibi hastalıkta sabretmek", "Hz. İbrahim gibi Allah'a güvenmek", "Hz. Nuh gibi iyiliği anlatmaktan vazgeçmemek", "Hz. Süleyman gibi hayvanlara iyi davranmak"],
+          ["Yalan söylemek", "Sıkıntıda sabrı bırakıp isyan etmek", "Başkalarının iyilik yapmasını engellemek", "Verdiği sözü tutmamak", "Hayvanlara eziyet etmek"],
+          "Aşağıdakilerden hangisi peygamberlerin örnek davranışlarından biridir?", "Aşağıdakilerden hangisi peygamberlerin örnek davranışlarından biri DEĞİLDİR?", "peygamberlerin örnek davranışlarındandır.", "peygamberlerin örnek davranışlarından değildir.", ("peygamber",), _DFN)
+_mk_behav("_df_tab_dua", "Din Kültürü ve Ahlak Bilgisi", "Allah'ın varlığı ve birliği", "Dua ederken davranışlar", "Davranış",
+          ["Duaya Allah'ı anarak başlamak", "Dua ederken içten olmak", "Başkaları için de dua etmek", "Dua ederken saygılı bir şekilde durmak", "Duanın sonunda Allah'a şükretmek"],
+          ["Dua ederken alay etmek", "Dua sırasında telefonla oynamak", "Dua ederken arkadaşlarıyla gülüşüp konuşmak", "Duanın kabul edilmeyeceğini düşünüp küsmek", "Dua ederken saygısız durmak"],
+          "Aşağıdakilerden hangisi dua ederken doğru bir davranıştır?", "Aşağıdakilerden hangisi dua ederken doğru bir davranış DEĞİLDİR?", "dua ederken doğru bir davranıştır.", "dua ederken doğru bir davranış değildir.", ("allah",), _DFN)
+
 _DF_GENS += _DFN
 
 for _h in list(_HARD_ARGS):
