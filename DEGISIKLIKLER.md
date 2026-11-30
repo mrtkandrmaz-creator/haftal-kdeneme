@@ -432,3 +432,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## İngilizce Family Life: ek tablolu kalıplar (2026-11-30)
 - 6 yeni kalıp (zorluk 4): "NOT true" tabloları (şimdiki zaman işler, hobiler, günlük rutin/kalkış saati, temizlik günleri) ve iki tablolu okuma (hobi→yer, iş→oda). Doğru cümleler tablodan türetilir; yanlış cümle tabloyla çelişir.
 - Family Life 807 → 1096 soru, 30 → 38 aile. İngilizce toplamı 5 956. run_checks 19/19.
+
+## Fen: Destek ve Hareket kazanım süzgeci düzeltmesi (2026-11-30)
+- Sorun: Bu ünitenin 16 kalıbı "Kemik, eklem ve kas yapıları" etiketini taşıyordu; müfredattaki kazanım metni ise "Destek ve hareket sistemi: kemik, eklem ve kas". Etiket eşleşmediği için kazanımlar seçilince `_item_scope` yalnızca 3 kalıbı (sağlık) tutuyordu; diğer 16 kalıp dışarıda kalıyordu.
+- Düzeltme: kalıplar müfredattaki dört kazanıma ayrı ayrı bağlandı (`_DH_ITEM`). Tüm kazanımlar seçilince 19/19 kalıp tutuluyor (önce 3). "Kasların çalışması" tek başına seçilirse yalnız `_ff_dh_kas_tab` kalıyor; bu kazanım için ek kalıp yazılabilir.
+- run_checks 19/19.
+- Çalışma notu: havuz/test çalıştırmaları /tmp'de `dm_pkg_*` klasörleri bırakıyor (binlerce); disk dolmuştu. Temizlik: `find /tmp -maxdepth 1 -name 'dm_pkg_*' -print0 | xargs -0 rm -rf`.

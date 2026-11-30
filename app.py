@@ -39165,6 +39165,16 @@ for _h in list(_HARD_ARGS):
 for _f, _k in _FF_GENS:  # zor sürümler de aynı kazanım etiketini taşısın
     if _f.__name__.endswith("_5") and _f.__name__[:-2] in _TB_ITEM:
         _f.ITEM = _TB_ITEM[_f.__name__[:-2]]
+_DH_ITEM = {
+    "Destek ve hareket sistemi: kemik, eklem ve kas": ("_ff_dh_isk_grup", "_ff_dh_isk_ad", "_ff_dh_isk_say", "_ff_dh_isk_sirala", "_ff_dh_dogru", "_ff_dh_oncul", "_ff_dh_tab_sinif", "_ff_dh_ortak", "_ff_dh_olay_sekil", "_ff_dh_eslestir_yanlis"),
+    "İskelet sisteminin görevleri (destek, koruma, hareket)": ("_ff_dh_isk_gorev", "_ff_dh_isk_koru", "_ff_dh_tab_gorev"),
+    "Eklemler ve eklem çeşitleri": ("_ff_dh_isk_eklem", "_ff_dh_eklem_tur"),
+    "Kasların çalışması": ("_ff_dh_kas_tab",),
+}
+for _it, _ns in _DH_ITEM.items():  # Destek ve Hareket kalıpları müfredattaki kazanım metniyle eşleşsin (önceden yalnız 3 kalıp tutuluyordu)
+    for _f, _k in _FF_GENS:
+        if _f.__name__ in _ns:
+            _f.ITEM = _it
 
 
 
