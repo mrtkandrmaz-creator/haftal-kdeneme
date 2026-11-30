@@ -439,3 +439,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - run_checks 19/19.
 - Çalışma notu: havuz/test çalıştırmaları /tmp'de `dm_pkg_*` klasörleri bırakıyor (binlerce); disk dolmuştu. Temizlik: `find /tmp -maxdepth 1 -name 'dm_pkg_*' -print0 | xargs -0 rm -rf`.
 - **Disk dolmasına karşı otomatik temizlik (2026-11-30):** `tools/build_pool.load_pkg` artık her çalıştırmanın geçici `dm_pkg_*` kopyasını süreç bitince siler (`atexit`) ve 1 saatten eski artıkları açılışta temizler. Test sonrası /tmp'de 0 klasör kalıyor (önceden her çalıştırma ~3 MB bırakıyordu, binlerce birikmişti).
+
+## Yeni kalıp denetleyicisi (2026-11-30)
+- `python tools/kalip_denetle.py <kalıp|önek_> [--sinif 5] [--n 200] [--html cikti.html]`: yeni yazılan kalıbı sınava/havuza girmeden önce denetler: kayıt/yinelenen ad, üretim başarısı, yapı ve kalite kapıları, cevap sızıntısı, hangi ünitelere yönlendiği ve konu denetiminden geçip geçmediği, kazanım etiketi (ITEM) ve ünite kapsam süzgecinin etkisi (tüm kazanımlar ve tek tek), havuz yineleme anahtarı (`_CONTENT_TITLES` eksik mi), cevap harfi dengesi, zor sürüm kaydı. `--html` ile tablo/şekilli örnekler gözle incelenir. Hata varsa çıkış kodu 1.
+- İlk çalıştırmada bulunan hata: Türkçe `_tf_gn_*` kalıplarının "gelenek" anahtarı Oyun Dünyası ünitesine de uyuyordu ("Geleneksel çocuk oyunları"); anahtar "gelenek ve görenek" yapıldı. Fen `_ff_dh_kas_tab` tablo başlıkları `_CONTENT_TITLES`'a eklendi.
+- Not: `_ff_dh_oncul` ve `_ff_dh_dogru` için denetleyici "yineleme anahtarı içeriği ayırt etmiyor" uyarısı veriyor (öncül/doğru ifade tipi; havuzda az soru kalıyor). Henüz ele alınmadı.
+- Yeni kalıp yazarken: yazdıktan sonra çalıştır, sıfır hata/uyarı hedefle.

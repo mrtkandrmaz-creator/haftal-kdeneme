@@ -38933,29 +38933,29 @@ _mk_behav("_tf_oyun_kural", "Türkçe", "Kurallı oyunlar", "Oyun sırasındaki 
 _mk_swap("_tf_gn_halk_oyunu", "Türkçe", "Halk oyunları", "Halk oyunu, özelliği ve yöresi", ("Halk oyunu", "Özelliği", "Yöresi"),
          [("Horon", "Kemençe eşliğinde oynanır", "Karadeniz"), ("Zeybek", "Efe adı verilen yiğitlerin oyunudur", "Ege"), ("Kaşık oyunu", "Ellerde tahta kaşıklarla oynanır".replace("­", ""), "Konya"),
           ("Bar", "Omuz omuza sıralanarak oynanır", "Erzurum"), ("Teke zortlatması", "Yörük kültürüyle özdeşleşmiş bir oyundur", "Antalya"), ("Karşılama", "Karşılıklı ve neşeli oynanan bir oyundur", "Trakya")],
-         ("gelenek",), _TFN)
+         ("gelenek ve görenek",), _TFN)
 _mk_swap("_tf_gn_el_sanati", "Türkçe", "El sanatları", "El sanatı, malzemesi ve ürünü", ("El sanatı", "Kullanılan malzeme", "Ürün örneği"),
          [("Kilimcilik", "Yün", "Yer örtüsü"), ("Çömlekçilik", "Çamur", "Testi"), ("Bakırcılık", "Bakır", "Tepsi"), ("Hasır örücülüğü", "Saz ve kamış", "Sepet"),
-          ("Ahşap oymacılığı", "Ağaç", "Kaşık"), ("Ebru", "Su ve boya", "Ebru kâğıdı")], ("gelenek",), _TFN)
+          ("Ahşap oymacılığı", "Ağaç", "Kaşık"), ("Ebru", "Su ve boya", "Ebru kâğıdı")], ("gelenek ve görenek",), _TFN)
 _mk_swap("_tf_gn_yemek", "Türkçe", "Mutfak kültürü", "Yemek, ana malzemesi ve yöresi", ("Yemek", "Ana malzemesi", "Yöresi"),
          [("Mantı", "Hamur ve kıyma", "Kayseri"), ("Baklava", "Yufka ve fıstık", "Gaziantep"), ("İskender kebap", "Döner eti ve yoğurt", "Bursa"),
-          ("Hamsili pilav", "Hamsi ve pirinç", "Karadeniz"), ("Zeytinyağlı enginar", "Enginar ve zeytinyağı", "Ege")], ("gelenek",), _TFN)
+          ("Hamsili pilav", "Hamsi ve pirinç", "Karadeniz"), ("Zeytinyağlı enginar", "Enginar ve zeytinyağı", "Ege")], ("gelenek ve görenek",), _TFN)
 _mk_swap("_tf_gn_deyim", "Türkçe", "Deyim ve atasözü", "Deyim, kullanıldığı durum ve anlamı", ("Deyim", "Kullanıldığı durum", "Anlamı"),
          [("Ağzı kulaklarına varmak", "Çok sevinen biri için söylenir", "Çok sevinmek"), ("Kulak vermek", "Konuşanı dikkatle dinleyen biri için söylenir", "Dikkatle dinlemek"),
           ("El ele vermek", "Birlikte çalışan insanlar için söylenir", "Birlikte çalışmak"), ("Göz yummak", "Hatayı görmezden gelen biri için söylenir", "Görmezlikten gelmek"),
-          ("Göz atmak", "Bir şeye kısaca bakan biri için söylenir", "Kısaca bakmak"), ("Gözü pek", "Tehlikeden korkmayan biri için söylenir", "Cesur")], ("gelenek",), _TFN)
+          ("Göz atmak", "Bir şeye kısaca bakan biri için söylenir", "Kısaca bakmak"), ("Gözü pek", "Tehlikeden korkmayan biri için söylenir", "Cesur")], ("gelenek ve görenek",), _TFN)
 _mk_swap("_tf_gn_atasozu", "Türkçe", "Deyim ve atasözü", "Atasözü, anlamı ve verdiği ders", ("Atasözü", "Anlamı", "Verdiği ders"),
          [("Çok gezen bilir, çok okuyan bilir", "Gezip okumakla bilgi artar", "Gezip okuyarak öğrenmeliyiz"), ("Sabreden derviş muradına ermiş", "Sabırla beklemek sonunda amaca ulaştırır", "Sabırlı olmalıyız"),
           ("Bir elin nesi var, iki elin sesi var", "Birlikte yapılan işler daha kolay olur", "Dayanışma içinde olmalıyız"), ("Ağaç yaşken eğilir", "Eğitim küçük yaşta daha kolay verilir", "İyi alışkanlıkları erken edinmeliyiz"),
-          ("Ne ekersen onu biçersin", "Yaptığımız işin karşılığını görürüz", "Davranışlarımızdan sorumluyuz")], ("gelenek",), _TFN)
+          ("Ne ekersen onu biçersin", "Yaptığımız işin karşılığını görürüz", "Davranışlarımızdan sorumluyuz")], ("gelenek ve görenek",), _TFN)
 _mk_behav("_tf_gn_misafir", "Türkçe", "Misafirperverlik", "Misafire karşı davranışlar", "Davranış",
           ["Misafire hoş geldin demek", "Misafiri kapıda güler yüzle karşılamak", "Misafire ikramda bulunmak", "Misafire yer göstermek", "Misafiri uğurlarken kapıya kadar eşlik etmek"],
           ["Misafirin geldiğine surat asmak", "Misafire hiç ilgi göstermemek", "Misafirin yanında telefonla oynamaya devam etmek", "Misafire ikram etmemek", "Misafir varken yüksek sesle oyun oynamak"],
-          "Aşağıdakilerden hangisi misafirperverliğe örnektir?", "Aşağıdakilerden hangisi misafirperverliğe örnek DEĞİLDİR?", "misafirperverliğe örnektir.", "misafirperverliğe örnek değildir.", ("gelenek",), _TFN)
+          "Aşağıdakilerden hangisi misafirperverliğe örnektir?", "Aşağıdakilerden hangisi misafirperverliğe örnek DEĞİLDİR?", "misafirperverliğe örnektir.", "misafirperverliğe örnek değildir.", ("gelenek ve görenek",), _TFN)
 _mk_behav("_tf_gn_bayram", "Türkçe", "Kutlamalar", "Bayram gelenekleri", "Davranış",
           ["Büyüklerin elini öpmek", "Akrabaları ziyaret etmek", "Komşulara bayramlarını kutlamak", "İhtiyaç sahiplerine yardım etmek", "Bayramda küs olduğu kişilerle barışmak"],
           ["Bayram ziyaretine gelen konuklarla ilgilenmemek", "İhtiyaç sahiplerini görmezden gelmek", "Büyüklere saygı göstermemek", "Bayramda kimseyi aramayıp kimseyle görüşmemek", "Küs olduğu kişiyle barışmayı reddetmek"],
-          "Aşağıdakilerden hangisi bayram geleneklerimizden biridir?", "Aşağıdakilerden hangisi bayram geleneklerimizden biri DEĞİLDİR?", "bayram geleneklerimizden biridir.", "bayram geleneklerimizden biri değildir.", ("gelenek",), _TFN)
+          "Aşağıdakilerden hangisi bayram geleneklerimizden biridir?", "Aşağıdakilerden hangisi bayram geleneklerimizden biri DEĞİLDİR?", "bayram geleneklerimizden biridir.", "bayram geleneklerimizden biri değildir.", ("gelenek ve görenek",), _TFN)
 _mk_behav("_tf_il_empati", "Türkçe", "Empati", "Empati kurma davranışları", "Davranış",
           ["Üzgün arkadaşına \"Seni anlıyorum.\" demek", "Arkadaşının yerine kendini koyarak düşünmek", "Hasta komşusuna geçmiş olsun demek", "Arkadaşının sevincini paylaşmak", "Yeni gelen öğrenciye yardım etmeyi önermek"],
           ["Üzgün arkadaşıyla dalga geçmek", "Arkadaşının anlattığı sorunu önemsememek", "Hasta komşusuna hiç aldırmamak", "Hata yapan arkadaşını herkesin içinde azarlamak", "Yeni gelen öğrenciyi oyunlara almamak"],
