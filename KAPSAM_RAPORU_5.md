@@ -3,30 +3,30 @@
 İnce alan eşikleri: ünite < 400 soru, Matematik kazanımı < 250, alt konu < 25 soru ya da kalıp < 3 ⚠ ile işaretlenir.
 
 
-## Matematik — 18756 soru, 405 kalıp, şekilli/tablolu %75
+## Matematik — 18753 soru, 408 kalıp, şekilli/tablolu %75
 
 ### Kazanım bazında
 
 | Kazanım | Soru | Kalıp | Şekilli |
 |---|---|---|---|
-| MAT.5.1.1 | 1965 | 38 | %92 |
-| MAT.5.1.2 | 1584 | 37 | %65 |
-| MAT.5.1.3 | 3239 | 75 | %62 |
-| MAT.5.1.4 | 943 | 21 | %76 |
-| MAT.5.2.1 | 437 | 9 | %67 |
+| MAT.5.1.1 | 1956 | 38 | %92 |
+| MAT.5.1.2 | 1582 | 37 | %65 |
+| MAT.5.1.3 | 3242 | 75 | %62 |
+| MAT.5.1.4 | 944 | 21 | %76 |
+| MAT.5.2.1 | 437 | 9 | %66 |
 | MAT.5.2.2 | 303 | 9 | %63 |
 | MAT.5.2.3 | 454 | 10 | %93 |
 | MAT.5.2.4 | 335 | 7 | %72 |
-| MAT.5.3.1 | 1200 | 25 | %55 |
+| MAT.5.3.1 | 1201 | 25 | %56 |
 | MAT.5.3.2 | 456 | 7 | %90 |
-| MAT.5.3.3 | 1411 | 31 | %65 |
-| MAT.5.3.4 | 1562 | 31 | %90 |
+| MAT.5.3.3 | 1416 | 31 | %65 |
+| MAT.5.3.4 | 1560 | 31 | %90 |
 | MAT.5.3.5 | 331 | 9 | %61 |
-| MAT.5.3.6 | 437 | 7 | %70 |
+| MAT.5.3.6 | 431 | 7 | %70 |
 | MAT.5.3.7 | 312 | 6 | %100 |
-| MAT.5.4.1 | 386 | 9 | %88 |
+| MAT.5.4.1 | 384 | 9 | %88 |
 | MAT.5.4.2 | 282 | 11 | %82 |
-| MAT.5.4.3 | 269 | 8 | %57 |
+| MAT.5.4.3 | 277 | 11 | %58 |
 | MAT.5.4.4 | 375 | 10 | %67 |
 | MAT.5.5.1 | 1611 | 27 | %92 |
 | MAT.5.5.2 | 300 | 5 | %100 |
@@ -37,17 +37,17 @@
 
 | Ünite | Soru | Kalıp | Şekilli |
 |---|---|---|---|
-| Açı Ölçme (MAT.5.3.3-4) | 1531 | 34 | %68 |
-| Açı İlişkileri: Tümler, Bütünler, Komşu ve Ters Açılar (MAT.5.3.4) | 1477 | 31 | %89 |
-| Basamak Değerlerini Çözümleme (MAT.5.1.1) | 2423 | 47 | %91 |
-| Dikdörtgenin Çevre ve Alanı (MAT.5.4.1-2) | 1312 | 38 | %74 |
-| Doğal Sayılarla Dört İşlem (MAT.5.1.2) | 1217 | 32 | %58 |
-| Kesirler | 2007 | 47 | %67 |
-| Ondalık Gösterim ve Yüzdeler | 2175 | 49 | %65 |
-| Temel Geometrik Çizimler ve İnşalar (MAT.5.3.1-2) | 1233 | 23 | %68 |
+| Açı Ölçme (MAT.5.3.3-4) | 1536 | 34 | %68 |
+| Açı İlişkileri: Tümler, Bütünler, Komşu ve Ters Açılar (MAT.5.3.4) | 1481 | 31 | %89 |
+| Basamak Değerlerini Çözümleme (MAT.5.1.1) | 2414 | 47 | %91 |
+| Dikdörtgenin Çevre ve Alanı (MAT.5.4.1-2) | 1318 | 41 | %74 |
+| Doğal Sayılarla Dört İşlem (MAT.5.1.2) | 1215 | 32 | %58 |
+| Kesirler | 2006 | 47 | %67 |
+| Ondalık Gösterim ve Yüzdeler | 2180 | 49 | %64 |
+| Temel Geometrik Çizimler ve İnşalar (MAT.5.3.1-2) | 1230 | 23 | %68 |
 | Veri Toplama ve Değerlendirme | 1857 | 36 | %87 |
 | Veriden Olasılığa (MAT.5.6.1-2) | 624 | 14 | %78 |
-| Çokgenler ve Çember (MAT.5.3.5-7) | 1468 | 35 | %69 |
+| Çokgenler ve Çember (MAT.5.3.5-7) | 1460 | 35 | %69 |
 | İşlemlerle Cebirsel Düşünme (MAT.5.2.1-4) | 1432 | 32 | %83 |
 
 ## Fen Bilimleri — 18257 soru, 474 kalıp, şekilli/tablolu %80

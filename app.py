@@ -18964,6 +18964,65 @@ for _f, _kw, _d, _cd in ((_mf_gv_izg_fark, ("alan", "birim kare"), 4, "MAT.5.4.2
     _DIFF_OF[_f.__name__] = _d
 
 
+# --- MAT.5.4.3 ek kalıplar: alan verilince çevre, çevre verilince alan (tablolu; tablodaki değerler metinde de geçer)
+def _mf_tab_alan_enkisa(subject):
+    A = random.choice([12, 16, 18, 20, 24, 30, 36, 48])
+    pr = [(a, A // a) for a in range(1, A + 1) if A % a == 0 and a < A // a]
+    if len(pr) < 3:
+        return None
+    pr = random.sample(pr, min(4, len(pr)))
+    ps = [2 * (a + b) for a, b in pr]
+    lo = random.random() < .5
+    c = min(ps) if lo else max(ps)
+    if ps.count(c) > 1:
+        return None
+    sh = {"type": "table", "title": f"Alanı {A} cm² olan dikdörtgenler", "headers": ["Dikdörtgen", "Kısa kenar (cm)", "Uzun kenar (cm)"], "rows": [[f"D{i + 1}", str(a), str(b)] for i, (a, b) in enumerate(pr)]}
+    k = ps.index(c)
+    wr = [x for x in {c + 2, c - 2, A, c + 4, sum(pr[k]), c + 6} if x != c and x > 0]
+    return _gvq(subject, "Dikdörtgenin alanı ve çevresi", f"Tabloda alanı {A} cm² olan dikdörtgenlerin kenar uzunlukları verilmiştir. Çevresi en {'kısa' if lo else 'uzun'} olan dikdörtgenin çevresi kaç cm'dir?", c, wr[:4] if len(wr) >= 4 else None or wr,
+                f"Çevreler: " + ", ".join(f"D{i + 1} = 2 × ({a} + {b}) = {2 * (a + b)} cm" for i, (a, b) in enumerate(pr)) + f". En {'kısa' if lo else 'uzun'} çevre {c} cm'dir.", sh, lambda v: f"{v} cm", sort=True) if len(wr) >= 3 else None
+
+
+def _mf_tab_cevre_enbuyuk(subject):
+    P = random.choice([16, 20, 24, 28, 32, 36])
+    half = P // 2
+    pr = [(a, half - a) for a in range(1, half) if a < half - a]
+    if len(pr) < 4:
+        return None
+    pr = random.sample(pr, 4)
+    ars = [a * b for a, b in pr]
+    if len(set(ars)) < 4:
+        return None
+    sh = {"type": "table", "title": f"Çevresi {P} cm olan dikdörtgenler", "headers": ["Dikdörtgen", "Kısa kenar (cm)", "Uzun kenar (cm)"], "rows": [[f"D{i + 1}", str(a), str(b)] for i, (a, b) in enumerate(pr)]}
+    c = max(ars)
+    wr = [x for x in {c - 2, c + 2, P, half * 2 + 4, c + 4, c - 4} if x != c and x > 0]
+    return _gvq(subject, "Dikdörtgenin alanı ve çevresi", f"Tabloda çevresi {P} cm olan dikdörtgenlerin kenar uzunlukları verilmiştir. Alanı en büyük olan dikdörtgenin alanı kaç cm²'dir?", c, wr[:4],
+                "Alanlar: " + ", ".join(f"D{i + 1} = {a} × {b} = {a * b} cm²" for i, (a, b) in enumerate(pr)) + f". En büyük alan {c} cm²'dir.", sh, lambda v: f"{v} cm²", sort=True)
+
+
+def _mf_tab_alan_hangisi(subject):
+    A = random.choice([12, 16, 18, 20, 24, 36])
+    pr = [(a, A // a) for a in range(1, A + 1) if A % a == 0 and a <= A // a]
+    if len(pr) < 3:
+        return None
+    ok = random.choice(pr)
+    bad = [(a, b) for a in range(2, 13) for b in range(a, 13) if a * b != A and abs(a * b - A) <= 6]
+    if len(bad) < 3:
+        return None
+    ops = [ok] + random.sample(bad, 3)
+    random.shuffle(ops)
+    sh = {"type": "table", "title": f"Dikdörtgen seçenekleri (aranan alan: {A} cm²)", "headers": ["Dikdörtgen", "Kısa kenar (cm)", "Uzun kenar (cm)"], "rows": [[f"D{i + 1}", str(a), str(b)] for i, (a, b) in enumerate(ops)]}
+    k = ops.index(ok)
+    optx = [f"D{i + 1}" for i in range(4)]
+    return _mf_raw(subject, "Dikdörtgenin alanı ve çevresi", f"Tabloda kenar uzunlukları doğal sayı olan dört dikdörtgen verilmiştir. Alanı {A} cm² olan dikdörtgen hangisidir?", (optx, optx[k]),
+                   "Alanlar: " + ", ".join(f"D{i + 1} = {a} × {b} = {a * b} cm²" for i, (a, b) in enumerate(ops)) + f". Alanı {A} cm² olan D{k + 1}'dir.", shape=sh)
+
+
+for _f, _kw, _d in ((_mf_tab_alan_enkisa, ("alan", "çevre"), 5), (_mf_tab_cevre_enbuyuk, ("alan", "çevre"), 5), (_mf_tab_alan_hangisi, ("alan", "çevre"), 4)):
+    _MF_GENS.append((_f, _kw, (5,)))
+    _DIFF_OF[_f.__name__] = _d
+
+
 
 def _tr_par_pick():
     return random.choice(_TR_PAR)
@@ -34013,6 +34072,8 @@ for _f, _kw, _d, _cd in _GV_FAMS:
     _MF_ITEMCODE[_f.__name__] = _cd
 for _n in ('_mf_gv_izg_fark', '_mf_gv_izg_iki', '_mf_gv_izg_enbuyuk', '_mf_gv_izg_kare2'):
     _MF_ITEMCODE[_n] = ['MAT.5.4.2']
+for _n in ('_mf_tab_alan_enkisa', '_mf_tab_cevre_enbuyuk', '_mf_tab_alan_hangisi'):
+    _MF_ITEMCODE[_n] = ['MAT.5.4.3']
 
 
 # ---------------------------------------------------------------- 5. SINIF MATEMATİK: tek kalıplı kazanımlara yeni kalıplar (metinde verilen her değer soruda yazılıdır; cevap kodla hesaplanır)

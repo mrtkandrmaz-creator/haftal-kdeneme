@@ -462,3 +462,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Kazanım kodu `_MF_ITEMCODE`'a bağlandı; `kalip_denetle` dördü için 0 hata/0 uyarı; testler 20/20.
 - MAT.5.4.2: 249 → 282 soru, 7 → 11 kalıp. Matematik havuzu 18756.
 - Not (önceden var): `tutarlilik_taramasi` Matematik'te ~1730 "sayı-şekilde-yok" kaydı veriyor (`_mf_market`, `_mf_yn_bilet`, `_mf_poly_set`…); yeni kalıplar bunda yok.
+
+## 2026-12-01 · MAT.5.4.3 (alan↔çevre) ek kalıplar
+- Tablolu üç kalıp: `_mf_tab_alan_enkisa` (alanı sabit dikdörtgenlerden en kısa/uzun çevre), `_mf_tab_cevre_enbuyuk` (çevresi sabit dikdörtgenlerden en büyük alan), `_mf_tab_alan_hangisi` (alanı verilen dikdörtgeni tablodan bulma). Soruda geçen her değer (aranan alan/çevre) tablo başlığında da yazılı.
+- `kalip_denetle`: üçü de 0 hata/0 uyarı; testler 20/20. MAT.5.4.3: 262 → 277 soru, 8 → 11 kalıp.
