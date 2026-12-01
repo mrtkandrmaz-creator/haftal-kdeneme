@@ -486,3 +486,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `tools/build_local_pool.py`: `topic == "Vocabulary"` için `_bkey` ve `_mask` cevap sözcüğünü de içerir (kök sabit olduğundan 3 soruya iniyordu; şimdi ünite başına 36–60).
 - Sonuç: Vocabulary 3 → 36–60 (4 ünite), national days 8 → 17, countable/uncountable 8 → 26, prepositions of place 15 → 75. İngilizce havuzu ~6715. Testler 20/20.
 - Not: `_en_odd` (Vocabulary) birden çok üniteye giriyor ve genel kelime gruplarını içeriyor (ünite-özel değil); ünite-özel kelime listesi istenirse kalıp bölünmeli.
+
+## 2026-12-01 · "sayı-şekilde-yok" taraması netleştirildi
+- İnceleme: Matematik'te ~1730 kaydın 42 ailedeki örnekleri tek tek okundu. Neredeyse tamamı yanlış alarm: sorulan değer (51. adım, 0,3'ü gösteren nokta), şekilde çizilen adet (8 kutu, 6 bölge), hikâyedeki öncül (130 TL'si olan Can) ve binlik ayraç parçaları ("1 000" → "000").
+- `tools/tutarlilik_taramasi.py` iki kademeye ayrıldı: **`ölçü-şekilde-yok`** (birimli sayılar: cm, m, kg, g, L, N, °, derece… şekilde/tabloda/şıklarda yoksa; proje kuralının asıl hedefi) ve **`bilgi:sayı-şekilde-yok`** (yalnızca bilgi; `kalip_denetle` ve hata sayımı dışında). Bilinen istisnalar: 0/90/180/360° sabitleri, yay çiziminde her cisimde yazan "100 g", "1 kg = 10 N" bilgisi, "…asılırsa/eklenirse/ölçülecek" gibi varsayımsal sorulan değerler.
+- Gerçek eksik bulundu ve düzeltildi: daire grafiklerde toplam yalnızca metindeydi → başlığa eklendi (`_ff_cv_pie`: "… · toplam 200 kg", `_mf_vt_pie_kac`: "… · toplam 200 öğrenci"). Fen ve Matematik havuzu yenilendi.
+- Sonuç: `ölçü-şekilde-yok` Matematik 0, Fen 0. Kalan "kapı" kayıtları: Fen `_ff_yn2_yay` ve Matematik `_mf5_ort_azalan` (tablolu, ilk dört adımlı örüntü) için birer soru; `_norm_q` ikinci kez çalışınca şık karıştırma rastgeleliğiyle elenebiliyor, soru içeriği doğru.

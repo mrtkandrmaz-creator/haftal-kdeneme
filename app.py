@@ -28729,7 +28729,7 @@ def _ff_cv_pie(subject):
     tot = random.choice([100, 200, 400])
     ask = random.randrange(4)
     c = tot * v[ask] // 100
-    sh = {"type": "pie_chart", "labels": labs, "values": v, "title": "Evsel atıkların dağılımı (%)"}
+    sh = {"type": "pie_chart", "labels": labs, "values": v, "title": f"Evsel atıkların dağılımı (%) · toplam {tot} kg"}
     alt = [x for x in sorted({tot * p // 100 for p in (5, 10, 15, 20, 25, 30, 35, 40, 45, 50)}) if x != c]
     o = _yn_opts(f"{c} kg", [f"{x} kg" for x in random.sample(alt, 3)])
     return _mf_raw(subject, "Evsel atıklar", f"Daire grafiğinde bir mahallede toplanan {tot} kg evsel atığın türlere göre dağılımı yüzde olarak verilmiştir.\nBuna göre {labs[ask].lower()} atığı kaç kg'dır?", o, f"{tot} × %{v[ask]} = {c} kg.", shape=sh) if o else None
@@ -35882,7 +35882,7 @@ def _mf_vt_pie_kac(subject):
     c = tot * v[i] // 100
     alt = sorted({tot * p // 100 for p in (5, 10, 15, 20, 25, 30, 35, 40, 45, 50)} - {c})
     o = _mf_opts(c, random.sample(alt, 4), str, sort=False)
-    sh = _vt_pie(_VT_MEYVE, v, "Öğrencilerin en sevdiği meyve (%)")
+    sh = _vt_pie(_VT_MEYVE, v, f"Öğrencilerin en sevdiği meyve (%) · toplam {tot} öğrenci")
     return _mf_raw(subject, "Veri yorumlama", f"Daire grafiğinde bir okuldaki {tot} öğrencinin en sevdiği meyveler yüzde olarak verilmiştir.\nBuna göre en çok {_VT_MEYVE[i].lower()} sevenlerin sayısı kaçtır?".replace("en çok ", ""), o, f"{tot} × %{v[i]} = {c}.", shape=sh) if o else None
 
 

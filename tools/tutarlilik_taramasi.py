@@ -8,7 +8,12 @@ os.environ.setdefault("DENEMEMATIK_DATA", tempfile.mkdtemp())
 import build_pool as bp  # noqa
 
 NUM = re.compile(r"\d+(?:[.,]\d+)?")
+# birimli sayı: "12 cm", "3,5 kg", "40°", "5 N", "250 mL" …
+_UNIT_NUM = re.compile(r"(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(?:cm²|m²|cm2|m2|cm|mm|km|dm|kg|gram|litre|mL|ml|°|derece|\bN\b|\bg\b|\bm\b|\bL\b)(?![A-Za-zçğıöşüÇĞİÖŞÜ])")
 SUBJ = ["Matematik", "Fen Bilimleri", "Türkçe", "Sosyal Bilgiler", "Din Kültürü ve Ahlak Bilgisi", "İngilizce"]
+
+
+_HIPOTEZ = re.compile(r"asılırsa|eklenirse|çıkarılırsa|artırılırsa|azaltılırsa|ölçülecek|sürdürülürse|uzatılırsa|alınırsa|konulursa|konursa")
 
 
 def nums(t):
@@ -39,11 +44,23 @@ def scan(ai, qs, subject, lab):
             bad["kapı-cevap-değişti"].append((tag, qt[:90]))
         if isinstance(sh, dict):
             js = json.dumps(sh, ensure_ascii=False, default=str)
+            body = qt.split("\n")[0] + " " + qt
+            cm = nums(js) | nums(ps) | nums(" ".join(map(str, o.values())))
+            # 1) ölçü değerleri (birimli sayılar: cm, m, kg, g, L, N, °…) şekilde/tabloda yazılı olmalı (proje kuralı)
+            olc = [n.replace(",", ".") for n in _UNIT_NUM.findall(body)]
+            # bilinen istisnalar: çizimin kendisi (açıölçer 0°, tanım sabitleri 90/180/360°, yay çiziminde her cisimde "100 g", "1 kg = 10 N" bilgisi)
+            # ve soruda "…asılırsa / eklenirse / ölçülecek" gibi varsayımsal (sorulan) değerler
+            skip = {"0", "90", "180", "360"} | ({"100"} if sh.get("sub_type") == "yay" else set()) | ({"1", "10"} if sh.get("sub_type") == "dina" else set())
+            hip = " ".join(c for c in re.split(r"(?<=[.?!])\s+", body) if _HIPOTEZ.search(c))
+            olc = [n for n in olc if n not in cm and n not in skip and n not in {x.replace(",", ".") for x in _UNIT_NUM.findall(hip)}]
+            if olc:
+                bad["ölçü-şekilde-yok"].append((tag, f"{olc[:4]} | {qt[:80]}"))
+            # 2) diğer sayılar: yalnızca bilgi (sorulan değer, çizilen adet, hikâyedeki öncül ve binlik ayraç parçaları çoğu zaman şekilde yer almaz)
             if sh.get("type") in ("geo", "m6", "prob", "orun", "number_line", "bar_chart", "line_chart", "pie_chart", "table", "kes") and subject == "Matematik":
-                miss = [n for n in nums(qt.split("\n")[0] + " " + qt) if n not in nums(js) and n not in nums(ps) and n not in nums(" ".join(map(str, o.values())))]
-                miss = [n for n in miss if n not in ("0", "1", "2", "90", "180", "360", "100", "1000")]
+                miss = [n for n in nums(body) if n not in cm]
+                miss = [n for n in miss if n not in ("0", "1", "2", "90", "180", "360", "100", "1000") and n not in olc]
                 if miss:
-                    bad["sayı-şekilde-yok"].append((tag, f"{miss[:4]} | {qt[:80]}"))
+                    bad["bilgi:sayı-şekilde-yok"].append((tag, f"{miss[:4]} | {qt[:80]}"))
             try:
                 if ai.leaks_answer({"question": qt, "options": o, "answer": a, "shape": sh, "passage": ps}):
                     bad["cevap-sızıntı"].append((tag, qt[:90]))

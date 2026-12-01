@@ -97,7 +97,7 @@ def main():
             tagged = [{**q, "fam": nm, "unit": ""} for q in qs]
             bad = tt.scan(ai, tagged, sj, label)
             for k, v in bad.items():
-                if k == "yinelenen":
+                if k == "yinelenen" or k.startswith("bilgi:"):
                     continue
                 E.append(f"{k}: {len(v)} soru (örnek: {v[0][1][:80]})")
             keyc = collections.Counter(tt.hashlib.md5((q["question"] + (q.get("passage") or "") + json.dumps(q["options"], sort_keys=True, ensure_ascii=False) + json.dumps(q.get("shape"), sort_keys=True, ensure_ascii=False, default=str)).encode()).hexdigest() for q in qs)
