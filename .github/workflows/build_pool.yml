@@ -77,6 +77,17 @@ jobs:
           SAMBANOVA_API_KEYS: ${{ secrets.SAMBANOVA_API_KEYS }}
           NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
         run: python tools/verify_bank.py --max-q 240
+      - name: Yerel havuzu otomatik doğrula (bağımsız model, insan incelemesi gerekmez)
+        continue-on-error: true
+        env:
+          GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          CEREBRAS_API_KEYS: ${{ secrets.CEREBRAS_API_KEYS }}
+          OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
+          MISTRAL_API_KEYS: ${{ secrets.MISTRAL_API_KEYS }}
+          SAMBANOVA_API_KEYS: ${{ secrets.SAMBANOVA_API_KEYS }}
+          NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
+        run: python tools/oto_dogrulama.py --grades 5 --max-q 240
       - name: Şekil-metin denetimi (çizilemeyen şekil var mı?)
         continue-on-error: true
         run: python tools/check_figures.py app.py figure_check.html 8
@@ -91,5 +102,5 @@ jobs:
         run: |
           git config user.name "denemematik-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add pool templates
+          git add pool templates YEREL_DOGRULAMA_RAPORU.md
           git diff --cached --quiet || (git commit -m "Soru havuzu güncellendi" && git pull --rebase && git push)

@@ -124,8 +124,10 @@ def main():
     dirs = [bd] if bd else []
     if bd and os.path.isdir(os.path.join(bd, "profiles")):
         dirs += [os.path.join(bd, "profiles", p) for p in os.listdir(os.path.join(bd, "profiles"))]
+    import oto_dogrulama as _od  # gece otomatik doğrulama (bağımsız yapay zekâ): kesin hatalı soru–cevap çiftleri ve karantinadaki kalıplar
+    _oto = _od.load_state()
     for fn in ("bad.json", "bad_keys.json", "bad_forms.json", "quarantine.json", "bad_facts.json"):  # tüm profillerin hatalı bildirimleri birleştirilir
-        acc = []
+        acc = [x for x in _oto.get("bad", []) if isinstance(x, str)] if fn == "bad_keys.json" else []
         for d_ in dirs:
             try:
                 with open(os.path.join(d_, fn), encoding="utf-8") as f:
@@ -152,6 +154,7 @@ def main():
             pass
     skip_pair = {tuple(k_.split("|", 1)) for k_, n_ in off_n.items() if n_ >= 2 and "|" in k_}
     skip_fam = {k_ for k_, n_ in tpl_n.items() if n_ >= 2}
+    skip_fam |= _od.active_quarantine(_oto)
     if skip_pair or skip_fam:
         print(f"   bildirimlerden havuza alınmayacak: {len(skip_pair)} (kalıp, ünite) çifti, {len(skip_fam)} kalıp")
     want = [s.strip() for s in args.subjects.split(",") if s.strip()]

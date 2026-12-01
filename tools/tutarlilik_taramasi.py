@@ -66,7 +66,48 @@ def scan(ai, qs, subject, lab):
                     bad["cevap-sızıntı"].append((tag, qt[:90]))
             except Exception:
                 pass
+    _celiski(qs, bad)
     return bad
+
+
+_NEG = re.compile(r"yanlış|doğru değil|söylenemez|değildir|olmaz|incorrect|not correct|false|except", re.I)
+_POS = re.compile(r"hangisi doğru|doğrudur|doğru olan|correct|true|hangisi söylenebilir|hangisi ifade", re.I)
+
+
+def _n(s):
+    return re.sub(r"[^\w]+", " ", str(s).lower()).strip()
+
+
+def _celiski(qs, bad):
+    """Havuz içi çelişkiler (yapay zekâsız): (1) aynı soru + aynı şıklar + aynı şekil/metin, farklı doğru cevap;
+    (2) aynı ifade (aynı okuma metniyle) bir soruda doğru, başka soruda yanlış sayılmış ('hangisi doğrudur / yanlıştır' soruları)."""
+    same, led = collections.defaultdict(set), collections.defaultdict(lambda: [0, 0, set()])
+    tags = {}
+    for q in qs:
+        o, a = q.get("options"), str(q.get("answer") or "").upper()[:1]
+        if not isinstance(o, dict) or a not in o:
+            continue
+        qt, ps, sh = str(q.get("question") or ""), str(q.get("passage") or ""), q.get("shape")
+        k = hashlib.md5((_n(qt) + _n(ps) + "|".join(sorted(_n(v) for v in o.values())) + json.dumps(sh, sort_keys=True, ensure_ascii=False, default=str)).encode()).hexdigest()
+        same[k].add(_n(o[a]))
+        tags[k] = (q.get("fam", "?"), qt[:80])
+        if sh:
+            continue
+        last = qt.split("\n")[-1]
+        neg = bool(_NEG.search(last))
+        pos = bool(_POS.search(last)) and not neg
+        if not (neg or pos):
+            continue
+        for kk, v in o.items():
+            e = led[_n(ps)[:400] + "§" + _n(v)]
+            e[0 if ((kk == a) if pos else (kk != a)) else 1] += 1
+            e[2].add(q.get("fam", "?"))
+    for k, v in same.items():
+        if len(v) > 1:
+            bad["çelişki-aynı-soru"].append((f"{tags[k][0]}|", tags[k][1]))
+    for s_, e in led.items():
+        if e[0] and e[1] and len(s_.split("§")[-1]) > 12:
+            bad["çelişki-ifade"].append((f"{sorted(e[2])[0]}|", s_.split("§")[-1][:90]))
 
 
 def main():
