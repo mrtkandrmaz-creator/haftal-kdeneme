@@ -1,0 +1,42 @@
+{
+"v": 1,
+"qs": [
+{
+"subject": "Matematik",
+"topic": "MAT.5.5.2",
+"passage": "Bir şehirdeki okul kantinlerinin haftalık içecek satışı aşağıdaki daire grafikte gösterilmiştir. Dilimler: Su – %40, Meyve suyu – %25, Gazlı içecek – %20, Çay – %15.",
+"question": "Eğer kantinler haftada toplam 200 içecek satıyorsa, gazlı içeceklerden kaç tane satılmıştır?",
+"shape": {
+"type": "pie_chart",
+"labels": [
+"Su",
+"Meyve suyu",
+"Gazlı içecek",
+"Çay"
+],
+"values": [
+40,
+25,
+20,
+15
+],
+"title": "Haftalık İçecek Satışı",
+"show_names": false
+},
+"options": {
+"A": "35",
+"B": "40",
+"C": "45",
+"D": "50"
+},
+"answer": "B",
+"explanation": "Gazlı içecek %20 = 0.20 × 200 = 40 adet.",
+"vfd2": true,
+"_sty": "s:pie_chart|içecek kaç tane satılm",
+"unit": "5. Tema: İstatistiksel Araştırma Süreci",
+"topics": "MAT.5.5.1. Kategorik veri ile çalışabilme ve veriye dayalı karar verebilme, MAT.5.5.2. Başkaları tarafından oluşturulan kategorik veriye dayalı istatistiksel so",
+"d": 1,
+"ts": 1796143611
+}
+]
+}

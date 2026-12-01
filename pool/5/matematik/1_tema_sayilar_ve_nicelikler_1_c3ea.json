@@ -1,0 +1,27 @@
+{
+"v": 1,
+"qs": [
+{
+"subject": "Matematik",
+"topic": "MAT.5.1.1 Altı basamaklı sayıları okuma ve yazma",
+"passage": "Robotik atölyesinde sensör, bir nesnenin ağırlığını 134 527 gram olarak ölçmüştür.",
+"question": "Bu ağırlığın kilogram cinsinden değeri aşağıdakilerden hangisidir?",
+"shape": null,
+"options": {
+"A": "13 kg 4527 gram",
+"B": "1 kg 34527 gram",
+"C": "1345 kg 27 gram",
+"D": "134 kg 527 gram"
+},
+"answer": "D",
+"explanation": "1000 gram 1 kg olduğundan, 134 527 gram; 134 kg ve 527 grama eşittir.",
+"vfd2": true,
+"_sty": "s:|kilogr cinsin ifade ediniz",
+"crit": 1,
+"unit": "1. Tema: Sayılar ve Nicelikler (1)",
+"topics": "MAT.5.1.1. Altı basamaklı sayıları okuma ve yazmayı çok basamaklı sayılara genelleyebilme, MAT.5.1.2. Doğal sayılar ve işlemler içeren gerçek yaşam problemlerin",
+"d": 3,
+"ts": 1796143700
+}
+]
+}
