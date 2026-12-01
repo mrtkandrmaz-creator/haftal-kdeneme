@@ -21,3 +21,16 @@ jobs:
         run: python tools/run_checks.py
       - name: Şekil-metin denetimi
         run: python tools/check_figures.py
+
+  arayuz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true   # ilk haftalarda bilgi amaçlı; kararlı olunca kaldır
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Arayüz duman testi (Streamlit AppTest)
+        run: python tools/apptest_smoke.py
