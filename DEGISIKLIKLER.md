@@ -456,3 +456,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## 2026-12-01 · Fen `_ff_yn2_yay` kapı notu
 - `Yayın uzaması` tablo başlığı `_CONTENT_TITLES`'a eklendi.
 - Taramadaki tek "kapı" kaydı incelendi: soru içeriği doğru (ör. 6 − 2 = 4 cm); `_norm_q` ikinci kez çalıştığında şık sıralama/karıştırma rastgeleliği yüzünden ~%3 oranında elenebiliyor (sızıntı, şekil uyumu ve ölçü aleti kapıları geçiyor). Çalışma anında elenmesi zararsız; hata değil, idempotentlik farkı.
+
+## 2026-12-01 · MAT.5.4.2 (birim karelerden alan) ek kalıplar
+- Yeni şekilli kalıplar (ızgara şekli, her değer şekilde yazılı): `_mf_gv_izg_fark` (iki dikdörtgenin alan farkı), `_mf_gv_izg_iki` (iki parçanın toplam alanı), `_mf_gv_izg_enbuyuk` (A/B/C'den en büyük alan), `_mf_gv_izg_kare2` (kare başına 2–5 cm²).
+- Kazanım kodu `_MF_ITEMCODE`'a bağlandı; `kalip_denetle` dördü için 0 hata/0 uyarı; testler 20/20.
+- MAT.5.4.2: 249 → 282 soru, 7 → 11 kalıp. Matematik havuzu 18756.
+- Not (önceden var): `tutarlilik_taramasi` Matematik'te ~1730 "sayı-şekilde-yok" kaydı veriyor (`_mf_market`, `_mf_yn_bilet`, `_mf_poly_set`…); yeni kalıplar bunda yok.

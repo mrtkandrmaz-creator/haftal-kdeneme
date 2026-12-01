@@ -18896,6 +18896,74 @@ for _f, _kw, _d, _cd in _GV_FAMS:
     _MF_GENS.append((_f, _kw, (5,)))
     _DIFF_OF[_f.__name__] = _d
 
+# --- MAT.5.4.2 ek kalıplar: birim karelerden alan (karşılaştırma, toplam, kare başına 2 cm²)
+def _gv_dims(n, lo=2, hi=7, distinct=True):
+    out, seen = [], set()
+    for _ in range(40):
+        w, h = random.randint(lo, hi), random.randint(lo, hi - 2)
+        if w == h or (distinct and w * h in seen):
+            continue
+        seen.add(w * h)
+        out.append((w, h))
+        if len(out) == n:
+            return out
+    return None
+
+
+def _mf_gv_izg_fark(subject):
+    d = _gv_dims(2)
+    if not d:
+        return None
+    (w1, h1), (w2, h2) = d
+    a1, a2 = w1 * h1, w2 * h2
+    sh = {"type": "geo", "sub_type": "grid", "sets": [_gv_rect_cells(w1, h1), _gv_rect_cells(w2, h2)], "names": ["A", "B"], "legend": "Her karenin alanı 1 cm² dir."}
+    big, sm, fa = ("A", "B", a1 - a2) if a1 > a2 else ("B", "A", a2 - a1)
+    return _gvq(subject, "Dikdörtgenin alanı", f"Şekildeki {big} dikdörtgeninin alanı, {sm} dikdörtgeninin alanından kaç cm² fazladır?", fa,
+                [a1 + a2, abs(w1 - w2) * abs(h1 - h2) + 1, fa + 2, max(1, fa - 1)], f"A = {w1} × {h1} = {a1} cm², B = {w2} × {h2} = {a2} cm². Fark: {max(a1, a2)} − {min(a1, a2)} = {fa} cm².", sh, lambda v: f"{v} cm²", sort=True)
+
+
+def _mf_gv_izg_iki(subject):
+    d = _gv_dims(2, 2, 6)
+    if not d:
+        return None
+    (w1, h1), (w2, h2) = d
+    a1, a2 = w1 * h1, w2 * h2
+    sh = {"type": "geo", "sub_type": "grid", "sets": [_gv_rect_cells(w1, h1), _gv_rect_cells(w2, h2)], "names": ["A", "B"], "legend": "Her karenin alanı 1 cm² dir."}
+    t = a1 + a2
+    return _gvq(subject, "Dikdörtgenin alanı", "Şekildeki A ve B dikdörtgenlerinin alanları toplamı kaç cm²'dir?", t,
+                [2 * (w1 + h1) + 2 * (w2 + h2), t + w1, t - h2, max(a1, a2)], f"A = {w1} × {h1} = {a1} cm², B = {w2} × {h2} = {a2} cm². Toplam: {a1} + {a2} = {t} cm².", sh, lambda v: f"{v} cm²", sort=True)
+
+
+def _mf_gv_izg_enbuyuk(subject):
+    d = _gv_dims(3, 2, 7)
+    if not d:
+        return None
+    ars = [w * h for w, h in d]
+    nm = ["A", "B", "C"]
+    k = ars.index(max(ars))
+    sh = {"type": "geo", "sub_type": "grid", "sets": [_gv_rect_cells(w, h) for w, h in d], "names": nm, "legend": "Her karenin alanı 1 cm² dir."}
+    ops = [f"{n} dikdörtgeninin alanı en büyüktür" for n in nm] + ["Üçünün alanı da eşittir"]
+    ex = "; ".join(f"{n} = {w} × {h} = {w * h} cm²" for n, (w, h) in zip(nm, d)) + f". En büyük alan {nm[k]} dikdörtgeninindir."
+    return _mf_raw(subject, "Dikdörtgenin alanı", "Şekildeki A, B ve C dikdörtgenleri için aşağıdakilerden hangisi doğrudur?", (ops, ops[k]), ex, shape=sh)
+
+
+def _mf_gv_izg_kare2(subject):
+    w, h = random.randint(3, 6), random.randint(2, 5)
+    if w == h:
+        return None
+    u = random.choice([2, 3, 4, 5])
+    sh = {"type": "geo", "sub_type": "grid", "cells": _gv_rect_cells(w, h), "legend": f"Her karenin alanı {u} cm² dir."}
+    a = w * h * u
+    return _gvq(subject, "Dikdörtgenin alanı", "Şekildeki boyalı dikdörtgenin alanı kaç cm²'dir?", a, [w * h, (w + h) * u, 2 * (w + h) * u, a + u], f"Dikdörtgen {w} × {h} = {w * h} kareden oluşur. Her kare {u} cm² olduğundan alan {w * h} × {u} = {a} cm²'dir.", sh, lambda v: f"{v} cm²", sort=True)
+
+
+for _f, _kw, _d, _cd in ((_mf_gv_izg_fark, ("alan", "birim kare"), 4, "MAT.5.4.2"), (_mf_gv_izg_iki, ("alan", "birim kare"), 4, "MAT.5.4.2"),
+                         (_mf_gv_izg_enbuyuk, ("alan", "birim kare"), 4, "MAT.5.4.2"), (_mf_gv_izg_kare2, ("alan", "birim kare"), 5, "MAT.5.4.2")):
+    _GV_VIS.add(_f.__name__)
+    _MF_GENS.append((_f, _kw, (5,)))
+    _DIFF_OF[_f.__name__] = _d
+
+
 
 def _tr_par_pick():
     return random.choice(_TR_PAR)
@@ -33943,6 +34011,8 @@ _MF_ITEMCODE = {  # Matematik kalıbı → kazanım kodu (birden çok temada ge�
 }
 for _f, _kw, _d, _cd in _GV_FAMS:
     _MF_ITEMCODE[_f.__name__] = _cd
+for _n in ('_mf_gv_izg_fark', '_mf_gv_izg_iki', '_mf_gv_izg_enbuyuk', '_mf_gv_izg_kare2'):
+    _MF_ITEMCODE[_n] = ['MAT.5.4.2']
 
 
 # ---------------------------------------------------------------- 5. SINIF MATEMATİK: tek kalıplı kazanımlara yeni kalıplar (metinde verilen her değer soruda yazılıdır; cevap kodla hesaplanır)
