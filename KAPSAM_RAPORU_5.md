@@ -3,32 +3,32 @@
 İnce alan eşikleri: ünite < 400 soru, Matematik kazanımı < 250, alt konu < 25 soru ya da kalıp < 3 ⚠ ile işaretlenir.
 
 
-## Matematik — 18753 soru, 408 kalıp, şekilli/tablolu %75
+## Matematik — 18757 soru, 408 kalıp, şekilli/tablolu %75
 
 ### Kazanım bazında
 
 | Kazanım | Soru | Kalıp | Şekilli |
 |---|---|---|---|
-| MAT.5.1.1 | 1956 | 38 | %92 |
-| MAT.5.1.2 | 1582 | 37 | %65 |
-| MAT.5.1.3 | 3242 | 75 | %62 |
-| MAT.5.1.4 | 944 | 21 | %76 |
-| MAT.5.2.1 | 437 | 9 | %66 |
+| MAT.5.1.1 | 1968 | 38 | %92 |
+| MAT.5.1.2 | 1583 | 37 | %65 |
+| MAT.5.1.3 | 3235 | 75 | %62 |
+| MAT.5.1.4 | 943 | 21 | %76 |
+| MAT.5.2.1 | 435 | 9 | %66 |
 | MAT.5.2.2 | 303 | 9 | %63 |
 | MAT.5.2.3 | 454 | 10 | %93 |
 | MAT.5.2.4 | 335 | 7 | %72 |
-| MAT.5.3.1 | 1201 | 25 | %56 |
-| MAT.5.3.2 | 456 | 7 | %90 |
+| MAT.5.3.1 | 1203 | 25 | %55 |
+| MAT.5.3.2 | 453 | 7 | %90 |
 | MAT.5.3.3 | 1416 | 31 | %65 |
-| MAT.5.3.4 | 1560 | 31 | %90 |
+| MAT.5.3.4 | 1562 | 31 | %90 |
 | MAT.5.3.5 | 331 | 9 | %61 |
-| MAT.5.3.6 | 431 | 7 | %70 |
+| MAT.5.3.6 | 439 | 7 | %69 |
 | MAT.5.3.7 | 312 | 6 | %100 |
 | MAT.5.4.1 | 384 | 9 | %88 |
-| MAT.5.4.2 | 282 | 11 | %82 |
-| MAT.5.4.3 | 277 | 11 | %58 |
+| MAT.5.4.2 | 274 | 11 | %81 |
+| MAT.5.4.3 | 276 | 11 | %60 |
 | MAT.5.4.4 | 375 | 10 | %67 |
-| MAT.5.5.1 | 1611 | 27 | %92 |
+| MAT.5.5.1 | 1612 | 27 | %92 |
 | MAT.5.5.2 | 300 | 5 | %100 |
 | MAT.5.6.1 | 255 | 7 | %97 |
 | MAT.5.6.2 | 309 | 6 | %58 |
@@ -38,19 +38,19 @@
 | Ünite | Soru | Kalıp | Şekilli |
 |---|---|---|---|
 | Açı Ölçme (MAT.5.3.3-4) | 1536 | 34 | %68 |
-| Açı İlişkileri: Tümler, Bütünler, Komşu ve Ters Açılar (MAT.5.3.4) | 1481 | 31 | %89 |
-| Basamak Değerlerini Çözümleme (MAT.5.1.1) | 2414 | 47 | %91 |
-| Dikdörtgenin Çevre ve Alanı (MAT.5.4.1-2) | 1318 | 41 | %74 |
-| Doğal Sayılarla Dört İşlem (MAT.5.1.2) | 1215 | 32 | %58 |
-| Kesirler | 2006 | 47 | %67 |
-| Ondalık Gösterim ve Yüzdeler | 2180 | 49 | %64 |
-| Temel Geometrik Çizimler ve İnşalar (MAT.5.3.1-2) | 1230 | 23 | %68 |
+| Açı İlişkileri: Tümler, Bütünler, Komşu ve Ters Açılar (MAT.5.3.4) | 1484 | 31 | %89 |
+| Basamak Değerlerini Çözümleme (MAT.5.1.1) | 2426 | 47 | %91 |
+| Dikdörtgenin Çevre ve Alanı (MAT.5.4.1-2) | 1309 | 41 | %75 |
+| Doğal Sayılarla Dört İşlem (MAT.5.1.2) | 1216 | 32 | %58 |
+| Kesirler | 2008 | 47 | %66 |
+| Ondalık Gösterim ve Yüzdeler | 2170 | 49 | %65 |
+| Temel Geometrik Çizimler ve İnşalar (MAT.5.3.1-2) | 1233 | 23 | %68 |
 | Veri Toplama ve Değerlendirme | 1857 | 36 | %87 |
 | Veriden Olasılığa (MAT.5.6.1-2) | 624 | 14 | %78 |
-| Çokgenler ve Çember (MAT.5.3.5-7) | 1460 | 35 | %69 |
-| İşlemlerle Cebirsel Düşünme (MAT.5.2.1-4) | 1432 | 32 | %83 |
+| Çokgenler ve Çember (MAT.5.3.5-7) | 1463 | 35 | %69 |
+| İşlemlerle Cebirsel Düşünme (MAT.5.2.1-4) | 1431 | 32 | %83 |
 
-## Fen Bilimleri — 18292 soru, 474 kalıp, şekilli/tablolu %80
+## Fen Bilimleri — 18260 soru, 474 kalıp, şekilli/tablolu %80
 
 
 ### Ünite bazında
@@ -59,14 +59,14 @@
 |---|---|---|---|
 | Canlılar Dünyası | 3000 | 115 | %89 |
 | Destek ve Hareket Sistemi | 1107 | 20 | %88 |
-| Elektrik Devre Elemanları | 2094 | 52 | %79 |
-| Güneş, Dünya ve Ay | 1578 | 45 | %71 |
+| Elektrik Devre Elemanları | 2083 | 52 | %78 |
+| Güneş, Dünya ve Ay | 1587 | 45 | %72 |
 | Hücre Organelleri (Ek) | 786 | 15 | %84 |
 | Hücre ve Yapı Düzeyleri | 1228 | 24 | %83 |
-| Işığın Yayılması | 1998 | 48 | %80 |
-| Kuvvetin Ölçülmesi ve Sürtünme | 1989 | 51 | %76 |
-| Madde ve Değişim | 2902 | 66 | %78 |
-| İnsan ve Çevre | 1610 | 44 | %71 |
+| Işığın Yayılması | 1989 | 48 | %80 |
+| Kuvvetin Ölçülmesi ve Sürtünme | 1969 | 51 | %76 |
+| Madde ve Değişim | 2899 | 66 | %78 |
+| İnsan ve Çevre | 1612 | 44 | %71 |
 
 ### Alt konu etiketi bazında (yaklaşık; aynı konunun farklı yazımları birleştirildi, yalnızca ince olanlar)
 
@@ -82,14 +82,14 @@
 | Canlılar Dünyası · mikroskobik canlılar ve mantarlar | 36 | 1 | %94 ⚠ |
 | Elektrik Devre Elemanları · elektrik | 39 | 2 | %0 ⚠ |
 | Kuvvetin Ölçülmesi ve Sürtünme · dinamometre modeli | 41 | 1 | %100 ⚠ |
-| İnsan ve Çevre · kaynakların etkili kullanımı | 41 | 2 | %100 ⚠ |
-| Işığın Yayılması · saydam, yarı saydam ve opak maddeler | 56 | 1 | %96 ⚠ |
+| İnsan ve Çevre · kaynakların etkili kullanımı | 42 | 2 | %100 ⚠ |
+| Işığın Yayılması · saydam, yarı saydam ve opak maddeler | 46 | 1 | %96 ⚠ |
 | Madde ve Değişim · kaynama | 60 | 1 | %100 ⚠ |
 | İnsan ve Çevre · çevre kirliliği | 60 | 2 | %100 ⚠ |
 | Elektrik Devre Elemanları · elektrik tasarrufu | 60 | 1 | %100 ⚠ |
 | Kuvvetin Ölçülmesi ve Sürtünme · kuvvet | 66 | 2 | %0 ⚠ |
-| Işığın Yayılması · gölge oluşumu ve tam gölge | 107 | 2 | %100 ⚠ |
-| Elektrik Devre Elemanları · ampul parlaklığını etkileyen değişkenler | 116 | 2 | %100 ⚠ |
+| Elektrik Devre Elemanları · ampul parlaklığını etkileyen değişkenler | 104 | 2 | %100 ⚠ |
+| Işığın Yayılması · gölge oluşumu ve tam gölge | 109 | 2 | %100 ⚠ |
 | Kuvvetin Ölçülmesi ve Sürtünme · kütle, yer çekimi ve ağırlık | 120 | 2 | %100 ⚠ |
 | Madde ve Değişim · hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama) | 120 | 2 | %100 ⚠ |
 | Işığın Yayılması · işık kaynakları ve ışığın doğrusal yayılması | 120 | 2 | %100 ⚠ |
@@ -102,7 +102,7 @@
 | Elektrik Devre Elemanları · elektrik devre elemanları | 459 | 17 | %13 🖼 görsel az |
 | Madde ve Değişim · madde ve değişim | 677 | 25 | %9 🖼 görsel az |
 
-## Türkçe — 8784 soru, 223 kalıp, şekilli/tablolu %48
+## Türkçe — 8786 soru, 223 kalıp, şekilli/tablolu %48
 
 
 ### Ünite bazında
@@ -112,9 +112,9 @@
 | Atatürk'ü Tanımak | 1237 | 38 | %39 |
 | Duygularımı Tanıyorum | 1513 | 38 | %60 |
 | Geleneklerimiz | 1861 | 50 | %55 |
-| Oyun Dünyası | 1117 | 32 | %27 |
+| Oyun Dünyası | 1118 | 32 | %27 |
 | Sağlıklı Yaşıyorum | 1584 | 43 | %46 |
-| İletişim ve Sosyal İlişkiler | 1472 | 40 | %50 |
+| İletişim ve Sosyal İlişkiler | 1473 | 40 | %50 |
 
 ### Alt konu etiketi bazında (yaklaşık; aynı konunun farklı yazımları birleştirildi, yalnızca ince olanlar)
 
@@ -128,20 +128,20 @@
 | Duygularımı Tanıyorum · konu | 15 | 1 | %0 ⚠ |
 | Geleneklerimiz · konu | 15 | 1 | %0 ⚠ |
 | İletişim ve Sosyal İlişkiler · konu | 15 | 1 | %0 ⚠ |
-| Oyun Dünyası · ana fikir | 36 | 1 | %0 ⚠ |
+| Oyun Dünyası · ana fikir | 35 | 1 | %0 ⚠ |
 | Duygularımı Tanıyorum · duygular | 36 | 2 | %100 ⚠ |
 | Sağlıklı Yaşıyorum · ana fikir | 36 | 1 | %0 ⚠ |
 | Sağlıklı Yaşıyorum · bilgilendirici metin | 39 | 2 | %0 ⚠ |
 | Sağlıklı Yaşıyorum · konu | 43 | 2 | %0 ⚠ |
-| İletişim ve Sosyal İlişkiler · ana fikir | 44 | 1 | %0 ⚠ |
 | Atatürk'ü Tanımak · ana fikir | 45 | 1 | %0 ⚠ |
 | Duygularımı Tanıyorum · ana fikir | 45 | 1 | %0 ⚠ |
 | Geleneklerimiz · ana fikir | 45 | 1 | %0 ⚠ |
+| İletişim ve Sosyal İlişkiler · ana fikir | 45 | 1 | %0 ⚠ |
 | Oyun Dünyası · metnin yüzey anlamı | 60 | 1 | %0 ⚠ |
 | İletişim ve Sosyal İlişkiler · metin türleri | 68 | 3 | %0 🖼 görsel az |
 | Atatürk'ü Tanımak · atatürk’ü tanımak | 74 | 5 | %0 🖼 görsel az |
 | İletişim ve Sosyal İlişkiler · görsel okuma | 96 | 2 | %100 ⚠ |
-| Oyun Dünyası · geleneksel çocuk oyunları | 119 | 2 | %100 ⚠ |
+| Oyun Dünyası · geleneksel çocuk oyunları | 120 | 2 | %100 ⚠ |
 | Oyun Dünyası · kurallı oyunlar | 120 | 2 | %100 ⚠ |
 | Atatürk'ü Tanımak · atatürk'ün hayatı | 120 | 2 | %100 ⚠ |
 | Atatürk'ü Tanımak · 23 nisan | 120 | 2 | %100 ⚠ |
@@ -155,7 +155,7 @@
 | Duygularımı Tanıyorum · çıkarım | 150 | 3 | %0 🖼 görsel az |
 | Geleneklerimiz · çıkarım | 150 | 3 | %0 🖼 görsel az |
 | İletişim ve Sosyal İlişkiler · çıkarım | 150 | 3 | %0 🖼 görsel az |
-| Oyun Dünyası · çıkarım | 203 | 4 | %0 🖼 görsel az |
+| Oyun Dünyası · çıkarım | 204 | 4 | %0 🖼 görsel az |
 | Duygularımı Tanıyorum · duygularımı tanıyorum | 388 | 15 | %0 🖼 görsel az |
 | Oyun Dünyası · oyun dünyası | 457 | 17 | %0 🖼 görsel az |
 | İletişim ve Sosyal İlişkiler · i̇letişim ve sosyal i̇lişkiler | 459 | 17 | %0 🖼 görsel az |
@@ -193,7 +193,7 @@
 | Evimiz Dünya · evimiz dünya | 386 | 16 | %0 🖼 görsel az |
 | Yaşayan Demokrasimiz · yaşayan demokrasimiz | 421 | 16 | %0 🖼 görsel az |
 
-## Din Kültürü ve Ahlak Bilgisi — 4461 soru, 137 kalıp, şekilli/tablolu %45
+## Din Kültürü ve Ahlak Bilgisi — 4462 soru, 137 kalıp, şekilli/tablolu %45
 
 
 ### Ünite bazında
@@ -203,7 +203,7 @@
 | Allah İnancı | 911 | 26 | %47 |
 | Kur'an-ı Kerim | 890 | 28 | %39 |
 | Mimarimizde Dinî Motifler | 771 | 25 | %47 |
-| Namaz | 1069 | 34 | %46 |
+| Namaz | 1070 | 34 | %46 |
 | Peygamber Kıssaları | 820 | 24 | %44 |
 
 ### Alt konu etiketi bazında (yaklaşık; aynı konunun farklı yazımları birleştirildi, yalnızca ince olanlar)
@@ -222,48 +222,48 @@
 | Peygamber Kıssaları · peygamber kıssaları | 516 | 18 | %12 🖼 görsel az |
 | Namaz · namaz | 599 | 21 | %4 🖼 görsel az |
 
-## İngilizce — 6259 soru, 224 kalıp, şekilli/tablolu %65
+## İngilizce — 6353 soru, 224 kalıp, şekilli/tablolu %64
 
 
 ### Ünite bazında
 
 | Ünite | Soru | Kalıp | Şekilli |
 |---|---|---|---|
-| Classroom Life | 657 | 31 | %62 |
-| Family Life | 1125 | 36 | %59 |
-| Life in Nature | 711 | 26 | %85 |
-| Life in the Neighbourhood & City | 720 | 28 | %76 |
-| Life in the Universe & Future | 623 | 25 | %73 |
-| Life in the World | 626 | 28 | %61 |
-| Personal Life | 726 | 27 | %50 |
-| School Life | 1071 | 37 | %58 |
+| Classroom Life | 672 | 31 | %61 |
+| Family Life | 1132 | 36 | %58 |
+| Life in Nature | 717 | 25 | %84 |
+| Life in the Neighbourhood & City | 728 | 28 | %75 |
+| Life in the Universe & Future | 634 | 25 | %72 |
+| Life in the World | 627 | 28 | %61 |
+| Personal Life | 737 | 27 | %50 |
+| School Life | 1106 | 37 | %56 |
 
 ### Alt konu etiketi bazında (yaklaşık; aynı konunun farklı yazımları birleştirildi, yalnızca ince olanlar)
 
 | Ünite · alt konu | Soru | Kalıp | Şekilli |
 |---|---|---|---|
 | Classroom Life · vocabulary | 3 | 1 | %0 ⚠ |
-| Life in the Universe & Future · weather | 4 | 1 | %0 ⚠ |
-| School Life · question words | 6 | 1 | %0 ⚠ |
-| Family Life · family members | 6 | 1 | %0 ⚠ |
-| School Life · modals (can / must / mustn’t) | 7 | 1 | %0 ⚠ |
 | School Life · national days | 8 | 1 | %100 ⚠ |
-| School Life · places | 8 | 1 | %0 ⚠ |
-| Personal Life · question tags | 8 | 1 | %0 ⚠ |
 | Life in the World · countable / uncountable nouns | 8 | 1 | %0 ⚠ |
-| Classroom Life · plurals | 10 | 1 | %0 ⚠ |
-| Life in Nature · superlatives | 10 | 1 | %0 ⚠ |
+| Family Life · family members | 12 | 1 | %0 ⚠ |
 | Classroom Life · prepositions of place | 15 | 1 | %100 ⚠ |
+| Life in the Universe & Future · weather | 15 | 1 | %0 ⚠ |
+| School Life · places | 17 | 1 | %0 ⚠ |
+| School Life · question words | 18 | 1 | %0 ⚠ |
+| Life in Nature · superlatives | 18 | 1 | %0 ⚠ |
+| Personal Life · question tags | 19 | 1 | %0 ⚠ |
+| School Life · modals (can / must / mustn’t) | 20 | 1 | %0 ⚠ |
 | Classroom Life · there is/are | 21 | 2 | %100 ⚠ |
 | Life in the Neighbourhood & City · there is/are | 21 | 2 | %100 ⚠ |
+| Classroom Life · plurals | 22 | 1 | %0 ⚠ |
 | Classroom Life · classroom objects | 30 | 1 | %100 ⚠ |
 | Family Life · present progressive vs simple present | 34 | 2 | %53 ⚠ |
+| Classroom Life · there is / there are | 38 | 1 | %0 ⚠ |
 | Life in the Neighbourhood & City · places in the city | 38 | 2 | %0 ⚠ |
-| Classroom Life · there is / there are | 39 | 1 | %0 ⚠ |
 | Life in the Neighbourhood & City · possessive ’s | 40 | 1 | %0 ⚠ |
 | School Life · imperatives | 42 | 1 | %100 ⚠ |
-| School Life · introductions | 54 | 1 | %0 ⚠ |
-| Life in the Neighbourhood & City · comparatives and superlatives | 54 | 2 | %100 ⚠ |
+| School Life · introductions | 55 | 1 | %0 ⚠ |
+| Life in the Neighbourhood & City · comparatives and superlatives | 55 | 2 | %100 ⚠ |
 | Personal Life · body parts and appearance | 60 | 1 | %100 ⚠ |
 | Personal Life · dialogues | 60 | 1 | %0 ⚠ |
 | Personal Life · simple present | 60 | 1 | %0 ⚠ |
@@ -271,8 +271,8 @@
 | Family Life · dialogues | 60 | 1 | %0 ⚠ |
 | Life in the World · food events | 60 | 1 | %100 ⚠ |
 | Life in the World · countable/uncountable nouns | 61 | 2 | %98 ⚠ |
+| Life in the Neighbourhood & City · types of houses | 62 | 2 | %94 ⚠ |
 | School Life · mustn't/can't | 63 | 2 | %100 ⚠ |
-| Life in the Neighbourhood & City · types of houses | 63 | 2 | %94 ⚠ |
 | Life in the World · can for permission | 67 | 3 | %0 🖼 görsel az |
 | School Life · dialogues | 71 | 2 | %0 ⚠ |
 | Family Life · family life | 71 | 10 | %0 🖼 görsel az |
@@ -284,7 +284,7 @@
 | Life in the Neighbourhood & City · life in the neighbourhood & city | 83 | 10 | %0 🖼 görsel az |
 | Life in the Universe & Future · life in the universe & future | 92 | 10 | %0 🖼 görsel az |
 | Life in Nature · life in nature | 95 | 10 | %0 🖼 görsel az |
-| Classroom Life · timetable | 115 | 2 | %48 ⚠ |
+| Classroom Life · timetable | 119 | 2 | %50 ⚠ |
 | School Life · countries | 120 | 2 | %100 ⚠ |
 | School Life · reading | 120 | 2 | %0 ⚠ |
 | Personal Life · reading | 120 | 2 | %0 ⚠ |
@@ -296,8 +296,8 @@
 
 ## Özet: 144 ince alan
 
-- **Fen Bilimleri:** Madde ve Değişim · isı i̇letimi (1); Işığın Yayılması · işık (3); Madde ve Değişim · hâl değişimi (4); Kuvvetin Ölçülmesi ve Sürtünme · kuvvet ve ağırlık (6); İnsan ve Çevre · çevre ve geri dönüşüm (6); Elektrik Devre Elemanları · elektrik devresi (18); Kuvvetin Ölçülmesi ve Sürtünme · kütle ve ağırlık (27); Canlılar Dünyası · mikroskobik canlılar ve mantarlar (36); Elektrik Devre Elemanları · elektrik (39); Kuvvetin Ölçülmesi ve Sürtünme · dinamometre modeli (41); İnsan ve Çevre · kaynakların etkili kullanımı (41); Işığın Yayılması · saydam, yarı saydam ve opak maddeler (56); Madde ve Değişim · kaynama (60); İnsan ve Çevre · çevre kirliliği (60); Elektrik Devre Elemanları · elektrik tasarrufu (60); Kuvvetin Ölçülmesi ve Sürtünme · kuvvet (66); Işığın Yayılması · gölge oluşumu ve tam gölge (107); Elektrik Devre Elemanları · ampul parlaklığını etkileyen değişkenler (116); Kuvvetin Ölçülmesi ve Sürtünme · kütle, yer çekimi ve ağırlık (120); Madde ve Değişim · hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama) (120); Işığın Yayılması · işık kaynakları ve ışığın doğrusal yayılması (120); İnsan ve Çevre · geri dönüşüm ve geri dönüştürülebilen maddeler (120); İnsan ve Çevre · evsel atıklar ve atık azaltma (120); Elektrik Devre Elemanları · devre elemanları ve sembolleri (120); Kuvvetin Ölçülmesi ve Sürtünme · kuvvetin ölçülmesi ve sürtünme (382) … +4
-- **Türkçe:** Geleneklerimiz · atasözleri (6); Atatürk'ü Tanımak · millî bayramlar (8); Geleneklerimiz · deyimler (9); Oyun Dünyası · konu (12); Atatürk'ü Tanımak · konu (15); Duygularımı Tanıyorum · konu (15); Geleneklerimiz · konu (15); İletişim ve Sosyal İlişkiler · konu (15); Oyun Dünyası · ana fikir (36); Duygularımı Tanıyorum · duygular (36); Sağlıklı Yaşıyorum · ana fikir (36); Sağlıklı Yaşıyorum · bilgilendirici metin (39); Sağlıklı Yaşıyorum · konu (43); İletişim ve Sosyal İlişkiler · ana fikir (44); Atatürk'ü Tanımak · ana fikir (45); Duygularımı Tanıyorum · ana fikir (45); Geleneklerimiz · ana fikir (45); Oyun Dünyası · metnin yüzey anlamı (60); İletişim ve Sosyal İlişkiler · metin türleri (68); Atatürk'ü Tanımak · atatürk’ü tanımak (74); İletişim ve Sosyal İlişkiler · görsel okuma (96); Oyun Dünyası · geleneksel çocuk oyunları (119); Oyun Dünyası · kurallı oyunlar (120); Atatürk'ü Tanımak · atatürk'ün hayatı (120); Atatürk'ü Tanımak · 23 nisan (120) … +17
+- **Fen Bilimleri:** Madde ve Değişim · isı i̇letimi (1); Işığın Yayılması · işık (3); Madde ve Değişim · hâl değişimi (4); Kuvvetin Ölçülmesi ve Sürtünme · kuvvet ve ağırlık (6); İnsan ve Çevre · çevre ve geri dönüşüm (6); Elektrik Devre Elemanları · elektrik devresi (18); Kuvvetin Ölçülmesi ve Sürtünme · kütle ve ağırlık (27); Canlılar Dünyası · mikroskobik canlılar ve mantarlar (36); Elektrik Devre Elemanları · elektrik (39); Kuvvetin Ölçülmesi ve Sürtünme · dinamometre modeli (41); İnsan ve Çevre · kaynakların etkili kullanımı (42); Işığın Yayılması · saydam, yarı saydam ve opak maddeler (46); Madde ve Değişim · kaynama (60); İnsan ve Çevre · çevre kirliliği (60); Elektrik Devre Elemanları · elektrik tasarrufu (60); Kuvvetin Ölçülmesi ve Sürtünme · kuvvet (66); Elektrik Devre Elemanları · ampul parlaklığını etkileyen değişkenler (104); Işığın Yayılması · gölge oluşumu ve tam gölge (109); Kuvvetin Ölçülmesi ve Sürtünme · kütle, yer çekimi ve ağırlık (120); Madde ve Değişim · hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama) (120); Işığın Yayılması · işık kaynakları ve ışığın doğrusal yayılması (120); İnsan ve Çevre · geri dönüşüm ve geri dönüştürülebilen maddeler (120); İnsan ve Çevre · evsel atıklar ve atık azaltma (120); Elektrik Devre Elemanları · devre elemanları ve sembolleri (120); Kuvvetin Ölçülmesi ve Sürtünme · kuvvetin ölçülmesi ve sürtünme (382) … +4
+- **Türkçe:** Geleneklerimiz · atasözleri (6); Atatürk'ü Tanımak · millî bayramlar (8); Geleneklerimiz · deyimler (9); Oyun Dünyası · konu (12); Atatürk'ü Tanımak · konu (15); Duygularımı Tanıyorum · konu (15); Geleneklerimiz · konu (15); İletişim ve Sosyal İlişkiler · konu (15); Oyun Dünyası · ana fikir (35); Duygularımı Tanıyorum · duygular (36); Sağlıklı Yaşıyorum · ana fikir (36); Sağlıklı Yaşıyorum · bilgilendirici metin (39); Sağlıklı Yaşıyorum · konu (43); Atatürk'ü Tanımak · ana fikir (45); Duygularımı Tanıyorum · ana fikir (45); Geleneklerimiz · ana fikir (45); İletişim ve Sosyal İlişkiler · ana fikir (45); Oyun Dünyası · metnin yüzey anlamı (60); İletişim ve Sosyal İlişkiler · metin türleri (68); Atatürk'ü Tanımak · atatürk’ü tanımak (74); İletişim ve Sosyal İlişkiler · görsel okuma (96); Oyun Dünyası · geleneksel çocuk oyunları (120); Oyun Dünyası · kurallı oyunlar (120); Atatürk'ü Tanımak · atatürk'ün hayatı (120); Atatürk'ü Tanımak · 23 nisan (120) … +17
 - **Sosyal Bilgiler:** Hayatımızdaki Ekonomi · i̇htiyaç, i̇stek ve bütçe (3); Yaşayan Demokrasimiz · yaşayan demokrasi (4); Ortak Mirasımız · ortak miras (9); Hayatımızdaki Ekonomi · bütçe ve tasarruf (9); Hayatımızdaki Ekonomi · i̇htiyaç ve i̇stek (36); Ortak Mirasımız · ortak mirasımız ve ilk yerleşimler (60); Hayatımızdaki Ekonomi · hayatımızdaki ekonomi (310); Teknoloji ve Sosyal Bilimler · teknoloji ve sosyal bilimler (354); Birlikte Yaşamak · birlikte yaşamak (370); Evimiz Dünya · evimiz dünya (386); Yaşayan Demokrasimiz · yaşayan demokrasimiz (421)
 - **Din Kültürü ve Ahlak Bilgisi:** Kur'an-ı Kerim · kur'an-ı kerim'in ana konuları ve sureler (4); Peygamber Kıssaları · peygamberlik ve ilahî kitaplar (4); Mimarimizde Dinî Motifler · camilerin bölümleri (36); Allah İnancı · allah inancı (65); Kur'an-ı Kerim · temel özellikleri (120); Kur'an-ı Kerim · kur’an-ı kerim (138); Mimarimizde Dinî Motifler · mimarimizde dinî motifler (411); Kur'an-ı Kerim · kur'an-ı kerim (414); Allah İnancı · allah i̇nancı (420); Peygamber Kıssaları · peygamber kıssaları (516); Namaz · namaz (599)
-- **İngilizce:** Classroom Life · vocabulary (3); Life in the Universe & Future · weather (4); School Life · question words (6); Family Life · family members (6); School Life · modals (can / must / mustn’t) (7); School Life · national days (8); School Life · places (8); Personal Life · question tags (8); Life in the World · countable / uncountable nouns (8); Classroom Life · plurals (10); Life in Nature · superlatives (10); Classroom Life · prepositions of place (15); Classroom Life · there is/are (21); Life in the Neighbourhood & City · there is/are (21); Classroom Life · classroom objects (30); Family Life · present progressive vs simple present (34); Life in the Neighbourhood & City · places in the city (38); Classroom Life · there is / there are (39); Life in the Neighbourhood & City · possessive ’s (40); School Life · imperatives (42); School Life · introductions (54); Life in the Neighbourhood & City · comparatives and superlatives (54); Personal Life · body parts and appearance (60); Personal Life · dialogues (60); Personal Life · simple present (60) … +26
+- **İngilizce:** Classroom Life · vocabulary (3); School Life · national days (8); Life in the World · countable / uncountable nouns (8); Family Life · family members (12); Classroom Life · prepositions of place (15); Life in the Universe & Future · weather (15); School Life · places (17); School Life · question words (18); Life in Nature · superlatives (18); Personal Life · question tags (19); School Life · modals (can / must / mustn’t) (20); Classroom Life · there is/are (21); Life in the Neighbourhood & City · there is/are (21); Classroom Life · plurals (22); Classroom Life · classroom objects (30); Family Life · present progressive vs simple present (34); Classroom Life · there is / there are (38); Life in the Neighbourhood & City · places in the city (38); Life in the Neighbourhood & City · possessive ’s (40); School Life · imperatives (42); School Life · introductions (55); Life in the Neighbourhood & City · comparatives and superlatives (55); Personal Life · body parts and appearance (60); Personal Life · dialogues (60); Personal Life · simple present (60) … +26

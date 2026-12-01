@@ -20398,9 +20398,11 @@ _en_adv.__name__ = "_en_adv"
 
 def _en_tag(subject):
     T = [("She is a student", "isn’t she"), ("They are at school", "aren’t they"), ("He likes pizza", "doesn’t he"), ("You play football", "don’t you"), ("We are friends", "aren’t we"),
-         ("Ali can swim", "can’t he"), ("Ayşe has a bike", "doesn’t she"), ("It is a cat", "isn’t it")]
+         ("Ali can swim", "can’t he"), ("Ayşe has a bike", "doesn’t she"), ("It is a cat", "isn’t it"),
+         ("She likes music", "doesn’t she"), ("They play basketball", "don’t they"), ("He is tall", "isn’t he"), ("You are ten", "aren’t you"), ("Elif can dance", "can’t she"), ("My brother has a computer", "doesn’t he"),
+         ("We like pizza", "don’t we"), ("You can swim", "can’t you"), ("Mert is in the classroom", "isn’t he"), ("They can run fast", "can’t they"), ("It is a dog", "isn’t it")]
     s, c = random.choice(T)
-    pool = ["isn’t she", "aren’t they", "doesn’t he", "don’t you", "aren’t we", "can’t he", "doesn’t she", "isn’t it", "is he", "do they", "does she", "can he"]
+    pool = ["isn’t she", "aren’t they", "doesn’t he", "don’t you", "aren’t we", "can’t he", "doesn’t she", "isn’t it", "is he", "do they", "does she", "can he", "don’t they", "isn’t he", "aren’t you", "can’t she", "don’t we", "can’t you", "can’t they"]
     return _en_q("Question Tags", f"{s}, ________?", c, [x for x in pool if x != c], f"Olumlu cümlenin soru eki olumsuz olur ve aynı yardımcı fiili kullanır: {c}.")
 
 
@@ -20457,7 +20459,10 @@ _ADJ = [("tall", "taller", "the tallest", ("The tower", "the house"), "building 
         ("fast", "faster", "the fastest", ("The cheetah", "the turtle"), "animal in the zoo"), ("heavy", "heavier", "the heaviest", ("The truck", "the bike"), "vehicle on the road"),
         ("small", "smaller", "the smallest", ("The mouse", "the cat"), "animal in the zoo"), ("expensive", "more expensive", "the most expensive", ("The car", "the bike"), "thing in the shop"),
         ("dangerous", "more dangerous", "the most dangerous", ("The lion", "the rabbit"), "animal in the zoo"), ("good", "better", "the best", ("This book", "that book"), "book in the library"),
-        ("long", "longer", "the longest", ("The river", "the road"), "river in the country"), ("beautiful", "more beautiful", "the most beautiful", ("The rose", "the grass"), "flower in the garden")]
+        ("long", "longer", "the longest", ("The river", "the road"), "river in the country"), ("beautiful", "more beautiful", "the most beautiful", ("The rose", "the grass"), "flower in the garden"),
+        ("cold", "colder", "the coldest", ("Winter", "autumn"), "season of the year"), ("hot", "hotter", "the hottest", ("The desert", "the forest"), "place in the world"), ("high", "higher", "the highest", ("Mount Everest", "the hill"), "mountain in the world"),
+        ("strong", "stronger", "the strongest", ("The elephant", "the dog"), "animal in the zoo"), ("slow", "slower", "the slowest", ("The turtle", "the rabbit"), "animal in the garden"), ("cheap", "cheaper", "the cheapest", ("The bus ticket", "the plane ticket"), "ticket at the station"),
+        ("noisy", "noisier", "the noisiest", ("The market", "the library"), "place in the city"), ("interesting", "more interesting", "the most interesting", ("This film", "that film"), "film at the cinema")]
 
 
 def _en_comp(subject):
@@ -20523,7 +20528,12 @@ _en_season.__name__ = "_en_season"
 def _en_modal(subject):
     L = [("You ________ run in the school corridor.", "mustn’t", "Koşmak yasak; yasak için mustn’t."), ("You ________ wear a seat belt in the car.", "must", "Zorunluluk için must."),
          ("Birds ________ fly.", "can", "Yetenek için can."), ("Fish ________ fly.", "can’t", "Balıklar uçamaz; can’t."), ("You ________ shout in the library.", "mustn’t", "Kütüphanede bağırmak yasak; mustn’t."),
-         ("Excuse me, ________ I go to the toilet?", "can", "İzin istemek için can."), ("Students ________ listen to the teacher.", "must", "Zorunluluk için must.")]
+         ("Excuse me, ________ I go to the toilet?", "can", "İzin istemek için can."), ("Students ________ listen to the teacher.", "must", "Zorunluluk için must."),
+         ("Ali is a good swimmer. He ________ swim fast.", "can", "Yetenek için can."), ("I ________ play the guitar. Listen!", "can", "Yetenek için can."), ("Cats ________ climb trees.", "can", "Yetenek için can."),
+         ("A dog ________ read a book.", "can’t", "Köpek kitap okuyamaz; can’t."), ("Babies ________ walk.", "can’t", "Bebekler yürüyemez; can’t."), ("Penguins ________ fly.", "can’t", "Penguenler uçamaz; can’t."),
+         ("A fish ________ climb a tree.", "can’t", "Balık ağaca tırmanamaz; can’t."), ("You ________ touch the hot stove.", "mustn’t", "Tehlikeli; yasak için mustn’t."), ("We ________ throw rubbish on the ground.", "mustn’t", "Yasak için mustn’t."),
+         ("You ________ talk loudly in the hospital.", "mustn’t", "Yasak için mustn’t."), ("Children ________ play with matches.", "mustn’t", "Tehlikeli; yasak için mustn’t."), ("Drivers ________ stop at a red light.", "must", "Zorunluluk için must."),
+         ("Students ________ wear a uniform at our school.", "must", "Okul kuralı; zorunluluk için must.")]
     q, c, ex = random.choice(L)
     return _en_q("Modals (can / must / mustn’t)", q, c, [x for x in ["can", "can’t", "must", "mustn’t"] if x != c], ex)
 
@@ -20623,7 +20633,9 @@ def _en_read(subject):
 _en_read.__name__ = "_en_read"
 
 _PLACE = [("library", "We borrow books from this place."), ("hospital", "Doctors and nurses work in this place."), ("bakery", "We buy bread from this place."), ("zoo", "We can see wild animals in this place."),
-          ("museum", "We can see old and historical things in this place."), ("cinema", "We watch films in this place."), ("pharmacy", "We buy medicine from this place."), ("school", "Students learn lessons in this place.")]
+          ("museum", "We can see old and historical things in this place."), ("cinema", "We watch films in this place."), ("pharmacy", "We buy medicine from this place."), ("school", "Students learn lessons in this place."),
+          ("stadium", "We watch football matches in this place."), ("post office", "We send letters and parcels from this place."), ("bank", "We keep our money in this place."), ("park", "Children play games and ride bikes in this place."),
+          ("police station", "Police officers work in this place."), ("airport", "Planes take off and land at this place."), ("bus station", "We catch buses at this place."), ("fire station", "Firefighters work in this place."), ("restaurant", "We eat meals in this place.")]
 def _en_place(subject):
     a, b = random.choice(_PLACE)
     return _fact_q(_ENG, "Places", f"{b} Which place is it?", a, [x for x, _y in _PLACE if x != a], f"“{b}” → {a}.")
@@ -20631,7 +20643,8 @@ def _en_place(subject):
 
 _en_place.__name__ = "_en_place"
 
-_FAM = [("aunt", "your mother’s sister"), ("grandfather", "your father’s father"), ("grandmother", "your mother’s mother"), ("cousin", "your uncle’s son"), ("uncle", "your father’s brother"), ("sister", "your parents’ daughter")]
+_FAM = [("aunt", "your mother’s sister"), ("grandfather", "your father’s father"), ("grandmother", "your mother’s mother"), ("cousin", "your uncle’s son"), ("uncle", "your father’s brother"), ("sister", "your parents’ daughter"),
+        ("brother", "your parents’ son"), ("aunt", "your father’s sister"), ("uncle", "your mother’s brother"), ("cousin", "your aunt’s daughter"), ("grandmother", "your father’s mother"), ("grandfather", "your mother’s father")]
 
 
 def _en_fam(subject):
@@ -21014,7 +21027,13 @@ _en_month.__name__ = "_en_month"
 
 def _en_weather(subject):
     L = [("It’s raining. You need an ________.", "umbrella", ["sunglasses", "scarf", "swimsuit"]), ("It’s very hot and sunny. You can wear ________.", "shorts", ["a coat", "gloves", "boots"]),
-         ("It’s snowing. You should wear a ________.", "coat", ["swimsuit", "T-shirt", "hat for the beach"]), ("It’s windy. Let’s fly a ________.", "kite", ["boat", "snowman", "swing"])]
+         ("It’s snowing. You should wear a ________.", "coat", ["swimsuit", "T-shirt", "hat for the beach"]), ("It’s windy. Let’s fly a ________.", "kite", ["boat", "snowman", "swing"]),
+         ("It’s cold and snowy. We can make a ________.", "snowman", ["sandcastle", "picnic", "kite"]), ("It’s sunny and hot. Let’s go to the ________.", "beach", ["snow slope", "frozen lake", "ski centre"]),
+         ("It’s very cold. You should wear a ________ and gloves.", "scarf", ["swimsuit", "sandals", "shorts"]), ("It’s hot and sunny. You should wear ________.", "sunglasses", ["a scarf", "gloves", "boots"]),
+         ("It’s stormy. We should stay ________.", "inside", ["on the beach", "in the sea", "on the roof"]), ("It’s raining. You need a ________.", "raincoat", ["swimsuit", "sun hat", "T-shirt"]),
+         ("It’s snowing. Children are playing with ________.", "snowballs", ["sand", "kites", "water guns"]), ("It’s sunny. Let’s have a ________ in the park.", "picnic", ["snowman", "ski", "storm"]),
+         ("The sky is dark and there is lightning. It is ________.", "stormy", ["sunny", "snowy", "foggy"]), ("It is 35 degrees. It is ________.", "hot", ["cold", "snowy", "freezing"]),
+         ("It is minus five degrees. It is ________.", "cold", ["hot", "sunny", "warm"])]
     q, c, w = random.choice(L)
     return _en_q("Weather", q, c, w, f"Hava durumuna uygun seçenek: {c}.")
 
@@ -21443,7 +21462,10 @@ _DIFF_OF["_ff_organel"] = 2
 
 def _en_wh(subject):
     L = [("________ is your birthday? — It’s in May.", "When"), ("________ do you live? — In Ankara.", "Where"), ("________ is she? — She is my mother.", "Who"), ("________ old are you? — I’m ten.", "How"),
-         ("________ is your favourite subject? — Maths.", "What"), ("________ is the library? — It’s next to the school.", "Where")]
+         ("________ is your favourite subject? — Maths.", "What"), ("________ is the library? — It’s next to the school.", "Where"),
+         ("________ is your best friend? — Elif.", "Who"), ("________ do you go to school? — By bus.", "How"), ("________ is the concert? — It’s at seven o’clock.", "When"), ("________ is he from? — He’s from Turkey.", "Where"),
+         ("________ are you doing? — I’m reading a book.", "What"), ("________ is your name? — My name is Ali.", "What"), ("________ are you sad? — Because my cat is ill.", "Why"), ("________ is that boy? — He is my cousin.", "Who"),
+         ("________ is your school? — It’s in the city centre.", "Where"), ("________ is your favourite food? — Pizza.", "What"), ("________ old is your grandfather? — He’s seventy.", "How"), ("________ do you get up? — At seven o’clock.", "When")]
     q, c = random.choice(L)
     return _en_q("Question Words", q, c, [x for x in ["When", "Where", "Who", "How", "What", "Why"] if x != c and {x, c} != {"Who", "What"}][:3], f"Cevaba uygun soru sözcüğü: {c}.")
 
@@ -21452,7 +21474,8 @@ _en_wh.__name__ = "_en_wh"
 
 
 def _en_plural(subject):
-    P = [("box", "boxes"), ("child", "children"), ("man", "men"), ("bus", "buses"), ("city", "cities"), ("tooth", "teeth"), ("watch", "watches"), ("baby", "babies"), ("woman", "women"), ("foot", "feet")]
+    P = [("box", "boxes"), ("child", "children"), ("man", "men"), ("bus", "buses"), ("city", "cities"), ("tooth", "teeth"), ("watch", "watches"), ("baby", "babies"), ("woman", "women"), ("foot", "feet"),
+         ("dress", "dresses"), ("class", "classes"), ("story", "stories"), ("party", "parties"), ("brush", "brushes"), ("potato", "potatoes"), ("leaf", "leaves"), ("mouse", "mice"), ("wolf", "wolves"), ("sandwich", "sandwiches"), ("toy", "toys"), ("sheep", "sheep")]
     s, c = random.choice(P)
     wr = [s + "s", s + "es", s + "ies", c + "s"]
     wr = [w for w in dict.fromkeys([s + "s", s + "es", (s[:-1] + "ies") if s.endswith("y") else s + "ies", s + "en", c + "s"]) if w != c]
@@ -34114,6 +34137,7 @@ for _n in ('_mf_gv_izg_fark', '_mf_gv_izg_iki', '_mf_gv_izg_enbuyuk', '_mf_gv_iz
     _MF_ITEMCODE[_n] = ['MAT.5.4.2']
 for _n in ('_mf_tab_alan_enkisa', '_mf_tab_cevre_enbuyuk', '_mf_tab_alan_hangisi'):
     _MF_ITEMCODE[_n] = ['MAT.5.4.3']
+_MF_ITEMCODE['_mf_cem_yaricap'] = ['MAT.5.3.1']  # kardeş _mf_cem_* kalıpları gibi: çember ögeleri (kodsuz kalınca 5.3.5-7 ünitesine sızıyordu)
 
 
 # ---------------------------------------------------------------- 5. SINIF MATEMATİK: tek kalıplı kazanımlara yeni kalıplar (metinde verilen her değer soruda yazılıdır; cevap kodla hesaplanır)

@@ -471,3 +471,10 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `_EFACTS_EXT3`: 5. sınıf İngilizce'ye 28 yeni madde (School places, Mustn’t, Can’t, National days, School rules, Question tags, Body parts, Appearance, Family members, Countable/uncountable). Etiketler `_EFACTS` konu adlarıyla aynı olduğundan kazanım sırasına otomatik bağlanır.
 - `test_butunluk` iki yinelenen maddeyi yakaladı (School places, Body parts), çıkarıldı. İngilizce havuzu ~6223 → ~6260; tarama temiz, testler 20/20.
 - Not: kapsam raporundaki "ince alt konu" satırları (question words, modals, plurals, vocabulary, weather…) belirli kalıpların kendi `topic` etiketlerinden gelir; bu maddeler genel bilgi kalıplarını besler, o satırları değiştirmez. O satırlar için ilgili kalıba içerik eklenmeli (sonraki iş).
+
+## 2026-12-01 · İngilizce ince alt konu kalıpları genişletildi
+- Neden ince kalıyordu: kalıplar 4–10 öğelik listelerden seçiyordu; şıklar değişse de soru kökü aynı kaldığı için havuzda 3–10 soruya iniyordu.
+- Genişletilen listeler: `_en_weather` 4→15, `_en_wh` 6→18, `_en_modal` 7→20, `_en_plural` 10→22, `_en_tag` 8→22 (+soru eki havuzu), `_PLACE` 8→17, `_FAM` 6→13, `_ADJ` (karşılaştırma/üstünlük) 9→17.
+- Havuz alt konu satırları: weather 4→15, question words 6→18, modals 7→20, plurals 10→22, question tags 8→19, places 8→17, family members 6→12, superlatives 10→18. İngilizce havuzu ~6360.
+- Düzeltme: `_mf_cem_yaricap` kazanım koduyla eşlenmemişti (MAT.5.3.1 kardeşleriyle aynı yapıldı); gece havuzunda 5.3.5-7 ünitesine sızıp `test_konu_saflik`'ı düşürüyordu.
+- Bilinen dalgalanma: `test_aile_taramasi` içindeki `_ff_yn2_ampul` (Fen) rastgele üretimde ara sıra ret eşiğini aşıyor; tekrar çalıştırınca geçiyor.
