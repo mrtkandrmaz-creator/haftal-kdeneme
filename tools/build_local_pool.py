@@ -44,6 +44,14 @@ def _bkey(ai, q):
             import hashlib as _h0
             ans0 = str((q.get("options") or {}).get(str(q.get("answer", "")).upper()[:1], ""))
             return "p:" + _h0.md5((re.sub(r"\d+", "0", qt.lower()) + "|" + ps + "|" + ans0).encode()).hexdigest()[:16]
+        # şekilsiz, metinsiz soru: kök aynı olsa da öncüller (I. II. III.) ya da doğru ifadenin kendisi farklıysa farklı soru
+        import hashlib as _h1
+        opts0 = q.get("options") or {}
+        ans1 = str(opts0.get(str(q.get("answer", "")).upper()[:1], ""))
+        if re.search(r"(^|\n)\s*I\.\s", qt):
+            return "o:" + _h1.md5(re.sub(r"\d+", "0", qt.lower()).encode()).hexdigest()[:16]
+        if len(ans1) >= 28 and ans1.rstrip().endswith((".", "!")):  # cevap tam cümle (doğru ifadeyi seç): içerik cevaptadır
+            return "s:" + _h1.md5((ai._stem(q) + "|" + ans1.lower()).encode()).hexdigest()[:16]
         return ai._stem(q)
     core = qt
     if core.startswith("Konu:"):
@@ -74,7 +82,7 @@ def _bkey(ai, q):
     return "k:" + hashlib.md5((core + "|" + ans + "|" + words + "|" + rows).encode()).hexdigest()[:16]
 
 
-_CONTENT_TITLES = {"Grup, rol ve görev", "Kurum ve görevi", "Davranışlar", "Vatandaşlık durumları", "Olay ve tarihi", "Dinleme davranışları", "Oyun sırasındaki davranışlar", "Namaz ve kılınma zamanı", "Caminin bölümü ve işlevi", "Kur'an'la ilgili kavramlar", "Peygamber, olay ve öğüt", "Kur'an'a karşı davranışlar", "Nimetlere karşı davranışlar", "Abdest alırken davranışlar", "Namaza hazırlık ve namazdaki davranışlar", "Peygamberlerden örnek alınan davranışlar", "Dua ederken davranışlar", "Dizin bükülmesi sırasında kasların durumu", "Kolun bükülmesi sırasında kasların durumu", "Halk oyunu, özelliği ve yöresi", "El sanatı, malzemesi ve ürünü", "Yemek, ana malzemesi ve yöresi", "Deyim, kullanıldığı durum ve anlamı", "Atasözü, anlamı ve verdiği ders", "Misafire karşı davranışlar", "Bayram gelenekleri", "Empati kurma davranışları", "Konuşma biçimleri", "Komşuluk davranışları", "Aile içi iletişim davranışları", "Millî bayram, andığı olay ve tarihi", "Anma ve bayram törenlerindeki davranışlar", "Kızgınlıkla başa çıkma davranışları"}
+_CONTENT_TITLES = {"Grup, rol ve görev", "Kurum ve görevi", "Davranışlar", "Vatandaşlık durumları", "Olay ve tarihi", "Dinleme davranışları", "Oyun sırasındaki davranışlar", "Namaz ve kılınma zamanı", "Caminin bölümü ve işlevi", "Kur'an'la ilgili kavramlar", "Peygamber, olay ve öğüt", "Kur'an'a karşı davranışlar", "Nimetlere karşı davranışlar", "Abdest alırken davranışlar", "Namaza hazırlık ve namazdaki davranışlar", "Peygamberlerden örnek alınan davranışlar", "Dua ederken davranışlar", "Anadolu'daki tarihî yerler", "Atık azaltma davranışları", "Atık, maddesi ve geri dönüşümü", "Bütçe ve tasarruf davranışları", "Büyüklük, birimi ve ölçü aracı", "Cami ve özelliği", "Deprem anındaki davranışlar", "Devre elemanı, türü ve görevi", "Elektrik güvenliği davranışları", "Elektrik kullanım davranışları", "Eski ve yeni teknolojiler", "Hücre yapısı ve görevi", "Isı yalıtımı örnekleri", "Işık kaynağı ve açıklaması", "Kavram ve açıklaması", "Komşu devlet, konumu ve başkenti", "Olay ve hâl değişimi", "Organel ve görevi", "Ortak miras ögesi, türü ve açıklaması", "Ortak mirası koruma davranışları", "Sistem, organları ve görevi", "Sürtünme ile ilgili uygulamalar", "Teknoloji kullanım davranışları", "Teknolojik ürün, kullanım alanı ve katkısı", "Vatandaşlık davranışları", "Yapı düzeyi ve tanımı", "Yapı, bulunduğu hücre ve görevi", "Yardımlaşma ve dayanışma davranışları", "İhtiyaç ve istekler", "İl, ekonomik faaliyet ve açıklaması", "Dizin bükülmesi sırasında kasların durumu", "Kolun bükülmesi sırasında kasların durumu", "Halk oyunu, özelliği ve yöresi", "El sanatı, malzemesi ve ürünü", "Yemek, ana malzemesi ve yöresi", "Deyim, kullanıldığı durum ve anlamı", "Atasözü, anlamı ve verdiği ders", "Misafire karşı davranışlar", "Bayram gelenekleri", "Empati kurma davranışları", "Konuşma biçimleri", "Komşuluk davranışları", "Aile içi iletişim davranışları", "Millî bayram, andığı olay ve tarihi", "Anma ve bayram törenlerindeki davranışlar", "Kızgınlıkla başa çıkma davranışları"}
 
 
 def _mask(q):

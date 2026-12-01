@@ -108,7 +108,7 @@ def main():
             bk = {blp._bkey(ai, q) for q in qs}
             if len(bk) < max(3, distinct // 3):
                 titles = {str((q.get("shape") or {}).get("title", "")) for q in qs if isinstance(q.get("shape"), dict)}
-                W.append(f"havuzda yineleme anahtarı içeriği ayırt etmiyor ({distinct} farklı soru → {len(bk)} anahtar); tablo başlıkları {sorted(titles)[:3]} tools/build_local_pool.py `_CONTENT_TITLES` listesine eklenmeli" if not (titles & content_titles) else f"yineleme anahtarı dar ({distinct} → {len(bk)})")
+                W.append(f"havuzda yineleme anahtarı içeriği ayırt etmiyor ({distinct} farklı soru → {len(bk)} anahtar); tablo başlıkları {sorted(titles)[:3]} tools/build_local_pool.py `_CONTENT_TITLES` listesine eklenmeli" if not (titles & content_titles) else f"içerik çeşidi az: {distinct} soru yalnızca {len(bk)} farklı içeriğe iniyor (tablo/ifade havuzu dar; çeşit için kalıba yeni içerik ekle)")
             # cevap harfi
             if len(qs) >= 40:
                 lc = collections.Counter(q["answer"] for q in qs)

@@ -445,3 +445,10 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - İlk çalıştırmada bulunan hata: Türkçe `_tf_gn_*` kalıplarının "gelenek" anahtarı Oyun Dünyası ünitesine de uyuyordu ("Geleneksel çocuk oyunları"); anahtar "gelenek ve görenek" yapıldı. Fen `_ff_dh_kas_tab` tablo başlıkları `_CONTENT_TITLES`'a eklendi.
 - Not: `_ff_dh_oncul` ve `_ff_dh_dogru` için denetleyici "yineleme anahtarı içeriği ayırt etmiyor" uyarısı veriyor (öncül/doğru ifade tipi; havuzda az soru kalıyor). Henüz ele alınmadı.
 - Yeni kalıp yazarken: yazdıktan sonra çalıştır, sıfır hata/uyarı hedefle.
+
+## Gece havuzunun sessiz küçülmesi: eksik içerik başlıkları + yineleme anahtarı (2026-12-01)
+- **Bulgu:** Gece botu havuzu yenilerken Fen "Hücre ve Yapı Düzeyleri" 1191 → 747'ye düşürmüştü (tablolu kalıplar 60 → 6 soru). Neden: `tools/build_local_pool.py` içindeki `_CONTENT_TITLES` listesinde 30 tablo kalıbının başlığı yoktu (Sosyal 14, Fen 14, Din 1 ve Hücre kalıpları; eski bir kopya listeyi ezmişti). Başlık listede yoksa satır içeriği farklı sorular "aynı" sayılıp kalıp başına ~3 soruya iniyor.
+- **Düzeltme:** 30 başlık eklendi. Yeni test `tools/tests/test_icerik_basliklari.py` (run_checks 20/20): her `_mk_swap`/`_mk_behav` başlığı listede olmalı; eksikse push edilmez.
+- **Yineleme anahtarı (`_bkey`):** şekilsiz, metinsiz sorularda anahtar yalnızca soru kökünün ilk 70 karakteriydi. Öncüllü (I. II. III.) ve "doğru ifadeyi seç" (cevap tam cümle) sorularında artık öncüller / doğru ifade de anahtara giriyor. Fen `_ff_dh_oncul` 21 → 60, `_ff_dh_dogru` aynı şekilde genişledi.
+- **Sonuç (5. sınıf):** Fen 18 271 · Sosyal 6 526 · Din 4 461 · Türkçe ve İngilizce yeniden kuruldu; Destek ve Hareket 1 042 → 1 107, Hücre ve Yapı 747 → 1 228. Tutarlılık taraması temiz (Fen'de güncel kapıdan geçmeyen 1 soru; ayrıca bakılacak: `_ff_yn2_yay`, üretimde %18 elenen bir kalıp).
+- **Ders:** `tools/` altındaki dosyaları `/home/claude/tools` ve depo arasında kopyalarken eski sürüm yeni olanı ezebilir; kaynak dosyayı depoda düzenleyip diğer yöne kopyala.
