@@ -25921,6 +25921,46 @@ _FACT_EXTRA.setdefault('Sağlıklı Yaşıyorum', []).extend([
  (5, 'Başlık', 'Bilgilendirici bir metnin başlığı nasıl olmalıdır?', 'Metnin konusunu yansıtmalı', ['Konuyla ilgisiz olmalı', 'Hiç olmamalı', 'Çok uzun bir cümle olmalı', 'Yalnızca sayı olmalı'], 'Bilgilendirici bir metnin başlığı metnin konusunu yansıtmalıdır.', 'Bilgilendirici bir metnin başlığı konuyla ilgisiz olmalıdır.'),
 ])
 
+# İngilizce ince alt konular için ek maddeler (etiketler _EFACTS'taki konu adlarıyla aynıdır)
+_EFACTS_EXT3 = {
+    'School Life': [
+        ('School places', 'Where do students play basketball at school?', 'In the gym', ['In the library', 'In the canteen', 'In the laboratory'], 'Students play basketball in the gym.', 'Students play basketball in the library.'),
+        ('School places', 'Where do students do science experiments?', 'In the laboratory', ['In the canteen', 'In the garden', 'In the library'], 'Students do science experiments in the laboratory.', 'Students do science experiments in the canteen.'),
+        ('Mustn’t', 'Complete: You ___ run in the corridor.', 'mustn’t', ['must', 'does', 'are'], 'You mustn’t run in the corridor.', 'You must run in the corridor.'),
+        ('Mustn’t', 'Which sentence is correct?', 'We mustn’t shout in the library.', ['We mustn’t to shout in the library.', 'We don’t mustn’t shout in the library.', 'We mustn’t shouting in the library.'], 'We mustn’t shout in the library.', 'We mustn’t to shout in the library.'),
+        ('Mustn’t', 'Which rule is correct for a classroom?', 'You mustn’t eat in the classroom.', ['You must shout in the classroom.', 'You must throw rubbish on the floor.', 'You must be late for the lesson.'], 'You mustn’t eat in the classroom.', 'You must shout in the classroom.'),
+        ('Can’t', 'Complete: A fish ___ walk.', 'can’t', ['can', 'must', 'does'], 'A fish can’t walk.', 'A fish can walk.'),
+        ('Can’t', 'Which sentence is correct?', 'I can’t play the piano.', ['I can’t plays the piano.', 'I can’t to play the piano.', 'I don’t can play the piano.'], 'I can’t play the piano.', 'I can’t to play the piano.'),
+        ('Can’t', 'Complete: He ___ ride a bike. He is only two years old.', 'can’t', ['can', 'must', 'does'], 'He can’t ride a bike because he is only two years old.', 'He can ride a bike because he is only two years old.'),
+        ('National days', 'Which day is Republic Day in Turkey?', '29 October', ['23 April', '19 May', '30 August'], 'Republic Day is on 29 October.', 'Republic Day is on 23 April.'),
+        ('National days', 'Which day is National Sovereignty and Children’s Day?', '23 April', ['29 October', '19 May', '30 August'], 'National Sovereignty and Children’s Day is on 23 April.', 'National Sovereignty and Children’s Day is on 29 October.'),
+        ('National days', 'Which day is Commemoration of Atatürk, Youth and Sports Day?', '19 May', ['23 April', '29 October', '30 August'], 'Youth and Sports Day is on 19 May.', 'Youth and Sports Day is on 30 August.'),
+        ('National days', 'Which day is Victory Day?', '30 August', ['19 May', '23 April', '29 October'], 'Victory Day is on 30 August.', 'Victory Day is on 19 May.'),
+        ('School rules', 'Which one is a good school rule?', 'We listen to our teacher.', ['We shout in the lesson.', 'We run in the corridor.', 'We throw rubbish on the floor.'], 'Listening to the teacher is a good school rule.', 'Shouting in the lesson is a good school rule.'),
+        ('School rules', 'Complete: We ___ be quiet in the library.', 'must', ['mustn’t', 'can’t', 'don’t'], 'We must be quiet in the library.', 'We mustn’t be quiet in the library.'),
+        ('School rules', 'Which sentence is a rule?', 'You must wear your uniform.', ['He is wearing a uniform.', 'They wore uniforms yesterday.', 'We like uniforms.'], 'You must wear your uniform is a rule.', 'He is wearing a uniform is a rule.')],
+    'Personal Life': [
+        ('Question tags', 'Complete: You are a student, ___?', 'aren’t you', ['are you', 'don’t you', 'do you'], 'You are a student, aren’t you?', 'You are a student, are you?'),
+        ('Question tags', 'Complete: She likes pizza, ___?', 'doesn’t she', ['does she', 'isn’t she', 'is she'], 'She likes pizza, doesn’t she?', 'She likes pizza, does she?'),
+        ('Question tags', 'Complete: They can swim, ___?', 'can’t they', ['can they', 'don’t they', 'do they'], 'They can swim, can’t they?', 'They can swim, can they?'),
+        ('Question tags', 'Complete: It is cold today, ___?', 'isn’t it', ['is it', 'doesn’t it', 'does it'], 'It is cold today, isn’t it?', 'It is cold today, is it?'),
+        ('Body parts', 'We hear with our ___.', 'ears', ['eyes', 'hands', 'feet'], 'We hear with our ears.', 'We hear with our feet.'),
+        ('Body parts', 'Which part of the body do we use to write?', 'Hand', ['Foot', 'Knee', 'Ear'], 'We write with our hand.', 'We write with our foot.'),
+        ('Appearance', 'Which sentence describes appearance?', 'She has short curly hair.', ['She likes pizza.', 'She is at school.', 'She plays football.'], 'She has short curly hair describes appearance.', 'She likes pizza describes appearance.'),
+        ('Appearance', 'Complete: He is very tall. He is not ___.', 'short', ['thirsty', 'hungry', 'busy'], 'Tall is the opposite of short.', 'Tall is the opposite of hungry.'),
+        ('Appearance', 'Which word is the opposite of “young”?', 'old', ['tall', 'thin', 'short'], 'Old is the opposite of young.', 'Tall is the opposite of young.')],
+    'Family Life': [
+        ('Family members', 'Who is your mother’s mother?', 'My grandmother', ['My aunt', 'My sister', 'My cousin'], 'Your mother’s mother is your grandmother.', 'Your mother’s mother is your aunt.'),
+        ('Family members', 'Who is your father’s brother?', 'My uncle', ['My grandfather', 'My cousin', 'My brother'], 'Your father’s brother is your uncle.', 'Your father’s brother is your cousin.'),
+        ('Family members', 'Who is your uncle’s daughter?', 'My cousin', ['My sister', 'My aunt', 'My mother'], 'Your uncle’s daughter is your cousin.', 'Your uncle’s daughter is your sister.')],
+    'Life in the World': [
+        ('Countable/uncountable', 'Which word is uncountable?', 'water', ['apple', 'banana', 'egg'], 'We can’t count water: it is uncountable.', 'We can’t count apples: they are uncountable.'),
+        ('Countable/uncountable', 'Which sentence is correct?', 'I need some milk.', ['I need a milk.', 'I need many milk.', 'I need milks.'], 'Milk is uncountable, so we say some milk.', 'Milk is countable, so we say a milk.'),
+        ('Countable/uncountable', 'Which word is countable?', 'banana', ['rice', 'water', 'bread'], 'We can count bananas: one banana, two bananas.', 'We can count rice: one rice, two rices.')],
+}
+for _u, _l in _EFACTS_EXT3.items():
+    _EFACTS_EXT.setdefault(_u, []).extend(_l)
+
 # İngilizce ek maddeleri kazanım sırasına (bilgi–kazanım hizası) bağlayarak ek bilgi listesine ekle
 for _u, _l in _EFACTS_EXT.items():
     _tp = {}

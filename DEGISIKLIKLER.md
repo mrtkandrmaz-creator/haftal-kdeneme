@@ -466,3 +466,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## 2026-12-01 · MAT.5.4.3 (alan↔çevre) ek kalıplar
 - Tablolu üç kalıp: `_mf_tab_alan_enkisa` (alanı sabit dikdörtgenlerden en kısa/uzun çevre), `_mf_tab_cevre_enbuyuk` (çevresi sabit dikdörtgenlerden en büyük alan), `_mf_tab_alan_hangisi` (alanı verilen dikdörtgeni tablodan bulma). Soruda geçen her değer (aranan alan/çevre) tablo başlığında da yazılı.
 - `kalip_denetle`: üçü de 0 hata/0 uyarı; testler 20/20. MAT.5.4.3: 262 → 277 soru, 8 → 11 kalıp.
+
+## 2026-12-01 · İngilizce ek bilgi maddeleri
+- `_EFACTS_EXT3`: 5. sınıf İngilizce'ye 28 yeni madde (School places, Mustn’t, Can’t, National days, School rules, Question tags, Body parts, Appearance, Family members, Countable/uncountable). Etiketler `_EFACTS` konu adlarıyla aynı olduğundan kazanım sırasına otomatik bağlanır.
+- `test_butunluk` iki yinelenen maddeyi yakaladı (School places, Body parts), çıkarıldı. İngilizce havuzu ~6223 → ~6260; tarama temiz, testler 20/20.
+- Not: kapsam raporundaki "ince alt konu" satırları (question words, modals, plurals, vocabulary, weather…) belirli kalıpların kendi `topic` etiketlerinden gelir; bu maddeler genel bilgi kalıplarını besler, o satırları değiştirmez. O satırlar için ilgili kalıba içerik eklenmeli (sonraki iş).
