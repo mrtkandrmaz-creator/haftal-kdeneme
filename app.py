@@ -19630,6 +19630,18 @@ def _en_yn_natday(subject):
     if random.random() < .5:
         short = n
         return _en_pick(topic, f"When is {short}?", f"On {d}", [f"On {x}" for x in wd], f"Tabloda {short} için {d} yazıyor.", shape=sh)
+    mode = random.choice(["what", "what", "month", "first", "last", "after"])
+    _mo = {"April": 4, "May": 5, "August": 8, "October": 10}
+    _srt = sorted(_EN_NAT, key=lambda x: _mo[x[0].split()[1]])
+    if mode == "month":
+        cm = d.split()[1]
+        return _en_pick(topic, f"In which month is {n}?", cm, [m for m in ["January", "February", "March", "June", "July", "September", "November", "December"]], f"Tabloda {n} için {d} yazıyor; ay {cm}.", shape=sh)
+    if mode in ("first", "last"):
+        t = _srt[0] if mode == "first" else _srt[-1]
+        return _en_pick(topic, f"Which celebration comes {'first' if mode == 'first' else 'last'} in the calendar year?", t[1], [x[1] for x in _srt if x != t], f"Tablodaki tarihler sıralanınca en {'erken' if mode == 'first' else 'geç'} olan {t[0]} ({t[1]}).", shape=sh)
+    if mode == "after":
+        i = random.randrange(len(_srt) - 1)
+        return _en_pick(topic, f"Which celebration comes right after {_srt[i][1]} in the calendar year?", _srt[i + 1][1], [x[1] for j, x in enumerate(_srt) if j != i + 1], f"Takvim sırası: " + ", ".join(f"{x[0]} ({x[1]})" for x in _srt) + f". {_srt[i][1]} sonrasında {_srt[i + 1][1]} gelir.", shape=sh)
     return _en_pick(topic, f"What do we celebrate on {d}?", n, [x[1] for x in _EN_NAT if x[1] != n] + ["Teachers' Day"], f"Tabloda {d} tarihi için {n} yazıyor.", shape=sh)
 
 
@@ -20485,7 +20497,9 @@ _en_sup.__name__ = "_en_sup"
 
 
 def _en_much(subject):
-    C = [("apples", "many"), ("books", "many"), ("eggs", "many"), ("pens", "many"), ("milk", "much"), ("water", "much"), ("juice", "much"), ("sugar", "much")]
+    C = [("apples", "many"), ("books", "many"), ("eggs", "many"), ("pens", "many"), ("milk", "much"), ("water", "much"), ("juice", "much"), ("sugar", "much"),
+         ("chairs", "many"), ("bananas", "many"), ("cars", "many"), ("flowers", "many"), ("students", "many"), ("toys", "many"), ("cookies", "many"), ("tomatoes", "many"),
+         ("rice", "much"), ("bread", "much"), ("butter", "much"), ("cheese", "much"), ("tea", "much"), ("coffee", "much"), ("flour", "much"), ("honey", "much"), ("money", "much"), ("oil", "much")]
     n, c = random.choice(C)
     return _en_q("Countable / Uncountable Nouns", f"How ________ {n} do you need?", c, [x for x in ["many", "much", "a", "an", "few"] if x != c][:3], f"{n} {'sayılabilir' if c == 'many' else 'sayılamaz'} bir isimdir; how {c} kullanılır.")
 
@@ -20655,7 +20669,10 @@ def _en_fam(subject):
 _en_fam.__name__ = "_en_fam"
 _CAT = {"fruits": ["apple", "banana", "grape", "orange", "pear"], "animals": ["cat", "dog", "horse", "rabbit", "tiger"], "colours": ["red", "blue", "green", "yellow", "black"],
         "school things": ["pencil", "ruler", "book", "eraser", "notebook"], "clothes": ["shirt", "jacket", "skirt", "socks", "hat"], "family": ["mother", "father", "sister", "uncle", "cousin"],
-        "places": ["library", "hospital", "museum", "bakery", "cinema"], "drinks": ["milk", "water", "juice", "tea", "lemonade"]}
+        "places": ["library", "hospital", "museum", "bakery", "cinema"], "drinks": ["milk", "water", "juice", "tea", "lemonade"],
+        "vegetables": ["carrot", "potato", "onion", "cucumber", "pepper"], "jobs": ["teacher", "doctor", "nurse", "farmer", "pilot"], "transport": ["bus", "car", "train", "plane", "bicycle"],
+        "body parts": ["arm", "leg", "nose", "ear", "hand"], "sports": ["football", "tennis", "swimming", "volleyball", "basketball"], "rooms": ["kitchen", "bedroom", "bathroom", "living room", "balcony"],
+        "weather": ["sunny", "rainy", "windy", "snowy", "cloudy"], "furniture": ["table", "chair", "sofa", "bed", "wardrobe"]}
 
 
 def _en_odd(subject):
@@ -29604,6 +29621,33 @@ for _f, _d, _it, _kw in _EN_FAMS:
     _f.ITEM = _it
     _EF_GENS.append((_vy_wrap_en(_f), _kw))
     _DIFF_OF[_f.__name__] = _d
+
+
+_EN_PREP_T = ["on", "under", "in", "next to", "behind", "in front of"]
+_EN_PREP_O = ["ball", "cat", "bag", "book", "pencil", "key", "hat", "toy car", "apple"]
+_EN_PREP_P = ["table", "box", "bed", "desk", "chair", "sofa"]
+
+
+def _en_prep_tab(subject):
+    obs = random.sample(_EN_PREP_O, 4)
+    rows, used = [], []
+    for o in obs:
+        pr = random.choice(_EN_PREP_T)
+        pl = random.choice(_EN_PREP_P)
+        rows.append([o, f"{pr} the {pl}"])
+    k = random.randrange(4)
+    o, pos = rows[k]
+    pr, _, pl = pos.partition(" the ")
+    c = f"It is {pos}."
+    ws = [f"It is {x} the {pl}." for x in _EN_PREP_T if x != pr]
+    sh = _yn_tbl("WHERE ARE THEY?", ["Thing", "Place"], rows)
+    return _en_pick("Prepositions of place", f"Where is the {o}?", c, ws, f"Tabloya göre {o}: {pos}.", shape=sh)
+
+
+_en_prep_tab.__name__ = "_en_prep_tab"
+_en_prep_tab.ITEM = "There is/are"
+_EF_GENS.append((_en_prep_tab, ("there is/are", "prepositions", "classroom", "life in the neighbourhood")))  # _vy_wrap_en "picture" ibaresi ekler; burada şekil tablo olduğundan sarmalanmaz
+_DIFF_OF["_en_prep_tab"] = 3
 
 
 # ---- İNGİLİZCE: Neighbourhood / Nature / Universe üniteleri için şekilli (harfli kart, tablo, grafik, kroki) aileler

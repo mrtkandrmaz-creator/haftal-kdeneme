@@ -478,3 +478,11 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Havuz alt konu satırları: weather 4→15, question words 6→18, modals 7→20, plurals 10→22, question tags 8→19, places 8→17, family members 6→12, superlatives 10→18. İngilizce havuzu ~6360.
 - Düzeltme: `_mf_cem_yaricap` kazanım koduyla eşlenmemişti (MAT.5.3.1 kardeşleriyle aynı yapıldı); gece havuzunda 5.3.5-7 ünitesine sızıp `test_konu_saflik`'ı düşürüyordu.
 - Bilinen dalgalanma: `test_aile_taramasi` içindeki `_ff_yn2_ampul` (Fen) rastgele üretimde ara sıra ret eşiğini aşıyor; tekrar çalıştırınca geçiyor.
+
+## 2026-12-01 · İngilizce: kalan ince konular
+- `_en_much` (Countable/Uncountable) 8 → 26 öğe; `_CAT` (Vocabulary/odd one out) 8 → 16 grup (sebze, meslek, ulaşım, vücut, spor, oda, hava, mobilya).
+- `_en_yn_natday`: 3 yeni soru türü (hangi ay, takvimde ilk/son, hangisinden sonra); tablodaki tarihlerden çıkarılır. 8 → 17 farklı soru.
+- Yeni kalıp `_en_prep_tab` (Prepositions of place, "WHERE ARE THEY?" tablosu): tablodaki konum soruda yazılı değil, şıklar aynı yerin farklı edatları. `_CONTENT_TITLES`'a başlık eklendi. `_vy_wrap_en` sarmalayıcısı "picture" ibaresi eklediğinden (şekil tablo) bu kalıpta kullanılmadı.
+- `tools/build_local_pool.py`: `topic == "Vocabulary"` için `_bkey` ve `_mask` cevap sözcüğünü de içerir (kök sabit olduğundan 3 soruya iniyordu; şimdi ünite başına 36–60).
+- Sonuç: Vocabulary 3 → 36–60 (4 ünite), national days 8 → 17, countable/uncountable 8 → 26, prepositions of place 15 → 75. İngilizce havuzu ~6715. Testler 20/20.
+- Not: `_en_odd` (Vocabulary) birden çok üniteye giriyor ve genel kelime gruplarını içeriyor (ünite-özel değil); ünite-özel kelime listesi istenirse kalıp bölünmeli.
