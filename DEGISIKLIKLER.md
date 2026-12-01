@@ -452,3 +452,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - **Yineleme anahtarı (`_bkey`):** şekilsiz, metinsiz sorularda anahtar yalnızca soru kökünün ilk 70 karakteriydi. Öncüllü (I. II. III.) ve "doğru ifadeyi seç" (cevap tam cümle) sorularında artık öncüller / doğru ifade de anahtara giriyor. Fen `_ff_dh_oncul` 21 → 60, `_ff_dh_dogru` aynı şekilde genişledi.
 - **Sonuç (5. sınıf):** Fen 18 271 · Sosyal 6 526 · Din 4 461 · Türkçe ve İngilizce yeniden kuruldu; Destek ve Hareket 1 042 → 1 107, Hücre ve Yapı 747 → 1 228. Tutarlılık taraması temiz (Fen'de güncel kapıdan geçmeyen 1 soru; ayrıca bakılacak: `_ff_yn2_yay`, üretimde %18 elenen bir kalıp).
 - **Ders:** `tools/` altındaki dosyaları `/home/claude/tools` ve depo arasında kopyalarken eski sürüm yeni olanı ezebilir; kaynak dosyayı depoda düzenleyip diğer yöne kopyala.
+
+## 2026-12-01 · Fen `_ff_yn2_yay` kapı notu
+- `Yayın uzaması` tablo başlığı `_CONTENT_TITLES`'a eklendi.
+- Taramadaki tek "kapı" kaydı incelendi: soru içeriği doğru (ör. 6 − 2 = 4 cm); `_norm_q` ikinci kez çalıştığında şık sıralama/karıştırma rastgeleliği yüzünden ~%3 oranında elenebiliyor (sızıntı, şekil uyumu ve ölçü aleti kapıları geçiyor). Çalışma anında elenmesi zararsız; hata değil, idempotentlik farkı.
