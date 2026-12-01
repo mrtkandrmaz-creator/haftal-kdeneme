@@ -502,3 +502,10 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
    - Hata görülen kalıp ertesi gece yoğun örneklenir (karar 1–2 gecede); her kalıp ilk turda ~10 gecede bir kez denetlenir (günde 240 soru).
    - Rapor: `YEREL_DOGRULAMA_RAPORU.md` (denetlenen/doğrulanan/hatalı, karantinadaki kalıplar, hata oranı yüksek kalıplar ve örnek soru).
    - Anahtar yoksa sessizce atlar; adım `continue-on-error`. Mantık sahte doğrulayıcıyla `test_oto_dogrulama.py` ile sınandı (gerçek model çağrısı sandbox'ta yapılamadı; ilk gerçek çalışma GitHub'da gece olacak).
+
+## Matematik/geometri: şekil ağırlıklı soru seçimi
+- İstek: Matematikte, özellikle geometride sorular görsel ağırlıklı olsun.
+- `pool_questions` (app.py): geometri ünitelerinde (Tema 3/4, MAT.x.3/4) şekilsiz sorular sınavda en fazla ~%12 (`_GEO_TEXT_SHARE`) yer alır; şekilli sorular yetmezse kota gevşer (2. tur). Şekil tercihi `kullanım sayısı` sıralamasından ÖNCE uygulanır (önceden az kullanılmış şekilsiz sorular öne geçiyordu). Şekilli kalıplara kalıp-başına üst sınır 2 kat gevşetildi.
+- Ölçüm (5. sınıf havuzu, 60 sınav/ayar): şekilli oran Tema 3: %46-71 → %87-95; Tema 4: %49-71 → %75-93.
+- Şekle bağlı kuralları (metindeki değerler şekilde) değiştirmedi; yalnız seçimi etkiler.
+- Sıradaki olası iş: en büyük şekilsiz geometri kalıplarını (`_mf_dg_alet`, `_mf_aci_siniflama`, `_mf_cevre_say` vb.) şekilli hale getirmek.

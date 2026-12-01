@@ -33951,6 +33951,11 @@ def _pool_unit_ok(q, sel_u, grade_label, subject, topics=""):
     return ok
 
 
+# Matematik'te geometri üniteleri görsel ağırlıklı olsun: şekilsiz (salt metin) sorulara seçimde ceza uygulanır
+_GEO_UNIT_RE = re.compile(r"geometri|açı|çokgen|çember|çevre|alan|cisim|doğru|ışın|dönüşüm|MAT\.\d\.[34]\b", re.I)
+_GEO_TEXT_SHARE = 0.12
+
+
 def pool_questions(subject, grade_label, topics="", n=1, seen=(), difficulty="", extra=0):
     """Gece/haftalık çalışan betiğin ürettiği, kural + çapraz model doğrulamasından geçmiş soruları döndürür.
     En az kullanılanlar önce gelir; görülmüş (geçmiş) sorular ve konu dışı sorular atlanır."""
@@ -33975,6 +33980,7 @@ def pool_questions(subject, grade_label, topics="", n=1, seen=(), difficulty="",
     except Exception:
         pass
     cand = []
+    _geo_subj = subject == "Matematik"
     try:
         _btp = set(_bad_tpl_set())
         _off = store.offtopic_pairs() if store else set()
@@ -33995,21 +34001,31 @@ def pool_questions(subject, grade_label, topics="", n=1, seen=(), difficulty="",
             if want and not ov:
                 continue
         far = dw is not None and isinstance(q.get("d"), int) and abs(q["d"] - dw) > 1
-        cand.append((far, use.get(s, 0), -ov, random.random(), q))
-    cand.sort(key=lambda t: t[:4])
+        _r = random.random()
+        _tp = 0
+        if _geo_subj and not q.get("shape") and _GEO_UNIT_RE.search(f"{q.get('unit', '')} {q.get('topic', '')}"):
+            _tp = 0 if random.random() < _GEO_TEXT_SHARE else 1  # geometri: şekilsiz soru yalnız ~%12 eşit şansla; aksi halde şekilli sorular tükenince
+        cand.append((far, _tp, use.get(s, 0), -ov, _r, q))
+    cand.sort(key=lambda t: t[:5])
     # aynı kalıptan bir sınava en çok _fcap soru: fazlalar sona itilir (havuz yetmezse yine kullanılır)
     _fcap = max(2, -(-n // 8))
     _fr, _head, _tail = {}, [], []
     for t in cand:
-        f = t[4].get("fam") or ""
+        f = t[5].get("fam") or ""
         _fr[f] = _fr.get(f, 0) + 1
-        (_head if (not f or _fr[f] <= _fcap) else _tail).append(t)
+        _cp = _fcap * 2 if (_geo_subj and t[1] == 0 and t[5].get("shape")) else _fcap  # geometri: şekilli kalıplara daha geniş pay
+        (_head if (not f or _fr[f] <= _cp) else _tail).append(t)
     cand = _head + _tail
     out, stems = [], set(seen)
     per_unit = {}
-    for far, _u, _o, _r, q in cand:
+    _txt_n = 0
+    _txt_quota = max(1, int(n * _GEO_TEXT_SHARE + 0.5)) if _geo_subj else n + extra
+    for _pass, (far, _tp, _u, _o, _r, q) in [(ps, t) for ps in (0, 1) for t in cand]:
         if len(out) >= n + extra:
             break
+        _gtxt = _geo_subj and not q.get("shape") and bool(_GEO_UNIT_RE.search(f"{q.get('unit', '')} {q.get('topic', '')}"))
+        if _gtxt and _pass == 0 and _txt_n >= _txt_quota:
+            continue  # geometri: şekilsiz soru kotası doldu; şekilli sorular yetmezse 2. turda alınır
         un = q.get("unit", "")
         if per_unit.get(un, 0) >= max(2, -(-n // 2)):
             continue
@@ -34031,6 +34047,8 @@ def pool_questions(subject, grade_label, topics="", n=1, seen=(), difficulty="",
         if len(out) < n:  # fazladan istenenler (yedek) kullanım sayacını artırmaz
             use[_stem(q)] = use.get(_stem(q), 0) + 1
         per_unit[un] = per_unit.get(un, 0) + 1
+        if _gtxt:
+            _txt_n += 1
         out.append(x)
     if out and store is not None:
         try:
