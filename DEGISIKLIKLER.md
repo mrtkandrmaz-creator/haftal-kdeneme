@@ -555,3 +555,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `games/_ortak.js` + `_ortak.css`: her oyunun sağ üstünde "⛶" düğmesi. Tıklayınca (1) oyun penceresi (iframe) üst sayfada tüm ekranı kaplar — iPhone dahil her telefonda çalışır, kapsayıcıların dönüşüm/taşma ayarları geçici kaldırılıp çıkışta geri yüklenir; (2) tarayıcı destekliyorsa ayrıca gerçek tam ekran modu da denenir. "✕" veya Esc ile çıkılır; ekran döndürülünce yükseklik yeniden ayarlanır; çentik/güvenli alan boşlukları korunur.
 - `tools/tests/test_oyunlar.py`: Streamlit'in iframe ayarlarını (srcdoc, sandbox, dönüşümlü üst kapsayıcı) taklit eden sayfada 5 oyunun tam ekranı: sayfayı kaplıyor mu, çıkınca eski boyuta dönüyor mu.
 - Not: gerçek Streamlit sayfasında denenmedi (sandbox'ta Streamlit çalışmıyor).
+
+## Oyunlarda tam ekran — Streamlit tarafına taşındı (düzeltme)
+- Önceki sürüm (oyun penceresini üst sayfadan genişleten iframe hilesi) gerçek Streamlit sayfasında ekranı kaplamadı. Kaldırıldı.
+- Yeni: Oyun Köşesi'nde "⛶ Tam ekran oyna" düğmesi. Tam ekran modunda (`oyun_tam`): Streamlit başlığı, yan menü ve kenar boşlukları CSS ile gizlenir, oyun penceresi `100dvh` yüksekliğe uzatılır (kaydırma açık), sağ üstte "✕" çıkış düğmesi bulunur. Seçili oyun (`oyun_cur`) tam ekrana geçince ve çıkınca korunur (Streamlit görünmeyen radyo durumunu sildiği için ayrıca saklanır). Not: modda oyun baştan başlar.
+- Oyun içindeki "⛶" düğmesi yalnız oyun bağımsız açılınca (ör. yeni sekme) gerçek tarayıcı tam ekranı için görünür.
+- Test: `test_oyunlar.py` sahte streamlit ile normal/tam ekran davranışını (CSS, çıkış düğmesi, seçici gizleme, seçilen oyunun korunması) doğrular. Gerçek Streamlit'te hâlâ denenemedi.

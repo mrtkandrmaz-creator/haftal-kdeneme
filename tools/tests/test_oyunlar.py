@@ -28,6 +28,34 @@ for gid, title, desc, h in mod._GAMES:
     assert 600 <= h <= 1000, gid + ": yükseklik"
     assert re.search(r"https?://", html) is None, gid + ": dış bağlantı olmamalı (çevrimdışı çalışır)"
 
+# 2b) sayfa davranışı (sahte streamlit): normal mod ve tam ekran modu
+class _St:
+    def __init__(self, state):
+        self.session_state = dict(state); self.calls = []
+    def __getattr__(self, n):
+        def f(*a, **k):
+            self.calls.append((n, a, k))
+            if n == "radio":
+                return self.session_state.get("oyun_sec") or a[1][k.get("index", 0)]
+        return f
+def _calc(state):
+    s = _St(state); mod.st = s
+    comp = []; mod.components.html = lambda h, **k: comp.append((h, k))
+    mod.home(); return s, comp
+s1, c1 = _calc({})
+assert any(c[0] == "button" and c[2].get("key") == "oyun_full" for c in s1.calls), "normal modda Tam ekran düğmesi olmalı"
+assert len(c1) == 1 and "window.__TAM=true" not in c1[0][0], "normal modda __TAM olmamalı"
+s2, c2 = _calc({"oyun_tam": True, "oyun_cur": "2048"})
+kinds = [c[0] for c in s2.calls]
+assert "radio" not in kinds, "tam ekranda oyun seçici gizli olmalı"
+css = [c for c in s2.calls if c[0] == "markdown"][0][1][0]
+for need in ("stSidebar", "stHeader", "iframe[srcdoc]", "100dvh", "st-key-oyun_exit"):
+    assert need in css, "tam ekran CSS'inde eksik: " + need
+assert any(c[0] == "button" and c[2].get("key") == "oyun_exit" for c in s2.calls), "çıkış düğmesi olmalı"
+assert len(c2) == 1
+assert "window.__TAM=true" in c2[0][0] and "function slideRow" in c2[0][0], "seçili oyun (2048) tam ekranda yüklenmeli"
+mod._tam_ayarla(False); assert mod.st.session_state["oyun_tam"] is False
+
 # 3) tarayıcı testi (Playwright yoksa atlanır)
 try:
     from playwright.sync_api import sync_playwright
@@ -88,26 +116,17 @@ with sync_playwright() as p:
         while(q.length){var c=q.shift();if(dots[c[1]][c[0]]&&!(c[0]===s[0]&&c[1]===s[1]))return c[2];for(var k in DIRS){var v=DIRS[k],a=c[0]+v[0],b=c[1]+v[1];if(open(a,b)&&!seen[a+','+b]){seen[a+','+b]=1;q.push([a,b,c[2]||k])}}}return null}
       while(level===lv0&&st<9000){var d=plan();if(d)setWant(d);update(1/30);st++}return level>lv0}""")
     assert r is True, "labirent seviyesi tamamlanamadı"
-    # Tam ekran: Streamlit'in iframe ayarlarını (srcdoc + sandbox + dönüşümlü üst kapsayıcı) taklit eden sayfada
-    import html as _h
+    # Tam ekran (bağımsız sayfa): gerçek tam ekran düğmesi var; Streamlit tam ekran modunda (window.__TAM) düğme yok, gövde 'fs' sınıfında
     for gid in ("sudoku", "labirent", "2048", "hafiza", "yilan"):
-        pg = b.new_page(viewport={"width": 390, "height": 760})
-        pg.on("pageerror", lambda e, g=gid: errs.append(g + ": " + str(e)))
-        pg.set_content('<body style="margin:0"><div style="transform:translateZ(0);overflow:hidden;padding:20px"><div style="filter:none;contain:layout"><p>üst</p>'
-                       '<iframe id="f" style="width:340px;height:500px;border:0" allow="fullscreen" sandbox="allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-downloads" srcdoc="'
-                       + _h.escape(mod._read(gid), quote=True) + '"></iframe></div></div></body>')
-        pg.wait_for_timeout(300)
-        fr = pg.frame_locator("#f")
-        before = pg.evaluate("()=>{var r=document.getElementById('f').getBoundingClientRect();return [r.width,r.height]}")
-        fr.locator("#fsb").click()
-        pg.wait_for_timeout(250)
-        r = pg.evaluate("()=>{var r=document.getElementById('f').getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height),innerWidth,innerHeight]}")
-        assert r[0] == 0 and r[1] == 0 and r[2] == r[4] and r[3] == r[5], f"{gid}: tam ekran iframe sayfayı kaplamıyor {r}"
-        fr.locator("#fsb").click()
-        pg.wait_for_timeout(250)
-        after = pg.evaluate("()=>{var r=document.getElementById('f').getBoundingClientRect();return [r.width,r.height]}")
-        assert after == before, f"{gid}: tam ekrandan çıkınca eski boyuta dönmedi {before} {after}"
-        pg.close()
+        pg = new(gid)
+        assert pg.evaluate("()=>!!document.getElementById('fsb')"), gid + ": bağımsız sayfada tam ekran düğmesi olmalı"
+        pg2 = b.new_page(viewport={"width": 390, "height": 760})
+        pg2.on("pageerror", lambda e, g=gid: errs.append(g + ": " + str(e)))
+        pg2.set_content(mod._read(gid, True))
+        assert pg2.evaluate("()=>!document.getElementById('fsb')&&document.body.classList.contains('fs')"), gid + ": tam ekran modunda 'fs' sınıfı olmalı"
+        # sığıyor mu: yatay taşma yok
+        assert pg2.evaluate("()=>document.documentElement.scrollWidth<=innerWidth+1"), gid + ": yatay taşma"
+        pg2.close()
     assert not errs, errs
     b.close()
 print("tamam")

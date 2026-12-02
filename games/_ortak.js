@@ -14,39 +14,15 @@ function onSwipe(el,cb){var sx=0,sy=0,on=false;
 var KEYDIR={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'};
 // Mola hatırlatması: 15 dakika oynayınca nazik uyarı
 (function(){var t0=Date.now(),shown=false;setInterval(function(){if(!shown&&Date.now()-t0>15*60*1000){shown=true;var d=document.createElement('div');d.id='mola';d.textContent='⏰ 15 dakikadır oynuyorsun. Gözlerini dinlendir, su iç; sonra derslere dön! 💧';document.body.insertBefore(d,document.body.firstChild)}},10000)})();
-// Tam ekran: uygulama içindeki iframe'i tüm sayfaya genişletir (iPhone dahil her telefonda çalışır);
-// tarayıcı destekliyorsa ayrıca gerçek tam ekran moduna da geçilir.
+// Tam ekran. Streamlit içinde (iframe) tam ekranı sayfanın kendisi yönetir (__TAM işareti: başlık ve yan menü gizlenir, oyun ekran yüksekliğine uzar).
+// Yalnız bağımsız açıldığında (ör. yeni sekme) tarayıcının gerçek tam ekran modu düğmesi gösterilir.
 (function(){
   var fe=null;try{fe=window.frameElement}catch(e){}
-  var de=document.documentElement,canFS=!!(de.requestFullscreen||de.webkitRequestFullscreen);
-  if(!fe&&!canFS)return;
-  var on=false,saved=[],btn=document.createElement('button');
-  btn.id='fsb';btn.type='button';btn.textContent='⛶';btn.title='Tam ekran';btn.setAttribute('aria-label','Tam ekran');
-  document.body.appendChild(btn);
-  function put(el,props){var o={};for(var k in props){o[k]=el.style.getPropertyValue(k)+'|'+el.style.getPropertyPriority(k);el.style.setProperty(k,props[k],'important')}saved.push([el,o])}
-  function fit(){if(on&&fe){try{fe.style.setProperty('height',window.parent.innerHeight+'px','important')}catch(e){}}}
-  function enter(){
-    on=true;
-    if(fe){try{
-      var P=window.parent,d=P.document,el=fe.parentElement;
-      while(el&&el!==d.documentElement){put(el,{transform:'none',filter:'none','will-change':'auto',contain:'none',perspective:'none'});el=el.parentElement}
-      put(d.documentElement,{overflow:'hidden'});put(d.body,{overflow:'hidden'});
-      put(fe,{position:'fixed',top:'0',left:'0',width:'100vw',height:P.innerHeight+'px','max-width':'none','z-index':'2147483000',background:'#f6f8fc',border:'0'});
-      P.addEventListener('resize',fit);P.addEventListener('orientationchange',fit);
-    }catch(e){}}
-    try{var rq=de.requestFullscreen||de.webkitRequestFullscreen,pr=rq&&rq.call(de);if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
-    document.body.classList.add('fs');btn.textContent='✕';btn.title='Tam ekrandan çık';btn.setAttribute('aria-label','Tam ekrandan çık');
-    try{window.dispatchEvent(new Event('resize'))}catch(e){}
-  }
-  function exit(){
-    on=false;
-    try{window.parent.removeEventListener('resize',fit);window.parent.removeEventListener('orientationchange',fit)}catch(e){}
-    saved.reverse().forEach(function(s){var el=s[0],o=s[1];for(var k in o){var p=o[k].split('|');el.style.removeProperty(k);if(p[0])el.style.setProperty(k,p[0],p[1]||'')}});saved=[];
-    try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}
-    document.body.classList.remove('fs');btn.textContent='⛶';btn.title='Tam ekran';btn.setAttribute('aria-label','Tam ekran');
-    try{window.dispatchEvent(new Event('resize'))}catch(e){}
-  }
-  btn.onclick=function(){on?exit():enter()};
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&on)exit()});
-  window.__tamEkran={enter:enter,exit:exit,acik:function(){return on}};
+  if(window.__TAM){document.body.classList.add('fs');return}
+  var de=document.documentElement,rq=de.requestFullscreen||de.webkitRequestFullscreen;
+  if(fe||!rq)return;
+  var btn=document.createElement('button');btn.id='fsb';btn.type='button';btn.textContent='⛶';btn.title='Tam ekran';btn.setAttribute('aria-label','Tam ekran');document.body.appendChild(btn);
+  btn.onclick=function(){var el=document.fullscreenElement||document.webkitFullscreenElement;
+    try{if(el){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{var pr=rq.call(de);if(pr&&pr.catch)pr.catch(function(){})}}catch(e){}};
+  document.addEventListener('fullscreenchange',function(){btn.textContent=document.fullscreenElement?'✕':'⛶'});
 })();

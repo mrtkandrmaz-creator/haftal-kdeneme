@@ -46717,22 +46717,56 @@ _GAMES = [
 _DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "games")
 
 
-@functools.lru_cache(maxsize=16)
-def _read(name):
+@functools.lru_cache(maxsize=32)
+def _read(name, tam=False):
     def rd(fn):
         with open(os.path.join(_DIR, fn), encoding="utf-8") as f:
             return f.read()
-    return rd(name + ".html").replace("/*ORTAK_CSS*/", rd("_ortak.css")).replace("/*ORTAK_JS*/", rd("_ortak.js"))
+    js = ("window.__TAM=true;" if tam else "") + rd("_ortak.js")
+    return rd(name + ".html").replace("/*ORTAK_CSS*/", rd("_ortak.css")).replace("/*ORTAK_JS*/", js)
+
+
+# Tam ekran modu: Streamlit'in başlık/yan menü/kenar boşluklarını gizler, oyun penceresini ekran yüksekliğine uzatır.
+_TAM_CSS = """<style>
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stHeader"], [data-testid="stToolbar"],
+[data-testid="stDecoration"], [data-testid="stStatusWidget"], header, footer { display:none !important; }
+[data-testid="stMainBlockContainer"], .block-container, [data-testid="stAppViewBlockContainer"] { padding:0 !important; max-width:100% !important; }
+[data-testid="stMain"], [data-testid="stAppViewContainer"], .main { overflow:hidden !important; }
+[data-testid="stVerticalBlock"] { gap:0 !important; }
+iframe[srcdoc] { width:100% !important; height:100vh !important; height:100dvh !important; border:0 !important; display:block; }
+[class*="st-key-oyun_exit"] { position:fixed !important; top:6px; right:6px; z-index:2147483000; width:auto !important; }
+[class*="st-key-oyun_exit"] button { min-height:0 !important; width:38px; height:38px; padding:0 !important; border-radius:10px; font-size:19px; background:#fff !important; color:#3730a3 !important; border:1px solid #c7cdf5 !important; }
+[class*="st-key-oyun_exit"] button p { color:#3730a3 !important; margin:0 !important; font-size:19px !important; }
+</style>"""
+
+
+def _tam_ayarla(v):
+    st.session_state["oyun_tam"] = bool(v)
 
 
 def home():
+    tam = bool(st.session_state.get("oyun_tam", False))
+    info = {g[0]: g for g in _GAMES}
+    cur = st.session_state.get("oyun_cur") or st.session_state.get("oyun_sec") or _GAMES[0][0]
+    if cur not in info:
+        cur = _GAMES[0][0]
+    if tam:
+        st.markdown(_TAM_CSS, unsafe_allow_html=True)
+        st.button("✕", key="oyun_exit", help="Tam ekrandan çık", on_click=_tam_ayarla, args=(False,))
+        try:
+            components.html(_read(cur, True), height=900, scrolling=True)
+        except Exception:
+            st.error("Oyun yüklenemedi. games/ klasörü eksik olabilir.")
+        return
     st.button("⬅ Ana sayfa", key="back_oyun", on_click=nav, args=("home",))
     st.markdown("<div class='hero'><h1>🎮 Oyun Köşesi</h1><p>Kısa bir mola: mantık, hafıza ve refleks oyunları • rekorların bu cihazda saklanır</p></div>", unsafe_allow_html=True)
     ids = [g[0] for g in _GAMES]
-    info = {g[0]: g for g in _GAMES}
-    pick = st.radio("Oyun", ids, horizontal=True, key="oyun_sec", format_func=lambda k: info[k][1], label_visibility="collapsed")
+    pick = st.radio("Oyun", ids, index=ids.index(cur), horizontal=True, key="oyun_sec", format_func=lambda k: info[k][1], label_visibility="collapsed")
+    st.session_state["oyun_cur"] = pick  # radyo görünmeyen çalışmada Streamlit tarafından silinir; seçimi ayrıca sakla
     g = info.get(pick) or _GAMES[0]
     st.caption(g[2])
+    st.button("⛶ Tam ekran oyna", key="oyun_full", use_container_width=True, on_click=_tam_ayarla, args=(True,),
+              help="Başlık ve menüyü gizler, oyunu ekranı kaplayacak şekilde açar (oyun baştan başlar)")
     try:
         components.html(_read(g[0]), height=g[3], scrolling=True)
     except Exception:
