@@ -514,3 +514,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - İstek: Gemini ve Groq sona kalsın, en son Gemini.
 - `multi_pool_generate` sıralaması artık: ek sağlayıcılar (Cerebras, OpenRouter, Mistral, SambaNova, NVIDIA, GitHub) → Groq → en son Gemini. Her kademe içinde en hızlı model önce, hepsi soğumadaysa/başarısızsa bir sonraki kademeye düşer.
 - Doğrulayıcı (`verify_questions`) ve üretim aynı havuzu kullandığından sıra her ikisi için de geçerli; üretici sağlayıcı doğrulayıcıdan hariç tutulmaya devam eder.
+
+## Etiketsiz (yapay zekâ kaynaklı) Matematik kayıtları
+- `tools/build_pool.write_pool`: Matematik kaydında `kz` boşsa `topic` içindeki tek kazanım kodu (MAT.x.y.z) `kz` olarak doldurulur; böylece kayıtlar ünite/kazanım süzgecine ve kapsam raporuna girer. Mevcut 5. sınıf havuzu bir kez dönüştürüldü (2 kayıt).
+- Konu dışı çıkan 1 kayıt (MAT.5.1.1 altında gram→kg) havuzdan çıkarıldı ve `data/bad_keys.json`'a eklendi.
+- 6. sınıf Matematik'te 402 etiketsiz kayıt var (bu çalışmanın kapsamı dışı).

@@ -80,6 +80,10 @@ def write_pool(path, qs):
 
     groups = {}
     for q in qs:
+        if q.get("subject") == "Matematik" and not q.get("kz"):  # yapay zekâ kaynaklı kayıt: kazanım kodu konudan türetilir (tek kod varsa)
+            _cd = sorted(set(re.findall(r"MAT\.\d\.\d\.\d", str(q.get("topic", "")))))
+            if len(_cd) == 1:
+                q["kz"] = _cd
         groups.setdefault(q.get("unit", ""), []).append(q)
     units, kzm = {}, {}
     for u, lst in groups.items():
