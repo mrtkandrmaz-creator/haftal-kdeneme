@@ -574,3 +574,10 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Tam ekran üst nefes payı 52 → 68 px (çentik +58 px), Streamlit "✕" düğmesi buna göre (≥62 px).
 - `_ortak.js` `guardTap`: oyun sürerken "Yeniden başla" (labirent) / "Yeni oyun" (sudoku, 2048, hafıza) ilk dokunuşta turuncu "Emin misin? Tekrar dokun" olur; 3 sn içinde ikinci dokunuş işlemi yapar, aksi halde eski haline döner. Oyun başlamamış/bitmişse onay istenmez. Labirentte düğme çubuğu yön tuşlarından 26 px uzaklaştırıldı.
 - Test: labirent ve 2048'de ilk dokunuş sıfırlamıyor, ikincisi sıfırlıyor; başlamamış oyunda onay yok.
+
+## 6. oyun: Zıpzıp Macera (yan kaydırmalı platform oyunu)
+- İstek: "Süper Mario da ekleyelim mi". Mario karakteri/görünümü/adı korunan bir çalışma olduğundan kullanılmadı; aynı türde ÖZGÜN bir oyun yazıldı: `games/platform.html` (tilki "Zıpzıp", yengeç düşmanlar, yıldızlar, "?" bloklar, çukurlar, bitiş bayrağı).
+- Kontroller: ok tuşları/WASD + Boşluk/↑ (basılı tutunca yüksek zıplama), telefonda ◀ ▶ ve büyük ZIPLA düğmesi; kenarda kısa süre zıplama izni (coyote) ve erken basmayı hatırlama (buffer); can düşünce son güvenli yerden devam, kısa dokunulmazlık.
+- Seviyeler tohumlu rastgele üretilir (aynı tohum = aynı seviye), seviye ilerledikçe uzar ve yengeçler hızlanır. Adil tasarım: yengeçler zemin parçasının kenarlarından ≥2 kare içeride dolaşır; platformlar parça uçlarından ≥3 kare uzak (çukurdan zıplarken kafa çarpıp zıplama kısalmasın). Bu iki düzeltme otomatik oyuncuyla bulundu: çukur ölümleri 24 seviyede 295 → 3'e indi, 24/24 seviye bitirilebilir.
+- Oyun Köşesi'ne eklendi (`_GAMES` 6 oyun); tam ekran düzeni, "Yeniden başla" onayı ve mola uyarısı ortak koddan gelir.
+- Test (`test_oyunlar.py`): tohum tekrarlanabilirliği, 16 seviyenin otomatik oyuncuyla bitirilmesi, "?" blok yıldız verir, yengeç üstten ölür/yandan can azaltır; tam ekran düzeni 6 oyunda.

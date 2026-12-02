@@ -19,7 +19,7 @@ pkg = types.ModuleType("ui"); pkg.__path__ = []; sys.modules["ui"] = pkg
 stt = types.ModuleType("ui.state"); stt.nav = lambda *a, **k: None; sys.modules["ui.state"] = stt; pkg.state = stt
 mod = types.ModuleType("ui.oyun"); mod.__package__ = "ui"; mod.__file__ = os.path.join(_ROOT, "ui", "oyun.py")
 exec(compile(src, mod.__file__, "exec"), mod.__dict__)
-assert len(mod._GAMES) == 5, "5 oyun olmalı"
+assert len(mod._GAMES) == 6, "6 oyun olmalı"
 for gid, title, desc, h in mod._GAMES:
     html = mod._read(gid)
     assert "/*ORTAK_" not in html, gid + ": ortak parça yerleşmedi"
@@ -117,7 +117,7 @@ with sync_playwright() as p:
       while(level===lv0&&st<9000){var d=plan();if(d)setWant(d);update(1/30);st++}return level>lv0}""")
     assert r is True, "labirent seviyesi tamamlanamadı"
     # Tam ekran (bağımsız sayfa): gerçek tam ekran düğmesi var; Streamlit tam ekran modunda (window.__TAM) düğme yok, gövde 'fs' sınıfında
-    for gid in ("sudoku", "labirent", "2048", "hafiza", "yilan"):
+    for gid in ("sudoku", "labirent", "2048", "hafiza", "yilan", "platform"):
         pg = new(gid)
         assert pg.evaluate("()=>!!document.getElementById('fsb')"), gid + ": bağımsız sayfada tam ekran düğmesi olmalı"
         pg2 = b.new_page(viewport={"width": 390, "height": 760})
@@ -147,6 +147,24 @@ with sync_playwright() as p:
     assert pg.evaluate("()=>score") == 0, "2048: ikinci dokunuş yeni oyun başlatmalı"
     pg = new("2048"); pg.click("#nw")  # oyun başlamamışken onay istenmez
     assert "Emin" not in pg.inner_text("#nw")
+    # Platform oyunu: aynı tohumla aynı seviye; 16 seviye otomatik oyuncuyla bitirilebilir (çukur/yengeç/? blok/bayrak çalışır)
+    pg = new("platform")
+    r = pg.evaluate("""()=>{var ok=0,pit=0,det=true;
+      for(var seed=1;seed<=16;seed++){
+        seed0=seed;level=1;genLevel(1,seed);var a=JSON.stringify(G)+JSON.stringify(foes.map(f=>f.x));genLevel(1,seed);if(a!==JSON.stringify(G)+JSON.stringify(foes.map(f=>f.x)))det=false;
+        score=0;lives=99;over=false;finishT=0;loadLevel();running=true;pauseT=0;var d0=die;die=function(){if(P.y>VH+40)pit++;d0()};
+        for(var st=0;st<9000&&level===1;st++){var p=P,gx=Math.floor((p.x+p.w+4)/TS),gap=p.og&&!solid(gx,GR)&&!solid(gx,GR-1),wall=solid(gx,GR-1)||solid(gx,GR-2),
+          near=foes.some(function(e){return !e.dead&&e.x>p.x-10&&e.x-p.x<80&&Math.abs(e.y-p.y)<40});
+          inp.r=true;inp.l=false;inp.j=!!((p.og&&(gap||wall||near))||(!p.og&&p.vy<-30));update(1/60)}
+        die=d0;if(level>1)ok++}
+      // ? blok: alttan vurunca yıldız verir; yengeç: üstten zıplayınca ölür, yandan değince can azalır
+      level=1;genLevel(1,3);var cc=-1,rr=7;for(var c=0;c<COLS&&cc<0;c++)if(G[7][c]===3)cc=c;
+      P=newPlayer();P.x=cc*TS+5;P.y=8*TS;P.vy=-300;var c0=coinsN;running=true;pauseT=0;over=false;finishT=0;for(var i=0;i<20;i++)update(1/60);var blok=G[7][cc]===4&&coinsN===c0+1;
+      lives=3;foes=[{x:200,y:GR*TS-22,w:26,h:22,vx:0,a:0,b:9999,dead:0}];P=newPlayer();P.x=200;P.y=GR*TS-22-24;P.vy=200;P.inv=0;pauseT=0;update(1/60);var ustten=foes[0].dead>0&&lives===3;
+      foes=[{x:200,y:GR*TS-22,w:26,h:22,vx:0,a:0,b:9999,dead:0}];P=newPlayer();P.x=190;P.y=GR*TS-28;P.vy=0;P.inv=0;pauseT=0;safe={x:40,y:GR*TS-28};update(1/60);var yandan=lives===2;
+      return {ok:ok,pit:pit,det:det,blok:blok,ustten:ustten,yandan:yandan}}""")
+    assert r["det"] and r["ok"] == 16 and r["blok"] and r["ustten"] and r["yandan"], "platform: " + str(r)
+    assert r["pit"] <= 16, "platform: çukur ölümü çok fazla (kenara yakın engel?) " + str(r)
     assert not errs, errs
     b.close()
 print("tamam")

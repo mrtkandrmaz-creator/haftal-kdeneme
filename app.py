@@ -41609,7 +41609,7 @@ def home():
              ("zihin", "teal", "🧮 Zihinden Matematik", "Hız antrenmanı: kısa yollar, süreli turlar, rekorlar", "zihin"),
              ("hizli", "violet", "📖 Hızlı Okuma", "Hızını ölç, teknik öğren, 14 günde gelişimini gör", "hizli"),
              ("challenge", "amber", "🏁 Meydan Okuma", "Haftalık hedefler, aylık sezon, madalya ve aile sıralaması", "challenge"),
-             ("oyun", "pink", "🎮 Oyun Köşesi", "Sudoku, labirent, 2048, hafıza ve yılan: kısa bir mola ver", "oyun")]
+             ("oyun", "pink", "🎮 Oyun Köşesi", "Sudoku, labirent, 2048, hafıza, yılan ve platform oyunu: kısa bir mola ver", "oyun")]
     theme.cells(tools, 3, lambda x: theme.card(f"tool_{x[0]}", x[1], x[2], x[3], _tool_go, (x[4],)))
 
 
@@ -46713,6 +46713,7 @@ _GAMES = [
     ("2048", "🔶 2048", "Aynı sayıları birleştir, 2048'e ulaş", 780),
     ("hafiza", "🃏 Hafıza Kartları", "İşlem–sonuç, kesir–ondalık ya da resim eşleştir", 800),
     ("yilan", "🐍 Yılan", "Elmaları ye, uzat, kendine çarpma", 930),
+    ("platform", "🦊 Zıpzıp Macera", "Koş, zıpla, yıldız topla, bayrağa ulaş (platform oyunu)", 960),
 ]
 _DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "games")
 
