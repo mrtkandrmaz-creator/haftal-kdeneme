@@ -45783,52 +45783,6 @@
 },
 {
 "subject": "Fen Bilimleri",
-"topic": "Mikroskobik canlılar ve mantarlar",
-"passage": "Defne, aynı ekmeklerden alınan dilimleri farklı ortamlarda bekletip bir hafta sonra küf oluşan alanı ölçüyor.\nI. kuru ve soğuk için ölçülen sonuç, nemli ve ılık için ölçülenden büyüktür.\nII. En büyük ölçüm kuru ve ılık için elde edilmiştir.\nIII. Bu deneyde yalnızca bir değişken değiştirilmiştir.",
-"question": "Tabloya göre aşağıdaki yargılardan hangileri doğrudur?",
-"shape": {
-"type": "table",
-"title": "Küf oluşumu",
-"headers": [
-"Bekletilen ortam",
-"Küf alanı (cm²)"
-],
-"rows": [
-[
-"nemli ve ılık",
-"37"
-],
-[
-"nemli ve soğuk",
-"5"
-],
-[
-"kuru ve ılık",
-"44"
-],
-[
-"kuru ve soğuk",
-"14"
-]
-]
-},
-"options": {
-"A": "Yalnız I",
-"B": "I ve III",
-"C": "II ve III",
-"D": "I, II ve III"
-},
-"answer": "C",
-"explanation": "Her yargı tablodaki değerlerle ayrı ayrı denetlenir.",
-"unit": "Canlılar Dünyası",
-"topics": "Canlıları benzerlik ve farklılıklarına göre bitki, hayvan, mantar ve mikroskobik canlı olarak sınıflandırma, Mikroskobik canlılara (bakteri, amip, öglena, param",
-"d": 3,
-"ts": 1796209393,
-"src": "local",
-"fam": "_ff_yn2_kuf"
-},
-{
-"subject": "Fen Bilimleri",
 "topic": "Canlılar Dünyası",
 "passage": "",
 "question": "Aşağıdakilerden hangisi Canlılar Dünyası ünitesine ait doğru bir bilgidir?",
@@ -49828,52 +49782,6 @@
 "ts": 1796209393,
 "src": "local",
 "fam": "_ff_gr_mk"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Mikroskobik canlılar ve mantarlar",
-"passage": "Defne, aynı ekmeklerden alınan dilimleri farklı ortamlarda bekletip bir hafta sonra küf oluşan alanı ölçüyor.",
-"question": "Tabloya göre nemli ve ılık ile kuru ve ılık için ölçülen değerler arasındaki fark kaç cm²'dir?",
-"shape": {
-"type": "table",
-"title": "Küf oluşumu",
-"headers": [
-"Bekletilen ortam",
-"Küf alanı (cm²)"
-],
-"rows": [
-[
-"nemli ve ılık",
-"24"
-],
-[
-"nemli ve soğuk",
-"27"
-],
-[
-"kuru ve ılık",
-"46"
-],
-[
-"kuru ve soğuk",
-"49"
-]
-]
-},
-"options": {
-"A": "19 cm²",
-"B": "20 cm²",
-"C": "21 cm²",
-"D": "22 cm²"
-},
-"answer": "D",
-"explanation": "46 − 24 = 22 cm².",
-"unit": "Canlılar Dünyası",
-"topics": "Canlıları benzerlik ve farklılıklarına göre bitki, hayvan, mantar ve mikroskobik canlı olarak sınıflandırma, Mikroskobik canlılara (bakteri, amip, öglena, param",
-"d": 3,
-"ts": 1796209393,
-"src": "local",
-"fam": "_ff_yn2_kuf"
 },
 {
 "subject": "Fen Bilimleri",

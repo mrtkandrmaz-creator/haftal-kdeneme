@@ -1,0 +1,18 @@
+# Gece doğrulama sağlık özeti
+
+_2026-12-02_ · durum: **sağlıklı**
+
+## Adımlar
+
+| Adım | Sonuç |
+|---|---|
+| Bilgi bankası doğrulaması | success |
+| Yerel havuz otomatik doğrulaması | success |
+| Hatalı soruları havuzdan silme | success |
+| Şekil-metin denetimi | success |
+
+## Son çalışmalar
+
+| Gün | Denetlenen | Doğrulanan | Kesin hatalı | Ulaşılamayan |
+|---|---|---|---|---|
+| 2026-12-02 | 240 | 225 | 15 | 0 |

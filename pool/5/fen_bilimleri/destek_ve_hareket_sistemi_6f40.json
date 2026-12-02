@@ -4509,60 +4509,6 @@
 "subject": "Fen Bilimleri",
 "topic": "Destek ve hareket sistemi",
 "passage": "",
-"question": "Tabloyu dikkatle inceleyerek soruyu çözünüz.\nTabloda destek ve hareket sistemine ait bazı yapılar harflerle gösterilmiştir.\nBuna göre eklem olan yapılar hangi harflerle gösterilmiştir?",
-"shape": {
-"type": "table",
-"title": "Destek ve hareket sistemi yapıları",
-"headers": [
-"Harf",
-"Yapı"
-],
-"rows": [
-[
-"R",
-"Karın kası"
-],
-[
-"M",
-"Uyluk kemiği"
-],
-[
-"T",
-"Omuz"
-],
-[
-"S",
-"Kaburga kemikleri"
-],
-[
-"N",
-"Uyluk kası"
-],
-[
-"P",
-"Diz"
-]
-]
-},
-"options": {
-"A": "P ve R",
-"B": "M ve N",
-"C": "P ve T",
-"D": "M ve T"
-},
-"answer": "C",
-"explanation": "P ve T ile gösterilen yapılar eklem grubundadır.",
-"unit": "Destek ve Hareket Sistemi",
-"topics": "Destek ve hareket sistemi: kemik, eklem ve kas, İskelet sisteminin görevleri (destek, koruma, hareket), Eklemler ve eklem çeşitleri, Kasların çalışması, Destek ",
-"d": 3,
-"ts": 1796209422,
-"src": "local",
-"fam": "_ff_dh_tab_sinif"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Destek ve hareket sistemi",
-"passage": "",
 "question": "Tabloya göre şu soruyu yanıtlayınız.\nTabloda bazı günlük davranışlar harflerle gösterilmiştir.\nVerilenlere göre bu davranışlardan hangisi destek ve hareket sisteminin sağlığına zarar verir?",
 "shape": {
 "type": "table",

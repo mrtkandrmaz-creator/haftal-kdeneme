@@ -2532,52 +2532,6 @@
 },
 {
 "subject": "Din Kültürü ve Ahlak Bilgisi",
-"topic": "Kur'an-ı Kerim",
-"passage": "Bir öğrenci, ezberlediği bazı surelerin ayet sayılarını tabloya yazmıştır.\nI. Asr suresinin ayet sayısı, Fâtiha suresinin ayet sayısından fazladır.\nII. Felak suresi ile Asr suresinin ayet sayıları toplamı 8'dir.\nIII. Kur'an-ı Kerim'in cümlelerine ayet denir.",
-"question": "Tabloya göre aşağıdaki yargılardan hangileri doğrudur?",
-"shape": {
-"type": "table",
-"title": "Bazı Surelerin Ayet Sayıları",
-"headers": [
-"Sure",
-"Ayet sayısı"
-],
-"rows": [
-[
-"Asr",
-"3"
-],
-[
-"Felak",
-"5"
-],
-[
-"Fâtiha",
-"7"
-],
-[
-"Nâs",
-"6"
-]
-]
-},
-"options": {
-"A": "Yalnız II",
-"B": "Yalnız III",
-"C": "I ve II",
-"D": "II ve III"
-},
-"answer": "D",
-"explanation": "Yargılar tablodaki ayet sayıları ve temel bilgilerle denetlenir.",
-"unit": "Kur'an-ı Kerim",
-"topics": "Kur'an-ı Kerim'in iç düzeni, Temel özellikleri, Ana konuları, Kevser suresi ve anlamı",
-"d": 3,
-"ts": 1796209443,
-"src": "local",
-"fam": "_df_yn_sure_tablo"
-},
-{
-"subject": "Din Kültürü ve Ahlak Bilgisi",
 "topic": "Kur’an-ı Kerim",
 "passage": "",
 "question": "Kur’an-ı Kerim’in ilk inen ayetlerinin bulunduğu sure aşağıdakilerden hangisidir?",
@@ -4634,52 +4588,6 @@
 "ts": 1796209443,
 "src": "local",
 "fam": "_df_yn_r_kuran"
-},
-{
-"subject": "Din Kültürü ve Ahlak Bilgisi",
-"topic": "Kur'an-ı Kerim",
-"passage": "Bir öğrenci, ezberlediği bazı surelerin ayet sayılarını tabloya yazmıştır.\nI. Kevser suresinin ayet sayısı, Asr suresinin ayet sayısından fazladır.\nII. Kevser suresi ile Asr suresinin ayet sayıları toplamı 6'dir.\nIII. Kur'an-ı Kerim'in cümlelerine ayet denir.",
-"question": "Tabloya göre aşağıdaki yargılardan hangileri doğrudur?",
-"shape": {
-"type": "table",
-"title": "Bazı Surelerin Ayet Sayıları",
-"headers": [
-"Sure",
-"Ayet sayısı"
-],
-"rows": [
-[
-"Asr",
-"3"
-],
-[
-"Kevser",
-"3"
-],
-[
-"Mâûn",
-"7"
-],
-[
-"Kureyş",
-"4"
-]
-]
-},
-"options": {
-"A": "Yalnız I",
-"B": "I ve II",
-"C": "I ve III",
-"D": "II ve III"
-},
-"answer": "D",
-"explanation": "Yargılar tablodaki ayet sayıları ve temel bilgilerle denetlenir.",
-"unit": "Kur'an-ı Kerim",
-"topics": "Kur'an-ı Kerim'in iç düzeni, Temel özellikleri, Ana konuları, Kevser suresi ve anlamı",
-"d": 3,
-"ts": 1796209443,
-"src": "local",
-"fam": "_df_yn_sure_tablo"
 },
 {
 "subject": "Din Kültürü ve Ahlak Bilgisi",
@@ -9277,27 +9185,6 @@
 "ts": 1796209443,
 "src": "local",
 "fam": "_bkd2_2_dogru"
-},
-{
-"subject": "Din Kültürü ve Ahlak Bilgisi",
-"topic": "Kur'an-ı Kerim",
-"passage": "",
-"question": "I. Kevser suresinde namaz kılmak ve kurban kesmek, gösteriş yapmak için emredilir.\nII. Kur’an-ı Kerim, insanlara haksızlık yapmayı tavsiye eder.\nIII. Kur’an-ı Kerim’de surelerin her bir cümlesine ayet denir.\nYukarıda “Kur'an-ı Kerim” ile ilgili verilen bilgilerden hangileri doğrudur?",
-"shape": null,
-"options": {
-"A": "Yalnız II",
-"B": "Yalnız III",
-"C": "II ve III",
-"D": "I, II ve III"
-},
-"answer": "B",
-"explanation": "Doğru ifadeler: III. Diğer ifadeler yanlıştır.",
-"unit": "Kur'an-ı Kerim",
-"topics": "Kur'an-ı Kerim'in iç düzeni, Temel özellikleri, Ana konuları, Kevser suresi ve anlamı",
-"d": 4,
-"ts": 1796209443,
-"src": "local",
-"fam": "_bkd2_2_onc"
 },
 {
 "subject": "Din Kültürü ve Ahlak Bilgisi",

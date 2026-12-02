@@ -53294,27 +53294,6 @@
 "subject": "Fen Bilimleri",
 "topic": "Madde ve Değişim",
 "passage": "",
-"question": "I. Maddeler, parçalara ayrılamayan sürekli bir bütündür ve tanecik içermez.\nII. Erime olayında madde çevresinden ısı alır.\nIII. Isı alan bir maddenin tanecikleri daha yavaş hareket eder.\nYukarıda “Madde ve Değişim” ile ilgili verilen bilgilerden hangileri doğrudur?",
-"shape": null,
-"options": {
-"A": "Yalnız I",
-"B": "Yalnız II",
-"C": "I ve III",
-"D": "I, II ve III"
-},
-"answer": "B",
-"explanation": "Doğru ifadeler: II. Diğer ifadeler yanlıştır.",
-"unit": "Madde ve Değişim",
-"topics": "Maddenin tanecikli yapısı ve hâlleri, Isı ve sıcaklık, Isı alışverişi, Hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama), Isı iletimi, Isı yalıtımı",
-"d": 4,
-"ts": 1796209399,
-"src": "local",
-"fam": "_bkf3_2_onc"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Madde ve Değişim",
-"passage": "",
 "question": "I. Katı maddelerde tanecikler birbirinden çok uzaktır ve serbestçe hareket eder.\nII. Gazın ısı vererek sıvı hâle geçmesine yoğuşma denir.\nIII. Binalarda ısı yalıtımı yakıt tüketimini artırır.\nYukarıda “Madde ve Değişim” ile ilgili verilen bilgilerden hangileri doğrudur?",
 "shape": null,
 "options": {

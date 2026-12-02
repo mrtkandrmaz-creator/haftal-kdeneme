@@ -10479,30 +10479,6 @@
 "subject": "Matematik",
 "topic": "Ölçü ve tür bilgisi",
 "passage": "",
-"question": "Bir deneme sınavında şu soru sorulmuştur.\nÖlçüsü bir doğru açının yarısı kadar olan açı kaç derecedir?",
-"shape": null,
-"options": {
-"A": "30°",
-"B": "45°",
-"C": "90°",
-"D": "180°"
-},
-"answer": "C",
-"explanation": "Dik açı 90°, doğru açı 180°’dir; buna göre sonuç 90°’dir.",
-"kz": [
-"MAT.5.3.3"
-],
-"unit": "Açı Ölçme (MAT.5.3.3-4)",
-"topics": "Açı ölçme ve çizme, Açı türleri, Açıortay",
-"d": 2,
-"ts": 1796209354,
-"src": "local",
-"fam": "_mf_aci_yarim"
-},
-{
-"subject": "Matematik",
-"topic": "Ölçü ve tür bilgisi",
-"passage": "",
 "question": "Şu soruyu yanıtlayınız.\n45° ile 65° ölçüsündeki açılar bitişik olacak biçimde çizilirse oluşan toplam açı hangi türdendir?",
 "shape": null,
 "options": {

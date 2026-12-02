@@ -6290,52 +6290,6 @@
 },
 {
 "subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"İhtiyaç sahiplerini görmezden gelmek"
-],
-[
-"L",
-"Küs olduğu kişiyle barışmayı reddetmek"
-],
-[
-"M",
-"Komşulara bayramlarını kutlamak"
-],
-[
-"N",
-"Bayramda kimseyi aramayıp kimseyle görüşmemek"
-]
-]
-},
-"options": {
-"A": "N satırı",
-"B": "K satırı",
-"C": "M satırı",
-"D": "L satırı"
-},
-"answer": "C",
-"explanation": "M satırındaki 'Komşulara bayramlarını kutlamak' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
-},
-{
-"subject": "Türkçe",
 "topic": "Halk oyunları",
 "passage": "",
 "question": "Tabloda halk oyunu, özelliği ve yöresi ile ilgili beş satır verilmiştir. Bu satırların ikisinde eşleştirme yanlış yapılmıştır.\nBuna göre hangi iki satırdaki eşleştirme yanlıştır?",
@@ -9499,52 +9453,6 @@
 "ts": 1796209435,
 "src": "local",
 "fam": "_tf_gn_misafir"
-},
-{
-"subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"Bayramda kimseyi aramayıp kimseyle görüşmemek"
-],
-[
-"L",
-"Bayram ziyaretine gelen konuklarla ilgilenmemek"
-],
-[
-"M",
-"Büyüklerin elini öpmek"
-],
-[
-"N",
-"Büyüklere saygı göstermemek"
-]
-]
-},
-"options": {
-"A": "K satırı",
-"B": "M satırı",
-"C": "N satırı",
-"D": "L satırı"
-},
-"answer": "B",
-"explanation": "M satırındaki 'Büyüklerin elini öpmek' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
 },
 {
 "subject": "Türkçe",
@@ -20670,52 +20578,6 @@
 },
 {
 "subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"Büyüklere saygı göstermemek"
-],
-[
-"L",
-"Küs olduğu kişiyle barışmayı reddetmek"
-],
-[
-"M",
-"İhtiyaç sahiplerine yardım etmek"
-],
-[
-"N",
-"Bayramda kimseyi aramayıp kimseyle görüşmemek"
-]
-]
-},
-"options": {
-"A": "M satırı",
-"B": "L satırı",
-"C": "K satırı",
-"D": "N satırı"
-},
-"answer": "A",
-"explanation": "M satırındaki 'İhtiyaç sahiplerine yardım etmek' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
-},
-{
-"subject": "Türkçe",
 "topic": "Halk oyunları",
 "passage": "",
 "question": "Tabloda halk oyunu, özelliği ve yöresi ile ilgili beş satır verilmiştir. Bu satırların ikisinde eşleştirme yanlış yapılmıştır.\nBuna göre hangi iki satırdaki eşleştirme yanlıştır?",
@@ -28185,52 +28047,6 @@
 },
 {
 "subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"İhtiyaç sahiplerini görmezden gelmek"
-],
-[
-"L",
-"Küs olduğu kişiyle barışmayı reddetmek"
-],
-[
-"M",
-"Büyüklerin elini öpmek"
-],
-[
-"N",
-"Bayram ziyaretine gelen konuklarla ilgilenmemek"
-]
-]
-},
-"options": {
-"A": "K satırı",
-"B": "L satırı",
-"C": "N satırı",
-"D": "M satırı"
-},
-"answer": "D",
-"explanation": "M satırındaki 'Büyüklerin elini öpmek' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
-},
-{
-"subject": "Türkçe",
 "topic": "Halk oyunları",
 "passage": "",
 "question": "Tabloda halk oyunu, özelliği ve yöresi ile ilgili beş satır verilmiştir. Bu satırların ikisinde eşleştirme yanlış yapılmıştır.\nBuna göre hangi iki satırdaki eşleştirme yanlıştır?",
@@ -29388,52 +29204,6 @@
 "ts": 1796209435,
 "src": "local",
 "fam": "_tf_gn_misafir"
-},
-{
-"subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"Küs olduğu kişiyle barışmayı reddetmek"
-],
-[
-"L",
-"Bayram ziyaretine gelen konuklarla ilgilenmemek"
-],
-[
-"M",
-"Akrabaları ziyaret etmek"
-],
-[
-"N",
-"İhtiyaç sahiplerini görmezden gelmek"
-]
-]
-},
-"options": {
-"A": "L satırı",
-"B": "K satırı",
-"C": "N satırı",
-"D": "M satırı"
-},
-"answer": "D",
-"explanation": "M satırındaki 'Akrabaları ziyaret etmek' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
 },
 {
 "subject": "Türkçe",
@@ -33009,52 +32779,6 @@
 },
 {
 "subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"Bayramda kimseyi aramayıp kimseyle görüşmemek"
-],
-[
-"L",
-"Küs olduğu kişiyle barışmayı reddetmek"
-],
-[
-"M",
-"Bayramda küs olduğu kişilerle barışmak"
-],
-[
-"N",
-"Büyüklere saygı göstermemek"
-]
-]
-},
-"options": {
-"A": "N satırı",
-"B": "M satırı",
-"C": "L satırı",
-"D": "K satırı"
-},
-"answer": "B",
-"explanation": "M satırındaki 'Bayramda küs olduğu kişilerle barışmak' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
-},
-{
-"subject": "Türkçe",
 "topic": "Halk oyunları",
 "passage": "",
 "question": "Tabloda halk oyunu, özelliği ve yöresi ile ilgili beş satır verilmiştir. Bu satırların ikisinde eşleştirme yanlış yapılmıştır.\nBuna göre hangi iki satırdaki eşleştirme yanlıştır?",
@@ -35418,52 +35142,6 @@
 "ts": 1796209435,
 "src": "local",
 "fam": "_tf_gn_misafir"
-},
-{
-"subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"İhtiyaç sahiplerini görmezden gelmek"
-],
-[
-"L",
-"Bayram ziyaretine gelen konuklarla ilgilenmemek"
-],
-[
-"M",
-"Bayramda küs olduğu kişilerle barışmak"
-],
-[
-"N",
-"Büyüklere saygı göstermemek"
-]
-]
-},
-"options": {
-"A": "M satırı",
-"B": "L satırı",
-"C": "K satırı",
-"D": "N satırı"
-},
-"answer": "A",
-"explanation": "M satırındaki 'Bayramda küs olduğu kişilerle barışmak' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
 },
 {
 "subject": "Türkçe",
@@ -57525,52 +57203,6 @@
 },
 {
 "subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"Bayramda kimseyi aramayıp kimseyle görüşmemek"
-],
-[
-"L",
-"Küs olduğu kişiyle barışmayı reddetmek"
-],
-[
-"M",
-"Büyüklerin elini öpmek"
-],
-[
-"N",
-"İhtiyaç sahiplerini görmezden gelmek"
-]
-]
-},
-"options": {
-"A": "M satırı",
-"B": "N satırı",
-"C": "K satırı",
-"D": "L satırı"
-},
-"answer": "A",
-"explanation": "M satırındaki 'Büyüklerin elini öpmek' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
-},
-{
-"subject": "Türkçe",
 "topic": "Halk oyunları",
 "passage": "",
 "question": "Tabloda halk oyunu, özelliği ve yöresi ile ilgili beş satır verilmiştir. Bu satırların ikisinde eşleştirme yanlış yapılmıştır.\nBuna göre hangi iki satırdaki eşleştirme yanlıştır?",
@@ -60852,52 +60484,6 @@
 },
 {
 "subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"İhtiyaç sahiplerini görmezden gelmek"
-],
-[
-"L",
-"Büyüklere saygı göstermemek"
-],
-[
-"M",
-"İhtiyaç sahiplerine yardım etmek"
-],
-[
-"N",
-"Bayram ziyaretine gelen konuklarla ilgilenmemek"
-]
-]
-},
-"options": {
-"A": "M satırı",
-"B": "N satırı",
-"C": "L satırı",
-"D": "K satırı"
-},
-"answer": "A",
-"explanation": "M satırındaki 'İhtiyaç sahiplerine yardım etmek' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
-},
-{
-"subject": "Türkçe",
 "topic": "Halk oyunları",
 "passage": "",
 "question": "Tabloda halk oyunu, özelliği ve yöresi ile ilgili beş satır verilmiştir. Bu satırların ikisinde eşleştirme yanlış yapılmıştır.\nBuna göre hangi iki satırdaki eşleştirme yanlıştır?",
@@ -61958,52 +61544,6 @@
 "ts": 1796209435,
 "src": "local",
 "fam": "_tf_gn_misafir"
-},
-{
-"subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"Bayram ziyaretine gelen konuklarla ilgilenmemek"
-],
-[
-"L",
-"Büyüklere saygı göstermemek"
-],
-[
-"M",
-"İhtiyaç sahiplerine yardım etmek"
-],
-[
-"N",
-"Küs olduğu kişiyle barışmayı reddetmek"
-]
-]
-},
-"options": {
-"A": "M satırı",
-"B": "N satırı",
-"C": "L satırı",
-"D": "K satırı"
-},
-"answer": "A",
-"explanation": "M satırındaki 'İhtiyaç sahiplerine yardım etmek' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
 },
 {
 "subject": "Türkçe",
@@ -65285,52 +64825,6 @@
 "ts": 1796209435,
 "src": "local",
 "fam": "_tf_gn_misafir"
-},
-{
-"subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"Bayramda kimseyi aramayıp kimseyle görüşmemek"
-],
-[
-"L",
-"Küs olduğu kişiyle barışmayı reddetmek"
-],
-[
-"M",
-"İhtiyaç sahiplerine yardım etmek"
-],
-[
-"N",
-"Büyüklere saygı göstermemek"
-]
-]
-},
-"options": {
-"A": "M satırı",
-"B": "N satırı",
-"C": "K satırı",
-"D": "L satırı"
-},
-"answer": "A",
-"explanation": "M satırındaki 'İhtiyaç sahiplerine yardım etmek' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
 },
 {
 "subject": "Türkçe",
@@ -71939,52 +71433,6 @@
 "ts": 1796209435,
 "src": "local",
 "fam": "_tf_gn_misafir"
-},
-{
-"subject": "Türkçe",
-"topic": "Kutlamalar",
-"passage": "",
-"question": "Tabloda dört davranış verilmiştir.\nAşağıdakilerden hangisi bayram geleneklerimizden biridir?",
-"shape": {
-"type": "table",
-"title": "Bayram gelenekleri",
-"headers": [
-"Satır",
-"Davranış"
-],
-"rows": [
-[
-"K",
-"İhtiyaç sahiplerini görmezden gelmek"
-],
-[
-"L",
-"Bayram ziyaretine gelen konuklarla ilgilenmemek"
-],
-[
-"M",
-"Bayramda küs olduğu kişilerle barışmak"
-],
-[
-"N",
-"Bayramda kimseyi aramayıp kimseyle görüşmemek"
-]
-]
-},
-"options": {
-"A": "M satırı",
-"B": "N satırı",
-"C": "L satırı",
-"D": "K satırı"
-},
-"answer": "A",
-"explanation": "M satırındaki 'Bayramda küs olduğu kişilerle barışmak' davranışı: bayram geleneklerimizden biridir.",
-"unit": "Geleneklerimiz",
-"topics": "Gelenek ve görenekler, Kutlamalar, Misafirperverlik, El sanatları, Halk oyunları, Mutfak kültürü, Deyim ve atasözü",
-"d": 2,
-"ts": 1796209435,
-"src": "local",
-"fam": "_tf_gn_bayram"
 },
 {
 "subject": "Türkçe",

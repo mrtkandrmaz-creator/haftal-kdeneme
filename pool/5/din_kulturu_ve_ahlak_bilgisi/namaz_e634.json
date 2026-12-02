@@ -6862,56 +6862,6 @@
 {
 "subject": "Din Kültürü ve Ahlak Bilgisi",
 "topic": "Namaz",
-"passage": "Bir öğrenci, beş vakit namazın farz rekât sayılarını tabloya yazmıştır.\nI. Sabah namazının farzı, ikindi namazının farzından fazladır.\nII. Akşam namazının farzı tek sayıdadır.\nIII. Sabah namazının farzı, tablodaki en az rekâtlı farzdır.",
-"question": "Tabloya göre aşağıdaki yargılardan hangileri doğrudur?",
-"shape": {
-"type": "table",
-"title": "Beş Vakit Namazın Farz Rekât Sayıları",
-"headers": [
-"Vakit",
-"Farz rekât sayısı"
-],
-"rows": [
-[
-"Sabah",
-"2"
-],
-[
-"Öğle",
-"4"
-],
-[
-"İkindi",
-"4"
-],
-[
-"Akşam",
-"3"
-],
-[
-"Yatsı",
-"4"
-]
-]
-},
-"options": {
-"A": "Yalnız I",
-"B": "Yalnız III",
-"C": "I ve III",
-"D": "II ve III"
-},
-"answer": "D",
-"explanation": "Yargılar tablodaki rekât sayılarıyla denetlenir.",
-"unit": "Namaz",
-"topics": "Namaz ibadeti, Namazın kılınışı, Namazın insan hayatına etkileri, Tahiyyat duası ve anlamı",
-"d": 3,
-"ts": 1796209442,
-"src": "local",
-"fam": "_df_yn_rekat_tablo"
-},
-{
-"subject": "Din Kültürü ve Ahlak Bilgisi",
-"topic": "Namaz",
 "passage": "",
 "question": "İkindi ve sabah namazlarının farz rekâtları toplamı kaçtır?",
 "shape": null,

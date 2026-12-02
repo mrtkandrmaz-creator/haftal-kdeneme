@@ -1900,52 +1900,6 @@
 {
 "subject": "Fen Bilimleri",
 "topic": "Elektrik devresi",
-"passage": "Elif, özdeş pillerle kurduğu seri devreye özdeş ampulleri art arda bağlıyor ve ampullerin parlaklığını bir ışık ölçerle ölçüyor.\nI. 2 ampul için ölçülen sonuç, 1 ampul için ölçülenden büyüktür.\nII. En büyük ölçüm 1 ampul için elde edilmiştir.\nIII. Değiştirilen değişken arttıkça ölçülen değer azalmaktadır.",
-"question": "Tabloya göre aşağıdaki yargılardan hangileri doğrudur?",
-"shape": {
-"type": "table",
-"title": "Ampul parlaklığı",
-"headers": [
-"Seri bağlı ampul sayısı",
-"Parlaklık (birim)"
-],
-"rows": [
-[
-"1 ampul",
-"33"
-],
-[
-"2 ampul",
-"23"
-],
-[
-"3 ampul",
-"11"
-],
-[
-"4 ampul",
-"4"
-]
-]
-},
-"options": {
-"A": "Yalnız III",
-"B": "I ve II",
-"C": "I ve III",
-"D": "II ve III"
-},
-"answer": "D",
-"explanation": "Her yargı tablodaki değerlerle ayrı ayrı denetlenir.",
-"unit": "Elektrik Devre Elemanları",
-"topics": "Devre elemanları ve sembolleri, Devre şeması ve deney, Ampul parlaklığını etkileyen değişkenler, Elektrik tasarrufu ve güvenliği",
-"d": 3,
-"ts": 1796209414,
-"src": "local",
-"fam": "_ff_yn2_ampul"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Elektrik devresi",
 "passage": "Bir devrede anahtarın görevi merak ediliyor.",
 "question": "Bir elektrik devresinde anahtarın görevi aşağıdakilerden hangisidir?",
 "shape": null,

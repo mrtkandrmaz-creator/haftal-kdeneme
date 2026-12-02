@@ -8640,56 +8640,6 @@
 },
 {
 "subject": "Fen Bilimleri",
-"topic": "Saydam, yarı saydam ve opak maddeler",
-"passage": "Berk, ışık kaynağı ile perde arasına farklı malzemeler yerleştirip perdeye ulaşan ışığın miktarını ölçüyor.\nI. yağlı kâğıt için ölçülen sonuç, alüminyum folyo için ölçülenden büyüktür.\nII. En büyük ölçüm alüminyum folyo için elde edilmiştir.\nIII. Bu deneyde yalnızca bir değişken değiştirilmiştir.",
-"question": "Tabloya göre aşağıdaki yargılardan hangileri doğrudur?",
-"shape": {
-"type": "table",
-"title": "Perdeye ulaşan ışık",
-"headers": [
-"Malzeme",
-"Perdeye ulaşan ışık (birim)"
-],
-"rows": [
-[
-"cam",
-"25"
-],
-[
-"yağlı kâğıt",
-"23"
-],
-[
-"karton",
-"12"
-],
-[
-"pleksiglas",
-"14"
-],
-[
-"alüminyum folyo",
-"52"
-]
-]
-},
-"options": {
-"A": "Yalnız I",
-"B": "Yalnız II",
-"C": "I ve II",
-"D": "II ve III"
-},
-"answer": "D",
-"explanation": "Her yargı tablodaki değerlerle ayrı ayrı denetlenir.",
-"unit": "Işığın Yayılması",
-"topics": "Işık kaynakları ve ışığın doğrusal yayılması, Saydam, yarı saydam ve opak maddeler, Gölge oluşumu ve tam gölge",
-"d": 3,
-"ts": 1796209405,
-"src": "local",
-"fam": "_ff_yn2_gecirme"
-},
-{
-"subject": "Fen Bilimleri",
 "topic": "Işığın Yayılması",
 "passage": "",
 "question": "I. Işık kaynağı cisme yaklaştıkça gölge büyür.\nII. Saydam maddeler ışığı hiç geçirmez.\nIII. Opak maddeler ışığın tamamını geçirir.\nYukarıda “Işığın Yayılması” ile ilgili verilen bilgilerden hangileri doğrudur?",
@@ -35143,49 +35093,6 @@
 "ts": 1796209405,
 "src": "local",
 "fam": "_ff_lt_kart_yer"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Işığın Yayılması",
-"passage": "",
-"question": "Görselde verilen bilgilere göre soruyu çözünüz.\nŞekildeki düzenekte lambadan çıkan ışık, kartlardaki deliklerden geçmeye çalışmaktadır.\nBuna göre ışık ilk olarak hangi harfle gösterilen karta çarpıp durmaktadır?",
-"shape": {
-"type": "light",
-"sub_type": "kartlar",
-"cards": [
-{
-"label": "L",
-"hole": 5.2
-},
-{
-"label": "M",
-"hole": 4.0
-},
-{
-"label": "T",
-"hole": 2.8
-},
-{
-"label": "N",
-"hole": 4.0
-}
-],
-"show_names": false
-},
-"options": {
-"A": "N",
-"B": "L",
-"C": "M",
-"D": "T"
-},
-"answer": "B",
-"explanation": "Işık doğrusal ilerler ve deliği kaymış ilk kartta (L) engellenir.",
-"unit": "Işığın Yayılması",
-"topics": "Işık kaynakları ve ışığın doğrusal yayılması, Saydam, yarı saydam ve opak maddeler, Gölge oluşumu ve tam gölge",
-"d": 4,
-"ts": 1796209405,
-"src": "local",
-"fam": "_ff_lt_kart_dur"
 },
 {
 "subject": "Fen Bilimleri",

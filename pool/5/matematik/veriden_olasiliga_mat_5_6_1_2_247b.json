@@ -16021,55 +16021,6 @@
 "subject": "Matematik",
 "topic": "Olasılık",
 "passage": "",
-"question": "Tablodaki verilerden yararlanarak aşağıdaki soruyu çözünüz.\nTabloda bazı olaylar harflerle gösterilmiştir.\nBuna göre hangi harfle gösterilen olay çok olasılıklı bir olaydır?",
-"shape": {
-"type": "table",
-"title": "Olaylar",
-"headers": [
-"Harf",
-"Olay"
-],
-"rows": [
-[
-"P",
-"Hilesiz bir zar atıldığında üst yüze tek sayı gelmesi"
-],
-[
-"L",
-"Hilesiz bir zar atıldığında üst yüze gelen sayının 1'den büyük olması"
-],
-[
-"T",
-"Hilesiz bir zar atıldığında üst yüze 7 gelmesi"
-],
-[
-"R",
-"Bir haftada Salı gününün bulunması"
-]
-]
-},
-"options": {
-"A": "P",
-"B": "L",
-"C": "R",
-"D": "T"
-},
-"answer": "B",
-"explanation": "L ile gösterilen \"Hilesiz bir zar atıldığında üst yüze gelen sayının 1'den büyük olması\" olayı çok olasılıklı bir olaydır.",
-"kz": [
-"MAT.5.6.2"
-],
-"unit": "Veriden Olasılığa (MAT.5.6.1-2)",
-"topics": "Olasılık çizgisi (imkânsız - kesin, 0 ile 1 arası), Az ve çok olasılıklı olaylar, Eşit olasılıklı olaylar (olasılık)",
-"d": 3,
-"ts": 1796209383,
-"src": "local",
-"fam": "_mf5_pr_tablo"
-},
-{
-"subject": "Matematik",
-"topic": "Olasılık",
-"passage": "",
 "question": "Bir tekrar testinde şu soru sorulmuştur.\nTabloda dört olay ve bu olayların olasılıkları verilmiştir.\nBuna göre hangi harfle gösterilen olay kesin bir olaydır?",
 "shape": {
 "type": "table",

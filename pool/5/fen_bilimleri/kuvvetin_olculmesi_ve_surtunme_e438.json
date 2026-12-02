@@ -7602,56 +7602,6 @@
 },
 {
 "subject": "Fen Bilimleri",
-"topic": "Sürtünme kuvveti",
-"passage": "Mert, aynı oyuncak arabayı aynı yükseklikteki bir rampadan bırakıp farklı zeminlerde ne kadar yol aldığını ölçüyor.\nI. halı için ölçülen sonuç, ahşap için ölçülenden büyüktür.\nII. En büyük ölçüm ahşap için elde edilmiştir.\nIII. Bu deneyde yalnızca bir değişken değiştirilmiştir.",
-"question": "Tabloya göre aşağıdaki yargılardan hangileri doğrudur?",
-"shape": {
-"type": "table",
-"title": "Arabanın aldığı yol",
-"headers": [
-"Zemin",
-"Arabanın yaptığı yol (cm)"
-],
-"rows": [
-[
-"cam",
-"45"
-],
-[
-"ahşap",
-"56"
-],
-[
-"halı",
-"14"
-],
-[
-"kum",
-"39"
-],
-[
-"zımpara",
-"46"
-]
-]
-},
-"options": {
-"A": "Yalnız III",
-"B": "I ve III",
-"C": "II ve III",
-"D": "I, II ve III"
-},
-"answer": "C",
-"explanation": "Her yargı tablodaki değerlerle ayrı ayrı denetlenir.",
-"unit": "Kuvvetin Ölçülmesi ve Sürtünme",
-"topics": "Kuvvetin etkileri ve büyüklüğü (dinamometre, newton), Dinamometre modeli, Kütle, yer çekimi ve ağırlık, Sürtünme kuvveti ve etkileri",
-"d": 3,
-"ts": 1796209396,
-"src": "local",
-"fam": "_ff_yn2_yuzey"
-},
-{
-"subject": "Fen Bilimleri",
 "topic": "Kütle ve ağırlık",
 "passage": "Dünya'da 1 kg kütleli bir cisme 10 N'luk çekim kuvveti etki eder. Ahmet, bir cismi dinamometreye asıyor; dinamometrenin gösterdiği değer şekilde verilmiştir.",
 "question": "Yandaki görsele göre soruya cevap veriniz.\nŞekildeki dinamometreye göre asılan cismin kütlesi kaç kg'dır?",
@@ -20813,56 +20763,6 @@
 "ts": 1796209396,
 "src": "local",
 "fam": "_ff_yn2_kutle"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Sürtünme kuvveti",
-"passage": "Mert, aynı oyuncak arabayı aynı yükseklikteki bir rampadan bırakıp farklı zeminlerde ne kadar yol aldığını ölçüyor.\nI. halı için ölçülen sonuç, cam için ölçülenden büyüktür.\nII. En büyük ölçüm zımpara için elde edilmiştir.\nIII. Bu deneyde yalnızca bir değişken değiştirilmiştir.",
-"question": "Tabloya göre aşağıdaki yargılardan hangileri doğrudur?",
-"shape": {
-"type": "table",
-"title": "Arabanın aldığı yol",
-"headers": [
-"Zemin",
-"Arabanın yaptığı yol (cm)"
-],
-"rows": [
-[
-"cam",
-"40"
-],
-[
-"ahşap",
-"19"
-],
-[
-"halı",
-"35"
-],
-[
-"kum",
-"20"
-],
-[
-"zımpara",
-"55"
-]
-]
-},
-"options": {
-"A": "Yalnız II",
-"B": "I ve III",
-"C": "II ve III",
-"D": "I, II ve III"
-},
-"answer": "C",
-"explanation": "Her yargı tablodaki değerlerle ayrı ayrı denetlenir.",
-"unit": "Kuvvetin Ölçülmesi ve Sürtünme",
-"topics": "Kuvvetin etkileri ve büyüklüğü (dinamometre, newton), Dinamometre modeli, Kütle, yer çekimi ve ağırlık, Sürtünme kuvveti ve etkileri",
-"d": 3,
-"ts": 1796209396,
-"src": "local",
-"fam": "_ff_yn2_yuzey"
 },
 {
 "subject": "Fen Bilimleri",
@@ -49178,50 +49078,6 @@
 "subject": "Fen Bilimleri",
 "topic": "Kuvvet ve sürtünme",
 "passage": "",
-"question": "Yandaki görsele göre şu soruyu yanıtlayınız.\nŞekilde cisimlere kuvvet uygulanan dört durum gösterilmiştir.\nBuna göre hangi iki durumda uygulanan kuvvet durgun cismi hareket ettirmiştir?",
-"shape": {
-"type": "kuv",
-"sub_type": "etki",
-"items": [
-{
-"kind": "yon",
-"label": "K"
-},
-{
-"kind": "kutu_it",
-"label": "N"
-},
-{
-"kind": "yay_uz",
-"label": "S"
-},
-{
-"kind": "top_vur",
-"label": "R"
-}
-],
-"per_row": 3,
-"show_names": false
-},
-"options": {
-"A": "N ve R",
-"B": "K ve R",
-"C": "K ve N",
-"D": "R ve S"
-},
-"answer": "A",
-"explanation": "Bu etkiyi gösteren durumlar N ve R ile gösterilenlerdir.",
-"unit": "Kuvvetin Ölçülmesi ve Sürtünme",
-"topics": "Kuvvetin etkileri ve büyüklüğü (dinamometre, newton), Dinamometre modeli, Kütle, yer çekimi ve ağırlık, Sürtünme kuvveti ve etkileri",
-"d": 4,
-"ts": 1796209396,
-"src": "local",
-"fam": "_ff_kv_etki_cift"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Kuvvet ve sürtünme",
-"passage": "",
 "question": "Verilen şekilden yararlanarak soruyu çözünüz.\nŞekilde aynı kutu, farklı yüzeylerde dinamometreyle sabit hızla çekilmektedir. Dinamometrenin gösterdiği değerler şekilde verilmiştir.\nBu bilgilere göre hangi yüzeyde sürtünme kuvveti en fazla olur?",
 "shape": {
 "type": "kuv",
@@ -61087,50 +60943,6 @@
 "ts": 1796209396,
 "src": "local",
 "fam": "_ff_kv_etki_say"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Kuvvet ve sürtünme",
-"passage": "",
-"question": "Yandaki görsele göre soruya cevap veriniz.\nŞekilde cisimlere kuvvet uygulanan dört durum gösterilmiştir.\nBu bilgilere göre hangi iki durumda uygulanan kuvvet durgun cismi hareket ettirmiştir?",
-"shape": {
-"type": "kuv",
-"sub_type": "etki",
-"items": [
-{
-"kind": "yay_sik",
-"label": "K"
-},
-{
-"kind": "yon",
-"label": "T"
-},
-{
-"kind": "kutu_it",
-"label": "P"
-},
-{
-"kind": "top_vur",
-"label": "M"
-}
-],
-"per_row": 3,
-"show_names": false
-},
-"options": {
-"A": "K ve T",
-"B": "M ve T",
-"C": "P ve T",
-"D": "M ve P"
-},
-"answer": "D",
-"explanation": "Bu etkiyi gösteren durumlar M ve P ile gösterilenlerdir.",
-"unit": "Kuvvetin Ölçülmesi ve Sürtünme",
-"topics": "Kuvvetin etkileri ve büyüklüğü (dinamometre, newton), Dinamometre modeli, Kütle, yer çekimi ve ağırlık, Sürtünme kuvveti ve etkileri",
-"d": 4,
-"ts": 1796209396,
-"src": "local",
-"fam": "_ff_kv_etki_cift"
 },
 {
 "subject": "Fen Bilimleri",

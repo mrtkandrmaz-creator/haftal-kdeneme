@@ -10596,39 +10596,6 @@
 "subject": "Matematik",
 "topic": "Doğru, ışın, doğru parçası",
 "passage": "",
-"question": "Bir tekrar testinde şu soru sorulmuştur.\nŞekilde I., II. ve III. ile numaralandırılmış çizimlerden hangisi bir ışındır?",
-"shape": {
-"type": "geo",
-"sub_type": "lines_set",
-"kinds": [
-"ray",
-"line",
-"segment"
-],
-"show_names": false
-},
-"options": {
-"A": "I",
-"B": "II",
-"C": "III",
-"D": "Hiçbiri"
-},
-"answer": "A",
-"explanation": "Işının bir başlangıç noktası vardır ve bir yönde sonsuza gider.",
-"kz": [
-"MAT.5.3.1"
-],
-"unit": "Temel Geometrik Çizimler ve İnşalar (MAT.5.3.1-2)",
-"topics": "Doğru, ışın, doğru parçası, Paralel ve dik doğrular, Geometrik çizimler",
-"d": 1,
-"ts": 1796209352,
-"src": "local",
-"fam": "_mf_lset_isin"
-},
-{
-"subject": "Matematik",
-"topic": "Doğru, ışın, doğru parçası",
-"passage": "",
 "question": "Aşağıdaki problemi çözünüz.\nŞekilde I., II. ve III. ile numaralandırılmış çizimlerden hangisi bir doğru parçasıdır?",
 "shape": {
 "type": "geo",
@@ -34200,39 +34167,6 @@
 "subject": "Matematik",
 "topic": "Doğru, ışın, doğru parçası",
 "passage": "",
-"question": "Matematik dersinde şu soru çözülüyor.\nYandaki şekilde I., II. ve III. ile gösterilen çizimlerden hangisinin bir başlangıç noktası vardır ve bir yönde sonsuza uzanır?",
-"shape": {
-"type": "geo",
-"sub_type": "lines_set",
-"kinds": [
-"line",
-"ray",
-"segment"
-],
-"show_names": false
-},
-"options": {
-"A": "I",
-"B": "II",
-"C": "III",
-"D": "Hiçbiri"
-},
-"answer": "B",
-"explanation": "Işının bir başlangıç noktası vardır ve bir yönde sonsuza gider.",
-"kz": [
-"MAT.5.3.1"
-],
-"unit": "Temel Geometrik Çizimler ve İnşalar (MAT.5.3.1-2)",
-"topics": "Doğru, ışın, doğru parçası, Paralel ve dik doğrular, Geometrik çizimler",
-"d": 1,
-"ts": 1796209352,
-"src": "local",
-"fam": "_mf_lset_isin"
-},
-{
-"subject": "Matematik",
-"topic": "Doğru, ışın, doğru parçası",
-"passage": "",
 "question": "Bir okul yazılısında şu soru yer almıştır.\nŞekilde I., II. ve III. ile numaralandırılmış çizimlerden hangisi bir doğru parçasıdır?",
 "shape": {
 "type": "geo",
@@ -36991,39 +36925,6 @@
 "ts": 1796209352,
 "src": "local",
 "fam": "_mf_lset_dogru"
-},
-{
-"subject": "Matematik",
-"topic": "Doğru, ışın, doğru parçası",
-"passage": "",
-"question": "Bir öğrenci konu tekrarı yapıyor.\nVerilen şekilde I., II. ve III. ile gösterilen çizimlerden hangisinin bir başlangıç noktası vardır ve bir yönde sonsuza uzanır?",
-"shape": {
-"type": "geo",
-"sub_type": "lines_set",
-"kinds": [
-"segment",
-"line",
-"ray"
-],
-"show_names": false
-},
-"options": {
-"A": "I",
-"B": "II",
-"C": "III",
-"D": "Hiçbiri"
-},
-"answer": "C",
-"explanation": "Işının bir başlangıç noktası vardır ve bir yönde sonsuza gider.",
-"kz": [
-"MAT.5.3.1"
-],
-"unit": "Temel Geometrik Çizimler ve İnşalar (MAT.5.3.1-2)",
-"topics": "Doğru, ışın, doğru parçası, Paralel ve dik doğrular, Geometrik çizimler",
-"d": 1,
-"ts": 1796209352,
-"src": "local",
-"fam": "_mf_lset_isin"
 },
 {
 "subject": "Matematik",
