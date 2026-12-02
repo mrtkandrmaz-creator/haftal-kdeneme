@@ -46729,7 +46729,7 @@ def _read(name, tam=False):
 # Tam ekran modu: Streamlit'in başlık/yan menü/kenar boşluklarını gizler, oyun penceresini ekran yüksekliğine uzatır.
 _TAM_CSS = """<style>
 [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stHeader"], [data-testid="stToolbar"],
-[data-testid="stDecoration"], [data-testid="stStatusWidget"], header, footer { display:none !important; }
+[data-testid="stDecoration"], [data-testid="stStatusWidget"], [data-testid="stBottom"], header, footer { display:none !important; }
 [data-testid="stMainBlockContainer"], .block-container, [data-testid="stAppViewBlockContainer"] { padding:0 !important; max-width:100% !important; }
 [data-testid="stMain"], [data-testid="stAppViewContainer"], .main { overflow:hidden !important; }
 [data-testid="stVerticalBlock"] { gap:0 !important; }

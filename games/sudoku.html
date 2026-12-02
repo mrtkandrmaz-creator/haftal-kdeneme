@@ -9,16 +9,17 @@
 .c.br{border-right:3px solid #312e81}.c.bb{border-bottom:3px solid #312e81}
 .nt{display:grid;width:92%;height:92%;color:#64748b;font-weight:600}
 .nt span{display:flex;align-items:center;justify-content:center}
-.pad{display:grid;gap:6px;max-width:468px;margin:8px auto}
+.pad{display:grid;gap:6px;width:100%;max-width:468px;margin:8px auto}
 .pad button{position:relative;background:#fff;border:1px solid #c7cdf5;border-radius:10px;font-size:20px;font-weight:700;color:#3730a3;padding:8px 0;cursor:pointer}
 .pad button small{position:absolute;right:5px;bottom:2px;font-size:10px;color:#94a3b8;font-weight:600}
 .pad button:disabled{opacity:.35}.pad button:active{background:#e0e7ff}
 @media (prefers-color-scheme:dark){#g,.c{background:#1e293b;border-color:#334155}.c.given{background:#273449;color:#f1f5f9}.c{color:#a5b4fc}.c.peer{background:#2b3a55}.c.same{background:#3b4a78}.c.sel{background:#92400e!important}.pad button{background:#1e293b;border-color:#334155;color:#c7d2fe}}
+body.fs .pad{max-width:none}body.fs .pad button{padding:13px 0;font-size:22px}body.fs .hint{display:none}
 </style></head><body><div class="wrap">
 <h2>🔢 Sudoku</h2>
 <div class="bar"><select id="lv"><option value="k4">4×4 (çok kolay)</option><option value="k6">6×6 (kolay)</option><option value="k9e" selected>9×9 Kolay</option><option value="k9m">9×9 Orta</option><option value="k9h">9×9 Zor</option></select>
 <button class="btn" id="nw">Yeni oyun</button><span class="pill" id="tm">0:00</span></div>
-<div id="g"></div>
+<div id="g" data-board></div>
 <div class="bar"><button class="btn alt" id="nt">✏️ Not: kapalı</button><button class="btn alt" id="hn">💡 İpucu</button><button class="btn alt" id="ck">✅ Hataları göster: açık</button></div>
 <div class="pad" id="pad"></div>
 <div class="msg" id="ms"></div>

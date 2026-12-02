@@ -561,3 +561,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Yeni: Oyun Köşesi'nde "⛶ Tam ekran oyna" düğmesi. Tam ekran modunda (`oyun_tam`): Streamlit başlığı, yan menü ve kenar boşlukları CSS ile gizlenir, oyun penceresi `100dvh` yüksekliğe uzatılır (kaydırma açık), sağ üstte "✕" çıkış düğmesi bulunur. Seçili oyun (`oyun_cur`) tam ekrana geçince ve çıkınca korunur (Streamlit görünmeyen radyo durumunu sildiği için ayrıca saklanır). Not: modda oyun baştan başlar.
 - Oyun içindeki "⛶" düğmesi yalnız oyun bağımsız açılınca (ör. yeni sekme) gerçek tarayıcı tam ekranı için görünür.
 - Test: `test_oyunlar.py` sahte streamlit ile normal/tam ekran davranışını (CSS, çıkış düğmesi, seçici gizleme, seçilen oyunun korunması) doğrular. Gerçek Streamlit'te hâlâ denenemedi.
+
+## Tam ekran düzeni (alttaki boşluk / üstte sıfır yanaşma)
+- `games/_ortak.css/_ortak.js`: tam ekran modunda gövde esnek sütun: üstte çentik-duyarlı nefes payı (≥22 px), altta güvenli alan; içerik `space-evenly` ile dikeyde dağıtılır; yön düğmeleri büyütüldü. Tahtalar (`data-board`) boş yüksekliğe göre otomatik boyutlanır (taşmaz, ekran döndürülünce/yeniden boyutlanınca yenilenir); Hafıza kartları boş yüksekliği doldurur; sudokuda ipucu metni gizlenir.
+- Streamlit tarafı: tam ekran CSS'ine `stBottom` de gizlenenlere eklendi.
+- Test (`test_oyunlar.py`): 390×700 ekranda beş oyun için dikey taşma yok, üst boşluk ≥16 px, alt boşluk ≤70 px.

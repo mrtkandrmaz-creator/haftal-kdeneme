@@ -8,10 +8,11 @@
 @keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
 .v2{background:#eee4da}.v4{background:#ede0c8}.v8{background:#f2b179;color:#fff}.v16{background:#f59563;color:#fff}.v32{background:#f67c5f;color:#fff}.v64{background:#f65e3b;color:#fff}
 .v128{background:#edcf72;color:#fff}.v256{background:#edcc61;color:#fff}.v512{background:#edc850;color:#fff}.v1024{background:#edc53f;color:#fff}.v2048{background:#edc22e;color:#fff}.vb{background:#3c3a32;color:#fff}
+
 </style></head><body><div class="wrap">
 <h2>🔶 2048</h2>
 <div class="bar"><span class="pill">Puan: <b id="sc">0</b></span><span class="pill">Rekor: <b id="bs">0</b></span><button class="btn" id="nw">Yeni oyun</button><button class="btn alt" id="un">↩ Geri al</button></div>
-<div id="b"><div class="g" id="bgc"></div></div>
+<div id="b" data-board><div class="g" id="bgc"></div></div>
 <div class="msg" id="ms"></div>
 <div class="dpad"><button class="u" data-d="u">▲</button><button class="l" data-d="l">◀</button><button class="d" data-d="d">▼</button><button class="r" data-d="r">▶</button></div>
 <div class="hint">Aynı sayılı kutular birleşir: amaç 2048'e ulaşmak. Ok tuşları, WASD ya da kaydırma.</div>

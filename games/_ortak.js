@@ -26,3 +26,25 @@ var KEYDIR={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a
     try{if(el){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{var pr=rq.call(de);if(pr&&pr.catch)pr.catch(function(){})}}catch(e){}};
   document.addEventListener('fullscreenchange',function(){btn.textContent=document.fullscreenElement?'✕':'⛶'});
 })();
+
+// Tam ekran modunda tahta (data-board) boş yüksekliğe sığacak şekilde boyutlanır; kalan boşluk içerik arasında dağıtılır (CSS: space-evenly).
+(function(){
+  function fit(){
+    var b=document.querySelector('[data-board]'),wrap=document.querySelector('.wrap');
+    if(!b||!wrap||!document.body.classList.contains('fs'))return;
+    var cs=getComputedStyle(document.body),padV=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),others=0,old=b.getBoundingClientRect().width;
+    [].forEach.call(wrap.children,function(c){if(c===b)return;var r=c.getBoundingClientRect();if(r.height>0){var m=getComputedStyle(c);others+=r.height+(parseFloat(m.marginTop)||0)+(parseFloat(m.marginBottom)||0)}});
+    var bm=getComputedStyle(b),bmar=(parseFloat(bm.marginTop)||0)+(parseFloat(bm.marginBottom)||0);
+    b.style.maxWidth='none';
+    var avail=innerHeight-padV-others-bmar-8;
+    if(window.__fillCards)window.__fillCards(avail);
+    var r=b.getBoundingClientRect();
+    if(r.height>avail&&avail>120)b.style.maxWidth=Math.floor(r.width*avail/r.height)+'px';
+    var nw=b.getBoundingClientRect().width;
+    if(Math.abs(nw-old)>1){try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+  }
+  window.__fitBoard=fit;
+  window.addEventListener('resize',function(){setTimeout(fit,30)});
+  window.addEventListener('orientationchange',function(){setTimeout(fit,200)});
+  setInterval(fit,500);setTimeout(fit,60);
+})();

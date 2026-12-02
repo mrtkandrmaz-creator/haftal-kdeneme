@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>/*ORTAK_CSS*/
-#bd{display:grid;gap:8px;max-width:480px;margin:8px auto}
+#bd{display:grid;gap:8px;width:100%;max-width:480px;margin:8px auto}
 .k{perspective:600px;aspect-ratio:1/1.05;cursor:pointer}
 .in{position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
 .k.f .in{transform:rotateY(180deg)}
@@ -9,12 +9,13 @@
 .fa{background:#fff;border:2px solid #c7cdf5;transform:rotateY(180deg);color:#1e1b4b}
 .k.ok .fa{background:#d1fae5;border-color:#10b981}
 @media (prefers-color-scheme:dark){.fa{background:#1e293b;color:#e5e7eb;border-color:#334155}.k.ok .fa{background:#064e3b}}
+body.fs .k{aspect-ratio:1/1.25}
 </style></head><body><div class="wrap">
 <h2>🃏 Hafıza Kartları</h2>
 <div class="bar"><select id="md"><option value="op">İşlem ↔ Sonuç</option><option value="em">Resimler</option><option value="kt">Kesir ↔ Ondalık</option></select>
 <select id="sz"><option value="6">12 kart</option><option value="8" selected>16 kart</option><option value="10">20 kart</option></select><button class="btn" id="nw">Yeni oyun</button></div>
 <div class="bar"><span class="pill">Hamle: <b id="mv">0</b></span><span class="pill" id="tm">0:00</span><span class="pill">Rekor: <b id="bs">-</b></span></div>
-<div id="bd"></div><div class="msg" id="ms"></div>
+<div id="bd" data-board></div><div class="msg" id="ms"></div>
 <div class="hint">Eşleşen iki kartı bul: işlem ile sonucu, ya da aynı resimleri. Az hamlede bitir!</div>
 </div><script>/*ORTAK_JS*/</script><script>
 var EM=['🍎','🚀','🐢','🌟','🎈','🐬','🌈','⚽','🎨','🦋','🍕','🎸'];
@@ -45,5 +46,8 @@ function flip(k){
 function win(){done=true;clearInterval(tmr);var key='best_'+$('#md').value+'_'+$('#sz').value,b=lsGet(key,0),yeni=!b||moves<b;if(yeni)lsSet(key,moves);$('#bs').textContent=yeni?moves:b;
   $('#ms').className='msg win';$('#ms').textContent='🎉 Hepsini buldun! '+moves+' hamle, '+fmt((Date.now()-t0)/1000)+(yeni?' • yeni rekor!':'')}
 $('#bd').addEventListener('click',function(e){var k=e.target.closest('.k');if(k)flip(k)});
+// Tam ekranda kartlar boş yüksekliği doldurur (kart oranı genişliğe göre ayarlanır)
+window.__fillCards=function(avail){var bd=$('#bd'),ks=bd.children,n=ks.length;if(!n)return;var cols=n===12||n===16?4:5,rows=Math.ceil(n/cols),gap=8,cw=(bd.clientWidth-(cols-1)*gap)/cols,ch=Math.max(cw*0.9,Math.min(cw*1.7,(avail-(rows-1)*gap)/rows));
+  for(var i=0;i<n;i++)ks[i].style.aspectRatio=cw+' / '+ch};
 $('#nw').onclick=start;$('#md').onchange=start;$('#sz').onchange=start;start();
 </script></body></html>
