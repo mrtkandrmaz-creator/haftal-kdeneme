@@ -535,3 +535,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `tools/oto_dogrulama.py`: her çalışma `pool/oto_dogrulama.json` içine `gecmis` (son 30 gün: denetlenen/doğrulanan/hatalı/ulaşılamayan, anahtar var mı) yazar; anahtar yokken de kayıt düşer.
 - `tools/gece_saglik.py` (yeni) + `tools/tests/test_gece_saglik.py`: adım sonuçlarını ve geçmişi değerlendirir, `GECE_SAGLIK.md` yazar. CİDDİ sayılanlar: doğrulama hiç/bugün çalışmadı, API anahtarı yok, ulaşılamayan > %50 (anahtar/kota bitti), oto-doğrulama adımı hata verdi. Bilgi bankası/şekil/temizleme adımı hatası uyarıdır.
 - `build_pool.yml`: adımlara `id` eklendi; sağlık adımı `always()` çalışır, raporu kaydeder, sorun varsa en sonda iş akışını kırmızı bırakır (GitHub e-postası gelir). `continue-on-error` yüzünden önceden görünmeyen arızalar artık görünür.
+
+## Bağımlılık sabitleme
+- `requirements.txt`: ana sürüm üst sınırları (matplotlib<4, numpy<3, pandas<4, reportlab<6, requests<3, pypdf<7, altair<7, streamlit<2); groq/google-genai yalnız alt sınır (güncel ana sürümlerini doğrulayamadık).
+- Dört iş akışı artık aynı `requirements.txt`'ten kurar (streamlit hariç; arayüz işi dahil eder) — tek kaynak. Her çalışmada kurulan gerçek sürümler iş özetine (`pip freeze`) yazılır.
+- Yerel doğrulama ortamındaki sürümler (matplotlib 3.11, numpy 2.5, pandas 3.0, reportlab 5.0, pypdf 6.17) sınırlara uyar ve testler bu sürümlerle geçer.
+- Sonraki adım: iş özetindeki sürümler görülünce groq/google-genai/altair/streamlit için tam sürüm sabitlenebilir.

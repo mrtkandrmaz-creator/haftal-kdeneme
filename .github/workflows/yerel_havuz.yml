@@ -26,7 +26,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install matplotlib numpy pandas altair reportlab requests pypdf
+      - run: |
+          grep -v '^streamlit' requirements.txt > /tmp/req-ci.txt
+          pip install -r /tmp/req-ci.txt
+          pip freeze | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
       - name: Hatalı bildirimleri al (userdata dalı, varsa)
         run: |
           mkdir -p _ud
