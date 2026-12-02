@@ -550,3 +550,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - **2048**, **Hafıza Kartları** (işlem↔sonuç, kesir↔ondalık, resim), **Yılan** (duvardan geçme seçeneği).
 - Test: `tools/tests/test_oyunlar.py` (kablolama + dosyalar her ortamda; Playwright varsa tarayıcıda: sudoku benzersizliği, 2048 kuralları, hafıza eşleşme doğruluğu, yılan çarpışmaları, labirent bağlantısı/çarpışma/seviye geçişi).
 - Streamlit sandbox'ta çalıştırılamadı; sayfa kablolaması sahte streamlit ile test edildi, ilk gerçek açılışı kullanıcı kontrol etmeli.
+
+## Oyunlarda tam ekran
+- `games/_ortak.js` + `_ortak.css`: her oyunun sağ üstünde "⛶" düğmesi. Tıklayınca (1) oyun penceresi (iframe) üst sayfada tüm ekranı kaplar — iPhone dahil her telefonda çalışır, kapsayıcıların dönüşüm/taşma ayarları geçici kaldırılıp çıkışta geri yüklenir; (2) tarayıcı destekliyorsa ayrıca gerçek tam ekran modu da denenir. "✕" veya Esc ile çıkılır; ekran döndürülünce yükseklik yeniden ayarlanır; çentik/güvenli alan boşlukları korunur.
+- `tools/tests/test_oyunlar.py`: Streamlit'in iframe ayarlarını (srcdoc, sandbox, dönüşümlü üst kapsayıcı) taklit eden sayfada 5 oyunun tam ekranı: sayfayı kaplıyor mu, çıkınca eski boyuta dönüyor mu.
+- Not: gerçek Streamlit sayfasında denenmedi (sandbox'ta Streamlit çalışmıyor).

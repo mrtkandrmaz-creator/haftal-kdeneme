@@ -88,6 +88,26 @@ with sync_playwright() as p:
         while(q.length){var c=q.shift();if(dots[c[1]][c[0]]&&!(c[0]===s[0]&&c[1]===s[1]))return c[2];for(var k in DIRS){var v=DIRS[k],a=c[0]+v[0],b=c[1]+v[1];if(open(a,b)&&!seen[a+','+b]){seen[a+','+b]=1;q.push([a,b,c[2]||k])}}}return null}
       while(level===lv0&&st<9000){var d=plan();if(d)setWant(d);update(1/30);st++}return level>lv0}""")
     assert r is True, "labirent seviyesi tamamlanamadı"
+    # Tam ekran: Streamlit'in iframe ayarlarını (srcdoc + sandbox + dönüşümlü üst kapsayıcı) taklit eden sayfada
+    import html as _h
+    for gid in ("sudoku", "labirent", "2048", "hafiza", "yilan"):
+        pg = b.new_page(viewport={"width": 390, "height": 760})
+        pg.on("pageerror", lambda e, g=gid: errs.append(g + ": " + str(e)))
+        pg.set_content('<body style="margin:0"><div style="transform:translateZ(0);overflow:hidden;padding:20px"><div style="filter:none;contain:layout"><p>üst</p>'
+                       '<iframe id="f" style="width:340px;height:500px;border:0" allow="fullscreen" sandbox="allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-downloads" srcdoc="'
+                       + _h.escape(mod._read(gid), quote=True) + '"></iframe></div></div></body>')
+        pg.wait_for_timeout(300)
+        fr = pg.frame_locator("#f")
+        before = pg.evaluate("()=>{var r=document.getElementById('f').getBoundingClientRect();return [r.width,r.height]}")
+        fr.locator("#fsb").click()
+        pg.wait_for_timeout(250)
+        r = pg.evaluate("()=>{var r=document.getElementById('f').getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height),innerWidth,innerHeight]}")
+        assert r[0] == 0 and r[1] == 0 and r[2] == r[4] and r[3] == r[5], f"{gid}: tam ekran iframe sayfayı kaplamıyor {r}"
+        fr.locator("#fsb").click()
+        pg.wait_for_timeout(250)
+        after = pg.evaluate("()=>{var r=document.getElementById('f').getBoundingClientRect();return [r.width,r.height]}")
+        assert after == before, f"{gid}: tam ekrandan çıkınca eski boyuta dönmedi {before} {after}"
+        pg.close()
     assert not errs, errs
     b.close()
 print("tamam")
