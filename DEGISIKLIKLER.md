@@ -519,3 +519,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `tools/build_pool.write_pool`: Matematik kaydında `kz` boşsa `topic` içindeki tek kazanım kodu (MAT.x.y.z) `kz` olarak doldurulur; böylece kayıtlar ünite/kazanım süzgecine ve kapsam raporuna girer. Mevcut 5. sınıf havuzu bir kez dönüştürüldü (2 kayıt).
 - Konu dışı çıkan 1 kayıt (MAT.5.1.1 altında gram→kg) havuzdan çıkarıldı ve `data/bad_keys.json`'a eklendi.
 - 6. sınıf Matematik'te 402 etiketsiz kayıt var (bu çalışmanın kapsamı dışı).
+
+## Yapay zekâ ile soru üretimi kapatıldı
+- `build_pool.yml`: "Havuzu üret" (build_pool.py) ve "Matematik şablonlarını üret" (build_templates.py) adımları kaldırıldı. Havuz yalnız yerel kalıplardan (`yerel_havuz.yml`, 03:30) dolar.
+- Gece 04:00 işinde kalanlar: bilgi bankası doğrulaması, yerel havuzun otomatik doğrulaması (bağımsız model), şekil-metin denetimi, kayıt.
+- API anahtarları yalnız doğrulamada kullanılır (kota tasarrufu). Canlı uygulamadaki yapay zekâ yolu bu değişiklikten etkilenmez.

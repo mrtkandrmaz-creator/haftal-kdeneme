@@ -45,27 +45,7 @@ jobs:
           mkdir -p _ud
           git fetch origin userdata:refs/remotes/origin/userdata || true
           git archive origin/userdata data 2>/dev/null | tar -x -C _ud || true
-      - name: Havuzu üret
-        env:
-          GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
-          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
-          CEREBRAS_API_KEYS: ${{ secrets.CEREBRAS_API_KEYS }}
-          OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
-          MISTRAL_API_KEYS: ${{ secrets.MISTRAL_API_KEYS }}
-          SAMBANOVA_API_KEYS: ${{ secrets.SAMBANOVA_API_KEYS }}
-          NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
-        run: python tools/build_pool.py --grades "${{ github.event.inputs.grades || '5' }}" --subjects "${{ github.event.inputs.subjects || 'Matematik,Fen Bilimleri,Türkçe,Sosyal Bilgiler,Din Kültürü ve Ahlak Bilgisi,İngilizce' }}" --per-unit "${{ github.event.inputs.per_unit || '1' }}" --per-unit-core "${{ github.event.inputs.per_unit_core || '2' }}" --minutes "${{ github.event.inputs.minutes || '16' }}" --bad-dir _ud/data
-      - name: Matematik şablonlarını üret
-        continue-on-error: true
-        env:
-          GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
-          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
-          CEREBRAS_API_KEYS: ${{ secrets.CEREBRAS_API_KEYS }}
-          OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
-          MISTRAL_API_KEYS: ${{ secrets.MISTRAL_API_KEYS }}
-          SAMBANOVA_API_KEYS: ${{ secrets.SAMBANOVA_API_KEYS }}
-          NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
-        run: python tools/build_templates.py --grades "${{ github.event.inputs.grades || '5' }}" --per-unit 1 --minutes 4
+      # Yapay zekâ ile soru üretimi (Havuzu üret / Matematik şablonları) KAPATILDI: havuz yerel kalıplardan (yerel_havuz.yml) dolar; burada yalnız doğrulama çalışır.
       - name: Bilgi bankasını doğrula (bağımsız model)
         continue-on-error: true
         env:
