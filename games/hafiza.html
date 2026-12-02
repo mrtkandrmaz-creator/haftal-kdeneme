@@ -49,5 +49,5 @@ $('#bd').addEventListener('click',function(e){var k=e.target.closest('.k');if(k)
 // Tam ekranda kartlar boş yüksekliği doldurur (kart oranı genişliğe göre ayarlanır)
 window.__fillCards=function(avail){var bd=$('#bd'),ks=bd.children,n=ks.length;if(!n)return;var cols=n===12||n===16?4:5,rows=Math.ceil(n/cols),gap=8,cw=(bd.clientWidth-(cols-1)*gap)/cols,ch=Math.max(cw*0.9,Math.min(cw*1.7,(avail-(rows-1)*gap)/rows));
   for(var i=0;i<n;i++)ks[i].style.aspectRatio=cw+' / '+ch};
-$('#nw').onclick=start;$('#md').onchange=start;$('#sz').onchange=start;start();
+$('#nw').onclick=start;guardTap($('#nw'),function(){return !done&&moves>0});$('#md').onchange=start;$('#sz').onchange=start;start();
 </script></body></html>

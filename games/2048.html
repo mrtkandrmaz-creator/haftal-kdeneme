@@ -51,7 +51,7 @@ var bg=$('#bgc');for(var i=0;i<16;i++){var d=document.createElement('div');d.cla
 document.addEventListener('keydown',function(e){var d=KEYDIR[e.key];if(d){move(d);e.preventDefault()}});
 document.querySelectorAll('.dpad button').forEach(function(b){b.addEventListener('click',function(){move(b.dataset.d)})});
 onSwipe($('#b'),move);
-$('#nw').onclick=start;$('#un').onclick=function(){if(prev&&!over){grid=prev.g;score=prev.s;prev=null;render()}};
+$('#nw').onclick=start;guardTap($('#nw'),function(){return !over&&score>0});$('#un').onclick=function(){if(prev&&!over){grid=prev.g;score=prev.s;prev=null;render()}};
 window.addEventListener('resize',function(){render()});
 start();
 </script></body></html>

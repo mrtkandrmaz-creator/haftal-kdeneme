@@ -12,7 +12,7 @@
 <div class="cvw" data-board><canvas id="cv" width="532" height="420"></canvas>
 <div id="ov"><b>Labirent Yutkun</b><span>Bütün yıldızları yut, mikroplardan kaç!<br>⚡ Güç topu yersen mikropları yutabilirsin.</span><button class="btn" id="go">▶ Başla</button></div></div>
 <div class="dpad"><button class="u" data-d="u">▲</button><button class="l" data-d="l">◀</button><button class="d" data-d="d">▼</button><button class="r" data-d="r">▶</button></div>
-<div class="bar" style="justify-content:center"><button class="btn alt" id="ps">⏸ Duraklat</button><button class="btn alt" id="rs">🔄 Yeniden başla</button></div>
+<div class="bar" style="justify-content:center;margin-top:26px"><button class="btn alt" id="ps">⏸ Duraklat</button><button class="btn alt" id="rs">🔄 Yeniden başla</button></div>
 <div class="hint">Ok tuşları / WASD, ekranda kaydırma ya da yön düğmeleri. Boşluk: duraklat.</div>
 </div><script>/*ORTAK_JS*/</script><script>
 var W=19,H=15,T=28,cv=$('#cv'),cx=cv.getContext('2d'),M,dots,dotsLeft,P,Gs,want,score,lives,level,best=lsGet('labirent_best',0),running=false,paused=false,over=false,time=0,fright=0,eatCombo=0,pauseT=0,msg='',levelWait=0,HOUSE={x:9,y:7},pulse=0;
@@ -140,6 +140,7 @@ document.addEventListener('keydown',function(e){var d=KEYDIR[e.key];if(d){setWan
 document.querySelectorAll('.dpad button').forEach(function(b){b.addEventListener('click',function(){setWant(b.dataset.d)})});
 onSwipe(cv,setWant);
 $('#ps').onclick=togglePause;$('#rs').onclick=function(){running=false;over=false;reset();showOv('Labirent Yutkun','Hazır mısın?','▶ Başla')};
+guardTap($('#rs'),function(){return running&&!over&&(score>0||time>0)},'Emin misin? Tekrar dokun');
 document.addEventListener('visibilitychange',function(){if(document.hidden&&running&&!paused&&!over)togglePause()});
 $('#go').onclick=startGame;
 reset();requestAnimationFrame(loop);

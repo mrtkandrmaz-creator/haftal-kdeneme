@@ -4,6 +4,13 @@ function lsSet(k,v){try{localStorage.setItem('dm_oyun_'+k,JSON.stringify(v))}cat
 function fmt(s){s=Math.floor(s);var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
 function rnd(n){return Math.floor(Math.random()*n)}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+// Yanlışlıkla basılmasın: oyun sürerken (activeFn doğruysa) ilk dokunuş onay ister, 3 sn içinde ikinci dokunuş işlemi yapar
+function guardTap(btn,activeFn,label){var orig=btn.onclick,t=null,txt=btn.textContent;
+  btn.onclick=function(e){
+    if(!activeFn()){if(t){clearTimeout(t);t=null;btn.textContent=txt;btn.classList.remove('warn')}orig.call(btn,e);return}
+    if(t){clearTimeout(t);t=null;btn.textContent=txt;btn.classList.remove('warn');orig.call(btn,e);return}
+    txt=btn.textContent;btn.textContent=label||'Emin misin? Tekrar dokun';btn.classList.add('warn');
+    t=setTimeout(function(){t=null;btn.textContent=txt;btn.classList.remove('warn')},3000)}}
 // Yön tuşları sayfayı kaydırmasın; kaydırma hareketi (swipe) algılayıcı
 function onSwipe(el,cb){var sx=0,sy=0,on=false;
   el.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;on=true},{passive:true});

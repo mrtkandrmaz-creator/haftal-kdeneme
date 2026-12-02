@@ -90,6 +90,7 @@ function start(){
 $('#g').addEventListener('click',function(e){var t=e.target.closest('.c');if(!t)return;sel=+t.dataset.i;render()});
 $('#pad').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled)place(+b.dataset.v)});
 $('#nw').onclick=start;$('#lv').onchange=start;
+guardTap($('#nw'),function(){return !done&&cur.some(function(v,i){return v&&!giv[i]})});
 $('#nt').onclick=function(){noteMode=!noteMode;this.textContent='✏️ Not: '+(noteMode?'açık':'kapalı');this.classList.toggle('on',noteMode)};
 $('#ck').onclick=function(){showErr=!showErr;this.textContent='✅ Hataları göster: '+(showErr?'açık':'kapalı');render()};
 $('#hn').onclick=function(){if(done)return;var i=sel;if(i<0||giv[i]||cur[i]===sol[i]){var c=[];for(var k=0;k<cur.length;k++)if(cur[k]!==sol[k])c.push(k);if(!c.length)return;i=c[rnd(c.length)]}sel=i;cur[i]=sol[i];notes[i]=0;hints++;render();check()};

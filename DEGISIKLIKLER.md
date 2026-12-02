@@ -569,3 +569,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 
 ## Tam ekran: üst boşluk artırıldı
 - Üst nefes payı 22 → 52 px (çentik varsa +44 px); Streamlit "✕" düğmesi başlıkla aynı hizaya (üstten ≥46 px) alındı. Test: üst boşluk ≥44 px.
+
+## Üst boşluk artırıldı + yanlışlıkla basmaya karşı onay
+- Tam ekran üst nefes payı 52 → 68 px (çentik +58 px), Streamlit "✕" düğmesi buna göre (≥62 px).
+- `_ortak.js` `guardTap`: oyun sürerken "Yeniden başla" (labirent) / "Yeni oyun" (sudoku, 2048, hafıza) ilk dokunuşta turuncu "Emin misin? Tekrar dokun" olur; 3 sn içinde ikinci dokunuş işlemi yapar, aksi halde eski haline döner. Oyun başlamamış/bitmişse onay istenmez. Labirentte düğme çubuğu yön tuşlarından 26 px uzaklaştırıldı.
+- Test: labirent ve 2048'de ilk dokunuş sıfırlamıyor, ikincisi sıfırlıyor; başlamamış oyunda onay yok.

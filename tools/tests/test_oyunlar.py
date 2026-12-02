@@ -131,9 +131,22 @@ with sync_playwright() as p:
         m = pg2.evaluate("""()=>{var k=[...document.querySelector('.wrap').children].filter(e=>e.offsetHeight>0),f=k[0].getBoundingClientRect(),l=k[k.length-1].getBoundingClientRect();
           return {tasma:document.documentElement.scrollHeight-innerHeight,ust:Math.round(f.top),alt:Math.round(innerHeight-l.bottom)}}""")
         assert m["tasma"] <= 1, f"{gid}: tam ekranda dikey taşma {m}"
-        assert m["ust"] >= 44, f"{gid}: üst boşluk yok {m}"
+        assert m["ust"] >= 60, f"{gid}: üst boşluk yok {m}"
         assert m["alt"] <= 70, f"{gid}: altta büyük boşluk {m}"
         pg2.close()
+    # Yanlışlıkla basmaya karşı: oyun sürerken "Yeniden başla" ilk dokunuşta onay ister, ikincide yeniden başlar
+    pg = new("labirent"); pg.click("#go"); pg.wait_for_timeout(100); pg.evaluate("()=>{score=40;pauseT=0;time=2}")
+    pg.click("#rs")
+    st = pg.evaluate("()=>({run:running,txt:document.getElementById('rs').textContent})")
+    assert st["run"] is True and "Emin misin" in st["txt"], "labirent: ilk dokunuş yeniden başlatmamalı " + str(st)
+    pg.click("#rs")
+    assert pg.evaluate("()=>({run:running,sc:score})") == {"run": False, "sc": 0}, "labirent: ikinci dokunuş yeniden başlatmalı"
+    pg = new("2048"); pg.evaluate("()=>{score=8}"); pg.click("#nw")
+    assert pg.evaluate("()=>score") == 8, "2048: ilk dokunuş oyunu sıfırlamamalı"
+    pg.click("#nw")
+    assert pg.evaluate("()=>score") == 0, "2048: ikinci dokunuş yeni oyun başlatmalı"
+    pg = new("2048"); pg.click("#nw")  # oyun başlamamışken onay istenmez
+    assert "Emin" not in pg.inner_text("#nw")
     assert not errs, errs
     b.close()
 print("tamam")
