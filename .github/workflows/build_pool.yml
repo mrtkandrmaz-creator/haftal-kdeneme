@@ -47,6 +47,7 @@ jobs:
           git archive origin/userdata data 2>/dev/null | tar -x -C _ud || true
       # Yapay zekâ ile soru üretimi (Havuzu üret / Matematik şablonları) KAPATILDI: havuz yerel kalıplardan (yerel_havuz.yml) dolar; burada yalnız doğrulama çalışır.
       - name: Bilgi bankasını doğrula (bağımsız model)
+        id: banka
         continue-on-error: true
         env:
           GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
@@ -58,6 +59,7 @@ jobs:
           NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
         run: python tools/verify_bank.py --max-q 240
       - name: Yerel havuzu otomatik doğrula (bağımsız model, insan incelemesi gerekmez)
+        id: oto
         continue-on-error: true
         env:
           GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
@@ -69,9 +71,11 @@ jobs:
           NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
         run: python tools/oto_dogrulama.py --grades 5 --max-q 240
       - name: Kesin hatalı bulunan soruları havuzdan sil
+        id: temizle
         continue-on-error: true
         run: python tools/havuz_temizle.py
       - name: Şekil-metin denetimi (çizilemeyen şekil var mı?)
+        id: sekil
         continue-on-error: true
         run: python tools/check_figures.py app.py figure_check.html 8
       - name: Denetim sayfasını yükle
@@ -81,9 +85,22 @@ jobs:
           name: sekil-denetimi
           path: figure_check.html
           if-no-files-found: ignore
+      - name: Gece sağlık özeti (sessiz arızaları yakala)
+        id: saglik
+        if: always()
+        continue-on-error: true
+        env:
+          ADIM_BANKA: ${{ steps.banka.outcome }}
+          ADIM_OTO: ${{ steps.oto.outcome }}
+          ADIM_TEMIZLE: ${{ steps.temizle.outcome }}
+          ADIM_SEKIL: ${{ steps.sekil.outcome }}
+        run: python tools/gece_saglik.py
       - name: Değişiklikleri kaydet
         run: |
           git config user.name "denemematik-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add pool templates YEREL_DOGRULAMA_RAPORU.md
+          git add pool templates YEREL_DOGRULAMA_RAPORU.md GECE_SAGLIK.md
           git diff --cached --quiet || (git commit -m "Soru havuzu güncellendi" && git pull --rebase && git push)
+      - name: Sağlık denetimi sorun bulduysa iş akışını kırmızı bırak (e-posta gelir)
+        if: always() && steps.saglik.outcome == 'failure'
+        run: exit 1

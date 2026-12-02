@@ -160,6 +160,15 @@ def update(s, qs, res, today=None):
     return s
 
 
+def _gecmis_ekle(s, info, tutulan=30):
+    """Son çalışmaların özeti (sağlık denetimi için): bir günde tek kayıt, son `tutulan` gün."""
+    import datetime
+    bugun = datetime.date.today().isoformat()
+    g = [x for x in s.get("gecmis", []) if x.get("t") != bugun]
+    g.append(dict(info, t=bugun))
+    s["gecmis"] = g[-tutulan:]
+
+
 def report(s, info, path=REPORT):
     fam = s["fam"]
     rows = sorted(((d["bad"] / max(1, d["ok"] + d["bad"]), f, d) for f, d in fam.items() if d["bad"]), reverse=True)
@@ -199,6 +208,9 @@ def main():
     gk, mk = ai.load_keys()
     if not gk and not mk and not ai.extra_keys():
         print("API anahtarı yok; otomatik doğrulama atlandı.")
+        _s0 = load_state()
+        _gecmis_ekle(_s0, {"n": 0, "ok": 0, "bad": 0, "unv": 0, "anahtar": False})
+        save_state(_s0)
         return 0
     rng = random.Random(a.seed or None)
     s = load_state()
@@ -221,11 +233,14 @@ def main():
     sample = pick(by_fam, s, a.per_family, a.max_q, rng)
     print(f"havuz: {len(pool)} soru, {len(by_fam)} kalıp · bu çalışmada {len(sample)} soru denetlenecek")
     if not sample:
+        _gecmis_ekle(s, {"n": 0, "ok": 0, "bad": 0, "unv": 0, "anahtar": True})
+        save_state(s)
         return 0
     ver = lambda chunk, off: ai.verify_questions(chunk, gk, mk, offset=off)  # noqa: E731
     res = check(ver, sample, a.batch)
     update(s, sample, res)
     info = {"n": len(sample), "ok": sum(1 for v in res.values() if v == "ok"), "bad": sum(1 for v in res.values() if v == "bad"), "unv": sum(1 for v in res.values() if v == "unv")}
+    _gecmis_ekle(s, dict(info, anahtar=True))
     save_state(s)
     report(s, info)
     print(info, "· karantina:", sorted(active_quarantine(s)))

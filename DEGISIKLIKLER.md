@@ -530,3 +530,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `yerel_havuz.yml`: zamanlama günlükten HAFTALIĞA (pazar 03:30 TR) çekildi. `app.py`/`build_local_pool.py` değişince çalışması korundu (kod–havuz tutarlılığı için) — sık push, sık havuz commit'i demektir.
 - `tools/havuz_temizle.py` (yeni) + `build_pool.yml` adımı: doğrulamada kesin hatalı bulunan soru–cevap çiftleri havuzdan HEMEN silinir (haftalık yenilemeyi beklemez); yalnız değişen ünite parçaları yeniden yazılır.
 - Bekleyen karar: geçmişi küçültme (force-push) — kullanıcı onayı gerekir.
+
+## Gece işlerinin sessiz bozulmasını yakalama
+- `tools/oto_dogrulama.py`: her çalışma `pool/oto_dogrulama.json` içine `gecmis` (son 30 gün: denetlenen/doğrulanan/hatalı/ulaşılamayan, anahtar var mı) yazar; anahtar yokken de kayıt düşer.
+- `tools/gece_saglik.py` (yeni) + `tools/tests/test_gece_saglik.py`: adım sonuçlarını ve geçmişi değerlendirir, `GECE_SAGLIK.md` yazar. CİDDİ sayılanlar: doğrulama hiç/bugün çalışmadı, API anahtarı yok, ulaşılamayan > %50 (anahtar/kota bitti), oto-doğrulama adımı hata verdi. Bilgi bankası/şekil/temizleme adımı hatası uyarıdır.
+- `build_pool.yml`: adımlara `id` eklendi; sağlık adımı `always()` çalışır, raporu kaydeder, sorun varsa en sonda iş akışını kırmızı bırakır (GitHub e-postası gelir). `continue-on-error` yüzünden önceden görünmeyen arızalar artık görünür.
