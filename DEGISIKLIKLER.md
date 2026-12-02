@@ -524,3 +524,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `build_pool.yml`: "Havuzu üret" (build_pool.py) ve "Matematik şablonlarını üret" (build_templates.py) adımları kaldırıldı. Havuz yalnız yerel kalıplardan (`yerel_havuz.yml`, 03:30) dolar.
 - Gece 04:00 işinde kalanlar: bilgi bankası doğrulaması, yerel havuzun otomatik doğrulaması (bağımsız model), şekil-metin denetimi, kayıt.
 - API anahtarları yalnız doğrulamada kullanılır (kota tasarrufu). Canlı uygulamadaki yapay zekâ yolu bu değişiklikten etkilenmez.
+
+## Depo büyümesini azaltma
+- Sorun: havuz her gece rastgele yeniden üretilip commit'leniyordu (~5 MB sıkıştırılmış, git'te sıkışmıyor); depo 10 günde ~200 MB oldu (~20 MB/gün).
+- `yerel_havuz.yml`: zamanlama günlükten HAFTALIĞA (pazar 03:30 TR) çekildi. `app.py`/`build_local_pool.py` değişince çalışması korundu (kod–havuz tutarlılığı için) — sık push, sık havuz commit'i demektir.
+- `tools/havuz_temizle.py` (yeni) + `build_pool.yml` adımı: doğrulamada kesin hatalı bulunan soru–cevap çiftleri havuzdan HEMEN silinir (haftalık yenilemeyi beklemez); yalnız değişen ünite parçaları yeniden yazılır.
+- Bekleyen karar: geçmişi küçültme (force-push) — kullanıcı onayı gerekir.

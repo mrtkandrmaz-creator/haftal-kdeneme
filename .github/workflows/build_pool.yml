@@ -68,6 +68,9 @@ jobs:
           SAMBANOVA_API_KEYS: ${{ secrets.SAMBANOVA_API_KEYS }}
           NVIDIA_API_KEYS: ${{ secrets.NVIDIA_API_KEYS }}
         run: python tools/oto_dogrulama.py --grades 5 --max-q 240
+      - name: Kesin hatalı bulunan soruları havuzdan sil
+        continue-on-error: true
+        run: python tools/havuz_temizle.py
       - name: Şekil-metin denetimi (çizilemeyen şekil var mı?)
         continue-on-error: true
         run: python tools/check_figures.py app.py figure_check.html 8

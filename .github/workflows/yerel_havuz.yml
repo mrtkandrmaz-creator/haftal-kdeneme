@@ -2,7 +2,7 @@ name: Yerel soru havuzunu yenile
 
 on:
   schedule:
-    - cron: "30 0 * * *"   # her gün 03:30 (TR) — API anahtarı gerekmez
+    - cron: "30 0 * * 0"   # haftada bir, pazar 03:30 (TR) — API anahtarı gerekmez (rastgele içerik git geçmişini şişirdiği için günlük değil)
   push:
     branches: [main, master]
     paths: ["app.py", "tools/build_local_pool.py"]
