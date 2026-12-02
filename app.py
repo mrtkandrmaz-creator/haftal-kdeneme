@@ -8983,7 +8983,7 @@ def _infl_done(bk):
 
 
 def multi_pool_generate(prompt_text, groq_keys, gemini_keys, offset=0, temperature=None, models=None, system=None, reasoning=None, deadline=None, max_wait=None, exclude=None, meta=None):
-    """Ortak havuz: önce Groq'un TÜM modelleri (her model için tüm anahtarlar), sonra Gemini'nin tüm modelleri.
+    """Ortak havuz: önce ek sağlayıcılar (Cerebras, OpenRouter, Mistral, SambaNova, NVIDIA, GitHub), sonra Groq, EN SON Gemini (her model için tüm anahtarlar).
     Kota/hız sınırına takılan (anahtar, model) çifti süreli 'soğumaya' alınır ve atlanır; tüm iş parçacıkları
     bu durumu paylaşır, böylece aynı kotaya tekrar tekrar çarpılmaz."""
     gk = [(i, k) for i, k in enumerate(groq_keys) if str(k).strip()]
@@ -9020,7 +9020,8 @@ def multi_pool_generate(prompt_text, groq_keys, gemini_keys, offset=0, temperatu
                 continue
             for kidx, key in rotx:
                 plan.append((nm, kidx, key, model, fnx))
-    plan.sort(key=lambda e: _LAT.get((e[0], e[3]), LAT_DEFAULT))  # kararlı sıralama: en hızlı sağlıklı model önce, anahtar sırası korunur
+    _TIER = {"gemini": 2, "groq": 1}  # öncelik: ek sağlayıcılar (0) -> Groq (1) -> en son Gemini (2); her kademe içinde en hızlı model önce
+    plan.sort(key=lambda e: (_TIER.get(e[0], 0), _LAT.get((e[0], e[3]), LAT_DEFAULT)))  # kararlı sıralama: anahtar sırası korunur
     t0 = time.time()
     last = None
     tried = set()

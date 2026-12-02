@@ -509,3 +509,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Ölçüm (5. sınıf havuzu, 60 sınav/ayar): şekilli oran Tema 3: %46-71 → %87-95; Tema 4: %49-71 → %75-93.
 - Şekle bağlı kuralları (metindeki değerler şekilde) değiştirmedi; yalnız seçimi etkiler.
 - Sıradaki olası iş: en büyük şekilsiz geometri kalıplarını (`_mf_dg_alet`, `_mf_aci_siniflama`, `_mf_cevre_say` vb.) şekilli hale getirmek.
+
+## API sağlayıcı önceliği
+- İstek: Gemini ve Groq sona kalsın, en son Gemini.
+- `multi_pool_generate` sıralaması artık: ek sağlayıcılar (Cerebras, OpenRouter, Mistral, SambaNova, NVIDIA, GitHub) → Groq → en son Gemini. Her kademe içinde en hızlı model önce, hepsi soğumadaysa/başarısızsa bir sonraki kademeye düşer.
+- Doğrulayıcı (`verify_questions`) ve üretim aynı havuzu kullandığından sıra her ikisi için de geçerli; üretici sağlayıcı doğrulayıcıdan hariç tutulmaya devam eder.
