@@ -541,3 +541,12 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Dört iş akışı artık aynı `requirements.txt`'ten kurar (streamlit hariç; arayüz işi dahil eder) — tek kaynak. Her çalışmada kurulan gerçek sürümler iş özetine (`pip freeze`) yazılır.
 - Yerel doğrulama ortamındaki sürümler (matplotlib 3.11, numpy 2.5, pandas 3.0, reportlab 5.0, pypdf 6.17) sınırlara uyar ve testler bu sürümlerle geçer.
 - Sonraki adım: iş özetindeki sürümler görülünce groq/google-genai/altair/streamlit için tam sürüm sabitlenebilir.
+
+## Oyun Köşesi (Araçlar'a 5 oyun)
+- Yeni sayfa `oyun` (modül `ui/oyun`, `app.py`): Araçlar'da "🎮 Oyun Köşesi" kartı + yan menüde düğme. Oyun seçimi radyo düğmesiyle; yalnız seçilen oyun yüklenir.
+- Oyunlar `games/` klasöründe bağımsız, çevrimdışı çalışan HTML/JS dosyalarıdır (sunucu yükü yok; rekorlar tarayıcıda saklanır; dış bağlantı yok): `sudoku.html`, `labirent.html`, `2048.html`, `hafiza.html`, `yilan.html` + ortak `_ortak.css/_ortak.js` (15 dk oyundan sonra mola uyarısı).
+- **Sudoku:** 4×4, 6×6, 9×9 (kolay/orta/zor); her bulmaca BENZERSİZ çözümlü üretilir; not, ipucu, hata gösterme, zamanlayıcı, rekor.
+- **Labirent Yutkun (Pac-Man tarzı):** özgün karakter (yeşil yutkun) ve düşmanlar (dikenli mikroplar); her seviyede rastgele labirent (hepsi bağlı, çıkmaz sokak yok); güç topu, can, seviye, hızlanma; ok tuşu/WASD/kaydırma/yön düğmeleri.
+- **2048**, **Hafıza Kartları** (işlem↔sonuç, kesir↔ondalık, resim), **Yılan** (duvardan geçme seçeneği).
+- Test: `tools/tests/test_oyunlar.py` (kablolama + dosyalar her ortamda; Playwright varsa tarayıcıda: sudoku benzersizliği, 2048 kuralları, hafıza eşleşme doğruluğu, yılan çarpışmaları, labirent bağlantısı/çarpışma/seviye geçişi).
+- Streamlit sandbox'ta çalıştırılamadı; sayfa kablolaması sahte streamlit ile test edildi, ilk gerçek açılışı kullanıcı kontrol etmeli.

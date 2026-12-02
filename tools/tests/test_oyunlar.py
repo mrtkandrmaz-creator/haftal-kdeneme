@@ -1,0 +1,93 @@
+"""Oyun Köşesi: games/ dosyaları eksiksiz okunur, ortak CSS/JS yerleşir, sayfa tanımlıdır; (Playwright varsa) her oyun tarayıcıda hatasız açılır ve temel kuralları doğru çalışır."""
+import os, re, sys, types
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+APP = open(os.path.join(_ROOT, "app.py"), encoding="utf-8").read()
+
+# 1) uygulama kablolaması
+for needle in ["MODULES['ui/oyun']", "'ui/oyun'", "oyun as oyun_ui", '"oyun": oyun_ui.home', '("oyun", "pink"', 'key="nv_oyun"']:
+    assert needle in APP, "app.py'de eksik: " + needle
+
+# 2) modülü sahte streamlit ile yükle; her oyun okunabilsin
+src = re.search(r"MODULES\['ui/oyun'\] = r'''(.*?)\n'''\n", APP, re.S).group(1)
+fake = types.ModuleType("streamlit")
+fake.components = types.ModuleType("streamlit.components")
+fake.components.v1 = types.ModuleType("streamlit.components.v1")
+fake.components.v1.html = lambda *a, **k: None
+for n, m in (("streamlit", fake), ("streamlit.components", fake.components), ("streamlit.components.v1", fake.components.v1)):
+    sys.modules[n] = m
+pkg = types.ModuleType("ui"); pkg.__path__ = []; sys.modules["ui"] = pkg
+stt = types.ModuleType("ui.state"); stt.nav = lambda *a, **k: None; sys.modules["ui.state"] = stt; pkg.state = stt
+mod = types.ModuleType("ui.oyun"); mod.__package__ = "ui"; mod.__file__ = os.path.join(_ROOT, "ui", "oyun.py")
+exec(compile(src, mod.__file__, "exec"), mod.__dict__)
+assert len(mod._GAMES) == 5, "5 oyun olmalı"
+for gid, title, desc, h in mod._GAMES:
+    html = mod._read(gid)
+    assert "/*ORTAK_" not in html, gid + ": ortak parça yerleşmedi"
+    assert "function lsGet" in html and "<canvas" in html or gid in ("sudoku", "2048", "hafiza"), gid
+    assert html.count("<script>") == html.count("</script>") and "</html>" in html, gid + ": bozuk HTML"
+    assert 600 <= h <= 1000, gid + ": yükseklik"
+    assert re.search(r"https?://", html) is None, gid + ": dış bağlantı olmamalı (çevrimdışı çalışır)"
+
+# 3) tarayıcı testi (Playwright yoksa atlanır)
+try:
+    from playwright.sync_api import sync_playwright
+except Exception:
+    print("playwright yok: tarayıcı testi atlandı"); sys.exit(0)
+with sync_playwright() as p:
+    try:
+        b = p.chromium.launch()
+    except Exception:
+        print("chromium yok: tarayıcı testi atlandı"); sys.exit(0)
+    errs = []
+    def new(name):
+        pg = b.new_page(viewport={"width": 420, "height": 900})
+        pg.on("pageerror", lambda e: errs.append(name + ": " + str(e)))
+        pg.on("console", lambda m: m.type == "error" and errs.append(name + ": " + m.text))
+        pg.set_content(mod._read(name)); return pg
+    # Sudoku: her seviyede benzersiz çözüm, tam çözüm kazandırır
+    pg = new("sudoku")
+    for lv, given in (("k4", 8), ("k6", 18), ("k9e", 40), ("k9h", 27)):
+        pg.select_option("#lv", lv)
+        r = pg.evaluate("()=>({n:solve(Int8Array.from(cur),2,false),g:giv.filter(Boolean).length})")
+        assert r["n"] == 1, f"sudoku {lv}: benzersiz çözüm değil {r}"
+        assert r["g"] <= given + 1, f"sudoku {lv}: ipucu sayısı {r}"
+    pg.select_option("#lv", "k4"); pg.evaluate("()=>{for(var i=0;i<cur.length;i++){if(!giv[i]){sel=i;place(sol[i])}}}")
+    assert "Tebrikler" in pg.inner_text("#ms"), "sudoku kazanma"
+    # 2048 kaydırma kuralları
+    pg = new("2048")
+    got = pg.evaluate("()=>[slideRow([2,2,2,2]),slideRow([2,2,4,0]),slideRow([4,2,2,0]),slideRow([2,4,8,16])].map(x=>x.row.join(',')+'|'+x.gained)")
+    assert got == ["4,4,0,0|8", "4,4,0,0|4", "4,4,0,0|4", "2,4,8,16|0"], got
+    # Hafıza: işlem kartları gerçekten doğru çarpım, eşleşince biter
+    pg = new("hafiza")
+    assert pg.evaluate("""()=>{var m={};document.querySelectorAll('.k').forEach(k=>{(m[k.dataset.id]=m[k.dataset.id]||[]).push(k.querySelector('.fa').textContent)});
+        return Object.values(m).every(p=>{var e=p.find(x=>x.includes('×')),r=p.find(x=>!x.includes('×')),q=e.split(' × ');return +q[0]*+q[1]===+r})}""")
+    pg.select_option("#md", "kt")
+    assert pg.evaluate("""()=>{var m={};document.querySelectorAll('.k').forEach(k=>{(m[k.dataset.id]=m[k.dataset.id]||[]).push(k.querySelector('.fa').textContent)});
+        return Object.values(m).every(p=>{var f=p.find(x=>x.includes('/')),d=p.find(x=>!x.includes('/')),q=f.split('/');return Math.abs(+q[0]/+q[1]-parseFloat(d.replace(',','.')))<1e-9})}"""), "kesir-ondalık eşleşmesi yanlış"
+    # Yılan: yeme, duvar, kendine çarpma
+    pg = new("yilan")
+    r = pg.evaluate("""()=>{startGame();clearInterval(timer);var o={};
+      snake=[[10,10],[9,10],[8,10]];dir='r';ndir='r';apple=[11,10];tick();o.yedi=score===10&&snake.length===4;
+      over=false;running=true;wrap=false;snake=[[19,5],[18,5],[17,5]];dir='r';ndir='r';apple=[0,0];tick();o.duvar=over;
+      over=false;running=true;wrap=false;snake=[[5,5],[4,5],[4,4],[5,4],[6,4],[6,5],[6,6]];dir='r';ndir='r';tick();o.kendine=over;return o}""")
+    assert r == {"yedi": True, "duvar": True, "kendine": True}, r
+    # Labirent: 25 rastgele labirent tamamen bağlı ve çıkmaz sokaksız; güç topu / çarpışma
+    pg = new("labirent")
+    r = pg.evaluate("""()=>{var bad=0,dead=0;for(var k=0;k<25;k++){M=genMaze();var seen={'9,13':1},q=[[9,13]],n=0;
+      for(var y=0;y<H;y++)for(var x=0;x<W;x++)if(M[y][x]===0)n++;
+      while(q.length){var c=q.pop();[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var a=c[0]+d[0],b=c[1]+d[1];if(open(a,b)&&!seen[a+','+b]){seen[a+','+b]=1;q.push([a,b])}})}
+      if(Object.keys(seen).length!==n)bad++;
+      for(var y=1;y<H-1;y++)for(var x=1;x<W-1;x++){if(M[y][x]!==0)continue;var nb=0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){if(open(x+d[0],y+d[1]))nb++});if(nb<=1)dead++}}
+      var o={bagsiz:bad,cikmaz:dead};
+      lives=3;level=1;over=false;running=true;newLevel();pauseT=0;fright=0;var g=Gs[0];g.delay=0;g.x=P.x;g.y=P.y;g.dx=0;g.dy=0;g.t=0;collide();o.canAzaldi=lives===2;
+      lives=3;over=false;running=true;newLevel();pauseT=0;fright=5;g=Gs[0];g.delay=0;g.x=P.x;g.y=P.y;g.dx=0;g.dy=0;g.t=0;var s0=score;collide();o.yedi=g.eaten&&lives===3&&score-s0===200;return o}""")
+    assert r == {"bagsiz": 0, "cikmaz": 0, "canAzaldi": True, "yedi": True}, r
+    # seviye tamamlanır (mikropsuz, ileriyi planlayan otomatik oyuncu)
+    r = pg.evaluate("""()=>{running=true;over=false;level=1;newLevel();pauseT=0;Gs=[];var lv0=level,st=0;
+      function plan(){var mv=P.dx||P.dy,s=mv?[P.x+P.dx,P.y+P.dy]:[P.x,P.y],q=[[s[0],s[1],null]],seen={};seen[s[0]+','+s[1]]=1;if(mv)seen[P.x+','+P.y]=1;
+        while(q.length){var c=q.shift();if(dots[c[1]][c[0]]&&!(c[0]===s[0]&&c[1]===s[1]))return c[2];for(var k in DIRS){var v=DIRS[k],a=c[0]+v[0],b=c[1]+v[1];if(open(a,b)&&!seen[a+','+b]){seen[a+','+b]=1;q.push([a,b,c[2]||k])}}}return null}
+      while(level===lv0&&st<9000){var d=plan();if(d)setWant(d);update(1/30);st++}return level>lv0}""")
+    assert r is True, "labirent seviyesi tamamlanamadı"
+    assert not errs, errs
+    b.close()
+print("tamam")

@@ -1,0 +1,49 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>/*ORTAK_CSS*/
+#bd{display:grid;gap:8px;max-width:480px;margin:8px auto}
+.k{perspective:600px;aspect-ratio:1/1.05;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
+.k.f .in{transform:rotateY(180deg)}
+.fa,.bk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:10px;backface-visibility:hidden;font-weight:800;text-align:center;padding:2px}
+.bk{background:linear-gradient(135deg,#6366f1,#4338ca);color:#c7d2fe;font-size:22px}
+.fa{background:#fff;border:2px solid #c7cdf5;transform:rotateY(180deg);color:#1e1b4b}
+.k.ok .fa{background:#d1fae5;border-color:#10b981}
+@media (prefers-color-scheme:dark){.fa{background:#1e293b;color:#e5e7eb;border-color:#334155}.k.ok .fa{background:#064e3b}}
+</style></head><body><div class="wrap">
+<h2>🃏 Hafıza Kartları</h2>
+<div class="bar"><select id="md"><option value="op">İşlem ↔ Sonuç</option><option value="em">Resimler</option><option value="kt">Kesir ↔ Ondalık</option></select>
+<select id="sz"><option value="6">12 kart</option><option value="8" selected>16 kart</option><option value="10">20 kart</option></select><button class="btn" id="nw">Yeni oyun</button></div>
+<div class="bar"><span class="pill">Hamle: <b id="mv">0</b></span><span class="pill" id="tm">0:00</span><span class="pill">Rekor: <b id="bs">-</b></span></div>
+<div id="bd"></div><div class="msg" id="ms"></div>
+<div class="hint">Eşleşen iki kartı bul: işlem ile sonucu, ya da aynı resimleri. Az hamlede bitir!</div>
+</div><script>/*ORTAK_JS*/</script><script>
+var EM=['🍎','🚀','🐢','🌟','🎈','🐬','🌈','⚽','🎨','🦋','🍕','🎸'];
+var first=null,lock=false,moves,found,pairs,t0,tmr,done;
+function makeOp(n){var used={},out=[];while(out.length<n){var a=2+rnd(9),b=2+rnd(9),k=Math.min(a,b)+'x'+Math.max(a,b);if(used[k])continue;used[k]=1;var res=a*b;if(out.some(function(p){return p[1]===String(res)}))continue;out.push([a+' × '+b,String(res)])}return out}
+function makeKt(n){var all=[['1/2','0,5'],['1/4','0,25'],['3/4','0,75'],['1/5','0,2'],['2/5','0,4'],['3/5','0,6'],['4/5','0,8'],['1/10','0,1'],['3/10','0,3'],['7/10','0,7'],['9/10','0,9'],['1/20','0,05']];return shuffle(all).slice(0,n)}
+function deck(){var n=+$('#sz').value,m=$('#md').value,cs=[];
+  if(m==='em'){shuffle(EM.slice()).slice(0,n).forEach(function(e,i){cs.push({id:i,t:e});cs.push({id:i,t:e})})}
+  else{(m==='op'?makeOp(n):makeKt(n)).forEach(function(p,i){cs.push({id:i,t:p[0]});cs.push({id:i,t:p[1]})})}
+  return shuffle(cs)}
+function start(){
+  var cs=deck(),bd=$('#bd'),cols=cs.length===12?4:cs.length===16?4:5;bd.innerHTML='';bd.style.gridTemplateColumns='repeat('+cols+',1fr)';
+  cs.forEach(function(c,i){var k=document.createElement('div');k.className='k';k.dataset.i=i;k.dataset.id=c.id;
+    var txt=c.t,fs=$('#md').value==='em'?'clamp(26px,9vw,44px)':'clamp(15px,4.6vw,24px)';
+    k.innerHTML='<div class="in"><div class="bk">?</div><div class="fa" style="font-size:'+fs+'">'+txt+'</div></div>';bd.appendChild(k)});
+  first=null;lock=false;moves=0;found=0;pairs=cs.length/2;done=false;$('#mv').textContent=0;$('#ms').textContent='';$('#ms').className='msg';
+  var bk=lsGet('best_'+$('#md').value+'_'+$('#sz').value,0);$('#bs').textContent=bk?bk:'-';
+  t0=Date.now();clearInterval(tmr);$('#tm').textContent='0:00';tmr=setInterval(function(){if(!done)$('#tm').textContent=fmt((Date.now()-t0)/1000)},500);
+}
+function flip(k){
+  if(lock||done||k.classList.contains('f')||k.classList.contains('ok'))return;
+  k.classList.add('f');
+  if(!first){first=k;return}
+  moves++;$('#mv').textContent=moves;var a=first;first=null;
+  if(a.dataset.id===k.dataset.id){a.classList.add('ok');k.classList.add('ok');found++;if(found===pairs)win()}
+  else{lock=true;setTimeout(function(){a.classList.remove('f');k.classList.remove('f');lock=false},850)}
+}
+function win(){done=true;clearInterval(tmr);var key='best_'+$('#md').value+'_'+$('#sz').value,b=lsGet(key,0),yeni=!b||moves<b;if(yeni)lsSet(key,moves);$('#bs').textContent=yeni?moves:b;
+  $('#ms').className='msg win';$('#ms').textContent='🎉 Hepsini buldun! '+moves+' hamle, '+fmt((Date.now()-t0)/1000)+(yeni?' • yeni rekor!':'')}
+$('#bd').addEventListener('click',function(e){var k=e.target.closest('.k');if(k)flip(k)});
+$('#nw').onclick=start;$('#md').onchange=start;$('#sz').onchange=start;start();
+</script></body></html>

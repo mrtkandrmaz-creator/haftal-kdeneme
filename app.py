@@ -41608,7 +41608,8 @@ def home():
              ("olimp", "orange", "🏆 TÜBİTAK ve Olimpiyat", "Sınıfına uygun bilim olimpiyatları ve proje yarışmaları", "olimp"),
              ("zihin", "teal", "🧮 Zihinden Matematik", "Hız antrenmanı: kısa yollar, süreli turlar, rekorlar", "zihin"),
              ("hizli", "violet", "📖 Hızlı Okuma", "Hızını ölç, teknik öğren, 14 günde gelişimini gör", "hizli"),
-             ("challenge", "amber", "🏁 Meydan Okuma", "Haftalık hedefler, aylık sezon, madalya ve aile sıralaması", "challenge")]
+             ("challenge", "amber", "🏁 Meydan Okuma", "Haftalık hedefler, aylık sezon, madalya ve aile sıralaması", "challenge"),
+             ("oyun", "pink", "🎮 Oyun Köşesi", "Sudoku, labirent, 2048, hafıza ve yılan: kısa bir mola ver", "oyun")]
     theme.cells(tools, 3, lambda x: theme.card(f"tool_{x[0]}", x[1], x[2], x[3], _tool_go, (x[4],)))
 
 
@@ -46697,7 +46698,50 @@ def home():
     with t3:
         _board_tab(sm)
 '''
-ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli', 'core/challenge', 'ui/challenge']
+MODULES['ui/oyun'] = r'''# -*- coding: utf-8 -*-
+"""Oyun Köşesi: Sudoku, Labirent Yutkun (Pac-Man tarzı), 2048, Hafıza Kartları, Yılan.
+Oyunlar games/ klasöründeki bağımsız HTML/JS dosyalarıdır (sunucuya yük bindirmez, çevrimdışı çalışır); burada yalnızca seçilip gösterilir."""
+import os
+import functools
+import streamlit as st
+import streamlit.components.v1 as components
+from .state import nav
+
+_GAMES = [
+    ("sudoku", "🔢 Sudoku", "Mantık bulmacası: 4×4'ten 9×9'a, ipucu ve not özellikli", 780),
+    ("labirent", "🟢 Labirent Yutkun", "Yıldızları yut, mikroplardan kaç, güç topunu kap", 930),
+    ("2048", "🔶 2048", "Aynı sayıları birleştir, 2048'e ulaş", 780),
+    ("hafiza", "🃏 Hafıza Kartları", "İşlem–sonuç, kesir–ondalık ya da resim eşleştir", 800),
+    ("yilan", "🐍 Yılan", "Elmaları ye, uzat, kendine çarpma", 930),
+]
+_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "games")
+
+
+@functools.lru_cache(maxsize=16)
+def _read(name):
+    def rd(fn):
+        with open(os.path.join(_DIR, fn), encoding="utf-8") as f:
+            return f.read()
+    return rd(name + ".html").replace("/*ORTAK_CSS*/", rd("_ortak.css")).replace("/*ORTAK_JS*/", rd("_ortak.js"))
+
+
+def home():
+    st.button("⬅ Ana sayfa", key="back_oyun", on_click=nav, args=("home",))
+    st.markdown("<div class='hero'><h1>🎮 Oyun Köşesi</h1><p>Kısa bir mola: mantık, hafıza ve refleks oyunları • rekorların bu cihazda saklanır</p></div>", unsafe_allow_html=True)
+    ids = [g[0] for g in _GAMES]
+    info = {g[0]: g for g in _GAMES}
+    pick = st.radio("Oyun", ids, horizontal=True, key="oyun_sec", format_func=lambda k: info[k][1], label_visibility="collapsed")
+    g = info.get(pick) or _GAMES[0]
+    st.caption(g[2])
+    try:
+        components.html(_read(g[0]), height=g[3], scrolling=True)
+    except Exception:
+        st.error("Oyun yüklenemedi. games/ klasörü eksik olabilir.")
+    st.caption("💡 Oyun molası 10–15 dakikayı geçmesin; önce bugünkü görevini yap, sonra oyna!")
+    st.button("📅 Bugün Ne Çalışayım?", key="oyun_today", on_click=nav, args=("today",))
+'''
+
+ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli', 'core/challenge', 'ui/challenge', 'ui/oyun']
 
 
 def _load_modules():
@@ -46732,7 +46776,7 @@ try:  # veri klasörü boşsa (Streamlit Cloud yeniden başlatması) GitHub yede
 except Exception:
     pass
 from core import ai_engine, curriculum as cur, meb_live
-from ui import theme, state, setup, wizard, exam, reports, extras, study, videos, hizli as hizli_ui, challenge as challenge_ui
+from ui import theme, state, setup, wizard, exam, reports, extras, study, videos, hizli as hizli_ui, challenge as challenge_ui, oyun as oyun_ui
 
 theme.inject()
 
@@ -46912,6 +46956,7 @@ with st.sidebar:
     st.button("🧮 Zihinden Matematik", key="nv_zihin", use_container_width=True, on_click=state.nav, args=("zihin",))
     st.button("📖 Hızlı Okuma", key="nv_hizli", use_container_width=True, on_click=state.nav, args=("hizli",))
     st.button("🏆 TÜBİTAK ve Olimpiyat", key="nv_olimp", use_container_width=True, on_click=state.nav, args=("olimp",))
+    st.button("🎮 Oyun Köşesi", key="nv_oyun", use_container_width=True, on_click=state.nav, args=("oyun",))
     try:
         from core import store as _gstore
         _tech = str(st.query_params.get("admin", "")) == "1"  # teknik veriler yalnızca adres sonuna ?admin=1 eklenince görünür
@@ -47094,7 +47139,7 @@ if PAGE in ("exam", "ready", "sess_break"):  # soru çözerken dikkat dağıtan 
 ROUTES = {
     "home": setup.home, "modes": setup.modes, "setup": wizard.run, "ready": setup.ready, "pre": setup.pre,
     "exam": exam.exam, "sess_break": exam.sess_break, "selfscore": exam.selfscore, "result": exam.result,
-    "today": study.today, "hizli": hizli_ui.home, "challenge": challenge_ui.home, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
+    "today": study.today, "hizli": hizli_ui.home, "challenge": challenge_ui.home, "oyun": oyun_ui.home, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
 }
 _t_page = time.time()
 try:

@@ -1,0 +1,47 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>/*ORTAK_CSS*/
+#cv{display:block;width:100%;max-width:460px;margin:6px auto;border-radius:10px;background:#ecfccb;touch-action:none;border:3px solid #3f6212}
+.cvw{position:relative;max-width:460px;margin:0 auto}
+#ov{position:absolute;inset:6px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(20,40,10,.72);border-radius:10px;color:#fff;text-align:center;gap:10px;padding:12px}
+#ov b{font-size:22px}#ov span{font-size:14px}
+</style></head><body><div class="wrap">
+<h2>🐍 Yılan</h2>
+<div class="bar"><span class="pill">Puan: <b id="sc">0</b></span><span class="pill">Rekor: <b id="bs">0</b></span>
+<select id="sp"><option value="190">Yavaş</option><option value="140" selected>Orta</option><option value="95">Hızlı</option></select>
+<select id="wl"><option value="0">Duvara çarpma: biter</option><option value="1">Duvardan geç</option></select></div>
+<div class="cvw"><canvas id="cv" width="460" height="460"></canvas><div id="ov"><b>🐍 Yılan</b><span>Elmaları ye, uzayıp kendine çarpma!</span><button class="btn" id="go">▶ Başla</button></div></div>
+<div class="dpad"><button class="u" data-d="u">▲</button><button class="l" data-d="l">◀</button><button class="d" data-d="d">▼</button><button class="r" data-d="r">▶</button></div>
+<div class="hint">Ok tuşları / WASD, kaydırma ya da yön düğmeleri. Boşluk: duraklat.</div>
+</div><script>/*ORTAK_JS*/</script><script>
+var Nn=20,CS=23,cv=$('#cv'),cx=cv.getContext('2d'),snake,dir,ndir,apple,score,best=lsGet('yilan_best',0),timer,running=false,over=false,paused=false,wrap=false;
+var D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+function placeApple(){var f=[];for(var y=0;y<Nn;y++)for(var x=0;x<Nn;x++)if(!snake.some(function(s){return s[0]===x&&s[1]===y}))f.push([x,y]);apple=f.length?f[rnd(f.length)]:null}
+function reset(){snake=[[10,10],[9,10],[8,10]];dir='r';ndir='r';score=0;over=false;placeApple();$('#sc').textContent=0;$('#bs').textContent=best;draw()}
+function setDir(d){var o={u:'d',d:'u',l:'r',r:'l'};if(d!==o[dir])ndir=d}
+function tick(){
+  if(!running||paused||over)return;dir=ndir;var v=D[dir],h=[snake[0][0]+v[0],snake[0][1]+v[1]];
+  if(wrap){h[0]=(h[0]+Nn)%Nn;h[1]=(h[1]+Nn)%Nn}
+  else if(h[0]<0||h[1]<0||h[0]>=Nn||h[1]>=Nn)return end();
+  var eat=apple&&h[0]===apple[0]&&h[1]===apple[1],body=eat?snake:snake.slice(0,-1);
+  if(body.some(function(s){return s[0]===h[0]&&s[1]===h[1]}))return end();
+  snake.unshift(h);if(eat){score+=10;$('#sc').textContent=score;if(score>best){best=score;lsSet('yilan_best',best);$('#bs').textContent=best}placeApple()}else snake.pop();
+  if(!apple)return end(true);draw();
+}
+function end(win){over=true;running=false;clearInterval(timer);draw();showOv(win?'🏆 Hepsini yedin!':'Oyun bitti!','Puanın: '+score+(score>0&&score>=best?' • rekor!':''),'🔄 Tekrar oyna')}
+function showOv(t,s,b){var o=$('#ov');o.style.display='flex';o.innerHTML='<b>'+t+'</b><span>'+s+'</span><button class="btn" id="go">'+b+'</button>';$('#go').onclick=startGame}
+function startGame(){$('#ov').style.display='none';reset();running=true;paused=false;wrap=$('#wl').value==='1';clearInterval(timer);timer=setInterval(tick,+$('#sp').value)}
+function togglePause(){if(!running||over)return;paused=!paused;if(paused){showOv('Duraklatıldı','Devam etmek için dokun','▶ Devam');$('#go').onclick=function(){paused=false;$('#ov').style.display='none'}}else $('#ov').style.display='none'}
+function draw(){
+  cx.fillStyle='#ecfccb';cx.fillRect(0,0,460,460);cx.fillStyle='#d9f99d';for(var y=0;y<Nn;y++)for(var x=0;x<Nn;x++)if((x+y)%2===0)cx.fillRect(x*CS,y*CS,CS,CS);
+  if(apple){cx.fillStyle='#dc2626';cx.beginPath();cx.arc(apple[0]*CS+CS/2,apple[1]*CS+CS/2+1,CS*0.38,0,6.283);cx.fill();cx.fillStyle='#16a34a';cx.fillRect(apple[0]*CS+CS/2-1,apple[1]*CS+2,3,5)}
+  snake.forEach(function(s,i){cx.fillStyle=i===0?'#166534':(i%2?'#22c55e':'#16a34a');cx.beginPath();cx.roundRect?cx.roundRect(s[0]*CS+1,s[1]*CS+1,CS-2,CS-2,6):cx.rect(s[0]*CS+1,s[1]*CS+1,CS-2,CS-2);cx.fill()});
+  var h=snake[0],v=D[dir];cx.fillStyle='#fff';[-1,1].forEach(function(k){var ex=h[0]*CS+CS/2+v[0]*4+(v[1]?k*5:0),ey=h[1]*CS+CS/2+v[1]*4+(v[0]?k*5:0);cx.beginPath();cx.arc(ex,ey,3,0,6.283);cx.fill()});
+}
+document.addEventListener('keydown',function(e){var d=KEYDIR[e.key];if(d){setDir(d);e.preventDefault()}else if(e.key===' '){togglePause();e.preventDefault()}});
+document.querySelectorAll('.dpad button').forEach(function(b){b.addEventListener('click',function(){setDir(b.dataset.d)})});
+onSwipe(cv,setDir);
+$('#sp').onchange=function(){if(running&&!over){clearInterval(timer);timer=setInterval(tick,+$('#sp').value)}};
+$('#wl').onchange=function(){wrap=$('#wl').value==='1'};
+document.addEventListener('visibilitychange',function(){if(document.hidden&&running&&!paused&&!over)togglePause()});
+$('#go').onclick=startGame;reset();
+</script></body></html>

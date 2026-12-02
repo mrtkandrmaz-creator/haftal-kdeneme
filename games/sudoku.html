@@ -1,0 +1,102 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>/*ORTAK_CSS*/
+#g{display:grid;width:100%;max-width:468px;aspect-ratio:1/1;margin:6px auto;border:3px solid #312e81;border-radius:6px;background:#fff;touch-action:manipulation}
+.c{display:flex;align-items:center;justify-content:center;border:1px solid #cbd5e1;font-weight:700;cursor:pointer;position:relative;background:#fff;color:#4338ca;line-height:1}
+.c.given{color:#111827;background:#f1f5f9}
+.c.peer{background:#eef2ff}.c.given.peer{background:#e2e8f0}
+.c.same{background:#c7d2fe}.c.sel{background:#fde68a!important}
+.c.bad{color:#dc2626!important;background:#fee2e2}
+.c.br{border-right:3px solid #312e81}.c.bb{border-bottom:3px solid #312e81}
+.nt{display:grid;width:92%;height:92%;color:#64748b;font-weight:600}
+.nt span{display:flex;align-items:center;justify-content:center}
+.pad{display:grid;gap:6px;max-width:468px;margin:8px auto}
+.pad button{position:relative;background:#fff;border:1px solid #c7cdf5;border-radius:10px;font-size:20px;font-weight:700;color:#3730a3;padding:8px 0;cursor:pointer}
+.pad button small{position:absolute;right:5px;bottom:2px;font-size:10px;color:#94a3b8;font-weight:600}
+.pad button:disabled{opacity:.35}.pad button:active{background:#e0e7ff}
+@media (prefers-color-scheme:dark){#g,.c{background:#1e293b;border-color:#334155}.c.given{background:#273449;color:#f1f5f9}.c{color:#a5b4fc}.c.peer{background:#2b3a55}.c.same{background:#3b4a78}.c.sel{background:#92400e!important}.pad button{background:#1e293b;border-color:#334155;color:#c7d2fe}}
+</style></head><body><div class="wrap">
+<h2>🔢 Sudoku</h2>
+<div class="bar"><select id="lv"><option value="k4">4×4 (çok kolay)</option><option value="k6">6×6 (kolay)</option><option value="k9e" selected>9×9 Kolay</option><option value="k9m">9×9 Orta</option><option value="k9h">9×9 Zor</option></select>
+<button class="btn" id="nw">Yeni oyun</button><span class="pill" id="tm">0:00</span></div>
+<div id="g"></div>
+<div class="bar"><button class="btn alt" id="nt">✏️ Not: kapalı</button><button class="btn alt" id="hn">💡 İpucu</button><button class="btn alt" id="ck">✅ Hataları göster: açık</button></div>
+<div class="pad" id="pad"></div>
+<div class="msg" id="ms"></div>
+<div class="hint">Her satır, sütun ve kutuda her sayı bir kez bulunmalı. Klavye: 1-9, ok tuşları, Silme, N (not).</div>
+</div><script>/*ORTAK_JS*/</script><script>
+var CFG={k4:{n:4,br:2,bc:2,clues:8},k6:{n:6,br:2,bc:3,clues:18},k9e:{n:9,br:3,bc:3,clues:40},k9m:{n:9,br:3,bc:3,clues:33},k9h:{n:9,br:3,bc:3,clues:27}};
+var cfg,sol,giv,cur,notes,sel,noteMode=false,showErr=true,t0,tmr,done,hints;
+function boxOf(r,c){return Math.floor(r/cfg.br)*(cfg.n/cfg.bc)+Math.floor(c/cfg.bc)}
+function pc(m){var k=0;while(m){m&=m-1;k++}return k}
+// g: Int8Array; limit kadar çözüm say (benzersizlik); rand=true ise rastgele tam çözüm üret
+function solve(g,limit,rand){
+  var n=cfg.n,full=(1<<n)-1,R=new Array(n).fill(0),C=new Array(n).fill(0),B=new Array(n).fill(0),cnt=0,out=null,i,r,c;
+  for(i=0;i<n*n;i++){if(g[i]){r=(i/n)|0;c=i%n;var b=1<<(g[i]-1);R[r]|=b;C[c]|=b;B[boxOf(r,c)]|=b}}
+  function rec(){
+    var best=-1,bm=0,bn=99,m,k;
+    for(var i=0;i<n*n;i++){if(g[i])continue;var r=(i/n)|0,c=i%n;m=full&~(R[r]|C[c]|B[boxOf(r,c)]);k=pc(m);if(k===0)return;if(k<bn){bn=k;best=i;bm=m;if(k===1)break}}
+    if(best<0){cnt++;if(rand)out=Int8Array.from(g);return}
+    var r2=(best/n)|0,c2=best%n,bx=boxOf(r2,c2),ds=[];
+    for(var d=0;d<n;d++)if(bm&(1<<d))ds.push(d);
+    if(rand)shuffle(ds);
+    for(var j=0;j<ds.length;j++){var bit=1<<ds[j];g[best]=ds[j]+1;R[r2]|=bit;C[c2]|=bit;B[bx]|=bit;rec();g[best]=0;R[r2]&=~bit;C[c2]&=~bit;B[bx]&=~bit;if(cnt>=limit)return}
+  }
+  rec();return rand?out:cnt;
+}
+function make(){
+  var n=cfg.n,full=solve(new Int8Array(n*n),1,true),p=Int8Array.from(full),order=shuffle(Array.from({length:n*n},function(_,i){return i})),left=n*n;
+  for(var k=0;k<order.length&&left>cfg.clues;k++){var i=order[k],v=p[i];p[i]=0;if(solve(Int8Array.from(p),2,false)!==1)p[i]=v;else left--}
+  return {full:full,puz:p};
+}
+function build(){
+  var n=cfg.n,g=$('#g');g.innerHTML='';g.style.gridTemplateColumns='repeat('+n+',1fr)';g.style.gridTemplateRows='repeat('+n+',1fr)';
+  for(var i=0;i<n*n;i++){var d=document.createElement('div'),r=(i/n)|0,c=i%n;d.className='c'+((c+1)%cfg.bc===0&&c<n-1?' br':'')+((r+1)%cfg.br===0&&r<n-1?' bb':'');d.dataset.i=i;d.style.fontSize=(n===9?'clamp(16px,5.4vw,28px)':n===6?'clamp(20px,7vw,34px)':'clamp(24px,9vw,42px)');g.appendChild(d)}
+  var pad=$('#pad');pad.innerHTML='';pad.style.gridTemplateColumns='repeat('+(n===9?5:n+1)+',1fr)';
+  for(var v=1;v<=n;v++){var b=document.createElement('button');b.dataset.v=v;b.innerHTML=v+'<small></small>';pad.appendChild(b)}
+  var e=document.createElement('button');e.dataset.v=0;e.textContent='⌫';pad.appendChild(e);
+}
+function peers(i){var n=cfg.n,r=(i/n)|0,c=i%n,b=boxOf(r,c),s=new Set();for(var k=0;k<n*n;k++){var r2=(k/n)|0,c2=k%n;if(r2===r||c2===c||boxOf(r2,c2)===b)s.add(k)}return s}
+function render(){
+  var n=cfg.n,cells=$('#g').children,pe=sel>=0?peers(sel):new Set(),sv=sel>=0?cur[sel]:0,used=new Array(n+1).fill(0);
+  for(var i=0;i<n*n;i++){
+    var el=cells[i],v=cur[i];if(v)used[v]++;
+    var cl='c'+(el.className.indexOf(' br')>-1?' br':'')+(el.className.indexOf(' bb')>-1?' bb':'');
+    if(giv[i])cl+=' given';if(sel>=0&&pe.has(i))cl+=' peer';if(sv&&v===sv&&i!==sel)cl+=' same';if(i===sel)cl+=' sel';
+    if(showErr&&v&&!giv[i]&&v!==sol[i])cl+=' bad';
+    el.className=cl;
+    if(v)el.textContent=v;
+    else if(notes[i]){var cols=n===9?3:n===6?3:2,h='<div class="nt" style="grid-template-columns:repeat('+cols+',1fr);font-size:'+(n===9?'clamp(8px,2.3vw,12px)':'clamp(10px,3vw,15px)')+'">';for(var d=1;d<=n;d++)h+='<span>'+((notes[i]>>(d-1))&1?d:'')+'</span>';el.innerHTML=h+'</div>'}
+    else el.textContent='';
+  }
+  var bs=$('#pad').children;for(var k=0;k<bs.length;k++){var vv=+bs[k].dataset.v;if(vv){var left=n-used[vv];bs[k].disabled=left<=0;bs[k].querySelector('small').textContent=left>0?left:''}}
+}
+function place(v){
+  if(done||sel<0||giv[sel])return;
+  if(v===0){cur[sel]=0;notes[sel]=0}
+  else if(noteMode){if(cur[sel])return;notes[sel]^=(1<<(v-1))}
+  else{cur[sel]=v;notes[sel]=0;var pe=peers(sel);pe.forEach(function(k){if(notes[k])notes[k]&=~(1<<(v-1))})}
+  render();check();
+}
+function check(){
+  var n=cfg.n;for(var i=0;i<n*n;i++)if(cur[i]!==sol[i])return;
+  done=true;clearInterval(tmr);var s=(Date.now()-t0)/1000,key='best_'+$('#lv').value,b=lsGet(key,0),yeni=!b||s<b;if(yeni)lsSet(key,s);
+  $('#ms').className='msg win';$('#ms').textContent='🎉 Tebrikler! '+fmt(s)+(yeni?' • yeni rekor!':' • en iyi: '+fmt(b))+(hints?' • '+hints+' ipucu':'');
+}
+function start(){
+  cfg=CFG[$('#lv').value];var m=make();sol=m.full;giv=Array.from(m.puz).map(function(x){return x>0});cur=Array.from(m.puz);notes=new Array(cfg.n*cfg.n).fill(0);sel=-1;done=false;hints=0;
+  build();$('#ms').textContent='';$('#ms').className='msg';t0=Date.now();clearInterval(tmr);tmr=setInterval(function(){if(!done)$('#tm').textContent=fmt((Date.now()-t0)/1000)},500);$('#tm').textContent='0:00';render();
+}
+$('#g').addEventListener('click',function(e){var t=e.target.closest('.c');if(!t)return;sel=+t.dataset.i;render()});
+$('#pad').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled)place(+b.dataset.v)});
+$('#nw').onclick=start;$('#lv').onchange=start;
+$('#nt').onclick=function(){noteMode=!noteMode;this.textContent='✏️ Not: '+(noteMode?'açık':'kapalı');this.classList.toggle('on',noteMode)};
+$('#ck').onclick=function(){showErr=!showErr;this.textContent='✅ Hataları göster: '+(showErr?'açık':'kapalı');render()};
+$('#hn').onclick=function(){if(done)return;var i=sel;if(i<0||giv[i]||cur[i]===sol[i]){var c=[];for(var k=0;k<cur.length;k++)if(cur[k]!==sol[k])c.push(k);if(!c.length)return;i=c[rnd(c.length)]}sel=i;cur[i]=sol[i];notes[i]=0;hints++;render();check()};
+document.addEventListener('keydown',function(e){
+  if(e.key>='1'&&e.key<='9'&&+e.key<=cfg.n){place(+e.key);return}
+  if(e.key==='Backspace'||e.key==='Delete'||e.key==='0'){place(0);e.preventDefault();return}
+  if(e.key==='n'||e.key==='N'){$('#nt').click();return}
+  var dr=KEYDIR[e.key];if(dr&&e.key.length>1&&sel>=0){var n=cfg.n,r=(sel/n)|0,c=sel%n;if(dr==='u')r=Math.max(0,r-1);if(dr==='d')r=Math.min(n-1,r+1);if(dr==='l')c=Math.max(0,c-1);if(dr==='r')c=Math.min(n-1,c+1);sel=r*n+c;render();e.preventDefault()}
+});
+start();
+</script></body></html>
