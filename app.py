@@ -46734,7 +46734,7 @@ _TAM_CSS = """<style>
 [data-testid="stMain"], [data-testid="stAppViewContainer"], .main { overflow:hidden !important; }
 [data-testid="stVerticalBlock"] { gap:0 !important; }
 iframe[srcdoc] { width:100% !important; height:100vh !important; height:100dvh !important; border:0 !important; display:block; }
-[class*="st-key-oyun_exit"] { position:fixed !important; top:6px; right:6px; z-index:2147483000; width:auto !important; }
+[class*="st-key-oyun_exit"] { position:fixed !important; top:max(46px, calc(env(safe-area-inset-top) + 38px)); right:10px; z-index:2147483000; width:auto !important; }
 [class*="st-key-oyun_exit"] button { min-height:0 !important; width:38px; height:38px; padding:0 !important; border-radius:10px; font-size:19px; background:#fff !important; color:#3730a3 !important; border:1px solid #c7cdf5 !important; }
 [class*="st-key-oyun_exit"] button p { color:#3730a3 !important; margin:0 !important; font-size:19px !important; }
 </style>"""

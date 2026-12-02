@@ -22,7 +22,7 @@ select{border:1px solid #c7cdf5;border-radius:10px;padding:8px;font-size:15px;ba
 h2{padding-right:46px}
 #fsb{position:fixed;top:6px;right:6px;z-index:9999;width:36px;height:36px;border-radius:10px;border:1px solid #c7cdf5;background:#fff;color:#3730a3;font-size:19px;line-height:1;cursor:pointer;opacity:.92;padding:0}
 #fsb:active{background:#e0e7ff}
-body.fs{display:flex;flex-direction:column;min-height:100dvh;padding-top:max(22px,calc(env(safe-area-inset-top) + 14px));padding-bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+body.fs{display:flex;flex-direction:column;min-height:100dvh;padding-top:max(52px,calc(env(safe-area-inset-top) + 44px));padding-bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
 body.fs .wrap{flex:1;width:100%;display:flex;flex-direction:column;justify-content:space-evenly}
 body.fs h2{font-size:20px;margin:0}
 body.fs .dpad{grid-template-columns:repeat(3,86px);grid-template-rows:repeat(2,66px);gap:10px;margin:6px auto}

@@ -131,7 +131,7 @@ with sync_playwright() as p:
         m = pg2.evaluate("""()=>{var k=[...document.querySelector('.wrap').children].filter(e=>e.offsetHeight>0),f=k[0].getBoundingClientRect(),l=k[k.length-1].getBoundingClientRect();
           return {tasma:document.documentElement.scrollHeight-innerHeight,ust:Math.round(f.top),alt:Math.round(innerHeight-l.bottom)}}""")
         assert m["tasma"] <= 1, f"{gid}: tam ekranda dikey taşma {m}"
-        assert m["ust"] >= 16, f"{gid}: üst boşluk yok {m}"
+        assert m["ust"] >= 44, f"{gid}: üst boşluk yok {m}"
         assert m["alt"] <= 70, f"{gid}: altta büyük boşluk {m}"
         pg2.close()
     assert not errs, errs
