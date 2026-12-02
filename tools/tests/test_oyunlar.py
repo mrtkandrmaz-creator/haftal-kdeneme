@@ -20,7 +20,7 @@ stt = types.ModuleType("ui.state"); stt.nav = lambda *a, **k: None; sys.modules[
 mod = types.ModuleType("ui.oyun"); mod.__package__ = "ui"; mod.__file__ = os.path.join(_ROOT, "ui", "oyun.py")
 exec(compile(src, mod.__file__, "exec"), mod.__dict__)
 assert len(mod._GAMES) == 6, "6 oyun olmalı"
-for gid, title, desc, h in mod._GAMES:
+for gid, emoji, title, desc, h, renk in mod._GAMES:
     html = mod._read(gid)
     assert "/*ORTAK_" not in html, gid + ": ortak parça yerleşmedi"
     assert "function lsGet" in html and "<canvas" in html or gid in ("sudoku", "2048", "hafiza"), gid
@@ -28,32 +28,46 @@ for gid, title, desc, h in mod._GAMES:
     assert 600 <= h <= 1000, gid + ": yükseklik"
     assert re.search(r"https?://", html) is None, gid + ": dış bağlantı olmamalı (çevrimdışı çalışır)"
 
-# 2b) sayfa davranışı (sahte streamlit): normal mod ve tam ekran modu
+# 2b) sayfa davranışı (sahte streamlit): kart menüsü, oyun görünümü ve tam ekran modu
+class _Ctx:
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
 class _St:
     def __init__(self, state):
         self.session_state = dict(state); self.calls = []
     def __getattr__(self, n):
         def f(*a, **k):
             self.calls.append((n, a, k))
-            if n == "radio":
-                return self.session_state.get("oyun_sec") or a[1][k.get("index", 0)]
+            if n == "columns": return [_Ctx() for _ in range(a[0] if isinstance(a[0], int) else len(a[0]))]
+            if n == "container": return _Ctx()
         return f
 def _calc(state):
     s = _St(state); mod.st = s
     comp = []; mod.components.html = lambda h, **k: comp.append((h, k))
     mod.home(); return s, comp
-s1, c1 = _calc({})
-assert any(c[0] == "button" and c[2].get("key") == "oyun_full" for c in s1.calls), "normal modda Tam ekran düğmesi olmalı"
-assert len(c1) == 1 and "window.__TAM=true" not in c1[0][0], "normal modda __TAM olmamalı"
+def _keys(s): return [c[2].get("key") for c in s.calls if c[0] == "button"]
+# menü: 6 kart, hepsinin "Oyna" düğmesi var, oyun penceresi yok
+s0, c0 = _calc({})
+assert len(c0) == 0, "menüde oyun penceresi olmamalı"
+for g in mod._GAMES:
+    assert "oyun_play_" + g[0] in _keys(s0), "kartta Oyna düğmesi yok: " + g[0]
+assert sum(1 for c in s0.calls if c[0] == "container") == 6, "6 kart olmalı"
+html_cards = " ".join(c[1][0] for c in s0.calls if c[0] == "markdown" and "oyun-t" in c[1][0])
+for g in mod._GAMES:
+    assert g[2] in html_cards and g[3] in html_cards, "kart metni eksik: " + g[0]
+# kart düğmesine basınca oyun seçilir; geçersiz kimlik menüye döner
+mod._oyun_sec("platform"); assert mod.st.session_state["oyun_cur"] == "platform" and mod.st.session_state["oyun_tam"] is False
+s1, c1 = _calc({"oyun_cur": "2048"})
+assert "oyun_full" in _keys(s1) and "oyun_menu" in _keys(s1), "oyun görünümünde Tam ekran ve Oyunlar düğmesi olmalı"
+assert len(c1) == 1 and "function slideRow" in c1[0][0] and "window.__TAM=true" not in c1[0][0]
+s3, c3 = _calc({"oyun_cur": "yok"}); assert len(c3) == 0, "geçersiz oyun menüye dönmeli"
 s2, c2 = _calc({"oyun_tam": True, "oyun_cur": "2048"})
-kinds = [c[0] for c in s2.calls]
-assert "radio" not in kinds, "tam ekranda oyun seçici gizli olmalı"
 css = [c for c in s2.calls if c[0] == "markdown"][0][1][0]
 for need in ("stSidebar", "stHeader", "iframe[srcdoc]", "100dvh", "st-key-oyun_exit"):
     assert need in css, "tam ekran CSS'inde eksik: " + need
-assert any(c[0] == "button" and c[2].get("key") == "oyun_exit" for c in s2.calls), "çıkış düğmesi olmalı"
-assert len(c2) == 1
+assert "oyun_exit" in _keys(s2) and len(c2) == 1
 assert "window.__TAM=true" in c2[0][0] and "function slideRow" in c2[0][0], "seçili oyun (2048) tam ekranda yüklenmeli"
+s4, c4 = _calc({"oyun_tam": True}); assert len(c4) == 0, "oyun seçili değilse tam ekran açılmamalı"
 mod._tam_ayarla(False); assert mod.st.session_state["oyun_tam"] is False
 
 # 3) tarayıcı testi (Playwright yoksa atlanır)

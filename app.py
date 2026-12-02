@@ -41600,6 +41600,7 @@ def home():
     st.markdown("<div class='sec-title'>🧰 Araçlar</div>", unsafe_allow_html=True)
     tools = [("today", "indigo", "📅 Bugün Ne Çalışayım?", "Sana özel günlük görev listesi: tekrar, zayıf konu, hız, okuma", "today"),
              ("leaf", "green", "📄 Yaprak Test", "Tek kazanımlık hızlı çalışma kâğıdı + PDF", "leaf_start"),
+             ("oyun", "pink", "🎮 Oyun Köşesi", "Sudoku, labirent, 2048, hafıza, yılan ve platform: kısa bir mola ver", "oyun"),
              ("review", "teal", "🔁 Günlük Tekrar", "Yanlışların tam zamanında geri gelir (aralıklı tekrar)", "review"),
              ("plan", "violet", "🗓️ Çalışma Planım", "Zayıf kazanımlarına göre 7 günlük kişisel plan", "plan"),
              ("reports", "indigo", "📊 Performans & Raporlar", "Grafikler, ders karşılaştırmaları", "reports"),
@@ -41608,8 +41609,7 @@ def home():
              ("olimp", "orange", "🏆 TÜBİTAK ve Olimpiyat", "Sınıfına uygun bilim olimpiyatları ve proje yarışmaları", "olimp"),
              ("zihin", "teal", "🧮 Zihinden Matematik", "Hız antrenmanı: kısa yollar, süreli turlar, rekorlar", "zihin"),
              ("hizli", "violet", "📖 Hızlı Okuma", "Hızını ölç, teknik öğren, 14 günde gelişimini gör", "hizli"),
-             ("challenge", "amber", "🏁 Meydan Okuma", "Haftalık hedefler, aylık sezon, madalya ve aile sıralaması", "challenge"),
-             ("oyun", "pink", "🎮 Oyun Köşesi", "Sudoku, labirent, 2048, hafıza, yılan ve platform oyunu: kısa bir mola ver", "oyun")]
+             ("challenge", "amber", "🏁 Meydan Okuma", "Haftalık hedefler, aylık sezon, madalya ve aile sıralaması", "challenge")]
     theme.cells(tools, 3, lambda x: theme.card(f"tool_{x[0]}", x[1], x[2], x[3], _tool_go, (x[4],)))
 
 
@@ -46708,12 +46708,13 @@ import streamlit.components.v1 as components
 from .state import nav
 
 _GAMES = [
-    ("sudoku", "🔢 Sudoku", "Mantık bulmacası: 4×4'ten 9×9'a, ipucu ve not özellikli", 780),
-    ("labirent", "🟢 Labirent Yutkun", "Yıldızları yut, mikroplardan kaç, güç topunu kap", 930),
-    ("2048", "🔶 2048", "Aynı sayıları birleştir, 2048'e ulaş", 780),
-    ("hafiza", "🃏 Hafıza Kartları", "İşlem–sonuç, kesir–ondalık ya da resim eşleştir", 800),
-    ("yilan", "🐍 Yılan", "Elmaları ye, uzat, kendine çarpma", 930),
-    ("platform", "🦊 Zıpzıp Macera", "Koş, zıpla, yıldız topla, bayrağa ulaş (platform oyunu)", 960),
+    # (kimlik, simge, ad, açıklama, pencere yüksekliği, kart rengi)
+    ("sudoku", "🔢", "Sudoku", "Mantık bulmacası: 4×4'ten 9×9'a, not ve ipucu özellikli", 780, "linear-gradient(135deg,#6366f1,#8b5cf6)"),
+    ("labirent", "🟢", "Labirent Yutkun", "Yıldızları yut, mikroplardan kaç, güç topunu kap", 930, "linear-gradient(135deg,#0f766e,#14b8a6)"),
+    ("2048", "🔶", "2048", "Aynı sayıları birleştir, 2048'e ulaş", 780, "linear-gradient(135deg,#f59e0b,#f97316)"),
+    ("hafiza", "🃏", "Hafıza Kartları", "İşlem–sonuç, kesir–ondalık ya da resim eşleştir", 800, "linear-gradient(135deg,#ec4899,#f43f5e)"),
+    ("yilan", "🐍", "Yılan", "Elmaları ye, uzat, kendine çarpma", 930, "linear-gradient(135deg,#16a34a,#84cc16)"),
+    ("platform", "🦊", "Zıpzıp Macera", "Koş, zıpla, yıldız topla, bayrağa ulaş (platform oyunu)", 960, "linear-gradient(135deg,#0284c7,#38bdf8)"),
 ]
 _DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "games")
 
@@ -46745,12 +46746,27 @@ def _tam_ayarla(v):
     st.session_state["oyun_tam"] = bool(v)
 
 
+_MENU_CSS = """<style>
+.oyun-hd { height:96px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:50px; margin-bottom:.55rem; box-shadow:inset 0 -10px 24px rgba(0,0,0,.12); }
+.oyun-t { font-weight:800; font-size:1.05rem; line-height:1.2; }
+.oyun-d { font-size:.82rem; opacity:.78; margin:.2rem 0 .55rem; min-height:4em; }
+[data-testid="stHorizontalBlock"] { flex-wrap:wrap !important; gap:.75rem !important; }
+[data-testid="stColumn"], [data-testid="column"] { min-width:calc(50% - .5rem) !important; flex:1 1 calc(50% - .5rem) !important; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-radius:16px !important; }
+</style>"""
+
+
+def _oyun_sec(g):
+    st.session_state["oyun_cur"] = g
+    st.session_state["oyun_tam"] = False
+
+
 def home():
-    tam = bool(st.session_state.get("oyun_tam", False))
     info = {g[0]: g for g in _GAMES}
-    cur = st.session_state.get("oyun_cur") or st.session_state.get("oyun_sec") or _GAMES[0][0]
+    cur = st.session_state.get("oyun_cur")
     if cur not in info:
-        cur = _GAMES[0][0]
+        cur = None
+    tam = bool(st.session_state.get("oyun_tam", False)) and cur is not None
     if tam:
         st.markdown(_TAM_CSS, unsafe_allow_html=True)
         st.button("✕", key="oyun_exit", help="Tam ekrandan çık", on_click=_tam_ayarla, args=(False,))
@@ -46759,21 +46775,30 @@ def home():
         except Exception:
             st.error("Oyun yüklenemedi. games/ klasörü eksik olabilir.")
         return
-    st.button("⬅ Ana sayfa", key="back_oyun", on_click=nav, args=("home",))
-    st.markdown("<div class='hero'><h1>🎮 Oyun Köşesi</h1><p>Kısa bir mola: mantık, hafıza ve refleks oyunları • rekorların bu cihazda saklanır</p></div>", unsafe_allow_html=True)
-    ids = [g[0] for g in _GAMES]
-    pick = st.radio("Oyun", ids, index=ids.index(cur), horizontal=True, key="oyun_sec", format_func=lambda k: info[k][1], label_visibility="collapsed")
-    st.session_state["oyun_cur"] = pick  # radyo görünmeyen çalışmada Streamlit tarafından silinir; seçimi ayrıca sakla
-    g = info.get(pick) or _GAMES[0]
-    st.caption(g[2])
+    if cur is None:
+        st.button("⬅ Ana sayfa", key="back_oyun", on_click=nav, args=("home",))
+        st.markdown("<div class='hero'><h1>🎮 Oyun Köşesi</h1><p>Kısa bir mola ver: bir oyun seç ve oyna • rekorların bu cihazda saklanır</p></div>", unsafe_allow_html=True)
+        st.markdown(_MENU_CSS, unsafe_allow_html=True)
+        for i in range(0, len(_GAMES), 2):
+            cols = st.columns(2)
+            for col, g in zip(cols, _GAMES[i:i + 2]):
+                with col:
+                    with st.container(border=True):
+                        st.markdown(f"<div class='oyun-hd' style='background:{g[5]}'>{g[1]}</div><div class='oyun-t'>{g[2]}</div><div class='oyun-d'>{g[3]}</div>", unsafe_allow_html=True)
+                        st.button("▶ Oyna", key=f"oyun_play_{g[0]}", use_container_width=True, type="primary", on_click=_oyun_sec, args=(g[0],))
+        st.caption("💡 Oyun molası 10–15 dakikayı geçmesin; önce bugünkü görevini yap, sonra oyna!")
+        st.button("📅 Bugün Ne Çalışayım?", key="oyun_today", on_click=nav, args=("today",))
+        return
+    g = info[cur]
+    st.button("⬅ Oyunlar", key="oyun_menu", on_click=_oyun_sec, args=(None,))
+    st.markdown(f"<div class='hero'><h1>{g[1]} {g[2]}</h1><p>{g[3]}</p></div>", unsafe_allow_html=True)
     st.button("⛶ Tam ekran oyna", key="oyun_full", use_container_width=True, on_click=_tam_ayarla, args=(True,),
               help="Başlık ve menüyü gizler, oyunu ekranı kaplayacak şekilde açar (oyun baştan başlar)")
     try:
-        components.html(_read(g[0]), height=g[3], scrolling=True)
+        components.html(_read(g[0]), height=g[4], scrolling=True)
     except Exception:
         st.error("Oyun yüklenemedi. games/ klasörü eksik olabilir.")
     st.caption("💡 Oyun molası 10–15 dakikayı geçmesin; önce bugünkü görevini yap, sonra oyna!")
-    st.button("📅 Bugün Ne Çalışayım?", key="oyun_today", on_click=nav, args=("today",))
 '''
 
 ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli', 'core/challenge', 'ui/challenge', 'ui/oyun']

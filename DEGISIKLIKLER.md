@@ -581,3 +581,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Seviyeler tohumlu rastgele üretilir (aynı tohum = aynı seviye), seviye ilerledikçe uzar ve yengeçler hızlanır. Adil tasarım: yengeçler zemin parçasının kenarlarından ≥2 kare içeride dolaşır; platformlar parça uçlarından ≥3 kare uzak (çukurdan zıplarken kafa çarpıp zıplama kısalmasın). Bu iki düzeltme otomatik oyuncuyla bulundu: çukur ölümleri 24 seviyede 295 → 3'e indi, 24/24 seviye bitirilebilir.
 - Oyun Köşesi'ne eklendi (`_GAMES` 6 oyun); tam ekran düzeni, "Yeniden başla" onayı ve mola uyarısı ortak koddan gelir.
 - Test (`test_oyunlar.py`): tohum tekrarlanabilirliği, 16 seviyenin otomatik oyuncuyla bitirilmesi, "?" blok yıldız verir, yengeç üstten ölür/yandan can azaltır; tam ekran düzeni 6 oyunda.
+
+## Oyun Köşesi kart menüsü
+- Oyun Köşesi açılınca 6 oyun renkli KART olarak (2'şerli, telefonda da yan yana) görünür: büyük simge, ad, açıklama, "▶ Oyna". Karta basınca oyun açılır; oyun ekranında "⬅ Oyunlar" (menüye dönüş) ve "⛶ Tam ekran oyna" düğmeleri vardır. Eski yatay radyo düğmesi (telefonda taşıp oyunları gizliyordu) kaldırıldı; seçim artık `oyun_cur` oturum durumunda.
+- Araçlar ana sayfasında "🎮 Oyun Köşesi" kartı 12. sıradan 2. sıraya (Bugün Ne Çalışayım? yanına) alındı.
+- `_GAMES` kayıtları: (kimlik, simge, ad, açıklama, yükseklik, kart rengi).
+- Test: sahte streamlit ile menüde 6 kart + Oyna düğmeleri + oyun penceresi yok; oyun görünümü; geçersiz kimlik menüye döner; tam ekran yalnız oyun seçiliyse.
