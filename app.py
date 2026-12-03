@@ -46805,6 +46805,18 @@ def home():
 ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli', 'core/challenge', 'ui/challenge', 'ui/oyun']
 
 
+def _onbellek_temizle():
+    for fn in (st.cache_data.clear, st.cache_resource.clear):
+        try:
+            fn()
+        except Exception:
+            pass
+    for k in list(sys.modules):  # modüller bir sonraki çalıştırmada yeniden yüklenir
+        if k in ("core", "ui") or k.startswith(("core.", "ui.")):
+            del sys.modules[k]
+    st.toast("Önbellek temizlendi", icon="🧹")
+
+
 def _load_modules():
     import hashlib
     ver = hashlib.md5("".join(MODULES[k] for k in ORDER).encode("utf-8")).hexdigest()
@@ -47018,6 +47030,8 @@ with st.sidebar:
     st.button("📖 Hızlı Okuma", key="nv_hizli", use_container_width=True, on_click=state.nav, args=("hizli",))
     st.button("🏆 TÜBİTAK ve Olimpiyat", key="nv_olimp", use_container_width=True, on_click=state.nav, args=("olimp",))
     st.button("🎮 Oyun Köşesi", key="nv_oyun", use_container_width=True, on_click=state.nav, args=("oyun",))
+    st.button("🧹 Önbelleği temizle", key="nv_cache", use_container_width=True, on_click=_onbellek_temizle,
+              help="Uygulama önbelleğini ve yüklü modülleri sıfırlar; ilerlemen silinmez.")
     try:
         from core import store as _gstore
         _tech = str(st.query_params.get("admin", "")) == "1"  # teknik veriler yalnızca adres sonuna ?admin=1 eklenince görünür
