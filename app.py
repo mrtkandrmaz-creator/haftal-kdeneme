@@ -41611,6 +41611,7 @@ def home():
              ("hizli", "violet", "📖 Hızlı Okuma", "Hızını ölç, teknik öğren, 14 günde gelişimini gör", "hizli"),
              ("challenge", "amber", "🏁 Meydan Okuma", "Haftalık hedefler, aylık sezon, madalya ve aile sıralaması", "challenge")]
     theme.cells(tools, 3, lambda x: theme.card(f"tool_{x[0]}", x[1], x[2], x[3], _tool_go, (x[4],)))
+    st.caption("Sürüm: 2026-12-03 · oyun-kartları")
 
 
 def _tool_go(page):
