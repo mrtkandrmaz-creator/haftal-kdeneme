@@ -587,3 +587,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Araçlar ana sayfasında "🎮 Oyun Köşesi" kartı 12. sıradan 2. sıraya (Bugün Ne Çalışayım? yanına) alındı.
 - `_GAMES` kayıtları: (kimlik, simge, ad, açıklama, yükseklik, kart rengi).
 - Test: sahte streamlit ile menüde 6 kart + Oyna düğmeleri + oyun penceresi yok; oyun görünümü; geçersiz kimlik menüye döner; tam ekran yalnız oyun seçiliyse.
+
+## 4. sınıf kaldırıldı
+- Sınıf kartı, `GRADE_LABELS`, müfredat verisi (`C["4"]`), MEB okuyucu programları, sınıf seçicileri (Zihinden Matematik, Hızlı Okuma, Yaprak Test), olimpiyat ve doldurma döngüsündeki 4. sınıf izleri silindi.
+- `data/meb_curriculum.json` içinden `4|Sosyal Bilgiler` kaydı çıkarıldı. Havuzda 4. sınıf dizini yoktu.
+- Geri almak için geçmiş commit'ler yeterli (git geçmişinde duruyor).

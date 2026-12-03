@@ -24,7 +24,7 @@ bir iskelettir. Resmî tabloyla birebir eşleştirmek için sadece bu dosyadaki
 listeleri düzenlemeniz yeterlidir; tüm ekranlar buradan beslenir.
 """
 
-GRADE_LABELS = {"4": "4. Sınıf", "5": "5. Sınıf", "6": "6. Sınıf", "7": "7. Sınıf",
+GRADE_LABELS = {"5": "5. Sınıf", "6": "6. Sınıf", "7": "7. Sınıf",
                 "8": "8. Sınıf", "LGS": "LGS Hazırlık"}
 
 DIFFICULTIES = [
@@ -51,8 +51,6 @@ def base_grade(g):
 
 def subjects_for(g):
     b = base_grade(g)
-    if b == "4":
-        return [TR, MAT, FEN, SOS, DIN, ING]
     if b == "8":
         return [TR, MAT, FEN, INK, DIN, ING, ALM]
     return [TR, MAT, FEN, SOS, DIN, ING, ALM]
@@ -63,24 +61,6 @@ def _u(name, topics):
 
 
 C = {
- "4": {
-  TR: [_u("Erdemler", "Okuma anlama; Ana fikir ve konu; Sözcükte anlam"), _u("Millî Mücadele ve Atatürk", "Metin türleri; Zıt ve eş anlam; Noktalama"),
-      _u("Doğa ve Evren", "Bilgilendirici metin; Sebep-sonuç; Yazım kuralları"), _u("Millî Kültürümüz", "Deyim ve atasözü; Hikâye unsurları; Ses bilgisi"),
-      _u("Bilim ve Teknoloji", "Grafik/tablo okuma; Başlık belirleme; Cümle türleri"), _u("Sanat ve Estetik", "Şiir; Söz sanatları temel; Anlatım biçimleri")],
-  MAT: [_u("Doğal Sayılar", "Dört basamaklı sayılar; Basamak değeri; Yuvarlama"), _u("Toplama ve Çıkarma", "Zihinden işlem; Problem çözme"),
-       _u("Çarpma ve Bölme", "Çarpma stratejileri; Bölme; Kalanlı bölme"), _u("Kesirler", "Birim kesir; Kesir karşılaştırma; Kesirle toplama"),
-       _u("Geometri", "Açılar; Üçgen ve dörtgen; Simetri"), _u("Ölçme ve Veri", "Uzunluk; Zaman; Sıklık tablosu; Sütun grafiği")],
-  FEN: [_u("Yer Kabuğu ve Dünya'mızın Hareketleri", "Yer kabuğu; Dünya'nın hareketleri"), _u("Besinlerimiz", "Besin içerikleri; Dengeli beslenme"),
-       _u("Kuvvetin Etkileri", "İtme-çekme; Sürtünme"), _u("Maddenin Özellikleri", "Katı-sıvı-gaz; Isı etkisi"),
-       _u("Aydınlatma ve Ses", "Işık kaynakları; Gölge; Ses yayılması"), _u("Elektrik", "Basit elektrik devresi; Elektrik güvenliği")],
-  SOS: [_u("Birey ve Toplum", "Hak ve sorumluluklar; Rol ve statü"), _u("Kültür ve Miras", "Kültürel unsurlar; Yöresel kültür"),
-       _u("İnsanlar, Yerler ve Çevreler", "Harita okuma; Yön bulma; Doğal afetler"), _u("Bilim, Teknoloji ve Toplum", "Teknoloji tarihi; Bilimsel buluşlar"),
-       _u("Üretim, Dağıtım ve Tüketim", "Ekonomik faaliyetler; Tasarruf")],
-  DIN: [_u("Allah İnancı", "Allah'ı tanıma; Güzel isimler"), _u("Temel İbadetler", "Namaz; Oruç; Dua"), _u("Hz. Muhammed'in Hayatı", "Çocukluk; Ahlakı"),
-       _u("Değerlerimiz", "Dürüstlük; Yardımlaşma; Saygı"), _u("Kur'an-ı Kerim ve Dua", "Kur'an'ın tanıtımı; Kısa sureler")],
-  ING: [_u("Hello!", "Greetings; Introducing"), _u("My Family", "Family members; Possessives"), _u("My Town", "Places; Directions"),
-       _u("Daily Life", "Daily routines; Time"), _u("Food and Drinks", "Likes/dislikes; Ordering"), _u("Hobbies", "Free time; Can/can't")],
- },
  "5": {
   TR: [_u("Oyun Dünyası", "Geleneksel çocuk oyunları; Kurallı oyunlar; Anahtar kelimeler; Metnin yüzey anlamı; Söz varlığı"),
       _u("Atatürk'ü Tanımak", "Atatürk'ün hayatı; Millî Mücadele; Cumhuriyet; İstiklal Marşı; 23 Nisan; Metnin ana fikri"),
@@ -8284,11 +8264,11 @@ from . import store
 
 BASE = "https://mufredat.meb.gov.tr"
 UA = {"User-Agent": "Mozilla/5.0 (Denemematik; +müfredat okuyucu)"}
-G = ["4", "5", "6", "7", "8"]
+G = ["5", "6", "7", "8"]
 PROGRAMS = [
-    (cur.TR, ["4"], 2351), (cur.TR, ["5", "6", "7", "8"], 2352),
-    (cur.MAT, ["4"], 2339), (cur.MAT, ["5", "6", "7", "8"], 2340),
-    (cur.FEN, G, 2334), (cur.SOS, ["4", "5", "6", "7"], 2347), (cur.DIN, G, 2150),
+    (cur.TR, ["5", "6", "7", "8"], 2352),
+    (cur.MAT, ["5", "6", "7", "8"], 2340),
+    (cur.FEN, G, 2334), (cur.SOS, ["5", "6", "7"], 2347), (cur.DIN, G, 2150),
     (cur.ING, G, 1903), (cur.ALM, ["5", "6", "7", "8"], 2023), (cur.INK, ["8"], 1974),
 ]
 CODE = re.compile(r"(?<![A-Za-z0-9ÇĞİÖŞÜçğıöşü])([A-ZÇĞİÖŞÜ]{1,6})\.(\d)\.(\d{1,2})\.(\d{1,2})(?:\.(\d{1,2}))?\.?(?=\s)")
@@ -12003,19 +11983,19 @@ _SEEDS = [
     (('5',), 'Fen Bilimleri', ('dünya', 'hareket'), 'Güneş, Dünya ve Ay',
      "Dünya'nın kendi ekseni etrafında dönmesinin sonucu aşağıdakilerden hangisidir?",
      ['Mevsimlerin oluşması', 'Gece ve gündüzün oluşması', "Ay'ın evrelerinin oluşması", 'Ay tutulmasının oluşması'], 1, 'Dönme hareketi gece-gündüzü oluşturur.'),
-    (('4', '5', '6', '7', '8'), 'Türkçe', ('sözcük', 'yazım', 'anlam'), 'Sözlük Sırası',
+    (('5', '6', '7', '8'), 'Türkçe', ('sözcük', 'yazım', 'anlam'), 'Sözlük Sırası',
      "Mustafa, aşağıdaki kelimeleri sözlük sırasına göre dizmiştir:\nI. araba\nII. armut\nIII. arı\nIV. aşçı\nV. avcı\nHangi kelimeler yer değiştirirse Mustafa'nın yaptığı hata düzeltilmiş olur?",
      ['I-II', 'II-III', 'III-IV', 'IV-V'], 1, 'Doğru sıra: araba, arı, armut, aşçı, avcı. II ile III yer değiştirmelidir.'),
-    (('4', '5', '6', '7', '8'), 'Türkçe', ('cümle', 'anlam'), 'Öznel ve Nesnel Cümle',
+    (('5', '6', '7', '8'), 'Türkçe', ('cümle', 'anlam'), 'Öznel ve Nesnel Cümle',
      'Söyleyenin kendi düşüncesini ya da beğenisini içeren cümlelere öznel, kişiden kişiye değişmeyen doğrulanabilir cümlelere nesnel cümle denir.\nBuna göre aşağıdakilerden hangisi nesnel bir cümledir?',
      ['Bu film çok sıkıcıydı.', "Ankara, Türkiye'nin başkentidir.", 'En güzel mevsim ilkbahardır.', 'Bu pasta harika görünüyor.'], 1, 'Doğruluğu kişiye göre değişmeyen cümle nesneldir.'),
-    (('4', '5', '6', '7', '8'), 'Türkçe', ('noktalama', 'yazım'), 'Noktalama',
+    (('5', '6', '7', '8'), 'Türkçe', ('noktalama', 'yazım'), 'Noktalama',
      'Aşağıdaki cümlelerin hangisinde nokta, sayıdan sonra sıra bildirmek için kullanılmıştır?',
      ["Maç 20.30'da başlayacak.", 'Dr. Ali bugün muayene yapacak.', 'Kardeşim 3. sınıfta okuyor.', 'Okul 23.04.2025 tarihinde açıldı.'], 2, '3. sınıf: sıra bildiren sayıdan sonra nokta.'),
-    (('4', '5', '6', '7', '8'), 'Türkçe', ('söz sanat', 'şiir', 'anlam'), 'Söz Sanatı',
+    (('5', '6', '7', '8'), 'Türkçe', ('söz sanat', 'şiir', 'anlam'), 'Söz Sanatı',
      'İnsana özgü özelliklerin insan dışındaki varlıklara verilmesine kişileştirme denir.\nAşağıdakilerden hangisinde kişileştirme yapılmıştır?',
      ['Güneş, bulutların ardından bize gülümsedi.', 'Güneş doğudan doğar.', 'Bulutlar gökyüzünü kapladı.', 'Yağmur dün gece başladı.'], 0, "Güneş'in gülümsemesi insana özgü bir özelliktir."),
-    (('4', '5', '6', '7', '8'), 'Türkçe', ('anlam', 'eş', 'zıt'), 'Zıt Anlam',
+    (('5', '6', '7', '8'), 'Türkçe', ('anlam', 'eş', 'zıt'), 'Zıt Anlam',
      'Aşağıdaki sözcük çiftlerinden hangisi zıt anlamlıdır?',
      ['Sevinç – mutluluk', 'Uzak – yakın', 'Güzel – hoş', 'Cesur – yürekli'], 1, 'Uzak ve yakın birbirinin zıddıdır.'),
     (('5', '6'), 'Sosyal Bilgiler', ('harita', 'iklim', 'evimiz', 'yer şekilleri', 'anadolu', 'miras'), 'Ortak Mirasımız',
@@ -40453,7 +40433,7 @@ def daily_fill_async(min_interval=1200):
         diffs = [d for d, _c in sorted(_diff_counts(store).items(), key=lambda kv: -kv[1])][:2] or [cur.DIFFICULTIES[2]]
         scope = {"type": "year"}
         best = None  # (doluluk, g, difficulty, [plan])
-        for g in ("5", "6", "7", "8", "4"):
+        for g in ("5", "6", "7", "8"):
             gl = cur.GRADE_LABELS[g]
             for d in diffs:
                 gaps = []
@@ -41569,7 +41549,6 @@ from .state import nav, reset_exam
 SEC_PER_Q = 90  # eski kodla aynı: soru başına 90 sn
 
 GRADE_CARDS = [
-    ("4", "teal", "🎒", "4. Sınıf", "İlkokul son sınıf • Maarif Modeli"),
     ("5", "blue", "📘", "5. Sınıf", "Ortaokula giriş • 36 hafta"),
     ("6", "violet", "🧪", "6. Sınıf", "Beceri temelli müfredat"),
     ("7", "pink", "🚀", "7. Sınıf", "LGS'ye hazırlık basamağı"),
@@ -41674,7 +41653,7 @@ _OL_ITEMS = {
                        "2026-2027 dönemi başvuruları 21 Ekim 2026 – 10 Şubat 2027 arasındadır (TÜBİTAK sayfasına göre)."],
               "tips": ["Merak ettiğin bir soruyu araştırma sorusuna çevir", "Hipotez → deney → veri tablosu → sonuç sırasını izle", "Değişkenleri kontrol et, ölçümleri tekrarla", "Proje rehberini TÜBİTAK sitesinden indir"]},
 }
-_OL_BY_GRADE = {"4": [], "5": ["mat", "bil", "proje"], "6": ["mat", "bil", "proje"], "7": ["mat", "bil", "proje"],
+_OL_BY_GRADE = {"5": ["mat", "bil", "proje"], "6": ["mat", "bil", "proje"], "7": ["mat", "bil", "proje"],
                 "8": ["mat", "bil", "fizik", "kimya", "biyo", "astro", "cog", "proje"], "LGS": ["mat", "bil", "fizik", "kimya", "biyo", "astro", "cog", "proje"]}
 
 
@@ -41702,7 +41681,7 @@ def olimp_menu():
     st.markdown(f"<div class='hero'><h1>🏅 {gl} • TÜBİTAK ve Olimpiyat</h1><p>Bu sınıf düzeyine uygun resmî olimpiyat ve yarışmalar</p></div>", unsafe_allow_html=True)
     keys = _OL_BY_GRADE.get(g, [])
     if not keys:
-        st.info("4. sınıfta TÜBİTAK ortaokul olimpiyatlarına başvuru yoktur; ortaokul olimpiyatları 5. sınıftan itibaren başlar. "
+        st.info("Bu sınıf düzeyi için TÜBİTAK ortaokul olimpiyatlarına başvuru yoktur. "
                 "Şimdiden mantık, örüntü ve problem çözme alıştırması yapabilirsin.")
         st.button("🧩 Olimpiyat tarzı antrenman", key="ol_oz4", on_click=olimp_train_start, args=(g, "mat"))
         st.button("🧠 Yeni Nesil Soru Bankası ile hazırlan", key="ol_prep4", type="primary", on_click=_olimp_practice, args=(g, None))
@@ -42069,7 +42048,7 @@ def zihin_home():
     st.button("⬅ Ana sayfa", key="back_zihin", on_click=nav, args=("home",))
     st.markdown("<div class='hero'><h1>🧮 Zihinden Matematik</h1><p>Hız ve doğruluk antrenmanı • kısa yollar • kendi rekorunu kır</p></div>", unsafe_allow_html=True)
     _zgoal_panel()
-    gs = ["4", "5", "6", "7", "8"]
+    gs = ["5", "6", "7", "8"]
     cur_g = str(_zgrade())
     gsel = st.radio("Sınıf düzeyi", gs, index=gs.index(cur_g) if cur_g in gs else 1, horizontal=True, format_func=lambda x: f"{x}. sınıf", key="zm_gsel")
     st.session_state.zm_g = gsel
@@ -43419,7 +43398,7 @@ def topic():
     w = wz()
     step = w.get("step", 1)
     if leaf:
-        grades = ["4", "5", "6", "7", "8"]
+        grades = ["5", "6", "7", "8"]
         if g not in grades:
             g = st.session_state.grade = "5"
     gl = cur.GRADE_LABELS[g]
@@ -46144,7 +46123,7 @@ def _top():
 def _tab_measure():
     st.markdown("**1) Ölç → 2) Çalış → 3) Tekrar ölç.** Metni normal hızında, anlayarak oku; süren ve 4 sorunun sonucu *etkin hızını* verir "
                 "(hız × anlama). Düzenli ölçüm, gelişimini sayılarla görmenin tek yoludur.")
-    gs = ["4", "5", "6", "7", "8"]
+    gs = ["5", "6", "7", "8"]
     cur = _grade()
     g = st.radio("Sınıf düzeyi", gs, index=gs.index(cur) if cur in gs else 1, horizontal=True, format_func=lambda x: f"{x}. sınıf", key="hz_gsel")
     st.session_state.hz_g = g
