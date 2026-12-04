@@ -618,3 +618,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `tools/build_pool.py`: parçalar `*.json.gz` yazılır (`_write_gz`, `mtime=0` → içerik aynıysa bayt bayt aynı dosya, git farkı oluşmaz); `read_pool` hem düz hem gz okur. `_index.json` ve tek dosyalı eski havuzlar düz kalır.
 - `app.py`: `_pool_read` / `_pool_read_obj` önce düz dosyaya, yoksa `.gz` dosyasına bakar (geriye uyumlu).
 - 73 parça dönüştürüldü; soru sayıları aynı (Matematik 18 772, Fen 18 318, Türkçe 8 785, Sosyal 6 550, İngilizce 6 722, Din 4 479); run_checks 25/25.
+
+## 5. sınıf son temizlik
+- `_en_time` varyantlarından şekilsiz "Look at the clock: …" biçimi kaldırıldı; Sosyal'de "haritada/fotoğraftaki" diyen ama görseli olmayan senaryo metinleri sadeleştirildi; bu aileleri ve 3 eski şekilsiz `_ff_yn2_dina_ay` kaydını içeren 8 kayıt havuzdan silindi.
+- `_write_gz`: parçanın içeriği aynıysa dosya yeniden yazılmaz (zlib sürümü farkı gereksiz git farkı üretmesin).
+- Açık kalan (bilinçli): Matematik'te ~800 soru (açı sınıflama, açı sayma, çevre problemleri…) değerleri yalnızca metinde veriyor; geometri metin payı %12 kotasıyla sınırlı. İstenirse bu aileler açı/şekil çizimiyle görselleştirilebilir.

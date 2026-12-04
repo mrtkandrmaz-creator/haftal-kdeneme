@@ -17807,9 +17807,9 @@ _SY_SEN = {
         ("Bir mahallede çıkan selde zarar gören ailelere komşular battaniye ve yiyecek getiriyor.", "Bu davranış aşağıdakilerden hangisine örnektir?", "Yardımlaşma ve dayanışmaya", ["Rekabete", "Bencilliğe", "Gereksiz harcamaya"], "Zor durumdakilere birlikte yardım etmek dayanışmadır.")]),
     "evimiz": ("Evimiz Dünya", ("göreceli", "afet", "komşu", "evimiz", "doğal", "beşerî", "çevre"), "Evimiz Dünya", [
         ("Bir öğrenci evinin konumunu tarif ederken “Okulun doğusunda, parkın batısındayım” diyor.", "Bu tarif aşağıdakilerden hangisini belirtir?", "Göreceli (bağıl) konumu", ["Enlem ve boylamla bulunan mutlak konumu", "Yükseltiyi", "İklimi"], "Bir yerin başka yerlere göre nerede olduğunu belirtmek göreceli konumdur."),
-        ("Bir öğrenci köyünün çevresindeki dağları, ormanı ve insanların yaptığı köprüyü fotoğraflıyor.", "Fotoğraftaki hangisi beşerî çevre ögesidir?", "Köprü", ["Dağ", "Orman", "Güneş ışığı"], "İnsanların yaptığı ögeler beşerî çevredir."),
+        ("Bir öğrenci köyünün çevresindeki dağları, ormanı ve insanların yaptığı köprüyü inceliyor.", "Bu öğrencinin incelediği ögelerden hangisi beşerî çevre ögesidir?", "Köprü", ["Dağ", "Orman", "Güneş ışığı"], "İnsanların yaptığı ögeler beşerî çevredir."),
         ("Okulda deprem tatbikatı yapılırken öğretmen öğrencilerden masanın altına girip başlarını korumalarını istiyor.", "Bu davranışın amacı aşağıdakilerden hangisidir?", "Düşebilecek eşyalardan korunmak", ["Hızla asansöre ulaşmak", "Pencereden dışarıyı izlemek", "Sınıftan koşarak çıkmak"], "Çök-kapan-tutun hareketi baş ve vücudu korur."),
-        ("Elif, haritada Türkiye’nin kuzeydoğusunda kara sınırı bulunan komşu ülkeyi arıyor.", "Elif’in aradığı ülke aşağıdakilerden hangisidir?", "Gürcistan", ["Yunanistan", "Irak", "Suriye"], "Gürcistan, Türkiye’nin kuzeydoğusunda yer alır."),
+        ("Elif, Türkiye’nin kuzeydoğusunda kara sınırı bulunan komşu ülkeyi araştırıyor.", "Elif’in aradığı ülke aşağıdakilerden hangisidir?", "Gürcistan", ["Yunanistan", "Irak", "Suriye"], "Gürcistan, Türkiye’nin kuzeydoğusunda yer alır."),
         ("Bir aile, afetlerde ihtiyaç duyacağı su, el feneri ve ilk yardım malzemelerini bir çantada topluyor.", "Bu çantanın amacı aşağıdakilerden hangisidir?", "Afet anında temel ihtiyaçları karşılamak", ["Tatile gitmek", "Okul malzemelerini taşımak", "Alışveriş yapmak"], "Afet çantası afet anında işe yarayan temel malzemeleri içerir.")]),
     "miras": ("Ortak miras ögeleri", ("miras", "göbeklitepe", "çatalhöyük", "mezopotamya", "anadolu", "medeniyet"), "Ortak miras", [
         ("Bir öğrenci, dünyanın bilinen en eski tapınak alanlarından biri olan Göbeklitepe’yi geziyor.", "Göbeklitepe hangi ilimizde bulunmaktadır?", "Şanlıurfa", ["Konya", "Ankara", "Çorum"], "Göbeklitepe Şanlıurfa’dadır."),
@@ -17839,7 +17839,7 @@ _SY_SEN["grup"][3].extend([
     ("Mahalle sakinleri, parktaki çöpleri toplamak için hafta sonu bir araya geliyor.", "Bu davranış aşağıdakilerden hangisine örnektir?", "Ortak sorumluluk bilincine", ["Kayıtsızlığa", "Bireysel çıkar sağlamaya", "Çevreyi kirletmeye"], "Ortak alanı birlikte temizlemek ortak sorumluluktur."),
 ])
 _SY_SEN["evimiz"][3].extend([
-    ("Bir öğrenci, haritada bir yerin enlem ve boylam değerlerini okuyarak yerini bulmaya çalışıyor.", "Öğrencinin bulmaya çalıştığı konum türü hangisidir?", "Mutlak konum", ["Göreceli konum", "Yükselti", "İklim"], "Enlem ve boylamla bulunan konum mutlak konumdur."),
+    ("Bir öğrenci, bir yerin enlem ve boylam değerlerini kullanarak yerini bulmaya çalışıyor.", "Öğrencinin bulmaya çalıştığı konum türü hangisidir?", "Mutlak konum", ["Göreceli konum", "Yükselti", "İklim"], "Enlem ve boylamla bulunan konum mutlak konumdur."),
     ("Bir bölgede akarsu, orman ve dağlar bulunuyor; insanlar da yol, baraj ve köprü yapmış.", "Bu bölgedeki ögelerden hangisi doğal çevre ögesidir?", "Akarsu", ["Baraj", "Yol", "Köprü"], "Doğada kendiliğinden oluşan ögeler doğal çevredir."),
     ("Bir mahallede yağmurdan sonra su baskınları oluyor; belediye ekipleri su tahliye kanallarını temizliyor.", "Bu çalışmanın amacı aşağıdakilerden hangisidir?", "Su baskını zararlarını azaltmak", ["Depremi önlemek", "Hava sıcaklığını artırmak", "Kar yağışını artırmak"], "Kanalların temizlenmesi su baskını zararını azaltır."),
     ("Bir aile, deprem sırasında “çök, kapan, tutun” hareketini uyguluyor.", "Bu davranışın amacı aşağıdakilerden hangisidir?", "Deprem anında kendini korumak", ["Depremi durdurmak", "Asansörle hızla inmek", "Pencereden sarkmak"], "Çök-kapan-tutun deprem anında korunma yöntemidir."),
@@ -21209,7 +21209,7 @@ _PARA = {
     "_ff_atik": [(r"Aşağıdaki atıklardan hangisi geri dönüşüm kutusuna atılmalıdır\?", ["Aşağıdaki atıklardan hangisi geri dönüşüm kutusuna atılmalıdır?", "Aşağıdakilerden hangisi geri dönüşüm için ayrı toplanması gereken bir atıktır?"])],
     "_sf_komsu": [(r"Aşağıdaki ülkelerden hangisi Türkiye ile kara sınırına sahip bir komşu devlettir\?", ["Aşağıdaki ülkelerden hangisi Türkiye ile kara sınırına sahip bir komşu devlettir?", "Türkiye’nin kara sınırı bulunan komşu devletlerinden biri aşağıdakilerden hangisidir?"])],
     "_sf_afet": [(r"Deprem anında aşağıdakilerden hangisi yapılmalıdır\?", ["Deprem anında aşağıdakilerden hangisi yapılmalıdır?", "Bir deprem sırasında güvende kalmak için aşağıdakilerden hangisi yapılmalıdır?"])],
-    "_en_time": [(r"What time is it\? \((\d+:\d+)\)", [r"What time is it? (\1)", r"Look at the clock: \1. What time is it?", r"Look at the clock: \1. What is the time in words?"])],
+    "_en_time": [(r"What time is it\? \((\d+:\d+)\)", [r"What time is it? (\1)"])],
 }
 
 

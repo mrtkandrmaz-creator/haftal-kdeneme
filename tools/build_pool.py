@@ -58,6 +58,13 @@ def _read_json(p):
 def _write_gz(p, obj):
     """Sıkıştırılmış JSON yazar; mtime=0 → içerik aynıysa bayt bayt aynı dosya (git farkı oluşmaz)."""
     import gzip
+    if os.path.isfile(p):  # içerik aynıysa dosyaya dokunma (zlib sürümü farkı gereksiz git farkı üretmesin)
+        try:
+            with gzip.open(p, "rt", encoding="utf-8") as f:
+                if json.load(f) == json.loads(json.dumps(obj, ensure_ascii=False)):
+                    return
+        except Exception:
+            pass
     tmp = p + ".tmp"
     with open(tmp, "wb") as raw:
         with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9) as gz:
