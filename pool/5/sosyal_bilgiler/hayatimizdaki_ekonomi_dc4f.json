@@ -159,27 +159,6 @@
 {
 "subject": "Sosyal Bilgiler",
 "topic": "İhtiyaç, istek ve bütçe",
-"passage": "Bir ailenin bir aydaki geliri ve harcamaları tabloda verilmiştir.",
-"question": "Aile, tüm harcamalarını yaptıktan sonra ayın sonunda kaç TL tasarruf etmiş olur?",
-"shape": null,
-"options": {
-"A": "50 TL",
-"B": "250 TL",
-"C": "150 TL",
-"D": "550 TL"
-},
-"answer": "A",
-"explanation": "Toplam gider 3450 TL; 3500 − 3450 = 50 TL.",
-"unit": "Hayatımızdaki Ekonomi",
-"topics": "Kaynakların verimli kullanımı, İhtiyaç, istek ve bütçe, Yaşadığı ildeki ekonomik faaliyetler",
-"d": 4,
-"ts": 1796398505,
-"src": "local",
-"fam": "_sf_yn_butce"
-},
-{
-"subject": "Sosyal Bilgiler",
-"topic": "İhtiyaç, istek ve bütçe",
 "passage": "",
 "question": "Fişe göre yapılan alışverişin toplam tutarı kaç ₺’dir?",
 "shape": {
@@ -4424,27 +4403,6 @@
 {
 "subject": "Sosyal Bilgiler",
 "topic": "İhtiyaç, istek ve bütçe",
-"passage": "Bir ailenin bir aydaki geliri ve harcamaları tabloda verilmiştir.",
-"question": "Aile, tüm harcamalarını yaptıktan sonra ayın sonunda kaç TL tasarruf etmiş olur?",
-"shape": null,
-"options": {
-"A": "600 TL",
-"B": "1000 TL",
-"C": "400 TL",
-"D": "500 TL"
-},
-"answer": "D",
-"explanation": "Toplam gider 2000 TL; 2500 − 2000 = 500 TL.",
-"unit": "Hayatımızdaki Ekonomi",
-"topics": "Kaynakların verimli kullanımı, İhtiyaç, istek ve bütçe, Yaşadığı ildeki ekonomik faaliyetler",
-"d": 4,
-"ts": 1796398505,
-"src": "local",
-"fam": "_sf_yn_butce"
-},
-{
-"subject": "Sosyal Bilgiler",
-"topic": "İhtiyaç, istek ve bütçe",
 "passage": "",
 "question": "Fişe göre yapılan alışverişin toplam tutarı kaç ₺’dir?",
 "shape": {
@@ -5399,27 +5357,6 @@
 "ts": 1796398505,
 "src": "local",
 "fam": "_sf_yn_r_ihtiyac"
-},
-{
-"subject": "Sosyal Bilgiler",
-"topic": "İhtiyaç, istek ve bütçe",
-"passage": "Bir ailenin bir aydaki geliri ve harcamaları tabloda verilmiştir.",
-"question": "Aile, tüm harcamalarını yaptıktan sonra ayın sonunda kaç TL tasarruf etmiş olur?",
-"shape": null,
-"options": {
-"A": "500 TL",
-"B": "400 TL",
-"C": "2100 TL",
-"D": "900 TL"
-},
-"answer": "B",
-"explanation": "Toplam gider 2100 TL; 2500 − 2100 = 400 TL.",
-"unit": "Hayatımızdaki Ekonomi",
-"topics": "Kaynakların verimli kullanımı, İhtiyaç, istek ve bütçe, Yaşadığı ildeki ekonomik faaliyetler",
-"d": 4,
-"ts": 1796398505,
-"src": "local",
-"fam": "_sf_yn_butce"
 },
 {
 "subject": "Sosyal Bilgiler",

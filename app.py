@@ -17832,6 +17832,44 @@ _SY_SEN = {
 }
 
 
+_SY_SEN["grup"][3].extend([
+    ("Bir ailede anne yemek yapıyor, baba alışveriş yapıyor, çocuklar da odalarını topluyor.", "Bu durum aile içinde aşağıdakilerden hangisini gösterir?", "Aile üyelerinin farklı rol ve sorumluluklar üstlendiğini", ["Aile üyelerinin hiç görev almadığını", "Yalnızca bir kişinin tüm işleri yaptığını", "Rollerin hiçbir zaman paylaşılmadığını"], "Ailede herkesin farklı rol ve sorumlulukları vardır."),
+    ("Bir okul tiyatrosunda Ayşe yönetmen, Kemal ışık sorumlusu, Defne oyuncu olarak görev alıyor.", "Bu çalışmanın başarılı olması için en çok hangisi gerekir?", "Herkesin üstlendiği rolü sorumlulukla yerine getirmesi", ["Herkesin aynı görevi yapması", "Görevlerin yalnızca bir kişide toplanması", "Kimsenin görev almaması"], "Grup çalışmasında roller sorumlulukla yerine getirilir."),
+    ("Selin, grup çalışmasında arkadaşlarının fikirlerini dinleyip ortak karar alınmasına yardımcı oluyor.", "Selin’in davranışı aşağıdakilerden hangisini gösterir?", "Birlikte çalışma ve saygı değerlerini", ["Kendi fikrini zorla kabul ettirmeyi", "Gruba önem vermemeyi", "Görevden kaçmayı"], "Dinlemek ve ortak karar almak birlikte çalışmanın gereğidir."),
+    ("Mahalle sakinleri, parktaki çöpleri toplamak için hafta sonu bir araya geliyor.", "Bu davranış aşağıdakilerden hangisine örnektir?", "Ortak sorumluluk bilincine", ["Kayıtsızlığa", "Bireysel çıkar sağlamaya", "Çevreyi kirletmeye"], "Ortak alanı birlikte temizlemek ortak sorumluluktur."),
+])
+_SY_SEN["evimiz"][3].extend([
+    ("Bir öğrenci, haritada bir yerin enlem ve boylam değerlerini okuyarak yerini bulmaya çalışıyor.", "Öğrencinin bulmaya çalıştığı konum türü hangisidir?", "Mutlak konum", ["Göreceli konum", "Yükselti", "İklim"], "Enlem ve boylamla bulunan konum mutlak konumdur."),
+    ("Bir bölgede akarsu, orman ve dağlar bulunuyor; insanlar da yol, baraj ve köprü yapmış.", "Bu bölgedeki ögelerden hangisi doğal çevre ögesidir?", "Akarsu", ["Baraj", "Yol", "Köprü"], "Doğada kendiliğinden oluşan ögeler doğal çevredir."),
+    ("Bir mahallede yağmurdan sonra su baskınları oluyor; belediye ekipleri su tahliye kanallarını temizliyor.", "Bu çalışmanın amacı aşağıdakilerden hangisidir?", "Su baskını zararlarını azaltmak", ["Depremi önlemek", "Hava sıcaklığını artırmak", "Kar yağışını artırmak"], "Kanalların temizlenmesi su baskını zararını azaltır."),
+    ("Bir aile, deprem sırasında “çök, kapan, tutun” hareketini uyguluyor.", "Bu davranışın amacı aşağıdakilerden hangisidir?", "Deprem anında kendini korumak", ["Depremi durdurmak", "Asansörle hızla inmek", "Pencereden sarkmak"], "Çök-kapan-tutun deprem anında korunma yöntemidir."),
+])
+_SY_SEN["miras"][3].extend([
+    ("Sümerler, Mezopotamya’da yaşamış ve yazıyı kullanan ilk toplumlardan biri olmuştur.", "Mezopotamya hangi iki nehrin arasında yer alır?", "Dicle ve Fırat", ["Nil ve Kızılırmak", "Sakarya ve Yeşilırmak", "Tuna ve Meriç"], "Mezopotamya, Dicle ile Fırat nehirleri arasındaki bölgedir."),
+    ("Bir öğrenci, İstanbul’daki Ayasofya’yı gezerken yapının farklı dönemlerde kullanıldığını öğreniyor.", "Ayasofya hangi şehrimizdedir?", "İstanbul", ["Edirne", "Bursa", "Konya"], "Ayasofya İstanbul’dadır."),
+    ("Efes Antik Kenti’ni gezen bir öğrenci, buradaki kütüphane ve tiyatronun korunması gerektiğini söylüyor.", "Bu düşünce aşağıdakilerden hangisini gösterir?", "Ortak miras ögelerinin gelecek nesillere aktarılması gerektiğini", ["Tarihî eserlerin önemsiz olduğunu", "Eserlere zarar verilebileceğini", "Eserlerin yıkılması gerektiğini"], "Ortak miras korunarak gelecek nesillere aktarılır."),
+    ("Bir ziyaretçi, tarihî bir ören yerinde duvara adını kazımak istiyor; rehber onu uyarıyor.", "Rehberin amacı aşağıdakilerden hangisidir?", "Tarihî eserleri korumak", ["Ziyaretçi sayısını azaltmak", "Eserlerin değerini düşürmek", "Ziyaretçiyi utandırmak"], "Tarihî eserlere zarar verilmemelidir."),
+])
+_SY_SEN["demo"][3].extend([
+    ("Okul meclisinde öğrenciler, kantin ile ilgili önerilerini yazılı olarak okul yönetimine iletiyor.", "Öğrencilerin bu davranışı aşağıdakilerden hangisini gösterir?", "Demokraside fikirlerini söyleme hakkını kullandıklarını", ["Kararların tek kişi tarafından alındığını", "Öğrencilerin sorumluluk almadığını", "Kuralların önemsiz olduğunu"], "Görüş bildirmek demokratik bir haktır."),
+    ("Bir öğrenci, sınıf kurallarına kendisi de uyuyor ve arkadaşlarına da hatırlatıyor.", "Bu davranış aşağıdakilerden hangisine örnektir?", "Kurallara uyma sorumluluğuna", ["Hak ihlaline", "Kayıtsızlığa", "Bencilliğe"], "Kurallara uymak vatandaşlık sorumluluğudur."),
+    ("Millî egemenliğin simgesi olan Türkiye Büyük Millet Meclisi’nde milletvekilleri halkın temsilcisi olarak görev yapar.", "Türkiye Büyük Millet Meclisi hangi tarihte açılmıştır?", "23 Nisan 1920", ["29 Ekim 1923", "30 Ağustos 1922", "19 Mayıs 1919"], "TBMM 23 Nisan 1920’de açılmıştır."),
+    ("Bir öğrenci, okulda yaşadığı sorunu çözmek için önce sınıf öğretmenine, sonra okul müdürüne başvuruyor.", "Bu davranış aşağıdakilerden hangisine örnektir?", "Haklarını uygun yollarla aramaya", ["Haksızlığa sessiz kalmaya", "Kuralları yok saymaya", "Sorunu büyütmeye"], "Sorunlar için yetkili kişilere başvurulur."),
+])
+_SY_SEN["eko"][3].extend([
+    ("Elif, harçlığının bir kısmını her hafta kumbarasında biriktiriyor.", "Bu davranış aşağıdakilerden hangisine örnektir?", "Tasarruf yapmaya", ["İsrafa", "Borçlanmaya", "Gereksiz harcamaya"], "Para biriktirmek tasarruftur."),
+    ("Ahmet, eski çantasını tamir ettirip kullanmaya devam ediyor; yeni çanta almıyor.", "Ahmet’in davranışı aşağıdakilerden hangisine katkı sağlar?", "Kaynakların verimli kullanılmasına", ["İsrafın artmasına", "Bütçenin bozulmasına", "Gereksiz tüketime"], "Eşyayı onarıp kullanmak kaynakları verimli kullanmaktır."),
+    ("Sınıfta öğrenciler, gereksiz yanan lambaları söndürüyor.", "Bu davranış aşağıdakilerden hangisini sağlar?", "Enerji tasarrufunu", ["Elektrik israfını", "Faturanın artmasını", "Kaynakların tükenmesini"], "Gereksiz lambayı söndürmek enerji tasarrufudur."),
+    ("Bir öğrenci, arkadaşındaki pahalı saati görünce hemen aynısını istiyor; ailesi bütçelerinin uygun olmadığını söylüyor.", "Öğrencinin bu talebi aşağıdakilerden hangisidir?", "İstek", ["İhtiyaç", "Zorunlu gider", "Temel gereksinim"], "Yaşamak için zorunlu olmayan şeyler istektir."),
+])
+_SY_SEN["tekn"][3].extend([
+    ("Bir öğrenci, gece geç saatte telefonla oyun oynamak yerine uyumayı tercih ediyor.", "Bu tercih aşağıdakilerden hangisini gösterir?", "Teknolojiyi sağlığına zarar vermeden kullanmayı", ["Teknolojiyi tamamen bırakmayı", "Uykuyu önemsememeyi", "Ekran süresini artırmayı"], "Dengeli teknoloji kullanımı sağlığı korur."),
+    ("Bir öğrenci, internette araştırma yaparken bilgiyi birkaç güvenilir kaynaktan karşılaştırıyor.", "Bu davranış aşağıdakilerden hangisine örnektir?", "Bilgiyi doğrulayarak bilinçli kullanmaya", ["Her bilgiye hemen inanmaya", "Kaynak aramamaya", "Bilgiyi hiç kullanmamaya"], "Bilgiyi doğrulamak bilinçli kullanıcı olmanın gereğidir."),
+    ("Bir öğrenci, şifresini arkadaşlarıyla paylaşmıyor; yalnızca kendisi biliyor.", "Bu davranış aşağıdakilerden hangisini sağlar?", "Hesap güvenliğini", ["Hesabın herkes tarafından kullanılmasını", "Kişisel bilgilerin yayılmasını", "Şifrenin unutulmasını"], "Şifreyi paylaşmamak hesabı korur."),
+    ("Çamaşır makinesi icat edilmeden önce çamaşırlar elde yıkanıyordu; bugün makine bu işi kısa sürede yapıyor.", "Bu değişim teknolojinin hangi etkisini gösterir?", "İşleri kolaylaştırıp zaman kazandırmasını", ["İşleri zorlaştırmasını", "Zaman kaybettirmesini", "Eski yöntemleri zorunlu kılmasını"], "Teknoloji günlük işleri kolaylaştırır."),
+])
+
+
 def _sy_sen_family(key):
     item, kw, topic, bank = _SY_SEN[key]
 
@@ -17942,6 +17980,37 @@ _DY_SEN = {
         ("Mimar Sinan, Edirne'de “ustalık eserim” dediği bir cami yapmıştır.", "Bu cami aşağıdakilerden hangisidir?", "Selimiye Camii", ["Sultanahmet Camii", "Süleymaniye Camii", "Kocatepe Camii"], "Mimar Sinan'ın ustalık eseri Selimiye Camii'dir."),
         ("Müslümanların namazda yöneldiği Kâbe, bir şehirdeki Mescid-i Haram'ın içindedir.", "Mescid-i Haram hangi şehirdedir?", "Mekke", ["Medine", "Kudüs", "İstanbul"], "Kâbe ve Mescid-i Haram Mekke'dedir.")]),
 }
+
+
+_DY_SEN["allah"][3].extend([
+    ("Bir öğrenci, gökyüzündeki yıldızların ve ayın düzenli hareketini izleyerek evrenin bir yaratıcısı olduğunu düşünüyor.", "Bu düşünce aşağıdakilerden hangisini güçlendirir?", "Allah’ın varlığına ve birliğine inancı", ["Her şeyin rastlantıyla oluştuğu düşüncesini", "Gücün yalnızca insanda olduğu düşüncesini", "Evrenin kendiliğinden oluştuğu düşüncesini"], "Evrendeki düzen Allah’ın varlığının delillerindendir."),
+    ("Defne, dua ederken içinden söylediği isteklerini bile Allah’ın işittiğini düşünüyor.", "Defne’nin düşündüğü Allah’ın güzel ismi aşağıdakilerden hangisidir?", "es-Semî‘", ["el-Gaffâr", "er-Rezzâk", "el-Hâlık"], "es-Semî‘, her şeyi işiten demektir."),
+    ("Bir öğrenci, her şeyi yoktan var eden Allah’ın ismini öğreniyor.", "Bu isim aşağıdakilerden hangisidir?", "el-Hâlık", ["el-Gaffâr", "er-Rezzâk", "es-Semî‘"], "el-Hâlık, yaratan demektir."),
+    ("Ece, her şeyi bilen Allah’ın gizli açık hiçbir şeyi bilmeden bırakmadığını düşünüyor.", "Ece’nin düşündüğü Allah’ın güzel ismi aşağıdakilerden hangisidir?", "el-Alîm", ["er-Rezzâk", "el-Hâlık", "el-Gaffâr"], "el-Alîm, her şeyi bilen demektir."),
+])
+_DY_SEN["namaz"][3].extend([
+    ("Bir çocuk, öğle namazının farzının kaç rekât olduğunu öğreniyor.", "Öğle namazının farzı kaç rekâttır?", "4 rekât", ["2 rekât", "3 rekât", "5 rekât"], "Öğle namazının farzı dört rekâttır."),
+    ("Ece, ikindi namazını kılmak için ezanı bekliyor.", "İkindi namazının farzı kaç rekâttır?", "4 rekât", ["2 rekât", "3 rekât", "5 rekât"], "İkindi namazının farzı dört rekâttır."),
+    ("Bir öğrenci, günde kaç vakit farz namaz kılındığını öğreniyor.", "Bir günde kılınan farz namaz sayısı kaçtır?", "5 vakit", ["3 vakit", "4 vakit", "6 vakit"], "Günde beş vakit namaz kılınır."),
+    ("Cuma günü öğle vakti insanlar camide toplanıp hutbeyi dinliyor ve cemaatle namaz kılıyor.", "Bu namaz aşağıdakilerden hangisidir?", "Cuma namazı", ["Cenaze namazı", "Bayram namazı", "Teravih namazı"], "Cuma günü cemaatle kılınan namaz Cuma namazıdır."),
+])
+_DY_SEN["kuran"][3].extend([
+    ("Bir öğrenci, Kur’an-ı Kerim’de kaç sure bulunduğunu araştırıyor.", "Kur’an-ı Kerim’de kaç sure vardır?", "114 sure", ["30 sure", "99 sure", "124 sure"], "Kur’an-ı Kerim 114 sureden oluşur."),
+    ("Ece, Kur’an-ı Kerim’in ilk suresini öğrenmek istiyor.", "Kur’an-ı Kerim’in ilk suresi aşağıdakilerden hangisidir?", "Fâtiha suresi", ["Bakara suresi", "İhlâs suresi", "Kevser suresi"], "Kur’an-ı Kerim’in ilk suresi Fâtiha’dır."),
+    ("Mert, Kur’an-ı Kerim’in son suresini ezberlemek istiyor.", "Kur’an-ı Kerim’in son suresi aşağıdakilerden hangisidir?", "Nâs suresi", ["Fâtiha suresi", "Bakara suresi", "Alak suresi"], "Kur’an-ı Kerim’in son suresi Nâs’tır."),
+    ("Bir öğrenci, Kur’an-ı Kerim’in yirmi üç yıl boyunca parça parça indirildiğini öğreniyor.", "Kur’an-ı Kerim kime indirilmiştir?", "Hz. Muhammed’e", ["Hz. Musa’ya", "Hz. İsa’ya", "Hz. Davud’a"], "Kur’an-ı Kerim Hz. Muhammed’e indirilmiştir."),
+])
+_DY_SEN["kissa"][3].extend([
+    ("Bir peygamber, ateşe atılmasına rağmen Allah’a güvenmiş ve putlara tapmamıştır.", "Bu kıssa hangi peygambere aittir?", "Hz. İbrahim", ["Hz. Nuh", "Hz. Yusuf", "Hz. Eyüp"], "Ateşe atılan peygamber Hz. İbrahim’dir."),
+    ("Bir peygamber, bir balığın karnında Allah’a yalvarıp tövbe etmiştir.", "Bu kıssa hangi peygambere aittir?", "Hz. Yunus", ["Hz. Musa", "Hz. İbrahim", "Hz. Nuh"], "Balığın karnında dua eden peygamber Hz. Yunus’tur."),
+    ("Hz. Muhammed, gençliğinden beri doğru sözlü olduğu için insanlar arasında “el-Emîn” diye anılmıştır.", "“el-Emîn” sözü aşağıdakilerden hangisini ifade eder?", "Güvenilir kişi", ["Cimri kişi", "Yalancı kişi", "Kibirli kişi"], "el-Emîn, güvenilir demektir."),
+    ("Hz. İsa’ya Allah tarafından bir kitap verilmiştir.", "Bu kitap aşağıdakilerden hangisidir?", "İncil", ["Tevrat", "Zebur", "Kur’an-ı Kerim"], "Hz. İsa’ya İncil verilmiştir."),
+])
+_DY_SEN["cami"][3].extend([
+    ("Bir öğrenci, camide abdest alınan, ortasında çeşmesi bulunan bölümü görüyor.", "Bu bölüm aşağıdakilerden hangisidir?", "Şadırvan", ["Minber", "Mihrap", "Minare"], "Abdest alınan çeşmeli bölüme şadırvan denir."),
+    ("Bir öğrenci, caminin üstünü örten yarım küre biçimindeki bölümün adını öğreniyor.", "Bu bölüm aşağıdakilerden hangisidir?", "Kubbe", ["Minber", "Mihrap", "Şadırvan"], "Caminin üstünü örten yarım küre kubbedir."),
+    ("Mimar Sinan, İstanbul’da Kanunî Sultan Süleyman adına bir cami yapmıştır.", "Bu cami aşağıdakilerden hangisidir?", "Süleymaniye Camii", ["Selimiye Camii", "Sultanahmet Camii", "Kocatepe Camii"], "Süleymaniye Camii İstanbul’dadır ve Mimar Sinan’ın eseridir."),
+])
 
 
 def _dy_sen_family(key):

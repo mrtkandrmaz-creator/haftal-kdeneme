@@ -607,3 +607,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## İngilizce: şekilsiz tablo sorusu
 - 5. sınıf İngilizce havuzunda "Look at the table/clock" diyen şekilsiz 10 kayıt vardı (`_en_adv` 8, `_en_time` 2). `_en_adv` artık değerleri tablo şeklinde gösteriyor; eski şekilsiz 10 kayıt havuzdan silindi.
 - Kapsam raporundaki İngilizce "ince alan"lar etiket farkından kaynaklanıyor: soru metnine göre zayıf alan yok (6.696 soru, %62 şekilli; sıklık zarfı, soru ekleri, saat, ev türleri için kalıplar mevcut).
+
+## Sosyal ve Din: senaryo soruları genişletildi
+- Her senaryo ailesinde yalnızca 3-5 sabit soru vardı (tekrar riski, "ince alan"ların gerçek nedeni). Sosyal'de 6 aileye (grup, evimiz, miras, demo, eko, tekn) 4'er; Din'de 5 aileye (allah, namaz, kuran, kissa, cami) 3-4'er yeni senaryo eklendi. Hepsi tek doğru cevaplı, üç farklı yanlış şıklı ve açıklamalı.
+- Eski `_sf_yn_butce` kayıtlarından "tabloda verilmiştir" diyen ama tablosu olmayan 3 tanesi havuzdan silindi.
+- Not: yeni içerik MEB 5. sınıf düzeyinde ve yaygın bilgilerden seçildi; yine de öğretmen/okul kontrolünden geçmesi önerilir.
