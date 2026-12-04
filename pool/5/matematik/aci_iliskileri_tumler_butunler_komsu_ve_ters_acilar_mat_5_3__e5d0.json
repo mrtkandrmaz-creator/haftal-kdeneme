@@ -1701,30 +1701,6 @@
 "subject": "Matematik",
 "topic": "Toplamı 90° ve 180° olan ikililer",
 "passage": "",
-"question": "Aşağıdaki problemi çözünüz.\nÖlçüleri 43° ve 47° olan iki açı için aşağıdakilerden hangisi doğrudur?",
-"shape": null,
-"options": {
-"A": "Açıortaylardır",
-"B": "Tümler açılardır",
-"C": "Bütünler açılardır",
-"D": "Ters açılardır"
-},
-"answer": "B",
-"explanation": "43 + 47 = 90 olduğundan tümler açılardır.",
-"kz": [
-"MAT.5.3.4"
-],
-"unit": "Açı İlişkileri: Tümler, Bütünler, Komşu ve Ters Açılar (MAT.5.3.4)",
-"topics": "Tümler açılar (toplamı 90°), Bütünler açılar (toplamı 180°), Komşu açılar, Ters (karşıt) açılar, Kesişen iki doğrunun oluşturduğu açılar",
-"d": 2,
-"ts": 1796333009,
-"src": "local",
-"fam": "_mf_ac_cift"
-},
-{
-"subject": "Matematik",
-"topic": "Toplamı 90° ve 180° olan ikililer",
-"passage": "",
 "question": "Konu tekrarı için hazırlanan bir soru:\nDuvar yere diktir. Bir merdiven yere dayandığında yerle 55° açı yapmaktadır. Merdivenin duvarla yaptığı açı kaç derecedir?",
 "shape": null,
 "options": {
@@ -3762,30 +3738,6 @@
 "ts": 1796333009,
 "src": "local",
 "fam": "_mf_ac_fark"
-},
-{
-"subject": "Matematik",
-"topic": "Toplamı 90° ve 180° olan ikililer",
-"passage": "",
-"question": "Bir çalışma kâğıdında şu soru vardır.\nÖlçüleri 27° ve 63° olan iki açı için aşağıdakilerden hangisi doğrudur?",
-"shape": null,
-"options": {
-"A": "Bütünler açılardır",
-"B": "Ters açılardır",
-"C": "Tümler açılardır",
-"D": "Açıortaylardır"
-},
-"answer": "C",
-"explanation": "27 + 63 = 90 olduğundan tümler açılardır.",
-"kz": [
-"MAT.5.3.4"
-],
-"unit": "Açı İlişkileri: Tümler, Bütünler, Komşu ve Ters Açılar (MAT.5.3.4)",
-"topics": "Tümler açılar (toplamı 90°), Bütünler açılar (toplamı 180°), Komşu açılar, Ters (karşıt) açılar, Kesişen iki doğrunun oluşturduğu açılar",
-"d": 2,
-"ts": 1796333009,
-"src": "local",
-"fam": "_mf_ac_cift"
 },
 {
 "subject": "Matematik",

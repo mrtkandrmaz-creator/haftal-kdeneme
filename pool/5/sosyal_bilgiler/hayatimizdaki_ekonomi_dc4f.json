@@ -15865,27 +15865,6 @@
 "subject": "Sosyal Bilgiler",
 "topic": "Hayatımızdaki Ekonomi",
 "passage": "",
-"question": "I. Buğday ekmek ve hayvancılık bankacılık faaliyetidir.\nII. Oyun konsolu bir istektir.\nIII. Kaynakları gereksiz yere kullanmaya israf denir.\nYukarıda “Hayatımızdaki Ekonomi” ile ilgili verilen bilgilerden hangileri doğrudur?",
-"shape": null,
-"options": {
-"A": "Yalnız I",
-"B": "I ve II",
-"C": "I ve III",
-"D": "II ve III"
-},
-"answer": "D",
-"explanation": "Doğru ifadeler: II, III. Diğer ifadeler yanlıştır.",
-"unit": "Hayatımızdaki Ekonomi",
-"topics": "Kaynakların verimli kullanımı, İhtiyaç, istek ve bütçe, Yaşadığı ildeki ekonomik faaliyetler",
-"d": 4,
-"ts": 1796333081,
-"src": "local",
-"fam": "_bks4_0_onc"
-},
-{
-"subject": "Sosyal Bilgiler",
-"topic": "Hayatımızdaki Ekonomi",
-"passage": "",
 "question": "I. Öğretmenlik, doktorluk ve sürücülük hizmet sektöründe yer alır.\nII. Karşılanmasa da yaşamı sürdürebileceğimiz arzulara ihtiyaç denir.\nIII. Harçlığını plana göre harcayan çocuk bütçe yapma alışkanlığı kazanmıştır.\nYukarıda “Hayatımızdaki Ekonomi” ile ilgili verilen bilgilerden hangileri doğrudur?",
 "shape": null,
 "options": {

@@ -1,6 +1,6 @@
 # Gece doğrulama sağlık özeti
 
-_2026-12-02_ · durum: **sağlıklı**
+_2026-12-04_ · durum: **sağlıklı**
 
 ## Adımlar
 
@@ -15,4 +15,5 @@ _2026-12-02_ · durum: **sağlıklı**
 
 | Gün | Denetlenen | Doğrulanan | Kesin hatalı | Ulaşılamayan |
 |---|---|---|---|---|
+| 2026-12-04 | 240 | 223 | 13 | 4 |
 | 2026-12-02 | 240 | 225 | 15 | 0 |

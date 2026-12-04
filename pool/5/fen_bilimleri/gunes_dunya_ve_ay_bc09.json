@@ -22218,45 +22218,6 @@
 "subject": "Fen Bilimleri",
 "topic": "Güneş, Dünya ve Ay'ın büyüklükleri",
 "passage": "",
-"question": "Yandaki şekilde Güneş, Dünya ve Ay'ın büyüklükleri karşılaştırmalı olarak gösterilmiştir. Gök cisimleri harflerle belirtilmiştir.\nBu bilgilere göre T ile gösterilen gök cismi aşağıdakilerden hangisidir?",
-"shape": {
-"type": "uzy",
-"sub_type": "buyukluk",
-"panels": [
-{
-"kind": "g2",
-"label": "N"
-},
-{
-"kind": "g3",
-"label": "T"
-},
-{
-"kind": "g1",
-"label": "M"
-}
-],
-"show_names": false
-},
-"options": {
-"A": "Güneş",
-"B": "Ay",
-"C": "Dünya",
-"D": "Mars"
-},
-"answer": "B",
-"explanation": "T ile gösterilen cismin büyüklüğü ve görünüşü Ay'a aittir.",
-"unit": "Güneş, Dünya ve Ay",
-"topics": "Güneş'in yapısı ve dönme hareketi, Ay'ın özellikleri, dönme ve dolanma hareketleri, Ay'ın evreleri, Güneş, Dünya ve Ay'ın hareketleri ve büyüklükleri",
-"d": 2,
-"ts": 1796333039,
-"src": "local",
-"fam": "_ff_uz_buy_ad"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Güneş, Dünya ve Ay'ın büyüklükleri",
-"passage": "",
 "question": "Yandaki şekilde Güneş, Dünya ve Ay'ın büyüklükleri karşılaştırmalı olarak gösterilmiştir. Gök cisimleri harflerle belirtilmiştir.\nVerilenlere göre bu gök cisimlerinin büyüklükleri büyükten küçüğe doğru hangi seçenekte doğru sıralanmıştır?",
 "shape": {
 "type": "uzy",
@@ -55483,45 +55444,6 @@
 "ts": 1796333039,
 "src": "local",
 "fam": "_ff_uz_buy_en"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Güneş, Dünya ve Ay'ın büyüklükleri",
-"passage": "",
-"question": "Şekilde Güneş, Dünya ve Ay'ın büyüklükleri karşılaştırmalı olarak gösterilmiştir. Gök cisimleri harflerle belirtilmiştir.\nBu bilgilere göre L ile gösterilen gök cismi aşağıdakilerden hangisidir?",
-"shape": {
-"type": "uzy",
-"sub_type": "buyukluk",
-"panels": [
-{
-"kind": "g2",
-"label": "S"
-},
-{
-"kind": "g3",
-"label": "L"
-},
-{
-"kind": "g1",
-"label": "K"
-}
-],
-"show_names": false
-},
-"options": {
-"A": "Ay",
-"B": "Dünya",
-"C": "Güneş",
-"D": "Mars"
-},
-"answer": "A",
-"explanation": "L ile gösterilen cismin büyüklüğü ve görünüşü Ay'a aittir.",
-"unit": "Güneş, Dünya ve Ay",
-"topics": "Güneş'in yapısı ve dönme hareketi, Ay'ın özellikleri, dönme ve dolanma hareketleri, Ay'ın evreleri, Güneş, Dünya ve Ay'ın hareketleri ve büyüklükleri",
-"d": 2,
-"ts": 1796333039,
-"src": "local",
-"fam": "_ff_uz_buy_ad"
 },
 {
 "subject": "Fen Bilimleri",

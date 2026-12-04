@@ -4270,57 +4270,6 @@
 },
 {
 "subject": "Matematik",
-"topic": "Yüzdeler",
-"passage": "",
-"question": "Bir çalışma kâğıdında şu soru vardır.\nŞekilde eş parçalara bölünmüş dört bütünün taralı kısımları gösterilmiştir.\nBuna göre kaç şekilde taralı kısım 0,5 değerine eşittir?",
-"shape": {
-"type": "kes",
-"sub_type": "kart",
-"per_row": 2,
-"cards": [
-{
-"kind": "serit",
-"k": 5,
-"label": "P"
-},
-{
-"kind": "serit",
-"k": 5,
-"label": "S"
-},
-{
-"kind": "serit",
-"k": 5,
-"label": "K"
-},
-{
-"kind": "serit",
-"k": 6,
-"label": "L"
-}
-],
-"show_names": false
-},
-"options": {
-"A": "0",
-"B": "1",
-"C": "2",
-"D": "3"
-},
-"answer": "D",
-"explanation": "Taralı kısmı 50/100 = 0,5 = %50 olan şekil sayısı 3'dür.",
-"kz": [
-"MAT.5.1.3"
-],
-"unit": "Ondalık Gösterim ve Yüzdeler",
-"topics": "Ondalık gösterim, Yüzde kavramı",
-"d": 4,
-"ts": 1796333027,
-"src": "local",
-"fam": "_mf_od_esit_say"
-},
-{
-"subject": "Matematik",
 "topic": "Ondalık gösterim",
 "passage": "",
 "question": "Öğretmen, öğrencilerden aşağıdakini çözmelerini istiyor.\nGörseldeki sayı doğrusunda her tam bölüm 10 eş aralığa bölünmüştür.\nBuna göre R noktası hangi ondalık sayıyı gösterir?",
@@ -46056,57 +46005,6 @@
 },
 {
 "subject": "Matematik",
-"topic": "Yüzdeler",
-"passage": "",
-"question": "Ders sonunda küçük bir değerlendirme yapılıyor.\nŞekilde eş parçalara bölünmüş dört bütünün taralı kısımları görülmektedir.\nBuna göre kaç şekilde taralı kısım 0,8 değerine eşittir?",
-"shape": {
-"type": "kes",
-"sub_type": "kart",
-"per_row": 2,
-"cards": [
-{
-"kind": "grid",
-"k": 80,
-"label": "T"
-},
-{
-"kind": "grid",
-"k": 10,
-"label": "P"
-},
-{
-"kind": "serit",
-"k": 8,
-"label": "S"
-},
-{
-"kind": "grid",
-"k": 80,
-"label": "M"
-}
-],
-"show_names": false
-},
-"options": {
-"A": "0",
-"B": "1",
-"C": "2",
-"D": "3"
-},
-"answer": "D",
-"explanation": "Taralı kısmı 80/100 = 0,8 = %80 olan şekil sayısı 3'dür.",
-"kz": [
-"MAT.5.1.3"
-],
-"unit": "Ondalık Gösterim ve Yüzdeler",
-"topics": "Ondalık gösterim, Yüzde kavramı",
-"d": 4,
-"ts": 1796333027,
-"src": "local",
-"fam": "_mf_od_esit_say"
-},
-{
-"subject": "Matematik",
 "topic": "Ondalık gösterim",
 "passage": "",
 "question": "Bir okul yazılısında şu soru yer almıştır.\nYandaki sayı doğrusunda her tam bölüm 10 eş aralığa bölünmüştür.\nBuna göre S noktası hangi ondalık sayıyı gösterir?",
@@ -74004,57 +73902,6 @@
 "ts": 1796333027,
 "src": "local",
 "fam": "_mf_od_onluk"
-},
-{
-"subject": "Matematik",
-"topic": "Yüzdeler",
-"passage": "",
-"question": "Bir deneme sınavında şu soru sorulmuştur.\nVerilen şekilde eş parçalara bölünmüş dört bütünün taralı kısımları görülmektedir.\nBuna göre kaç şekilde taralı kısım 0,3 değerine eşittir?",
-"shape": {
-"type": "kes",
-"sub_type": "kart",
-"per_row": 2,
-"cards": [
-{
-"kind": "grid",
-"k": 40,
-"label": "K"
-},
-{
-"kind": "grid",
-"k": 30,
-"label": "R"
-},
-{
-"kind": "serit",
-"k": 8,
-"label": "P"
-},
-{
-"kind": "grid",
-"k": 30,
-"label": "S"
-}
-],
-"show_names": false
-},
-"options": {
-"A": "0",
-"B": "1",
-"C": "2",
-"D": "3"
-},
-"answer": "C",
-"explanation": "Taralı kısmı 30/100 = 0,3 = %30 olan şekil sayısı 2'dür.",
-"kz": [
-"MAT.5.1.3"
-],
-"unit": "Ondalık Gösterim ve Yüzdeler",
-"topics": "Ondalık gösterim, Yüzde kavramı",
-"d": 4,
-"ts": 1796333027,
-"src": "local",
-"fam": "_mf_od_esit_say"
 },
 {
 "subject": "Matematik",

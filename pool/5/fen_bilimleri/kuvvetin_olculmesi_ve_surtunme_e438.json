@@ -14831,54 +14831,6 @@
 "subject": "Fen Bilimleri",
 "topic": "Kuvvet ve sürtünme",
 "passage": "",
-"question": "Çalışma kâğıdındaki şekle bakarak aşağıdaki soruyu çözünüz.\nŞekilde cisimlere kuvvet uygulanan 5 durum gösterilmiştir.\nBuna göre kaç tanesinde uygulanan kuvvet cismin şeklini değiştirmiştir?",
-"shape": {
-"type": "kuv",
-"sub_type": "etki",
-"items": [
-{
-"kind": "hamur",
-"label": "R"
-},
-{
-"kind": "top_vur",
-"label": "S"
-},
-{
-"kind": "yay_uz",
-"label": "K"
-},
-{
-"kind": "yon",
-"label": "N"
-},
-{
-"kind": "kutu_it",
-"label": "T"
-}
-],
-"per_row": 3,
-"show_names": false
-},
-"options": {
-"A": "0",
-"B": "2",
-"C": "3",
-"D": "4"
-},
-"answer": "B",
-"explanation": "Şekilde 2 durumda kuvvet cismin şeklini değiştirmiştir.",
-"unit": "Kuvvetin Ölçülmesi ve Sürtünme",
-"topics": "Kuvvetin etkileri ve büyüklüğü (dinamometre, newton), Dinamometre modeli, Kütle, yer çekimi ve ağırlık, Sürtünme kuvveti ve etkileri",
-"d": 3,
-"ts": 1796333049,
-"src": "local",
-"fam": "_ff_kv_etki_say"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Kuvvet ve sürtünme",
-"passage": "",
 "question": "Şekilde verilenleri dikkate alarak aşağıdaki soruyu cevaplayınız.\nŞekilde cisimlere kuvvet uygulanan dört durum gösterilmiştir.\nBuna göre hangi iki durumda uygulanan kuvvet durgun cismi hareket ettirmiştir?",
 "shape": {
 "type": "kuv",
@@ -43749,54 +43701,6 @@
 "ts": 1796333049,
 "src": "local",
 "fam": "_ff_kv_etki_tek"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Kuvvet ve sürtünme",
-"passage": "",
-"question": "Çalışma kâğıdındaki şekle bakarak aşağıdaki soruyu çözünüz.\nŞekilde cisimlere kuvvet uygulanan 5 durum gösterilmiştir.\nBuna göre kaç tanesinde uygulanan kuvvet cismin şeklini değiştirmiştir?",
-"shape": {
-"type": "kuv",
-"sub_type": "etki",
-"items": [
-{
-"kind": "top_vur",
-"label": "T"
-},
-{
-"kind": "kutu_it",
-"label": "S"
-},
-{
-"kind": "yay_sik",
-"label": "N"
-},
-{
-"kind": "fren",
-"label": "P"
-},
-{
-"kind": "hamur",
-"label": "L"
-}
-],
-"per_row": 3,
-"show_names": false
-},
-"options": {
-"A": "0",
-"B": "1",
-"C": "2",
-"D": "4"
-},
-"answer": "C",
-"explanation": "Şekilde 2 durumda kuvvet cismin şeklini değiştirmiştir.",
-"unit": "Kuvvetin Ölçülmesi ve Sürtünme",
-"topics": "Kuvvetin etkileri ve büyüklüğü (dinamometre, newton), Dinamometre modeli, Kütle, yer çekimi ve ağırlık, Sürtünme kuvveti ve etkileri",
-"d": 3,
-"ts": 1796333049,
-"src": "local",
-"fam": "_ff_kv_etki_say"
 },
 {
 "subject": "Fen Bilimleri",

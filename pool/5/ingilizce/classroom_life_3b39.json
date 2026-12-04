@@ -1892,27 +1892,6 @@
 "subject": "İngilizce",
 "topic": "Classroom Life",
 "passage": "",
-"question": "___ there a map on the wall?",
-"shape": null,
-"options": {
-"A": "Do",
-"B": "Does",
-"C": "Are",
-"D": "Is"
-},
-"answer": "D",
-"explanation": "Is there a map on the wall?",
-"unit": "Classroom Life",
-"topics": "Classroom objects, School subjects, Timetable, Days of the week, Telling the time, There is/are",
-"d": 2,
-"ts": 1796333101,
-"src": "local",
-"fam": "_bke1_5_tek"
-},
-{
-"subject": "İngilizce",
-"topic": "Classroom Life",
-"passage": "",
 "question": "Which sentence about “There is/are” is correct?",
 "shape": null,
 "options": {

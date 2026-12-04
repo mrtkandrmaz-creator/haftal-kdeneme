@@ -5603,36 +5603,6 @@
 },
 {
 "subject": "Matematik",
-"topic": "Üçgenleri sayma",
-"passage": "",
-"question": "Şekildeki ABC üçgeni, kenarlarına paralel doğru parçalarıyla 9 eş küçük üçgene bölünmüştür. Şekilde her boyuttaki üçgenler sayıldığında toplam kaç üçgen vardır?",
-"shape": {
-"type": "geo",
-"sub_type": "nested_triangles",
-"mode": "grid",
-"n": 3,
-"show_names": false
-},
-"options": {
-"A": "12",
-"B": "13",
-"C": "14",
-"D": "15"
-},
-"answer": "B",
-"explanation": "Yukarı bakan: boyu 1 olan 6, boyu 2 olan 3, boyu 3 olan 1 (ABC) = 10; aşağı bakan boyu 1 olan 3. Toplam 10 + 3 = 13.",
-"kz": [
-"MAT.5.3.5"
-],
-"unit": "Çokgenler ve Çember (MAT.5.3.5-7)",
-"topics": "Çokgenlerin elemanları, Çember ve daire elemanları, Çokgen çizimi",
-"d": 4,
-"ts": 1796333011,
-"src": "local",
-"fam": "_mf_ntri"
-},
-{
-"subject": "Matematik",
 "topic": "Çember ve üçgen",
 "passage": "",
 "question": "Bir kitaptaki etkinlik inceleniyor.\nVerilen şekilde A ve B merkezli iki çember C noktasında kesişmektedir. Çemberlerin yarıçapları ve merkezleri arasındaki uzaklık şekilde verilmiştir. Buna göre ABC üçgeninin çevresi kaç cm’dir?",

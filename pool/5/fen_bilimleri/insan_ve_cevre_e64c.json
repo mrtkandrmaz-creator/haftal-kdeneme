@@ -6397,58 +6397,6 @@
 "subject": "Fen Bilimleri",
 "topic": "Geri dönüşüm",
 "passage": "",
-"question": "Öğretmenin tahtaya çizdiği şekle göre soruya cevap veriniz.\nŞekilde evde biriken bazı atıklar gösterilmiştir.\nBuna göre şekildeki atıkların kaç tanesi geri dönüşüm kutusuna atılabilir?",
-"shape": {
-"type": "cev",
-"sub_type": "esya",
-"per_row": 3,
-"panels": [
-{
-"kind": "pecete",
-"label": "P"
-},
-{
-"kind": "elma",
-"label": "M"
-},
-{
-"kind": "elma",
-"label": "L"
-},
-{
-"kind": "elma",
-"label": "R"
-},
-{
-"kind": "muz",
-"label": "T"
-},
-{
-"kind": "gazete",
-"label": "K"
-}
-],
-"show_names": false
-},
-"options": {
-"A": "0",
-"B": "1",
-"C": "2",
-"D": "4"
-},
-"answer": "B",
-"explanation": "Cam, kâğıt, plastik ve metal atıklar geri dönüştürülebilir; bunların sayısı 1'dür.",
-"unit": "İnsan ve Çevre",
-"topics": "Evsel atıklar ve atık azaltma, Geri dönüşüm ve geri dönüştürülebilen maddeler, Kaynakların etkili kullanımı, Atık yönetimi, İnsan faaliyetlerinin çevreye etkisi",
-"d": 3,
-"ts": 1796333063,
-"src": "local",
-"fam": "_ff_cv_say"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Geri dönüşüm",
-"passage": "",
 "question": "Çalışma kâğıdındaki şekle bakarak soruya cevap veriniz.\nŞekilde renkli geri dönüşüm kutuları harflerle gösterilmiştir.\nPlastik şişeler hangi harfle gösterilen kutuya atılmalıdır?",
 "shape": {
 "type": "cev",
