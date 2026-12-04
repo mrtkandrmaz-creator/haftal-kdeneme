@@ -600,3 +600,10 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## Fen: şekilsiz ölçüm soruları
 - Fen havuzunda ölçülen değer içeren şekilsiz soru taraması: 18.260 sorudan yalnızca 6 gerçek ihlal (diğer 44 kayıt değer içeren kavram ifadesi). `_ff_spring` ve `_ff_isi` (ısı yönü) artık değerleri tabloda gösteriyor; şekilsiz `_ff_weight` üretimden çıkarıldı (şekilli karşılığı `_ff_yn2_dina_ay`).
 - Havuzdan bu üç ailenin şekilsiz 12 kaydı silindi. Kapsam raporundaki Fen "ince alan"ların çoğu etiket yazımı farkından kaynaklanıyor; soru metnine göre kapsam yeterli (ısı iletimi 544, Ay evreleri 2.917, hâl değişimi 720 soru).
+
+## İngilizce: şekilsiz tablo sorusu
+- 5. sınıf İngilizce havuzunda "Look at the table/clock" diyen şekilsiz 10 kayıt vardı (`_en_adv` 8, `_en_time` 2). `_en_adv` artık değerleri tablo şeklinde gösteriyor; eski şekilsiz 10 kayıt havuzdan silindi.
+- Kapsam raporundaki İngilizce "ince alan"lar etiket farkından kaynaklanıyor: soru metnine göre zayıf alan yok (6.696 soru, 
+## İngilizce: şekilsiz tablo sorusu
+- 5. sınıf İngilizce havuzunda "Look at the table/clock" diyen şekilsiz 10 kayıt vardı (`_en_adv` 8, `_en_time` 2). `_en_adv` artık değerleri tablo şeklinde gösteriyor; eski şekilsiz 10 kayıt havuzdan silindi.
+- Kapsam raporundaki İngilizce "ince alan"lar etiket farkından kaynaklanıyor: soru metnine göre zayıf alan yok (6.696 soru, %62 şekilli; sıklık zarfı, soru ekleri, saat, ev türleri için kalıplar mevcut).

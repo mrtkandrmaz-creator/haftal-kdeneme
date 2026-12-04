@@ -20388,8 +20388,15 @@ def _en_adv(subject):
     L = [("always", "100%"), ("usually", "90%"), ("sometimes", "50%"), ("rarely", "10%"), ("never", "0%")]
     a, p = random.choice(L)
     nm = random.choice(_NAMES)
-    q = f"Look at the table: {nm} goes to the library {p} of the weeks. Which adverb of frequency completes the sentence? “{nm} ________ goes to the library.”"
-    return _en_q("Adverbs of Frequency", q, a, [x for x, _p in L if x != a], f"{p} → {a}.")
+    q = f"Look at the table. Which adverb of frequency completes the sentence? “{nm} ________ goes to the library.”"
+    others = [(n2, random.choice(["100%", "90%", "50%", "10%", "0%"])) for n2 in random.sample([x for x in _NAMES if x != nm], 2)]
+    rows = [[nm, p]] + [[n2, p2] for n2, p2 in others]
+    random.shuffle(rows)
+    shp = _en_doc("LIBRARY VISITS", [["grid", ["Name", "Weeks he/she goes to the library"], rows]], theme="turkuaz", deco="stars")
+    r = _en_q("Adverbs of Frequency", q, a, [x for x, _p in L if x != a], f"{nm}: {p} → {a}.")
+    if r:
+        r["shape"] = shp
+    return r
 
 
 _en_adv.__name__ = "_en_adv"

@@ -583,27 +583,6 @@
 },
 {
 "subject": "İngilizce",
-"topic": "Telling the Time",
-"passage": "",
-"question": "Look at the clock: 12:45. What is the time in words?",
-"shape": null,
-"options": {
-"A": "quarter past twelve",
-"B": "half past twelve",
-"C": "quarter to one",
-"D": "twelve o’clock"
-},
-"answer": "C",
-"explanation": "12:45 → quarter to one.",
-"unit": "Classroom Life",
-"topics": "Classroom objects, School subjects, Timetable, Days of the week, Telling the time, There is/are",
-"d": 2,
-"ts": 1796369757,
-"src": "local",
-"fam": "_en_time"
-},
-{
-"subject": "İngilizce",
 "topic": "Vocabulary",
 "passage": "",
 "question": "Three of the words are in the same group. Which one is different?",
@@ -2648,27 +2627,6 @@
 "ts": 1796369757,
 "src": "local",
 "fam": "_en_day"
-},
-{
-"subject": "İngilizce",
-"topic": "Telling the Time",
-"passage": "",
-"question": "Look at the clock: 12:30. What time is it?",
-"shape": null,
-"options": {
-"A": "half past one",
-"B": "quarter past twelve",
-"C": "twelve o’clock",
-"D": "half past twelve"
-},
-"answer": "D",
-"explanation": "12:30 → half past twelve.",
-"unit": "Classroom Life",
-"topics": "Classroom objects, School subjects, Timetable, Days of the week, Telling the time, There is/are",
-"d": 2,
-"ts": 1796369757,
-"src": "local",
-"fam": "_en_time"
 },
 {
 "subject": "İngilizce",
