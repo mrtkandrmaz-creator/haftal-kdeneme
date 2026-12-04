@@ -592,3 +592,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Sınıf kartı, `GRADE_LABELS`, müfredat verisi (`C["4"]`), MEB okuyucu programları, sınıf seçicileri (Zihinden Matematik, Hızlı Okuma, Yaprak Test), olimpiyat ve doldurma döngüsündeki 4. sınıf izleri silindi.
 - `data/meb_curriculum.json` içinden `4|Sosyal Bilgiler` kaydı çıkarıldı. Havuzda 4. sınıf dizini yoktu.
 - Geri almak için geçmiş commit'ler yeterli (git geçmişinde duruyor).
+
+## Günlük Motivasyon
+- Araçlar ve sol menüye "🌟 Günlük Motivasyon" eklendi: tarihe göre değişen mesaj, çalışma ipucu, üç minik görev, "Başka mesaj" düğmesi. Tamamen çevrimdışı.
+- Ana sayfadaki sürüm satırı "2026-12-04 · motivasyon" oldu (yayının güncel olup olmadığını anlamak için).

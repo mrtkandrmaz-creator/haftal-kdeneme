@@ -41580,6 +41580,7 @@ def home():
     tools = [("today", "indigo", "📅 Bugün Ne Çalışayım?", "Sana özel günlük görev listesi: tekrar, zayıf konu, hız, okuma", "today"),
              ("leaf", "green", "📄 Yaprak Test", "Tek kazanımlık hızlı çalışma kâğıdı + PDF", "leaf_start"),
              ("oyun", "pink", "🎮 Oyun Köşesi", "Sudoku, labirent, 2048, hafıza, yılan ve platform: kısa bir mola ver", "oyun"),
+             ("motiv", "amber", "🌟 Günlük Motivasyon", "Bugünün mesajı, çalışma ipucu ve üç minik görev", "motiv"),
              ("review", "teal", "🔁 Günlük Tekrar", "Yanlışların tam zamanında geri gelir (aralıklı tekrar)", "review"),
              ("plan", "violet", "🗓️ Çalışma Planım", "Zayıf kazanımlarına göre 7 günlük kişisel plan", "plan"),
              ("reports", "indigo", "📊 Performans & Raporlar", "Grafikler, ders karşılaştırmaları", "reports"),
@@ -41590,7 +41591,7 @@ def home():
              ("hizli", "violet", "📖 Hızlı Okuma", "Hızını ölç, teknik öğren, 14 günde gelişimini gör", "hizli"),
              ("challenge", "amber", "🏁 Meydan Okuma", "Haftalık hedefler, aylık sezon, madalya ve aile sıralaması", "challenge")]
     theme.cells(tools, 3, lambda x: theme.card(f"tool_{x[0]}", x[1], x[2], x[3], _tool_go, (x[4],)))
-    st.caption("Sürüm: 2026-12-03 · oyun-kartları")
+    st.caption("Sürüm: 2026-12-04 · motivasyon")
 
 
 def _tool_go(page):
@@ -46781,7 +46782,116 @@ def home():
     st.caption("💡 Oyun molası 10–15 dakikayı geçmesin; önce bugünkü görevini yap, sonra oyna!")
 '''
 
-ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli', 'core/challenge', 'ui/challenge', 'ui/oyun']
+MODULES['ui/motivasyon'] = r'''# -*- coding: utf-8 -*-
+"""Günlük Motivasyon: her gün tarihe göre değişen bir söz, bir çalışma ipucu ve üç minik görev.
+Tamamen çevrimdışı ve deterministik (aynı gün herkese aynı mesaj); 'Başka mesaj' düğmesi sıradakine geçer."""
+import datetime
+import streamlit as st
+from .state import nav
+
+MESAJLAR = [
+    ("Bugün küçük bir adım at; küçük adımlar birikince büyük yol olur.", "🌱"),
+    ("Yanlış yapmak öğrenmenin bir parçasıdır. Her yanlış, doğruya bir adım yaklaştırır.", "🧭"),
+    ("Zor gelen konu, henüz alışmadığın konudur. Alıştıkça kolaylaşır.", "🧗"),
+    ("Dün yapamadığını bugün deneyebilirsin. Önemli olan vazgeçmemek.", "🚀"),
+    ("Bir soruyu çözemediysen sorun sende değil, henüz doğru yolu bulamamışsındır.", "🔍"),
+    ("Her gün 20 dakika, bir ayda 10 saat eder. Düzenli çalışma güç katar.", "⏱️"),
+    ("Kendini başkasıyla değil, dünkü haliyle karşılaştır.", "🪞"),
+    ("Merak etmek, öğrenmenin ilk basamağıdır. Soru sormaktan çekinme.", "❓"),
+    ("Mola vermek tembellik değil; beynin dinlenip yeniden güçlenmesidir.", "☕"),
+    ("Sabır, çalışmanın tohumudur; sonuçlar zamanla yeşerir.", "🌳"),
+    ("Hedefini yaz, küçük parçalara böl, her parçayı tamamla.", "🎯"),
+    ("Bugün çözdüğün tek bir soru bile yarına yatırımdır.", "💎"),
+    ("Hata yapmaktan korkma; denemeyen hiçbir şey öğrenemez.", "🛠️"),
+    ("Kitap açmak, yeni bir dünyanın kapısını aralamaktır.", "📖"),
+    ("Başarı bir gecede gelmez; her gün biraz ekleyenin olur.", "🧱"),
+    ("Yorgunsan kısa bir yürüyüş yap, sonra devam et. Zihin tazelenir.", "🚶"),
+    ("Anlamadığın yerde dur, geri dön ve yeniden oku. Bu zayıflık değil, akıllıca çalışmadır.", "🔁"),
+    ("Kendine inan: Şu ana kadar öğrendiklerin hiç de az değil.", "💪"),
+    ("Konuyu başkasına anlatabiliyorsan gerçekten öğrenmişsin demektir.", "🗣️"),
+    ("Güzel bir uyku, en iyi tekrar yöntemlerinden biridir.", "😴"),
+    ("Plan yapmak, yarı yolu bitirmektir. Bugünkü planına bir bak.", "🗓️"),
+    ("Zorluklar seni durdurmak için değil, güçlendirmek için vardır.", "🏔️"),
+    ("Bir kazanımı bitirdiğinde kendine küçük bir ödül ver.", "🏅"),
+    ("Öğrenmenin yaşı yok; her gün biraz daha ileri gidebilirsin.", "🌟"),
+    ("Dikkatini topla: tek iş, tam odak, kısa süre. Telefonu uzağa koy.", "🎧"),
+    ("Soruyu iki kez oku. Çoğu hata, acele okumaktan gelir.", "👀"),
+    ("Çalıştığın her dakika, kendine verdiğin bir hediyedir.", "🎁"),
+    ("Yanlışlarını arşivle ve tekrar çöz; en hızlı gelişim oradadır.", "🗂️"),
+    ("Bugün dünden iyi olmak için mükemmel olman gerekmez.", "🌤️"),
+    ("Başlamak işin en zor kısmıdır; ilk beş dakikayı geçince akış gelir.", "▶️"),
+    ("Arkadaşınla birlikte çalışmak motivasyonu artırır; birbirinize soru sorun.", "🤝"),
+    ("Denemede takıldığın soru, bir sonraki denemede kazandığın sorudur.", "📈"),
+]
+
+IPUCLARI = [
+    "Pomodoro dene: 25 dakika çalış, 5 dakika mola ver.",
+    "Çözdüğün sorunun neden doğru olduğunu bir cümleyle yaz.",
+    "Önce bildiğin soruları çöz, zor olanlara sonra dön.",
+    "Şıkları tek tek eleyerek ilerle; çoğu zaman iki şık kalır.",
+    "Grafik ve şekil sorularında önce şekildeki sayıları ve birimleri oku.",
+    "Konu özetini kendi cümlelerinle, tek sayfada çıkar.",
+    "Yanlış yaptığın soruyu 3 gün sonra yeniden çöz.",
+    "Okuma sorularında önce soruyu, sonra metni oku.",
+    "Her gün aynı saatte çalışmak alışkanlık oluşturur.",
+    "Zor soruda önce verilenleri, sonra istenenleri ayrı ayrı yaz.",
+    "Formülleri ezberleme; nereden çıktığını anlamaya çalış.",
+    "Süreli test çözerek sınav hızını geliştir.",
+]
+
+GOREVLER = [
+    "10 soruluk bir yaprak test çöz",
+    "Yanlış arşivinden 5 soruya tekrar bak",
+    "Zihinden Matematik'te bir tur oyna",
+    "Hızlı Okuma'da kısa bir ölçüm yap",
+    "Bir konunun özetini kendi cümlelerinle yaz",
+    "Bugünün planındaki ilk görevi bitir",
+    "Bir arkadaşına ya da ailene bugün öğrendiğini anlat",
+    "20 dakika telefonsuz, tam odaklı çalış",
+    "Zorlandığın bir kazanım için 5 soru çöz",
+]
+
+
+def _gun():
+    return datetime.date.today().toordinal()
+
+
+def sonraki():
+    st.session_state["motiv_kayma"] = int(st.session_state.get("motiv_kayma", 0)) + 1
+
+
+def home():
+    kayma = int(st.session_state.get("motiv_kayma", 0))
+    g = _gun() + kayma
+    soz, simge = MESAJLAR[g % len(MESAJLAR)]
+    ipucu = IPUCLARI[(g * 7) % len(IPUCLARI)]
+    gorevler = [GOREVLER[(g * 5 + i * 3) % len(GOREVLER)] for i in range(3)]
+    gorevler = list(dict.fromkeys(gorevler))
+    st.button("⬅ Ana sayfa", key="back_motiv", on_click=nav, args=("home",))
+    st.markdown("<div class='hero'><h1>🌟 Günlük Motivasyon</h1><p>Bugünün mesajı, bir çalışma ipucu ve üç minik görev</p></div>", unsafe_allow_html=True)
+    st.markdown(
+        "<div style='border-radius:18px;padding:22px 20px;color:#fff;margin:8px 0 14px;"
+        "background:linear-gradient(135deg,#f59e0b,#ef4444 55%,#ec4899);box-shadow:0 6px 20px rgba(239,68,68,.25)'>"
+        f"<div style='font-size:2.2rem;line-height:1'>{simge}</div>"
+        f"<div style='font-size:1.18rem;font-weight:700;margin-top:10px;line-height:1.45'>{soz}</div></div>",
+        unsafe_allow_html=True)
+    st.button("🔄 Başka mesaj", key="motiv_next", use_container_width=True, on_click=sonraki)
+    with st.container(border=True):
+        st.markdown(f"**💡 Bugünün ipucu**\n\n{ipucu}")
+    with st.container(border=True):
+        st.markdown("**✅ Bugünün minik görevleri**")
+        for i, t in enumerate(gorevler):
+            st.checkbox(t, key=f"motiv_g{i}_{g}")
+        if all(st.session_state.get(f"motiv_g{i}_{g}") for i in range(len(gorevler))):
+            st.success("Harikasın! Bugünkü minik görevleri tamamladın 🎉")
+    c1, c2 = st.columns(2)
+    with c1:
+        st.button("📅 Bugün Ne Çalışayım?", key="motiv_today", use_container_width=True, on_click=nav, args=("today",))
+    with c2:
+        st.button("🎮 Oyun Köşesi", key="motiv_oyun", use_container_width=True, on_click=nav, args=("oyun",))
+'''
+
+ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli', 'core/challenge', 'ui/challenge', 'ui/oyun', 'ui/motivasyon']
 
 
 def _onbellek_temizle():
@@ -46828,7 +46938,7 @@ try:  # veri klasörü boşsa (Streamlit Cloud yeniden başlatması) GitHub yede
 except Exception:
     pass
 from core import ai_engine, curriculum as cur, meb_live
-from ui import theme, state, setup, wizard, exam, reports, extras, study, videos, hizli as hizli_ui, challenge as challenge_ui, oyun as oyun_ui
+from ui import theme, state, setup, wizard, exam, reports, extras, study, videos, hizli as hizli_ui, challenge as challenge_ui, oyun as oyun_ui, motivasyon as motiv_ui
 
 theme.inject()
 
@@ -47009,6 +47119,7 @@ with st.sidebar:
     st.button("📖 Hızlı Okuma", key="nv_hizli", use_container_width=True, on_click=state.nav, args=("hizli",))
     st.button("🏆 TÜBİTAK ve Olimpiyat", key="nv_olimp", use_container_width=True, on_click=state.nav, args=("olimp",))
     st.button("🎮 Oyun Köşesi", key="nv_oyun", use_container_width=True, on_click=state.nav, args=("oyun",))
+    st.button("🌟 Günlük Motivasyon", key="nv_motiv", use_container_width=True, on_click=state.nav, args=("motiv",))
     st.button("🧹 Önbelleği temizle", key="nv_cache", use_container_width=True, on_click=_onbellek_temizle,
               help="Uygulama önbelleğini ve yüklü modülleri sıfırlar; ilerlemen silinmez.")
     try:
@@ -47193,7 +47304,7 @@ if PAGE in ("exam", "ready", "sess_break"):  # soru çözerken dikkat dağıtan 
 ROUTES = {
     "home": setup.home, "modes": setup.modes, "setup": wizard.run, "ready": setup.ready, "pre": setup.pre,
     "exam": exam.exam, "sess_break": exam.sess_break, "selfscore": exam.selfscore, "result": exam.result,
-    "today": study.today, "hizli": hizli_ui.home, "challenge": challenge_ui.home, "oyun": oyun_ui.home, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
+    "today": study.today, "hizli": hizli_ui.home, "challenge": challenge_ui.home, "oyun": oyun_ui.home, "motiv": motiv_ui.home, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
 }
 _t_page = time.time()
 try:
