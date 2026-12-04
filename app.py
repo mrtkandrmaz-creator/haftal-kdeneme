@@ -13859,13 +13859,14 @@ def _ff_spring(subject):
     f2 = f1 * random.choice([2, 3, 4])
     x1, x2 = f1 * k, f2 * k
     wr = [x1 + f2 - f1, f2 + k, x1 * 2 if x1 * 2 != x2 else x2 + k, x2 + 2 * k]
-    q = f"Bir yaya {f1} N'luk bir cisim asıldığında yay {x1} cm uzamaktadır.\nAynı yaya {f2} N'luk bir cisim asılırsa yay kaç cm uzar? (Yay esnekliğini yitirmemektedir.)"
+    q = "Tabloda bir yaya asılan cisimlerin ağırlığı ve yayın uzaması verilmiştir. Yaya " + f"{f2} N'luk bir cisim asılırsa yay kaç cm uzar? (Yay esnekliğini yitirmemektedir.)"
+    shp = {"type": "table", "title": "Yayın uzaması", "headers": ["Asılan ağırlık (N)", "Yayın uzaması (cm)"], "rows": [[str(f1), str(x1)], [str(f2), "?"]]}
     o = _mf_opts(x2, wr, lambda v: f"{v} cm")
-    return _mf_raw(subject, "Kuvvetin ölçülmesi", q, o, f"{f1} N için {x1} cm uzuyorsa 1 N için {k} cm; {f2} N için {f2}×{k} = {x2} cm.") if o else None
+    return _mf_raw(subject, "Kuvvetin ölçülmesi", q, o, f"{f1} N için {x1} cm uzuyorsa 1 N için {k} cm; {f2} N için {f2}×{k} = {x2} cm.", shape=shp) if o else None
 
 
 _FF_GENS = [(_ff_shift, ("ay", "evre")), (_ff_seq, ("ay", "evre")), (_ff_quarter, ("ay", "evre")), (_ff_props, ("ay", "evre")),
-            (_ff_weight, ("kuvvet", "ağırlık", "dinamometre")), (_ff_spring, ("kuvvet", "dinamometre", "ölçül"))]
+            (_ff_spring, ("kuvvet", "dinamometre", "ölçül"))]
 
 
 def _ff_food(subject):
@@ -14872,8 +14873,13 @@ def _ff_isi(subject):
         a, b = random.sample(range(10, 95, 5), 2)
         hot, cold = max(a, b), min(a, b)
         c = "Sıcak olandan soğuk olana doğru"
-        return _fact_q(subject, "Isı Alışverişi", f"K kabındaki suyun sıcaklığı {hot} °C, L kabındaki suyun sıcaklığı {cold} °C’dir. Bu iki kap birbirine temas ettirilirse ısı hangi yönde akar?", c,
-                       ["Soğuk olandan sıcak olana doğru", "Isı akışı olmaz", "Her iki kaptan dışarıya doğru"], f"Isı her zaman sıcaklığı yüksek olandan düşük olana doğru akar ({hot} °C → {cold} °C).")
+        kk, ll = (hot, cold) if random.random() < .5 else (cold, hot)
+        shp = {"type": "table", "title": "Kaplardaki suyun sıcaklığı", "headers": ["Kap", "Sıcaklık (°C)"], "rows": [["K", str(kk)], ["L", str(ll)]]}
+        r = _fact_q(subject, "Isı Alışverişi", "Tabloda K ve L kaplarındaki suların sıcaklıkları verilmiştir. Bu iki kap birbirine temas ettirilirse ısı hangi yönde akar?", c,
+                    ["Soğuk olandan sıcak olana doğru", "Isı akışı olmaz", "Her iki kaptan dışarıya doğru"], f"Isı her zaman sıcaklığı yüksek olandan düşük olana doğru akar ({hot} °C → {cold} °C).")
+        if r:
+            r["shape"] = shp
+        return r
     ilet = ["bakır tel", "alüminyum kaşık", "demir çubuk", "çelik tencere"]
     yal = ["strafor", "yün kazak", "tahta kaşık", "cam yünü", "plastik kap"]
     if kind == "iletken":

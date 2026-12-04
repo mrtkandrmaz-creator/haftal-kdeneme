@@ -3,48 +3,6 @@
 "qs": [
 {
 "subject": "Fen Bilimleri",
-"topic": "Kuvvet ve ağırlık",
-"passage": "",
-"question": "Dünya'da 1 kg'lık kütleye 10 N'luk çekim kuvveti etki eder; Ay'da bu kuvvet Dünya'dakinin 1/6'sı kadardır.\nKütlesi 42 kg olan bir cismin ağırlığı Dünya'da ve Ay'da dinamometreyle ayrı ayrı ölçülmüştür. Okunan değerler hangi seçenekte doğru verilmiştir?",
-"shape": null,
-"options": {
-"A": "Dünya'da 42 N, Ay'da 7 N",
-"B": "Dünya'da 420 N, Ay'da 42 N",
-"C": "Dünya'da 420 N, Ay'da 70 N",
-"D": "Dünya'da 420 N, Ay'da 80 N"
-},
-"answer": "C",
-"explanation": "Dünya'da 42×10 = 420 N; Ay'da 420 ÷ 6 = 70 N. (Kütle her yerde aynıdır.)",
-"unit": "Kuvvetin Ölçülmesi ve Sürtünme",
-"topics": "Kuvvetin etkileri ve büyüklüğü (dinamometre, newton), Dinamometre modeli, Kütle, yer çekimi ve ağırlık, Sürtünme kuvveti ve etkileri",
-"d": 3,
-"ts": 1796368738,
-"src": "local",
-"fam": "_ff_weight"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Kuvvetin ölçülmesi",
-"passage": "",
-"question": "Bir yaya 2 N'luk bir cisim asıldığında yay 6 cm uzuyor.\nAynı yaya 8 N'luk bir cisim asılırsa yaydaki uzama kaç cm olur? (Yay esnekliğini yitirmez.)",
-"shape": null,
-"options": {
-"A": "12 cm",
-"B": "18 cm",
-"C": "24 cm",
-"D": "30 cm"
-},
-"answer": "C",
-"explanation": "2 N için 6 cm uzuyorsa 1 N için 3 cm; 8 N için 8×3 = 24 cm.",
-"unit": "Kuvvetin Ölçülmesi ve Sürtünme",
-"topics": "Kuvvetin etkileri ve büyüklüğü (dinamometre, newton), Dinamometre modeli, Kütle, yer çekimi ve ağırlık, Sürtünme kuvveti ve etkileri",
-"d": 4,
-"ts": 1796368738,
-"src": "local",
-"fam": "_ff_spring"
-},
-{
-"subject": "Fen Bilimleri",
 "topic": "Sürtünme kuvveti",
 "passage": "Aynı tuğla farklı yüzeylerde dinamometreyle yatay doğrultuda sabit hızla çekiliyor. Sabit hızla çekilirken dinamometrenin gösterdiği değer, tuğlaya etki eden sürtünme kuvvetine eşittir.",
 "question": "Tablodaki verilerden yararlanarak aşağıdaki soruyu cevaplayınız.\nVerilen tabloya göre sürtünme kuvvetinin en çok ve en az olduğu yüzeylerdeki değerlerin farkı kaç N'dur?",
@@ -1864,48 +1822,6 @@
 },
 {
 "subject": "Fen Bilimleri",
-"topic": "Kuvvet ve ağırlık",
-"passage": "",
-"question": "Bir astronot, kütlesi 18 kg olan bir çantayı hem Dünya'da hem Ay'da dinamometreyle tartıyor. Dünya 1 kg'lık kütleye 10 N'luk çekim kuvveti uygular; Ay'daki çekim kuvveti Dünya'dakinin 1/6'sı kadardır.\nÇantanın ağırlığı için okunan değerler hangi seçenekte doğru verilmiştir?",
-"shape": null,
-"options": {
-"A": "Dünya'da 180 N, Ay'da 30 N",
-"B": "Dünya'da 30 N, Ay'da 180 N",
-"C": "Dünya'da 18 N, Ay'da 3 N",
-"D": "Dünya'da 180 N, Ay'da 40 N"
-},
-"answer": "A",
-"explanation": "Dünya'da 18×10 = 180 N; Ay'da 180 ÷ 6 = 30 N. (Kütle her yerde aynıdır.)",
-"unit": "Kuvvetin Ölçülmesi ve Sürtünme",
-"topics": "Kuvvetin etkileri ve büyüklüğü (dinamometre, newton), Dinamometre modeli, Kütle, yer çekimi ve ağırlık, Sürtünme kuvveti ve etkileri",
-"d": 3,
-"ts": 1796368738,
-"src": "local",
-"fam": "_ff_weight"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Kuvvetin ölçülmesi",
-"passage": "",
-"question": "Bir yaya 5 N'luk bir cisim asıldığında yay 10 cm uzamaktadır.\nAynı yaya 15 N'luk bir cisim asılırsa yay kaç cm uzar? (Yay esnekliğini yitirmemektedir.)",
-"shape": null,
-"options": {
-"A": "20 cm",
-"B": "22 cm",
-"C": "26 cm",
-"D": "30 cm"
-},
-"answer": "D",
-"explanation": "5 N için 10 cm uzuyorsa 1 N için 2 cm; 15 N için 15×2 = 30 cm.",
-"unit": "Kuvvetin Ölçülmesi ve Sürtünme",
-"topics": "Kuvvetin etkileri ve büyüklüğü (dinamometre, newton), Dinamometre modeli, Kütle, yer çekimi ve ağırlık, Sürtünme kuvveti ve etkileri",
-"d": 4,
-"ts": 1796368738,
-"src": "local",
-"fam": "_ff_spring"
-},
-{
-"subject": "Fen Bilimleri",
 "topic": "Sürtünme kuvveti",
 "passage": "Aynı tuğla farklı yüzeylerde dinamometreyle yatay doğrultuda sabit hızla çekiliyor. Sabit hızla çekilirken dinamometrenin gösterdiği değer, tuğlaya etki eden sürtünme kuvvetine eşittir.",
 "question": "Tablodaki bilgilere göre aşağıdaki soruyu çözünüz.\nVerilen tabloya göre sürtünme kuvvetinin en çok ve en az olduğu yüzeylerdeki değerlerin farkı kaç N'dur?",
@@ -3718,27 +3634,6 @@
 "ts": 1796368738,
 "src": "local",
 "fam": "_ff_tb_surtunme_5"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Kuvvet ve ağırlık",
-"passage": "",
-"question": "Bir kutunun kütlesi Dünya ve Ay'da ayrı ayrı ölçülüyor. Dünya 1 kg'lık kütleye 10 N'luk çekim kuvveti uygular; Ay'da bu kuvvet Dünya'dakinin 1/6'sı kadardır.\nKütlesi 30 kg olan kutunun ağırlığı Dünya'da ve Ay'da ayrı ayrı dinamometreyle ölçüldüğünde okunan değerler aşağıdakilerden hangisinde doğru verilmiştir?",
-"shape": null,
-"options": {
-"A": "Dünya'da 300 N, Ay'da 50 N",
-"B": "Dünya'da 50 N, Ay'da 300 N",
-"C": "Dünya'da 30 N, Ay'da 5 N",
-"D": "Dünya'da 300 N, Ay'da 60 N"
-},
-"answer": "A",
-"explanation": "Dünya'da 30×10 = 300 N; Ay'da 300 ÷ 6 = 50 N. (Kütle her yerde aynıdır.)",
-"unit": "Kuvvetin Ölçülmesi ve Sürtünme",
-"topics": "Kuvvetin etkileri ve büyüklüğü (dinamometre, newton), Dinamometre modeli, Kütle, yer çekimi ve ağırlık, Sürtünme kuvveti ve etkileri",
-"d": 3,
-"ts": 1796368738,
-"src": "local",
-"fam": "_ff_weight"
 },
 {
 "subject": "Fen Bilimleri",

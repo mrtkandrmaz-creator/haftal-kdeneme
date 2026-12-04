@@ -189,27 +189,6 @@
 },
 {
 "subject": "Fen Bilimleri",
-"topic": "Isı İletimi",
-"passage": "",
-"question": "Aşağıdaki maddelerden hangisi ısıyı iyi ileten bir maddedir?",
-"shape": null,
-"options": {
-"A": "tahta kaşık",
-"B": "plastik kap",
-"C": "cam yünü",
-"D": "çelik tencere"
-},
-"answer": "D",
-"explanation": "Metaller ısıyı iyi iletir; çelik tencere metaldir. Diğerleri ısı yalıtkanıdır.",
-"unit": "Madde ve Değişim",
-"topics": "Maddenin tanecikli yapısı ve hâlleri, Isı ve sıcaklık, Isı alışverişi, Hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama), Isı iletimi, Isı yalıtımı",
-"d": 2,
-"ts": 1796368741,
-"src": "local",
-"fam": "_ff_isi"
-},
-{
-"subject": "Fen Bilimleri",
 "topic": "Madde ve Değişim",
 "passage": "",
 "question": "Isı yalıtımı ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
@@ -2562,27 +2541,6 @@
 "ts": 1796368741,
 "src": "local",
 "fam": "_ff_yn_yalitim"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Isı Yalıtımı",
-"passage": "",
-"question": "Aşağıdakilerden hangisi ısıyı az ileten (ısı yalıtkanı) bir maddedir?",
-"shape": null,
-"options": {
-"A": "çelik tencere",
-"B": "bakır tel",
-"C": "yün kazak",
-"D": "alüminyum kaşık"
-},
-"answer": "C",
-"explanation": "yün kazak ısıyı az iletir; diğer seçenekler metal olduğu için ısıyı iyi iletir.",
-"unit": "Madde ve Değişim",
-"topics": "Maddenin tanecikli yapısı ve hâlleri, Isı ve sıcaklık, Isı alışverişi, Hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama), Isı iletimi, Isı yalıtımı",
-"d": 2,
-"ts": 1796368741,
-"src": "local",
-"fam": "_ff_isi"
 },
 {
 "subject": "Fen Bilimleri",
@@ -4953,27 +4911,6 @@
 },
 {
 "subject": "Fen Bilimleri",
-"topic": "Hâl Değişimi",
-"passage": "",
-"question": "Sıvı bir maddenin ısı alarak gaz hâline geçmesi olayına ne ad verilir?",
-"shape": null,
-"options": {
-"A": "Donma",
-"B": "Erime",
-"C": "Yoğuşma",
-"D": "Buharlaşma"
-},
-"answer": "D",
-"explanation": "Sıvı bir maddenin ısı alarak gaz hâline geçmesi olayına buharlaşma denir.",
-"unit": "Madde ve Değişim",
-"topics": "Maddenin tanecikli yapısı ve hâlleri, Isı ve sıcaklık, Isı alışverişi, Hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama), Isı iletimi, Isı yalıtımı",
-"d": 2,
-"ts": 1796368741,
-"src": "local",
-"fam": "_ff_isi"
-},
-{
-"subject": "Fen Bilimleri",
 "topic": "Madde ve Değişim",
 "passage": "",
 "question": "Isı alışverişi ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
@@ -7334,27 +7271,6 @@
 "ts": 1796368741,
 "src": "local",
 "fam": "_ff_yn_yalitim"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Isı Alışverişi",
-"passage": "",
-"question": "K kabındaki suyun sıcaklığı 80 °C, L kabındaki suyun sıcaklığı 40 °C’dir. Bu iki kap birbirine temas ettirilirse ısı hangi yönde akar?",
-"shape": null,
-"options": {
-"A": "Isı akışı olmaz",
-"B": "Soğuk olandan sıcak olana doğru",
-"C": "Her iki kaptan dışarıya doğru",
-"D": "Sıcak olandan soğuk olana doğru"
-},
-"answer": "D",
-"explanation": "Isı her zaman sıcaklığı yüksek olandan düşük olana doğru akar (80 °C → 40 °C).",
-"unit": "Madde ve Değişim",
-"topics": "Maddenin tanecikli yapısı ve hâlleri, Isı ve sıcaklık, Isı alışverişi, Hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama), Isı iletimi, Isı yalıtımı",
-"d": 2,
-"ts": 1796368741,
-"src": "local",
-"fam": "_ff_isi"
 },
 {
 "subject": "Fen Bilimleri",
@@ -9729,27 +9645,6 @@
 },
 {
 "subject": "Fen Bilimleri",
-"topic": "Hâl Değişimi",
-"passage": "",
-"question": "Sıvı bir maddenin ısı vererek katı hâle geçmesi olayına ne ad verilir?",
-"shape": null,
-"options": {
-"A": "Donma",
-"B": "Buharlaşma",
-"C": "Erime",
-"D": "Yoğuşma"
-},
-"answer": "A",
-"explanation": "Sıvı bir maddenin ısı vererek katı hâle geçmesi olayına donma denir.",
-"unit": "Madde ve Değişim",
-"topics": "Maddenin tanecikli yapısı ve hâlleri, Isı ve sıcaklık, Isı alışverişi, Hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama), Isı iletimi, Isı yalıtımı",
-"d": 2,
-"ts": 1796368741,
-"src": "local",
-"fam": "_ff_isi"
-},
-{
-"subject": "Fen Bilimleri",
 "topic": "Madde ve Değişim",
 "passage": "",
 "question": "Metaller ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
@@ -12092,27 +11987,6 @@
 },
 {
 "subject": "Fen Bilimleri",
-"topic": "Hâl Değişimi",
-"passage": "",
-"question": "Gaz hâlindeki bir maddenin ısı vererek sıvı hâle geçmesi olayına ne ad verilir?",
-"shape": null,
-"options": {
-"A": "Donma",
-"B": "Buharlaşma",
-"C": "Yoğuşma",
-"D": "Erime"
-},
-"answer": "C",
-"explanation": "Gaz hâlindeki bir maddenin ısı vererek sıvı hâle geçmesi olayına yoğuşma denir.",
-"unit": "Madde ve Değişim",
-"topics": "Maddenin tanecikli yapısı ve hâlleri, Isı ve sıcaklık, Isı alışverişi, Hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama), Isı iletimi, Isı yalıtımı",
-"d": 2,
-"ts": 1796368741,
-"src": "local",
-"fam": "_ff_isi"
-},
-{
-"subject": "Fen Bilimleri",
 "topic": "Isı iletimi",
 "passage": "Ayşe, aynı boyutlardaki farklı maddelerden yapılmış çubukların uçlarına tereyağı yapıştırıp diğer uçlarını aynı alevle ısıtıyor ve tereyağının erime süresini ölçüyor.",
 "question": "Tabloya göre bakır ile tahta için ölçülen değerler arasındaki fark kaç sn'dir?",
@@ -14360,27 +14234,6 @@
 "ts": 1796368741,
 "src": "local",
 "fam": "_ff_yn_yalitim"
-},
-{
-"subject": "Fen Bilimleri",
-"topic": "Hâl Değişimi",
-"passage": "",
-"question": "Katı bir maddenin ısı alarak sıvı hâle geçmesi olayına ne ad verilir?",
-"shape": null,
-"options": {
-"A": "Yoğuşma",
-"B": "Erime",
-"C": "Buharlaşma",
-"D": "Donma"
-},
-"answer": "B",
-"explanation": "Katı bir maddenin ısı alarak sıvı hâle geçmesi olayına erime denir.",
-"unit": "Madde ve Değişim",
-"topics": "Maddenin tanecikli yapısı ve hâlleri, Isı ve sıcaklık, Isı alışverişi, Hâl değişimleri (erime, donma, buharlaşma, yoğuşma, kaynama), Isı iletimi, Isı yalıtımı",
-"d": 2,
-"ts": 1796368741,
-"src": "local",
-"fam": "_ff_isi"
 },
 {
 "subject": "Fen Bilimleri",

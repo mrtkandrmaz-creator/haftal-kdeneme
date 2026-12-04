@@ -596,3 +596,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## Günlük Motivasyon
 - Araçlar ve sol menüye "🌟 Günlük Motivasyon" eklendi: tarihe göre değişen mesaj, çalışma ipucu, üç minik görev, "Başka mesaj" düğmesi. Tamamen çevrimdışı.
 - Ana sayfadaki sürüm satırı "2026-12-04 · motivasyon" oldu (yayının güncel olup olmadığını anlamak için).
+
+## Fen: şekilsiz ölçüm soruları
+- Fen havuzunda ölçülen değer içeren şekilsiz soru taraması: 18.260 sorudan yalnızca 6 gerçek ihlal (diğer 44 kayıt değer içeren kavram ifadesi). `_ff_spring` ve `_ff_isi` (ısı yönü) artık değerleri tabloda gösteriyor; şekilsiz `_ff_weight` üretimden çıkarıldı (şekilli karşılığı `_ff_yn2_dina_ay`).
+- Havuzdan bu üç ailenin şekilsiz 12 kaydı silindi. Kapsam raporundaki Fen "ince alan"ların çoğu etiket yazımı farkından kaynaklanıyor; soru metnine göre kapsam yeterli (ısı iletimi 544, Ay evreleri 2.917, hâl değişimi 720 soru).
