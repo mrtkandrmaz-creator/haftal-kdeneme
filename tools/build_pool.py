@@ -45,6 +45,26 @@ def _shard_dir(path):
     return path[:-5] if path.endswith(".json") else path
 
 
+def _read_json(p):
+    """Düz .json ya da .json.gz dosyasını okur (yoksa FileNotFoundError)."""
+    import gzip
+    if os.path.isfile(p):
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    with gzip.open(p + ".gz", "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _write_gz(p, obj):
+    """Sıkıştırılmış JSON yazar; mtime=0 → içerik aynıysa bayt bayt aynı dosya (git farkı oluşmaz)."""
+    import gzip
+    tmp = p + ".tmp"
+    with open(tmp, "wb") as raw:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9) as gz:
+            gz.write(json.dumps(obj, ensure_ascii=False, indent=0).encode("utf-8"))
+    os.replace(tmp, p)
+
+
 def read_pool(ai, g, subject):
     """Havuzu okur: ünite parçaları (pool/<sınıf>/<ders>/) varsa onlardan, yoksa eski tek dosyadan. (path, sorular)"""
     path = ai._pool_path(subject, g)
@@ -56,11 +76,9 @@ def read_pool(ai, g, subject):
                 idx = json.load(f) or {}
             qs = []
             for fn in idx.get("units", {}):
-                with open(os.path.join(d, fn), encoding="utf-8") as f:
-                    qs.extend((json.load(f) or {}).get("qs", []))
+                qs.extend((_read_json(os.path.join(d, fn)) or {}).get("qs", []))
             return path, qs
-        with open(path, encoding="utf-8") as f:
-            return path, (json.load(f) or {}).get("qs", [])
+        return path, (_read_json(path) or {}).get("qs", [])
     except Exception:
         return path, []
 
@@ -92,12 +110,12 @@ def write_pool(path, qs):
         kzs = sorted({str(x).rsplit(".", 1)[0] if False else str(x) for q in lst for x in (q.get("kz") or [])})
         if kzs:
             kzm[fn] = kzs
-        tmp = os.path.join(d, fn + ".tmp")
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump({"v": 1, "qs": lst}, f, ensure_ascii=False, indent=0)
-        os.replace(tmp, os.path.join(d, fn))
+        _write_gz(os.path.join(d, fn + ".gz"), {"v": 1, "qs": lst})
+        if os.path.isfile(os.path.join(d, fn)):  # eski düz parça varsa sil
+            os.remove(os.path.join(d, fn))
+    keep = {fn + ".gz" for fn in units} | {"_index.json"}
     for fn in os.listdir(d):
-        if fn.endswith(".json") and fn != "_index.json" and fn not in units:
+        if (fn.endswith(".json") or fn.endswith(".json.gz")) and fn not in keep:
             os.remove(os.path.join(d, fn))
     tmp = os.path.join(d, "_index.json.tmp")
     with open(tmp, "w", encoding="utf-8") as f:

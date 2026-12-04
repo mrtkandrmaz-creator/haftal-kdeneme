@@ -612,3 +612,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Her senaryo ailesinde yalnızca 3-5 sabit soru vardı (tekrar riski, "ince alan"ların gerçek nedeni). Sosyal'de 6 aileye (grup, evimiz, miras, demo, eko, tekn) 4'er; Din'de 5 aileye (allah, namaz, kuran, kissa, cami) 3-4'er yeni senaryo eklendi. Hepsi tek doğru cevaplı, üç farklı yanlış şıklı ve açıklamalı.
 - Eski `_sf_yn_butce` kayıtlarından "tabloda verilmiştir" diyen ama tablosu olmayan 3 tanesi havuzdan silindi.
 - Not: yeni içerik MEB 5. sınıf düzeyinde ve yaygın bilgilerden seçildi; yine de öğretmen/okul kontrolünden geçmesi önerilir.
+
+## Havuz parçaları sıkıştırıldı (.json.gz)
+- Amaç: 6-8. sınıf havuzları eklenince depo boyutu kontrolden çıkmasın. Havuz çalışma klasörü 61 MB → 7,9 MB.
+- `tools/build_pool.py`: parçalar `*.json.gz` yazılır (`_write_gz`, `mtime=0` → içerik aynıysa bayt bayt aynı dosya, git farkı oluşmaz); `read_pool` hem düz hem gz okur. `_index.json` ve tek dosyalı eski havuzlar düz kalır.
+- `app.py`: `_pool_read` / `_pool_read_obj` önce düz dosyaya, yoksa `.gz` dosyasına bakar (geriye uyumlu).
+- 73 parça dönüştürüldü; soru sayıları aynı (Matematik 18 772, Fen 18 318, Türkçe 8 785, Sosyal 6 550, İngilizce 6 722, Din 4 479); run_checks 25/25.

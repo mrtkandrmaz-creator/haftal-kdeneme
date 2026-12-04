@@ -33710,16 +33710,31 @@ def _pool_tok(t):
     return {w[:5] for w in re.findall(r"[a-zçğıöşü]{4,}", t)}
 
 
+def _pool_real(path):
+    """Havuz dosyasının gerçek yolu: düz .json ya da sıkıştırılmış .json.gz (depo boyutu için parçalar gz saklanır)."""
+    if os.path.isfile(path):
+        return path
+    return path + ".gz" if os.path.isfile(path + ".gz") else None
+
+
+def _pool_open(rp):
+    if rp.endswith(".gz"):
+        import gzip
+        return gzip.open(rp, "rt", encoding="utf-8")
+    return open(rp, encoding="utf-8")
+
+
 def _pool_read(path):
+    rp = _pool_real(path)
     try:
-        mt = os.path.getmtime(path)
+        mt = os.path.getmtime(rp)
     except Exception:
         return []
     c = _POOL_CACHE.get(path)
     if c and c[0] == mt:
         return c[1]
     try:
-        with open(path, encoding="utf-8") as f:
+        with _pool_open(rp) as f:
             qs = (json.load(f) or {}).get("qs", [])
     except Exception:
         qs = []
@@ -33765,15 +33780,16 @@ def _pool_load(path, sel_u=None, subject="", grade_label=""):
 
 
 def _pool_read_obj(path):
+    rp = _pool_real(path)
     try:
-        mt = os.path.getmtime(path)
+        mt = os.path.getmtime(rp)
     except Exception:
         return {}
     c = _POOL_CACHE.get(path)
     if c and c[0] == mt:
         return c[1]
     try:
-        with open(path, encoding="utf-8") as f:
+        with _pool_open(rp) as f:
             o = json.load(f) or {}
     except Exception:
         o = {}
