@@ -623,3 +623,10 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `_en_time` varyantlarından şekilsiz "Look at the clock: …" biçimi kaldırıldı; Sosyal'de "haritada/fotoğraftaki" diyen ama görseli olmayan senaryo metinleri sadeleştirildi; bu aileleri ve 3 eski şekilsiz `_ff_yn2_dina_ay` kaydını içeren 8 kayıt havuzdan silindi.
 - `_write_gz`: parçanın içeriği aynıysa dosya yeniden yazılmaz (zlib sürümü farkı gereksiz git farkı üretmesin).
 - Açık kalan (bilinçli): Matematik'te ~800 soru (açı sınıflama, açı sayma, çevre problemleri…) değerleri yalnızca metinde veriyor; geometri metin payı %12 kotasıyla sınırlı. İstenirse bu aileler açı/şekil çizimiyle görselleştirilebilir.
+
+## 5. sınıf Matematik: geometri soruları görselleştirildi
+- Metinde değer veren ama şekli olmayan ~850 soru (37 kalıp: açı sınıflama/sayma/toplama/kalan/ölçer/üçgen, tümler-bütünler, çevre-alan problemleri, çember çap-yarıçap, çokgen çevresi…) için ortak `_GX` katmanı eklendi (`_gx_wrap`): kalıp çıktısındaki değerler okunup şekle (açı, dikdörtgen, çember ya da tablo) yazılır; metindeki her sayı şekilde de bulunur.
+- `tools/tests/test_geo_gorsel.py`: her kalıp 60 çekimde en az %95 şekilli ve `check_figures` denetiminden temiz olmalı. run_checks 26/26.
+- Hata düzeltmesi: `_mf_cember_cap` "yarıçapı r cm" derken şekil "Çap: r cm" yazıyordu; şekil artık yarıçapı gösterir (havuzdaki 60 kayıt düzeltildi). Çember çizicisi `radius` alanını yarıçap sayar, çap = 2 × yarıçap yazar (`_circle_ok` ile aynı kural).
+- Kapsam dışı: `_mf_yn_cevre_roman` (I-II-III yargılı, metin uzun; geometri kapısı şekilli soruda kısa metin ister).
+- Havuzdan bu kalıpların eski şekilsiz 855 kaydı silindi; haftalık yerel havuz derlemesi şekilli olarak yeniden üretir.

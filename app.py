@@ -1389,7 +1389,9 @@ def _circle(ax, d):
     r = str(d.get("radius", "r"))
     if d.get("show_diameter"):
         ax.plot([-2.2, 2.2], [0, 0], ls="--", color=SLATE, lw=1.4)
-        ax.text(0, .25, f"Çap: {r}", fontsize=8.5, fontweight="bold", color=BLUE, ha="center")
+        _m = re.match(r"\s*(\d+(?:[.,]\d+)?)\s*(.*)$", r)  # "radius" yarıçaptır (_circle_ok ile aynı kural); çap = 2 × yarıçap
+        _dl = f"{float(_m.group(1).replace(',', '.')) * 2:g} {_m.group(2)}".strip() if _m else r
+        ax.text(0, .25, f"Çap: {_dl}", fontsize=8.5, fontweight="bold", color=BLUE, ha="center")
     else:
         ax.plot([0, 2.2], [0, 0], color=BLUE, lw=1.8)
         ax.text(1.1, .2, f"r = {r}", fontsize=8.5, fontweight="bold", color=BLUE)
@@ -14761,7 +14763,7 @@ def _mf_aortay_cebir(subject):
 def _mf_cember_cap(subject):
     r = random.randint(2, 15)
     kind = random.choice(["cap", "yarim"])
-    sh = {"type": "circle", "center": "O", "radius": f"{r} cm", "show_diameter": True}
+    sh = {"type": "circle", "center": "O", "radius": f"{r} cm", "show_diameter": False}
     if kind == "cap":
         c = 2 * r
         o = _mf_opts(c, [r, r + 2, 2 * r + 2, 3 * r, r * r], str)
@@ -39098,6 +39100,236 @@ for _f, _d in ((_mf5_ort_kibrit, 3), (_mf5_ort_kacinci, 3), (_mf5_ort_eksik, 2),
     _MF_GENS.append((_m5_lead2(_f), ("cebirsel düşünme",), (5,)))
     _DIFF_OF[_f.__name__] = _d
     _MF_ITEMCODE[_f.__name__] = ["MAT.5.2.3"]
+
+
+# ---- 5. sınıf Matematik geometri: metinde verilen değerleri şekilde de gösteren ortak katman (2026-12-05)
+def _gx_deg(t):
+    return [int(x) for x in re.findall(r"(\d{1,3})\s*°", t)]
+
+
+def _gx_len(t):
+    return [(int(a), u) for a, u in re.findall(r"(\d+)\s*(cm|m)\b", t)]
+
+
+def _gx_ang(d, lab=True):
+    return {"type": "geo", "sub_type": "angle", "degree": d, "rotation": 10, "labels": ["O", "A", "B"], "angle_label": f"{d}°"}
+
+
+def _gx_split(a, b, total=None):
+    """Yan yana iki açı (b=None ise ikincisi '?'); toplam açının ölçüsü sorunun cevabını verebileceğinden '?' yazılır."""
+    tot = total if total is not None else (a + b if b is not None else 90)
+    return {"type": "geo", "sub_type": "angle", "degree": tot, "rotation": 0, "labels": ["O", "A", "B", "C"], "split": a,
+            "split_labels": [f"{a}°", f"{b}°" if b is not None else "?"], "angle_label": f"{tot}°" if total is not None else "?"}
+
+
+def _gx_tbl(title, headers, rows):
+    return {"type": "table", "title": title, "headers": headers, "rows": rows}
+
+
+def _gx_rect(w, h, u, center=""):
+    return {"type": "rectangle", "width": max(w, h), "height": min(w, h), "width_label": f"{max(w, h)} {u}", "height_label": f"{min(w, h)} {u}", "center_label": center}
+
+
+def _gx_b_angle(t):
+    d = _gx_deg(t)
+    return _gx_ang(d[0]) if d else None
+
+
+def _gx_b_multi(t):
+    d = _gx_deg(t)
+    if len(d) < 2:
+        return None
+    return _gx_tbl("Açıların ölçüleri", ["Açı", "Ölçü"], [[chr(65 + i), f"{x}°"] for i, x in enumerate(d)])
+
+
+def _gx_b_toplam2(t):
+    d = _gx_deg(t)
+    return _gx_split(d[0], d[1]) if len(d) >= 2 else None
+
+
+def _gx_b_kalan(t):
+    d = _gx_deg(t)
+    if not d:
+        return None
+    base = 90 if "dik açı" in t else 180
+    return _gx_split(d[0], None, total=base)
+
+
+def _gx_b_butt(t):
+    d = _gx_deg(t)
+    return _gx_split(d[0], None, total=180) if d else None
+
+
+def _gx_b_rampa(t):
+    d = _gx_deg(t)
+    return _gx_split(d[0], None, total=90) if d else None
+
+
+def _gx_b_ortay(t):
+    d = _gx_deg(t)
+    if not d:
+        return None
+    if "eş açılardan biri" in t:
+        return {"type": "geo", "sub_type": "angle", "degree": 2 * d[0], "rotation": 0, "labels": ["O", "A", "B", "C"], "split": d[0],
+                "split_labels": [f"{d[0]}°", f"{d[0]}°"], "angle_label": "?"}
+    return _gx_ang(d[0])
+
+
+def _gx_b_olcer(t):
+    d = [x for x in _gx_deg(t)]
+    if d and d[0] == 0:  # "0°’den başlayarak" yalnızca başlangıç çizgisidir
+        d = d[1:]
+    return _gx_tbl("Açıölçerdeki okumalar", ["Kenar", "Okunan değer"], [["Başlangıç çizgisi", "0°"], ["Birinci kenar", f"{d[0]}°"], ["İkinci kenar", f"{d[1]}°"]]) if len(d) >= 2 else None
+
+
+def _gx_b_ucgen(t):
+    d = _gx_deg(t)
+    return _gx_tbl("Üçgenin açıları", ["Açı", "Ölçü"], [["A", f"{d[0]}°"], ["B", f"{d[1]}°"], ["C", "?"]]) if len(d) >= 2 else None
+
+
+def _gx_b_rect2(t):
+    L = _gx_len(t)
+    return _gx_rect(L[0][0], L[1][0], L[0][1]) if len(L) >= 2 and L[0][1] == L[1][1] else None
+
+
+def _gx_b_fayans(t):
+    L = _gx_len(t)
+    if len(L) < 3:
+        return None
+    return _gx_rect(L[0][0], L[1][0], L[0][1], center=f"Fayans: {L[2][0]} {L[2][1]} × {L[2][0]} {L[2][1]}")
+
+
+def _gx_b_area_side(t):
+    m = re.search(r"Alan[ıi]\s*(\d+)\s*cm", t)
+    L = _gx_len(t)
+    if not m:
+        return None
+    s = [x for x in L if x[0] != int(m.group(1)) or True][0] if L else None
+    if not s:
+        return None
+    return {"type": "rectangle", "width": 6, "height": 4, "width_label": f"{s[0]} {s[1]}", "height_label": "?", "center_label": f"Alan = {m.group(1)} cm²"}
+
+
+def _gx_b_area_only(t):
+    m = re.search(r"Alan[ıi]\s*(\d+)\s*cm", t)
+    return {"type": "rectangle", "width": 6, "height": 4, "width_label": "?", "height_label": "?", "center_label": f"Alan = {m.group(1)} cm²"} if m else None
+
+
+def _gx_b_karesay(t):
+    m = re.search(r"(\d+)\s*tane\s*kare", t)
+    L = _gx_len(t)
+    if not (m and L):
+        return None
+    return {"type": "rectangle", "width": 7, "height": 4, "width_label": f"{L[-1][0]} {L[-1][1]}", "height_label": "?",
+            "center_label": f"{m.group(1)} kare (her biri {L[0][0]} {L[0][1]} × {L[0][0]} {L[0][1]})"}
+
+
+def _gx_b_kare(t):
+    L = _gx_len(t)
+    if not L:
+        return None
+    return {"type": "rectangle", "width": 5, "height": 5, "width_label": f"{L[0][0]} {L[0][1]}", "height_label": f"{L[0][0]} {L[0][1]}", "center_label": ""}
+
+
+def _gx_b_kare_cevre(t):
+    m = re.search(r"[ÇC]evre(?:\s+uzunluğu)?\s*(\d+)\s*cm", t)
+    return {"type": "rectangle", "width": 5, "height": 5, "width_label": "?", "height_label": "?", "center_label": f"Çevre = {m.group(1)} cm"} if m else None
+
+
+def _gx_b_poly(t):
+    L = _gx_len(t)
+    m = re.search(r"düzgün\s+(\w+)", t)
+    return _gx_tbl("Çokgenin bilgisi", ["Özellik", "Değer"], [["Çokgen", "Düzgün " + (m.group(1) if m else "çokgen")], ["Bir kenarının uzunluğu", f"{L[0][0]} {L[0][1]}"]]) if L else None
+
+
+def _gx_b_kiyas(t):
+    L = _gx_len(t)
+    if len(L) < 4:
+        return None
+    return _gx_tbl("Dikdörtgenlerin kenarları", ["Dikdörtgen", "Kenar 1", "Kenar 2"], [["Birinci", f"{L[0][0]} {L[0][1]}", f"{L[1][0]} {L[1][1]}"], ["İkinci", f"{L[2][0]} {L[2][1]}", f"{L[3][0]} {L[3][1]}"]])
+
+
+def _gx_b_esitcevre(t):
+    m = re.search(r"[ÇC]evresi\s*(\d+)\s*cm", t)
+    L = [x for x in _gx_len(t) if not m or x[0] != int(m.group(1))]
+    if not (m and len(L) >= 2):
+        return None
+    return _gx_tbl("Kare ve dikdörtgen", ["Şekil", "Bilgi"], [["Kare", f"Çevre = {m.group(1)} cm"], ["Dikdörtgen", f"{L[0][0]} cm × {L[1][0]} cm"]])
+
+
+def _gx_b_circle(t):
+    L = _gx_len(t)
+    if not L:
+        return None
+    v = f"{L[0][0]} {L[0][1]}"
+    if re.search(r"Çap[ıi]\s*\d", t):
+        return {"type": "circle", "center": "O", "radius": f"{L[0][0] / 2:g} {L[0][1]}", "show_diameter": True}
+    return {"type": "circle", "center": "O", "radius": v, "show_diameter": False}
+
+
+def _gx_b_cevre_alan(t):
+    m = re.search(r"Alan[ıi]\s*(\d+)\s*cm", t)
+    if m:
+        return _gx_b_area_only(t)
+    m = re.search(r"[ÇC]evre[a-zıüö]*\s*(\d+)\s*cm", t)
+    if m:
+        return {"type": "rectangle", "width": 6, "height": 4, "width_label": "?", "height_label": "?", "center_label": f"Çevre = {m.group(1)} cm"}
+    return _gx_b_generic(t)
+
+
+def _gx_b_generic(t):
+    """Metinde geçen uzunlukları sırasıyla gösteren genel tablo (değerler şekilde de bulunsun)."""
+    L = _gx_len(t)
+    if not L:
+        return None
+    return _gx_tbl("Verilen uzunluklar", ["Verilen", "Uzunluk"], [[f"{i + 1}.", f"{a} {u}"] for i, (a, u) in enumerate(L)])
+
+
+def _gx_b_geo(t):
+    m = re.search(r"(\d+)\s*cm\s+aralıklarla\s+(\d+)\s+nokta", t)
+    if m:
+        return _gx_tbl("Doğru parçası üzerindeki noktalar", ["Bilgi", "Değer"], [["Noktalar arası uzaklık", f"{m.group(1)} cm"], ["Nokta sayısı", m.group(2)]])
+    if "karenin bir kenarının" in t:
+        return _gx_b_kare_cevre(t)
+    return _gx_b_generic(t)
+
+
+_GX = {"_mf_aci_siniflama": _gx_b_angle, "_mf_aci_cevir": _gx_b_angle, "_mf_tum_say": _gx_b_angle, "_mf_but_say": _gx_b_angle, "_mf_ac_fark": _gx_b_angle,
+       "_mf_aci_ortay2": _gx_b_ortay, "_mf_aci_say": _gx_b_multi, "_mf_aci_say2": _gx_b_multi, "_mf_ac_cift": _gx_b_multi, "_mf_aci_toplam2": _gx_b_toplam2,
+       "_mf_aci_kalan": _gx_b_kalan, "_mf_yn_but_tahta": _gx_b_butt, "_mf_yn_tum_rampa": _gx_b_rampa, "_mf_yn_kapi": _gx_b_toplam2,
+       "_mf_aci_olcer": _gx_b_olcer, "_mf_aci_ucgen_toplam": _gx_b_ucgen,
+       "_mf_ca_cevre_say": _gx_b_rect2, "_mf_ca_alan_say": _gx_b_rect2, "_mf_ca_tel": _gx_b_rect2, "_mf_ca_halı": _gx_b_rect2, "_mf_yn_fidan": _gx_b_rect2,
+       "_mf_yn_oda_fayans": _gx_b_fayans, "_mf_ca_kenar": _gx_b_area_side, "_mf_ca_eksik_kenar": _gx_b_area_side,
+       "_mf_cevre_say": _gx_b_cevre_alan, "_mf_ca_karesay": _gx_b_karesay, "_mf_ca_kare_cevre": _gx_b_kare, "_mf_geo": _gx_b_geo,
+       "_mf_cg_cevre2": _gx_b_poly, "_mf_ca_kiyas": _gx_b_kiyas, "_mf_ca_esitcevre": _gx_b_esitcevre,
+       "_mf_cem_cap": _gx_b_circle, "_mf_cem_yaricap": _gx_b_circle, "_mf_cem_masa": _gx_b_circle, "_mf_cem_pergel": _gx_b_circle,
+       "_mf_cem_cevre_say": _gx_b_circle, "_mf_yn_cember_yol": _gx_b_circle}
+
+
+def _gx_wrap(f):
+    import functools
+    b = _GX[f.__name__]
+
+    @functools.wraps(f)
+    def w(subject):
+        r = f(subject)
+        if not r or r.get("shape"):
+            return r
+        try:
+            sh = b(str(r.get("passage") or "") + "\n" + str(r.get("question") or ""))
+        except Exception:
+            sh = None
+        if sh:
+            r = dict(r)
+            r["shape"] = sh
+        return r
+    w._gx = True
+    return w
+
+
+for _i, (_f, _kw, _gs) in enumerate(list(_MF_GENS)):
+    if _f.__name__ in _GX and not getattr(_f, "_gx", False):
+        _MF_GENS[_i] = (_gx_wrap(_f), _kw, _gs)
 
 
 # ---- 5. sınıf Sosyal Bilgiler / Türkçe: tablolu (görselli) eşleştirme ve davranış soruları (2026-11-26)
