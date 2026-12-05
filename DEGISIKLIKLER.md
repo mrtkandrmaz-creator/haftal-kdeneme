@@ -639,3 +639,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 
 ## 5. sınıf: `konu_saflik` hatası giderildi
 - `_mf_ca_tur` (parkın çevresinde tur atma) kazanım kodsuzdu ve havuzdaki 16 kaydı 4 kazanımla (MAT.5.4.1-4) etiketliydi. Kalıp MAT.5.4.4'e (çevre problemleri) bağlandı, kayıtların `kz` değeri düzeltildi. run_checks 26/26.
+
+## 6. sınıf Matematik: kazanım kapsamı
+- 6. sınıf havuzunda 5. sınıf kazanım kodlu (MAT.5.x) 101 ve kodsuz 2 kayıt vardı (5. sınıf kalıplarından sızmış, 6. sınıf ekranından seçilemiyordu); silindi. Havuz 1281 → 1178.
+- MAT.6.4.1 (uzunluk/alan birimleri) ve MAT.6.4.4 (çevre–çap ilişkisi) için hiç soru yoktu. İki yeni kalıp: `_mf6_bu_uzunluk` (km→cm tablosu, dikdörtgenin m² → cm² alanı, 1 m² = 10 000 cm²), `_mf6_bu_cevrecap` (çap–çevre ölçüm tablosu, çap k katına çıkınca çevre). Her soruda değerler şekil/tabloda da var. Havuza 33 + 40 kayıt eklendi.
+- Açık: MAT.6.3.2 (iki paralel, iki kesen) yalnız 5 kayıt; şekil çizicisi tek kesen destekliyor. 6. sınıfın diğer dersleri (Fen, Türkçe, Sosyal, İngilizce, Din) tek dosyalı eski havuzda; kazanım kodu yok, ünite adları ekranla eşleşiyor.

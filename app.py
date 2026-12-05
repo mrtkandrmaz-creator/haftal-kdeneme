@@ -37715,6 +37715,61 @@ for _f, _d, _kk, _cd in _M6B_FAMS:
         _MF_ITEMCODE[_f.__name__] = [_cd]
 
 
+# ---- 6. sınıf MAT.6.4.1 (uzunluk/alan birimleri) ve MAT.6.4.4 (çevre–çap ilişkisi): kapsamda boş kalan kazanımlar
+def _mf6_bu_uzunluk(subject):
+    v = random.randint(0, 2)
+    if v == 0:
+        a = random.randint(2, 9)
+        ans = a * 100000
+        sh = _gx_tbl("Uzunluk birimleri", ["Bilgi", "Değer"], [["1 km", "1000 m"], ["1 m", "100 cm"], ["Yol", f"{a} km"]])
+        o = _m6o(ans, [a * 1000, a * 10000, a * 1000000, a * 100, a * 100000 + 1000, a * 1100], lambda x: f"{x} cm")
+        q = f"Tabloda uzunluk birimleri arasındaki ilişkiler verilmiştir. {a} km uzunluğundaki bir yol kaç santimetredir?"
+        ex = f"1 km = 1000 m = 1000 × 100 cm = 100 000 cm. {a} km = {ans} cm."
+    elif v == 1:
+        a, b = random.choice([(2, 3), (3, 4), (2, 5), (4, 5), (3, 5), (2, 4), (3, 6)])
+        ans = a * b * 10000
+        sh = _gx_rect(a, b, "m")
+        o = _m6o(ans, [a * b * 100, a * b * 1000, a * b * 100000, a * b, 2 * (a + b) * 100, a * b * 10], lambda x: f"{x} cm²")
+        q = f"Şekildeki dikdörtgen biçimli zeminin kenar uzunlukları metre cinsinden verilmiştir. Bu zeminin alanı kaç santimetrekaredir?"
+        ex = f"Alan = {a} × {b} = {a * b} m². 1 m² = 100 × 100 = 10 000 cm² olduğundan {a * b} m² = {ans} cm²."
+    else:
+        a = random.choice([2, 3, 4, 5])
+        sh = _gx_tbl("Uzunluk birimi", ["Bilgi", "Değer"], [["1 m", "100 cm"]])
+        ans = 10000
+        o = _m6o(ans, [100, 1000, 100000, 200, 10, 1000000], lambda x: f"{x} cm²")
+        q = "Tabloya göre 1 m = 100 cm'dir. Kenar uzunluğu 1 m olan karenin alanı (1 m²) kaç santimetrekaredir?"
+        ex = "Kenarı 1 m = 100 cm olan karenin alanı 100 × 100 = 10 000 cm²'dir."
+    return _mf_raw(subject, "Uzunluk ve alan birimleri", q, o, ex, shape=sh) if o else None
+
+
+def _mf6_bu_cevrecap(subject):
+    v = random.randint(0, 1)
+    if v == 0:
+        ds = random.sample([10, 20, 30, 40, 50, 60], 3)
+        rows = [[nm, f"{d} cm", f"{round(3.14 * d)} cm"] for nm, d in zip("KLM", ds)]
+        sh = _gx_tbl("Çemberlerin ölçümleri", ["Çember", "Çap", "Çevre"], rows)
+        o = _m6o("3", ["2", "4", "6", "1", "5", "10"], lambda x: f"yaklaşık {x} katı")
+        q = "Tabloda üç çemberin çapı ve çevre uzunluğu ölçülerek verilmiştir. Bu çemberlerin çevre uzunluğu, çaplarının yaklaşık kaç katıdır?"
+        ex = "Her çemberde çevre ÷ çap ≈ 3'tür (π ≈ 3). Çevre uzunluğu çapın yaklaşık 3 katıdır."
+        o = (["yaklaşık 3 katı" if False else x for x in o[0]], "yaklaşık 3 katı") if o else None
+    else:
+        d = random.choice([5, 10, 15, 20])
+        k = random.choice([2, 3, 4])
+        rows = [["K", f"{d} cm", f"{3 * d} cm"], ["L", f"{k * d} cm", f"{3 * k * d} cm"]]
+        sh = _gx_tbl("Çemberlerin ölçümleri", ["Çember", "Çap", "Çevre"], rows)
+        ans = f"{k} katına çıkar"
+        o = _m6o(ans, [f"{k + 1} katına çıkar", f"{k * 3} katına çıkar", f"{k} cm artar", "Değişmez", f"{k + 2} katına çıkar", f"{k * 2} katına çıkar"], lambda x: x)
+        q = f"Tabloda K ve L çemberlerinin çap ve çevre uzunlukları verilmiştir. L çemberinin çapı K çemberinin çapının {k} katı olduğuna göre L çemberinin çevre uzunluğu K çemberinin çevre uzunluğuna göre nasıl değişmiştir?"
+        ex = f"Çevre = 3 × çap olduğundan çap {k} katına çıkınca çevre de {k} katına çıkar ({3 * d} cm → {3 * k * d} cm)."
+    return _mf_raw(subject, "Çemberin uzunluğu ve çap", q, o, ex, shape=sh) if o else None
+
+
+for _f, _d, _cd in ((_mf6_bu_uzunluk, 2, "MAT.6.4.1"), (_mf6_bu_cevrecap, 2, "MAT.6.4.4")):
+    _MF_GENS.append((_vy_wrap(_f), ("alan", "çevre", "çember", "uzunluk"), (6,)))
+    _DIFF_OF[_f.__name__] = _d
+    _MF_ITEMCODE[_f.__name__] = [_cd]
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",
