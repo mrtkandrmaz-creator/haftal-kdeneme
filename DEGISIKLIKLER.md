@@ -660,3 +660,12 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## 7. sınıf Matematik, 2. Tema (İşlemlerle Cebirsel Düşünme ve Değişimler)
 - Yeni kalıplar (tablolu): `_mf7_ce_cevre` (7.2.1, üçgenin çevresi cebirsel ifade), `_mf7_ce_carp` (7.2.1, rasyonel sayıyla çarpma), `_mf7_dn_problem` (7.2.2, denklem kurma), `_mf7_esitsizlik` (7.2.2, en büyük/küçük doğal sayı), `_mf7_ispat` (7.2.3, ardışık sayı toplamları), `_mf7_algo` (7.2.4, adımlı algoritma).
 - Havuz pool/7/matematik: 895 kayıt. Not: tek satırlı tablo kalite kapısından geçmiyor; tablolar en az 2 satır.
+
+## 7. sınıf Matematik, 3-7. Temalar
+- 3. Dönüşüm: `_mf7_yan_eksen`, `_mf7_yan_uzak` (7.3.1 koordinatta yansıma), `_mf7_od_esit` (orta dikme), `_mf7_aci_ortay` (7.3.2).
+- 4. Geometrik Nicelikler: prizma yüzey alanı, hacim, hacim birimleri, depo problemi (7.4.2-6); dairenin alanı (şekilli), daire dilimi, eşkenar dörtgen ve yamuk alanı (7.4.7-9).
+- 5. Geometrik Şekiller: kenarortay, üçgende yükseklik, açıortay (7.5.1).
+- 6. İstatistik: ortalama/medyan/mod/açıklık tablosu, sütun grafiği, daire grafiği, yeni veri eklenince ortalama (7.6.1-2).
+- 7. Olasılık: tümleyen olay, eşit olasılıklı olaylar, ayrık olaylar (7.7.1-3).
+- Havuz pool/7/matematik: 1856 kayıt; 7 temanın hepsi ekrandan soru veriyor. `tools/tests/test_mat7.py`: 33 kalıp şekilli, kalite kapısından geçer, metindeki değerler şekilde (tablo, grafik, daire).
+- Sınırlar: 7.2 ve 7.3 dışında 7.4.1 (eş küplerle yapı görünümleri) yok (3B çizici yok); prizma ve yamuk/eşkenar dörtgen soruları tablo ile veriliyor, çizimli değil; koordinat düzlemi çizilmiyor (yansıma sorularında nokta koordinatları tabloda).

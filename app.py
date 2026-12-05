@@ -38078,6 +38078,402 @@ for _f, _d, _cd, _kw in ((_mf7_ce_cevre, 2, "MAT.7.2.1", ("cebirsel ifade", "ceb
     _MF_ITEMCODE[_f.__name__] = [_cd]
 
 
+# ---- 7. sınıf Matematik, 3-5. Temalar: dönüşüm, geometrik nicelikler, geometrik şekiller (MAT.7.3.x - 7.5.x)
+def _m7t(title, h, rows):
+    return _gx_tbl(title, h, rows)
+
+
+def _mf7_yan_eksen(subject):
+    a, b = random.choice([x for x in range(-8, 9) if x]), random.choice([x for x in range(-8, 9) if x])
+    c, d = random.choice([x for x in range(-8, 9) if x]), random.choice([x for x in range(-8, 9) if x])
+    ek = random.choice(["x", "y"])
+    ans = (a, -b) if ek == "x" else (-a, b)
+    pt = lambda u, v: f"({str(u).replace('-', '−')}, {str(v).replace('-', '−')})"
+    sh = _m7t("Dik koordinat sistemi", ["Nokta", "Koordinat"], [["A", pt(a, b)], ["B", pt(c, d)]])
+    wr = [pt(-a, -b), pt(b, a), pt(a, b), pt(-a, b) if ek == "x" else pt(a, -b), pt(-b, a), pt(-c, d)]
+    wr = [w for w in dict.fromkeys(wr) if w != pt(*ans)]
+    o = _m6o(pt(*ans), wr, lambda v: v)
+    q = f"Tabloda koordinatları verilen A noktasının {ek} eksenine göre yansıması olan A' noktasının koordinatları aşağıdakilerden hangisidir?"
+    ex = f"{ek} eksenine göre yansımada " + ("x aynı kalır, y'nin işareti değişir" if ek == "x" else "y aynı kalır, x'in işareti değişir") + f": A' = {pt(*ans)}."
+    return _mf_raw(subject, "Yansıma dönüşümü", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_yan_uzak(subject):
+    a = random.choice([x for x in range(-9, 10) if x])
+    b = random.choice([x for x in range(-9, 10) if x])
+    ek = random.choice(["x", "y"])
+    ans = 2 * abs(b) if ek == "x" else 2 * abs(a)
+    pt = lambda u, v: f"({str(u).replace('-', '−')}, {str(v).replace('-', '−')})"
+    sh = _m7t("Yansıma bilgisi", ["Bilgi", "Değer"], [["A noktası", pt(a, b)], ["Yansıma ekseni", f"{ek} ekseni"]])
+    o = _m6o(ans, [abs(b) if ek == "x" else abs(a), ans + 2, ans - 2 if ans > 2 else ans + 4, abs(a) + abs(b), ans + 4, 2 * (abs(a) + abs(b))], lambda v: f"{v} birim")
+    q = "Tabloda verilen A noktası, belirtilen eksene göre yansıtılıyor. A noktası ile görüntüsü A' arasındaki uzaklık kaç birimdir?"
+    ex = f"A noktasının {ek} eksenine uzaklığı {abs(b) if ek == 'x' else abs(a)} birimdir; görüntü eksenin diğer yanında aynı uzaklıktadır. Uzaklık = 2 × {abs(b) if ek == 'x' else abs(a)} = {ans}."
+    return _mf_raw(subject, "Yansıma dönüşümü", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_od_esit(subject):
+    ab = random.choice([8, 10, 12, 14, 16, 18, 20, 24])
+    pa = random.randint(3, 15)
+    kind = random.choice(["pb", "am"])
+    if kind == "pb":
+        sh = _m7t("Orta dikme bilgisi", ["Bilgi", "Değer"], [["|AB|", f"{ab} cm"], ["|PA|", f"{pa} cm"], ["P noktası", "AB'nin orta dikmesi üzerinde"]])
+        ans = pa
+        q = "Tabloda bilgileri verilen P noktası [AB] doğru parçasının orta dikmesi üzerindedir. |PB| kaç santimetredir?"
+        ex = f"Orta dikme üzerindeki her nokta uç noktalara eşit uzaklıktadır: |PB| = |PA| = {pa} cm."
+        o = _m6o(ans, [ans + 2, ans - 2 if ans > 2 else ans + 3, ab, ab // 2, ans * 2, ab - ans if ab - ans > 0 else ans + 5], lambda v: f"{v} cm")
+    else:
+        sh = _m7t("Orta dikme bilgisi", ["Bilgi", "Değer"], [["|AB|", f"{ab} cm"], ["M noktası", "AB ile orta dikmenin kesişimi"]])
+        ans = ab // 2
+        q = "Tabloda bilgileri verilen M noktası [AB] doğru parçası ile orta dikmesinin kesim noktasıdır. |AM| kaç santimetredir?"
+        ex = f"Orta dikme doğru parçasını iki eş parçaya böler: |AM| = {ab} ÷ 2 = {ans} cm."
+        o = _m6o(ans, [ab, ans + 2, ans - 1, ab - 2, ans * 2 + 2, ans + 4], lambda v: f"{v} cm")
+    return _mf_raw(subject, "Orta dikme", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_aci_ortay(subject):
+    d = random.choice([40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150])
+    kind = random.choice(["yarim", "tum"])
+    if kind == "yarim":
+        sh = _m7t("Açıortay bilgisi", ["Bilgi", "Değer"], [["m(AOB)", f"{d}°"], ["[OC", "AOB açısının açıortayı"]])
+        ans = d // 2
+        q = "Tabloda bilgileri verilen [OC ışını AOB açısının açıortayıdır. m(AOC) kaç derecedir?"
+        ex = f"Açıortay açıyı iki eşit açıya böler: {d} ÷ 2 = {ans}°."
+    else:
+        h = d // 2
+        sh = _m7t("Açıortay bilgisi", ["Bilgi", "Değer"], [["m(AOC)", f"{h}°"], ["[OC", "AOB açısının açıortayı"]])
+        ans = d
+        q = "Tabloda bilgileri verilen [OC ışını AOB açısının açıortayıdır. m(AOB) kaç derecedir?"
+        ex = f"Açıortay açıyı iki eşit açıya böldüğünden m(AOB) = 2 × {h} = {d}°."
+    o = _m6o(ans, [ans + 10, ans - 10, ans * 2 if kind == "yarim" else ans // 2, 180 - ans, ans + 20, 90 - ans if ans < 90 else ans - 90 + 5], lambda v: f"{v}°")
+    return _mf_raw(subject, "Açıortay", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_pz_yuzey(subject):
+    a, b, c = random.sample(range(2, 13), 3)
+    sh = _m7t("Dikdörtgenler prizması", ["Ölçü", "Uzunluk"], [["Taban uzunluğu", f"{a} cm"], ["Taban genişliği", f"{b} cm"], ["Yükseklik", f"{c} cm"]])
+    ans = 2 * (a * b + b * c + a * c)
+    o = _m6o(ans, [a * b * c, 2 * (a + b + c), 2 * a * b + 2 * c, a * b + b * c + a * c, ans + 2 * a, ans - 2 * b], lambda v: f"{v} cm²")
+    q = "Tabloda ayrıt uzunlukları verilen dikdörtgenler prizmasının yüzey alanı kaç santimetrekaredir?"
+    ex = f"Yüzey alanı = 2(ab + bc + ac) = 2({a}·{b} + {b}·{c} + {a}·{c}) = {ans} cm²."
+    return _mf_raw(subject, "Prizmanın yüzey alanı", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_pz_hacim(subject):
+    a, b, c = random.sample(range(2, 11), 3)
+    kind = random.choice(["hacim", "eksik"])
+    if kind == "hacim":
+        sh = _m7t("Dikdörtgenler prizması", ["Ölçü", "Uzunluk"], [["Taban uzunluğu", f"{a} cm"], ["Taban genişliği", f"{b} cm"], ["Yükseklik", f"{c} cm"]])
+        ans = a * b * c
+        q = "Tabloda ayrıt uzunlukları verilen dikdörtgenler prizmasının hacmi kaç santimetreküptür?"
+        ex = f"Hacim = {a} × {b} × {c} = {ans} cm³."
+        o = _m6o(ans, [a * b + c, 2 * (a * b + b * c + a * c), a + b + c, ans + a * b, ans - c, ans + 10], lambda v: f"{v} cm³")
+    else:
+        sh = _m7t("Dikdörtgenler prizması", ["Bilgi", "Değer"], [["Taban alanı", f"{a * b} cm²"], ["Hacim", f"{a * b * c} cm³"]])
+        ans = c
+        q = "Tabloda taban alanı ve hacmi verilen dikdörtgenler prizmasının yüksekliği kaç santimetredir?"
+        ex = f"Hacim = taban alanı × yükseklik → yükseklik = {a * b * c} ÷ {a * b} = {c} cm."
+        o = _m6o(ans, [ans + 1, ans + 2, ans - 1 if ans > 1 else ans + 3, a, b, a * b], lambda v: f"{v} cm")
+    return _mf_raw(subject, "Prizmanın hacmi", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_pz_birim(subject):
+    v = random.choice([2, 3, 4, 5, 6, 8, 12, 15, 25])
+    kind = random.choice(["dm3_l", "m3_dm3", "dm3_cm3", "l_cm3"])
+    if kind == "dm3_l":
+        sh = _m7t("Hacim bilgisi", ["Bilgi", "Değer"], [["1 dm³", "1 litre"], ["Havuzun hacmi", f"{v} dm³"]])
+        ans, un, q = v, "litre", "Tablodaki bilgiye göre hacmi verilen havuz kaç litre su alır?"
+        ex = f"1 dm³ = 1 litre olduğundan {v} dm³ = {v} litredir."
+        wr = [v * 10, v * 100, v * 1000, v // 2 + 1, v + 10, v * 2]
+    elif kind == "m3_dm3":
+        sh = _m7t("Hacim bilgisi", ["Bilgi", "Değer"], [["1 m³", "1000 dm³"], ["Tankın hacmi", f"{v} m³"]])
+        ans, un, q = v * 1000, "dm³", "Tabloya göre hacmi verilen tankın hacmi kaç desimetreküptür?"
+        ex = f"1 m³ = 1000 dm³ olduğundan {v} m³ = {v * 1000} dm³."
+        wr = [v * 100, v * 10, v * 1000000, v * 100000, v + 1000, v * 2000]
+    elif kind == "dm3_cm3":
+        sh = _m7t("Hacim bilgisi", ["Bilgi", "Değer"], [["1 dm³", "1000 cm³"], ["Kutunun hacmi", f"{v} dm³"]])
+        ans, un, q = v * 1000, "cm³", "Tabloya göre hacmi verilen kutunun hacmi kaç santimetreküptür?"
+        ex = f"1 dm³ = 1000 cm³ olduğundan {v} dm³ = {v * 1000} cm³."
+        wr = [v * 100, v * 10, v * 100000, v * 1000000, v + 1000, v * 2000]
+    else:
+        sh = _m7t("Hacim bilgisi", ["Bilgi", "Değer"], [["1 litre", "1000 cm³"], ["Şişenin hacmi", f"{v} litre"]])
+        ans, un, q = v * 1000, "cm³", "Tabloya göre hacmi verilen şişenin hacmi kaç santimetreküptür?"
+        ex = f"1 litre = 1000 cm³ olduğundan {v} litre = {v * 1000} cm³."
+        wr = [v * 100, v * 10, v * 100000, v * 1000000, v + 1000, v * 2000]
+    o = _m6o(ans, wr, lambda z: f"{z} {un}")
+    return _mf_raw(subject, "Hacim ölçme birimleri", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_pz_depo(subject):
+    a, b, c = random.sample(range(2, 13), 3)
+    sh = _m7t("Dikdörtgenler prizması biçimli depo", ["Ölçü", "Uzunluk"], [["Taban uzunluğu", f"{a} dm"], ["Taban genişliği", f"{b} dm"], ["Yükseklik", f"{c} dm"]])
+    ans = a * b * c
+    o = _m6o(ans, [2 * (a * b + b * c + a * c), a + b + c, ans * 10, ans // 10 + 1, ans + a * b, ans - c], lambda v: f"{v} litre")
+    q = "Tabloda ayrıt uzunlukları desimetre cinsinden verilen depo tamamen su ile doldurulursa kaç litre su alır? (1 dm³ = 1 litre)"
+    ex = f"Hacim = {a} × {b} × {c} = {ans} dm³ = {ans} litre."
+    return _mf_raw(subject, "Prizma problemleri", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_daire_alan(subject):
+    r = random.choice([2, 3, 4, 5, 6, 7, 8, 10, 12])
+    pi, pis = random.choice([(3, "3"), (_Fr7(314, 100), "3,14")])
+    kind = random.choice(["r", "d"])
+    ans = pi * r * r
+    if ans.denominator != 1 if isinstance(ans, _Fr7) else False:
+        ansd = _r7d(ans)
+    else:
+        ansd = str(int(ans))
+    sh = {"type": "circle", "center": "O", "radius": f"{r} cm", "show_diameter": False} if kind == "r" else {"type": "circle", "center": "O", "radius": f"{r} cm", "show_diameter": True}
+    if kind == "d":
+        q = f"Şekildeki dairenin çapı {2 * r} cm'dir. Bu dairenin alanı kaç santimetrekaredir? (π = {pis} alınız.)"
+        sh = {"type": "circle", "center": "O", "radius": f"{r} cm", "show_diameter": True}
+    else:
+        q = f"Şekilde yarıçapı {r} cm olan bir daire verilmiştir. Bu dairenin alanı kaç santimetrekaredir? (π = {pis} alınız.)"
+    wr = [_r7d(pi * 2 * r), _r7d(pi * r), _r7d(pi * r * r * 2), _r7d(pi * 4 * r * r), _r7d(pi * (r + 1) ** 2), _r7d(pi * (r - 1) ** 2)]
+    wr = [w + " cm²" for w in dict.fromkeys(wr) if w != ansd]
+    o = _m6o(ansd + " cm²", wr, lambda v: v)
+    ex = f"Alan = π·r² = {pis} × {r}² = {ansd} cm²."
+    return _mf_raw(subject, "Dairenin alanı", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_daire_dilim(subject):
+    r = random.choice([2, 4, 6, 8, 10, 12])
+    th = random.choice([45, 60, 90, 120, 180, 270, 40, 72, 30, 150])
+    A = _Fr7(3 * r * r * th, 360)
+    if A.denominator != 1:
+        return None
+    ans = int(A)
+    sh = _m7t("Daire dilimi", ["Bilgi", "Değer"], [["Yarıçap", f"{r} cm"], ["Merkez açı", f"{th}°"]])
+    o = _m6o(ans, [3 * r * r, ans * 2, ans + 6, ans - 3 if ans > 3 else ans + 9, 3 * r * th // 360 if 3 * r * th // 360 != ans else ans + 12, 360 * 3 * r * r // max(th, 1) // 10], lambda v: f"{v} cm²")
+    q = "Tabloda yarıçapı ve merkez açısı verilen daire diliminin alanı kaç santimetrekaredir? (π = 3 alınız.)"
+    ex = f"Daire dilimi alanı = (merkez açı / 360°) · π · r² = ({th}/360) · 3 · {r}² = {ans} cm²."
+    return _mf_raw(subject, "Daire dilimi alanı", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_esk_alan(subject):
+    d1, d2 = random.sample(range(4, 25, 2), 2)
+    ans = d1 * d2 // 2
+    sh = _m7t("Eşkenar dörtgenin köşegenleri", ["Köşegen", "Uzunluk"], [["|AC|", f"{d1} cm"], ["|BD|", f"{d2} cm"]])
+    o = _m6o(ans, [d1 * d2, d1 + d2, ans + d1, ans - d2 if ans > d2 else ans + 5, 2 * (d1 + d2), ans * 2 + d1], lambda v: f"{v} cm²")
+    q = "Tabloda köşegen uzunlukları verilen eşkenar dörtgenin alanı kaç santimetrekaredir?"
+    ex = f"Alan = (köşegenler çarpımı) ÷ 2 = ({d1} × {d2}) ÷ 2 = {ans} cm²."
+    return _mf_raw(subject, "Eşkenar dörtgenin alanı", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_yamuk_alan(subject):
+    a, c = random.sample(range(4, 21), 2)
+    h = random.randint(3, 12)
+    if (a + c) * h % 2:
+        h += 1
+    ans = (a + c) * h // 2
+    sh = _m7t("Yamuğun ölçüleri", ["Ölçü", "Uzunluk"], [["Alt taban", f"{max(a, c)} cm"], ["Üst taban", f"{min(a, c)} cm"], ["Yükseklik", f"{h} cm"]])
+    o = _m6o(ans, [(a + c) * h, a * h, ans + h, ans - h if ans > h else ans + 7, (a + c + h), ans * 2 + a], lambda v: f"{v} cm²")
+    q = "Tabloda ölçüleri verilen yamuğun alanı kaç santimetrekaredir?"
+    ex = f"Alan = (alt taban + üst taban) × yükseklik ÷ 2 = ({max(a, c)} + {min(a, c)}) × {h} ÷ 2 = {ans} cm²."
+    return _mf_raw(subject, "Yamuğun alanı", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_kenarortay(subject):
+    ac = random.choice([8, 10, 12, 14, 16, 18, 20, 22, 26])
+    sh = _m7t("Kenarortay bilgisi", ["Bilgi", "Değer"], [["|AC|", f"{ac} cm"], ["[BD]", "AC kenarına ait kenarortay"]])
+    ans = ac // 2
+    o = _m6o(ans, [ac, ans + 2, ans - 1, ac - 2, ans * 3, ans + 5], lambda v: f"{v} cm")
+    q = "Tabloda bilgileri verilen ABC üçgeninde [BD], [AC] kenarına ait kenarortaydır (D, [AC] üzerindedir). |AD| kaç santimetredir?"
+    ex = f"Kenarortay karşı kenarı iki eş parçaya böler: |AD| = |AC| ÷ 2 = {ac} ÷ 2 = {ans} cm."
+    return _mf_raw(subject, "Kenarortay", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_ucgen_yuk(subject):
+    a = random.choice([6, 8, 10, 12, 14, 16, 18, 20])
+    ha = random.choice([3, 4, 5, 6, 7, 8, 9, 10, 12])
+    A = a * ha // 2 if a * ha % 2 == 0 else None
+    if not A:
+        return None
+    divs = [x for x in range(2, 21) if (2 * A) % x == 0 and x != a]
+    if not divs:
+        return None
+    b = random.choice(divs)
+    hb = 2 * A // b
+    sh = _m7t("Üçgenin ölçüleri", ["Bilgi", "Değer"], [["Taban a", f"{a} cm"], ["a tabanına ait yükseklik", f"{ha} cm"], ["Taban b", f"{b} cm"]])
+    o = _m6o(hb, [ha, hb + 1, hb + 2, hb - 1 if hb > 1 else hb + 3, A, a + b], lambda v: f"{v} cm")
+    q = "Tabloda verilen ölçülere göre aynı üçgenin b tabanına ait yüksekliği kaç santimetredir?"
+    ex = f"Alan = {a} × {ha} ÷ 2 = {A} cm². Alan = b × h ÷ 2 → h = 2 × {A} ÷ {b} = {hb} cm."
+    return _mf_raw(subject, "Üçgende yükseklik", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_ucgen_aciortay(subject):
+    B = random.choice([40, 50, 60, 70, 80, 90, 100, 110, 120])
+    sh = _m7t("Üçgen bilgisi", ["Bilgi", "Değer"], [["m(ABC)", f"{B}°"], ["[BD]", "ABC açısının açıortayı"]])
+    ans = B // 2
+    o = _m6o(ans, [B, ans + 10, ans - 10, 180 - B, ans + 5, B * 2], lambda v: f"{v}°")
+    q = "Tabloda bilgileri verilen ABC üçgeninde [BD], B açısının açıortayıdır. m(ABD) kaç derecedir?"
+    ex = f"Açıortay B açısını iki eşit açıya böler: {B} ÷ 2 = {ans}°."
+    return _mf_raw(subject, "Üçgende açıortay", q, o, ex, shape=sh) if o else None
+
+
+for _f, _d, _cd, _kw in ((_mf7_yan_eksen, 2, "MAT.7.3.1", ("yansıma", "dönüşüm")), (_mf7_yan_uzak, 3, "MAT.7.3.1", ("yansıma", "dönüşüm")),
+                         (_mf7_od_esit, 2, "MAT.7.3.2", ("orta dikme", "dönüşüm")), (_mf7_aci_ortay, 2, "MAT.7.3.2", ("açıortay", "dönüşüm")),
+                         (_mf7_pz_yuzey, 3, "MAT.7.4.2", ("prizma", "yüzey alanı")), (_mf7_pz_hacim, 3, "MAT.7.4.4", ("prizma", "hacim")),
+                         (_mf7_pz_birim, 3, "MAT.7.4.5", ("hacim", "birim")), (_mf7_pz_depo, 4, "MAT.7.4.6", ("prizma", "hacim")),
+                         (_mf7_daire_alan, 3, "MAT.7.4.7", ("daire", "alan")), (_mf7_daire_dilim, 4, "MAT.7.4.8", ("daire", "dilim")),
+                         (_mf7_esk_alan, 3, "MAT.7.4.9", ("eşkenar dörtgen", "alan")), (_mf7_yamuk_alan, 3, "MAT.7.4.9", ("yamuk", "alan")),
+                         (_mf7_kenarortay, 2, "MAT.7.5.1", ("kenarortay", "üçgen")), (_mf7_ucgen_yuk, 3, "MAT.7.5.1", ("yükseklik", "üçgen")),
+                         (_mf7_ucgen_aciortay, 2, "MAT.7.5.1", ("açıortay", "üçgen"))):
+    _MF_GENS.append((_vy_wrap(_f), _kw, (7,)))
+    _DIFF_OF[_f.__name__] = _d
+    _MF_ITEMCODE[_f.__name__] = [_cd]
+
+
+# ---- 7. sınıf Matematik, 6-7. Temalar: istatistik ve olasılık (MAT.7.6.x, 7.7.x)
+def _mf7_ist_merkez(subject):
+    n = random.choice([5, 7])
+    kind = random.choice(["ort", "medyan", "mod", "ranj"])
+    if kind == "ort":
+        base = random.randint(4, 15)
+        xs = [random.randint(base - 3, base + 6) for _ in range(n - 1)]
+        last = n * base - sum(xs)
+        if last < 1 or last > 30:
+            return None
+        xs.append(last)
+        random.shuffle(xs)
+    elif kind == "mod":
+        m = random.randint(3, 20)
+        xs = [m, m, m] + random.sample([v for v in range(2, 25) if v != m], n - 3)
+        random.shuffle(xs)
+    else:
+        xs = random.sample(range(3, 40), n)
+    unit = random.choice(["puan", "dakika", "cm", "TL"])
+    gun = ["1. gün", "2. gün", "3. gün", "4. gün", "5. gün", "6. gün", "7. gün"][:n]
+    sh = _m7t("Veri tablosu", ["Gözlem", f"Değer ({unit})"], [[g, str(x)] for g, x in zip(gun, xs)])
+    srt = sorted(xs)
+    if kind == "ort":
+        ans, q = sum(xs) // n, "Tabloda verilen veri grubunun aritmetik ortalaması kaçtır?"
+        ex = f"Toplam = {sum(xs)}; ortalama = {sum(xs)} ÷ {n} = {ans}."
+    elif kind == "medyan":
+        ans, q = srt[n // 2], "Tabloda verilen veri grubunun medyanı (ortanca değeri) kaçtır?"
+        ex = f"Sıralı veri: {', '.join(map(str, srt))}. Ortadaki değer {ans}."
+    elif kind == "mod":
+        ans, q = m, "Tabloda verilen veri grubunun modu (tepe değeri) kaçtır?"
+        ex = f"En çok tekrar eden değer {m}'dir."
+    else:
+        ans, q = srt[-1] - srt[0], "Tabloda verilen veri grubunun açıklığı (ranjı) kaçtır?"
+        ex = f"Açıklık = en büyük − en küçük = {srt[-1]} − {srt[0]} = {ans}."
+    o = _m6o(ans, [ans + 1, ans - 1 if ans > 1 else ans + 4, ans + 2, srt[0], srt[-1], sum(xs) // n + 3, ans + 3], lambda v: str(v))
+    return _mf_raw(subject, "Veri analizi", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_ist_cubuk(subject):
+    labs = random.sample(["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"], 4)
+    vals = random.sample(range(5, 60, 5), 4)
+    sh = {"type": "bar_chart", "labels": labs, "values": vals, "title": "Günlük okunan kitap sayfası", "ylabel": "Sayfa", "show_names": False}
+    kind = random.choice(["fark", "ort", "enaz"])
+    mx, mn = max(vals), min(vals)
+    if kind == "fark":
+        ans, q = mx - mn, "Sütun grafiğinde bir öğrencinin günlere göre okuduğu sayfa sayısı verilmiştir. En çok okunan gün ile en az okunan gün arasındaki fark kaç sayfadır?"
+        ex = f"{mx} − {mn} = {ans} sayfa."
+    elif kind == "ort":
+        if sum(vals) % 4:
+            return None
+        ans, q = sum(vals) // 4, "Sütun grafiğinde bir öğrencinin günlere göre okuduğu sayfa sayısı verilmiştir. Günlük ortalama kaç sayfa okumuştur?"
+        ex = f"Toplam {sum(vals)} sayfa; {sum(vals)} ÷ 4 = {ans} sayfa."
+    else:
+        ans, q = sum(vals), "Sütun grafiğinde bir öğrencinin günlere göre okuduğu sayfa sayısı verilmiştir. Bu günlerde toplam kaç sayfa okumuştur?"
+        ex = f"{' + '.join(map(str, vals))} = {ans} sayfa."
+    o = _m6o(ans, [ans + 5, ans - 5 if ans > 5 else ans + 10, ans + 10, mx, mn, ans + 15], lambda v: f"{v} sayfa")
+    return _mf_raw(subject, "Veri yorumlama", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_ist_daire(subject):
+    ps = random.choice([[40, 30, 20, 10], [50, 25, 15, 10], [35, 30, 25, 10], [45, 30, 15, 10], [60, 20, 10, 10]])
+    labs = random.sample(["Futbol", "Basketbol", "Yüzme", "Voleybol", "Tenis"], 4)
+    tot = random.choice([40, 60, 80, 100, 120, 200])
+    i = random.randrange(4)
+    ans = tot * ps[i] // 100
+    if tot * ps[i] % 100:
+        return None
+    sh = {"type": "pie_chart", "labels": [f"{l} (%{p})" for l, p in zip(labs, ps)], "values": ps, "title": f"Spor tercihleri ({tot} öğrenci)"}
+    o = _m6o(ans, [ans + 5, ans - 5 if ans > 5 else ans + 7, ps[i], ans * 2, tot - ans, ans + 10], lambda v: f"{v} öğrenci")
+    q = f"Daire grafiğinde {tot} öğrencinin spor tercihleri yüzde olarak verilmiştir. {labs[i]} tercih eden kaç öğrenci vardır?"
+    ex = f"{tot} × %{ps[i]} = {tot} × {ps[i]}/100 = {ans} öğrenci."
+    return _mf_raw(subject, "Daire grafiği", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_ist_karar(subject):
+    n = 5
+    xs = random.sample(range(40, 100, 5), 5)
+    ort = _Fr7(sum(xs), n)
+    ek = random.choice([x for x in range(20, 100, 5)])
+    names = ["Test 1", "Test 2", "Test 3", "Test 4", "Test 5"]
+    sh = _m7t("Deneme sonuçları", ["Sınav", "Puan"], [[a, str(b)] for a, b in zip(names, xs)] + [["Yeni sınav", str(ek)]])
+    new = _Fr7(sum(xs) + ek, 6)
+    ans = "artar" if new > ort else ("azalır" if new < ort else "değişmez")
+    o = (["artar", "azalır", "değişmez", "bilinemez"], ans)
+    q = "Tabloda bir öğrencinin ilk beş deneme puanı ve altıncı (yeni) sınavın puanı verilmiştir. Yeni sınav sonucu eklenince puan ortalaması ilk beş sınavın ortalamasına göre nasıl değişir?"
+    ex = f"İlk beş sınav ortalaması {sum(xs)}/5 = {_r7s(ort)}, altı sınav ortalaması {sum(xs) + ek}/6 = {_r7s(new)}. Ortalama {ans}."
+    return _mf_raw(subject, "Veriye dayalı karar", q, o, ex, shape=sh)
+
+
+def _mf7_ol_tumleyen(subject):
+    r, m, y = random.sample(range(1, 9), 3)
+    tot = r + m + y
+    ren = random.sample(["Kırmızı", "Mavi", "Yeşil", "Sarı"], 3)
+    cnt = [r, m, y]
+    i = random.randrange(3)
+    kind = random.choice(["tum", "dogru"])
+    sh = _m7t("Torbadaki bilyeler", ["Renk", "Adet"], [[a, str(b)] for a, b in zip(ren, cnt)])
+    if kind == "tum":
+        ans = f"{tot - cnt[i]}/{tot}"
+        q = f"Tabloda bir torbadaki bilyelerin renklerine göre sayıları verilmiştir. Torbadan rastgele çekilen bir bilyenin {ren[i].lower()} olmama olasılığı kaçtır?"
+        ex = f"Toplam {tot} bilye. {ren[i]} gelme olasılığı {cnt[i]}/{tot}; tümleyeni {tot - cnt[i]}/{tot}."
+        wr = [f"{cnt[i]}/{tot}", f"{tot - cnt[i]}/{tot + 1}", f"{tot - cnt[i]}/{cnt[i]}", f"{cnt[i]}/{tot - cnt[i]}", f"{tot}/{tot - cnt[i]}"]
+    else:
+        j = (i + 1) % 3
+        ans = f"{cnt[i] + cnt[j]}/{tot}"
+        q = f"Tabloda bir torbadaki bilyelerin renklerine göre sayıları verilmiştir. Çekilen bir bilyenin {ren[i].lower()} ya da {ren[j].lower()} olma olasılığı kaçtır?"
+        ex = f"({cnt[i]} + {cnt[j]})/{tot} = {ans}."
+        wr = [f"{cnt[i]}/{tot}", f"{cnt[j]}/{tot}", f"{cnt[i] + cnt[j]}/{tot + 1}", f"{tot - cnt[i] - cnt[j]}/{tot}", f"{cnt[i] * cnt[j]}/{tot}"]
+    wr = [w for w in dict.fromkeys(wr) if w != ans and int(w.split("/")[0]) < int(w.split("/")[1])]
+    o = _m6o(ans, wr, lambda v: v)
+    return _mf_raw(subject, "Olay ve tümleyeni", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_ol_esit(subject):
+    k = random.choice([2, 3, 4])
+    ren = random.sample(["Kırmızı", "Mavi", "Yeşil", "Sarı", "Mor"], 4)
+    cnt = [k, k, random.randint(1, 5), random.randint(1, 5)]
+    if cnt[2] == k or cnt[3] == k or cnt[2] == cnt[3]:
+        return None
+    sh = _m7t("Çarkıfelek dilimleri", ["Renk", "Dilim sayısı"], [[a, str(b)] for a, b in zip(ren, cnt)])
+    pairs = [(ren[0], ren[1]), (ren[0], ren[2]), (ren[1], ren[3]), (ren[2], ren[3])]
+    o = ([f"{a} ve {b}" for a, b in pairs], f"{ren[0]} ve {ren[1]}")
+    q = "Tabloda, eş dilimli bir çarkıfeleğin renklere göre dilim sayıları verilmiştir. Hangi iki rengin gelme olasılığı eşittir?"
+    ex = f"{ren[0]} ve {ren[1]} için dilim sayıları eşit ({k}); eş dilimli çarkta olasılıkları da eşittir."
+    return _mf_raw(subject, "Eşit olasılıklı olaylar", q, o, ex, shape=sh)
+
+
+def _mf7_ol_ayrik(subject):
+    N = random.choice([12, 15, 20])
+    tum = list(range(1, N + 1))
+    defs = [("Çift sayı", lambda x: x % 2 == 0), ("Tek sayı", lambda x: x % 2 == 1), (f"{N // 2}'den büyük", lambda x: x > N // 2), (f"{N // 2}'den küçük veya eşit", lambda x: x <= N // 2),
+            ("3'ün katı", lambda x: x % 3 == 0), ("5'in katı", lambda x: x % 5 == 0)]
+    (n1, f1), (n2, f2) = random.sample(defs, 2)
+    e1, e2 = [x for x in tum if f1(x)], [x for x in tum if f2(x)]
+    ortak = set(e1) & set(e2)
+    sh = _m7t(f"1'den {N}'e kadar numaralı kartlar", ["Olay", "Elemanlar"], [["A: " + n1, ", ".join(map(str, e1))], ["B: " + n2, ", ".join(map(str, e2))]])
+    ans = "Ayrık olaylardır" if not ortak else "Ayrık olaylar değildir"
+    o = (["Ayrık olaylardır", "Ayrık olaylar değildir", "A olayı imkânsızdır", "B olayı kesindir"], ans)
+    q = f"Tabloda 1'den {N}'e kadar numaralı kartlardan bir kart çekilirken A ve B olaylarının elemanları verilmiştir. A ve B olayları için aşağıdakilerden hangisi doğrudur?"
+    ex = (f"Ortak eleman yoktur; olaylar ayrıktır." if not ortak else f"Ortak elemanlar ({', '.join(map(str, sorted(ortak)))}) vardır; olaylar ayrık değildir.")
+    return _mf_raw(subject, "Ayrık olaylar", q, o, ex, shape=sh)
+
+
+for _f, _d, _cd, _kw in ((_mf7_ist_merkez, 3, "MAT.7.6.1", ("veri", "ortalama", "istatistik")), (_mf7_ist_cubuk, 2, "MAT.7.6.2", ("veri", "grafik", "istatistik")),
+                         (_mf7_ist_daire, 3, "MAT.7.6.2", ("veri", "grafik", "istatistik")), (_mf7_ist_karar, 3, "MAT.7.6.1", ("veri", "ortalama", "istatistik")),
+                         (_mf7_ol_tumleyen, 3, "MAT.7.7.1", ("olasılık",)), (_mf7_ol_esit, 2, "MAT.7.7.2", ("olasılık",)), (_mf7_ol_ayrik, 3, "MAT.7.7.3", ("olasılık",))):
+    _MF_GENS.append((_vy_wrap(_f), _kw, (7,)))
+    _DIFF_OF[_f.__name__] = _d
+    _MF_ITEMCODE[_f.__name__] = [_cd]
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",
