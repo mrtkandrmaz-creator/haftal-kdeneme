@@ -37921,6 +37921,163 @@ for _f, _d, _cd, _kw in ((_mf7_rs_ondalik, 2, "MAT.7.1.2", ("rasyonel", "ondalı
     _MF_ITEMCODE[_f.__name__] = [_cd]
 
 
+# ---- 7. sınıf Matematik, 2. Tema (İşlemlerle Cebirsel Düşünme): MAT.7.2.1-4
+def _c7(a, b=None, v="x"):
+    """a·x + b biçiminde cebirsel ifade yazımı (1 ve 0 sadeleşir)."""
+    t = ""
+    if a:
+        t = (v if a == 1 else ("−" + v if a == -1 else f"{a}{v}".replace("-", "−")))
+    if b:
+        if t:
+            t += (" + " if b > 0 else " − ") + str(abs(b))
+        else:
+            t = str(b).replace("-", "−")
+    return t or "0"
+
+
+def _mf7_ce_cevre(subject):
+    a = [random.randint(1, 4) for _ in range(3)]
+    b = [random.randint(1, 9) for _ in range(3)]
+    sg = [random.choice([1, 1, -1]) for _ in range(3)]
+    b = [x * y for x, y in zip(b, sg)]
+    A, B = sum(a), sum(b)
+    rows = [[n, _c7(x, y) + " cm"] for n, x, y in zip(("a", "b", "c"), a, b)]
+    sh = _gx_tbl("Üçgenin kenar uzunlukları", ["Kenar", "Uzunluk"], rows)
+    ans = _c7(A, B) + " cm"
+    wr = [_c7(A, B + 1), _c7(A + 1, B), _c7(A, -B if B else 1), _c7(A * 3, B * 3 if B else 2), _c7(A - 1, B), _c7(max(a) , B)]
+    wr = [w + " cm" for w in [x[:-3] if x.endswith(" cm") else x for x in wr]]
+    wr = [w for w in dict.fromkeys(wr) if w != ans]
+    o = _m6o(ans, wr, lambda v: v)
+    q = "Tabloda kenar uzunlukları cebirsel ifadelerle verilen bir üçgenin çevresini veren cebirsel ifade aşağıdakilerden hangisidir?"
+    return _mf_raw(subject, "Cebirsel ifadelerle toplama ve çıkarma", q, o, f"Çevre = ({_c7(a[0], b[0])}) + ({_c7(a[1], b[1])}) + ({_c7(a[2], b[2])}) = {_c7(A, B)}.", shape=sh) if o else None
+
+
+def _mf7_ce_carp(subject):
+    k = random.choice([_Fr7(1, 2), _Fr7(1, 3), _Fr7(2, 3), _Fr7(3, 2), _Fr7(3, 4), _Fr7(1, 4), _Fr7(5, 2)])
+    d = k.denominator
+    a, b = d * random.randint(1, 4), d * random.randint(1, 5) * random.choice([1, -1])
+    ra, rb = k * a, k * b
+    if ra.denominator != 1 or rb.denominator != 1:
+        return None
+    ans = _c7(int(ra), int(rb))
+    ks = _r7s(k)
+    ex_in = _c7(a, b)
+    wr = [_c7(int(ra), int(rb) + 1), _c7(int(ra) + 1, int(rb)), _c7(int(ra), -int(rb)), _c7(a, int(rb)), _c7(int(ra), b), _c7(int(ra) * 2, int(rb))]
+    wr = [w for w in dict.fromkeys(wr) if w != ans]
+    sh = _gx_tbl("Cebirsel ifade", ["Bilgi", "Değer"], [["A ifadesi", f"{ks} · ({ex_in})"], ["Değişken", "x"]])
+    o = _m6o(ans, wr, lambda v: v)
+    q = "Tabloda verilen A ifadesinin eşiti aşağıdakilerden hangisidir?"
+    return _mf_raw(subject, "Cebirsel ifadeyle rasyonel sayı çarpma", q, o, f"{ks} · ({ex_in}) = {ans}.", shape=sh) if o else None
+
+
+def _mf7_dn_problem(subject):
+    x = random.randint(8, 40)
+    d = random.randint(5, 25)
+    k = random.choice([2, 3])
+    kind = random.choice(["toplam", "kat"])
+    n1, n2 = random.sample(["Ali", "Ayşe", "Deniz", "Elif", "Mert", "Zeynep"], 2)
+    if kind == "toplam":
+        tot = 2 * x + d
+        rows = [[n1, "x TL"], [n2, f"x + {d} TL"], ["Toplam", f"{tot} TL"]]
+        q = "Tabloda iki kişinin paraları ve toplam paraları verilmiştir. Tablodaki x değeri kaç TL'dir?"
+        ex = f"x + (x + {d}) = {tot} → 2x = {tot - d} → x = {x}."
+    else:
+        tot = x + k * x + d
+        rows = [[n1, "x TL"], [n2, f"{k}x TL"], [n1 + " + " + n2 + " + hediye", f"{tot} TL ({d} TL hediye)"]]
+        q = "Tabloda iki kişinin paraları ve hediye para ile birlikte toplam tutar verilmiştir. Tablodaki x değeri kaç TL'dir?"
+        ex = f"x + {k}x + {d} = {tot} → {k + 1}x = {tot - d} → x = {x}."
+    sh = _gx_tbl("Para durumu", ["Kişi", "Para"], rows)
+    o = _m6o(x, [x + 1, x - 1, x + d, x * 2, tot - d, x + 2, x - 2], lambda v: f"{v} TL")
+    return _mf_raw(subject, "Denklem kurma ve çözme", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_esitsizlik(subject):
+    a = random.randint(2, 5)
+    b = random.randint(1, 12)
+    t = random.randint(a + b + 2, 40)
+    op = random.choice(["<", "≤", ">", "≥"])
+    expr = f"{a}x + {b} {op} {t}"
+    from math import floor, ceil
+    v = _Fr7(t - b, a)
+    if op in "<≤":
+        mx = ceil(v) - 1 if op == "<" else floor(v)
+        if mx < 1:
+            return None
+        ans, w = mx, "en büyük"
+    else:
+        mn = floor(v) + 1 if op == ">" else ceil(v)
+        ans, w = mn, "en küçük"
+    sh = _gx_tbl("Eşitsizlik", ["Bilgi", "Değer"], [["Eşitsizlik", expr], ["Sayı kümesi", "Doğal sayılar"]])
+    o = _m6o(ans, [ans + 1, ans - 1 if ans > 1 else ans + 3, ans + 2, ans - 2 if ans > 2 else ans + 4, int(v), int(v) + 2], lambda z: str(z))
+    q = f"Tabloda verilen eşitsizliği sağlayan {w} doğal sayı kaçtır?"
+    ex = f"{a}x {'+'} {b} {op} {t} → {a}x {op} {t - b} → x {op} {_r7s(v)}. {w.capitalize()} doğal sayı {ans}."
+    return _mf_raw(subject, "Eşitsizlik çözme", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_ispat(subject):
+    kind = random.choice(["ard3", "cift", "ard2"])
+    ns = random.sample(range(2, 20), 3)
+    if kind == "ard3":
+        rows = [[str(n), f"{n} + {n + 1} + {n + 2}", str(3 * n + 3)] for n in ns]
+        sh = _gx_tbl("Ardışık üç doğal sayının toplamı", ["İlk sayı (n)", "Toplam", "Sonuç"], rows)
+        q = "Tabloda ardışık üç doğal sayının toplamı örneklenmiştir. İlk sayı n ile gösterildiğinde bu toplamın genel cebirsel ifadesi aşağıdakilerden hangisidir?"
+        ans, wr = "3n + 3", ["3n + 1", "3n + 2", "n + 3", "3n", "n + 6", "6n + 3"]
+        ex = "n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1); her zaman 3'ün katıdır."
+    elif kind == "cift":
+        rows = [[str(n), str(2 * n), str(2 * n + 2 * (n + 1))] for n in ns]
+        sh = _gx_tbl("Ardışık iki çift sayının toplamı", ["n", "Çift sayı (2n)", "2n + (2n + 2)"], rows)
+        q = "Tabloda 2n biçimindeki çift sayılar ile bir sonraki çift sayının toplamı örneklenmiştir. Bu toplamın genel ifadesi hangisidir?"
+        ans, wr = "4n + 2", ["4n", "4n + 1", "2n + 2", "4n + 4", "2n + 4", "6n + 2"]
+        ex = "2n + (2n + 2) = 4n + 2 = 2(2n + 1); sonuç her zaman çifttir."
+    else:
+        rows = [[str(n), str(n + (n + 1)), str(2 * n + 1)] for n in ns]
+        sh = _gx_tbl("Ardışık iki doğal sayının toplamı", ["n", "n + (n + 1)", "Sonuç"], rows)
+        q = "Tabloda ardışık iki doğal sayının toplamı örneklenmiştir. Bu toplamın genel ifadesi ve niteliği aşağıdakilerden hangisidir?"
+        ans = "2n + 1 (her zaman tek)"
+        wr = ["2n + 2 (her zaman çift)", "2n (her zaman çift)", "2n + 1 (her zaman çift)", "n + 1 (her zaman tek)", "2n + 2 (her zaman tek)", "n + 2 (her zaman çift)"]
+        ex = "n + (n + 1) = 2n + 1; 2n çift olduğundan 2n + 1 her zaman tektir."
+    o = _m6o(ans, wr, lambda v: v)
+    return _mf_raw(subject, "Sayılarla ilgili ispatlar", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_algo(subject):
+    ops = [("ile çarp", lambda v, k: v * k, "×"), ("ekle", lambda v, k: v + k, "+"), ("çıkar", lambda v, k: v - k, "−")]
+    x0 = random.randint(2, 12)
+    n = random.choice([2, 3])
+    steps = []
+    cur = x0
+    for _ in range(n):
+        nm, fn, sy = random.choice(ops)
+        k = random.randint(2, 6) if sy == "×" else random.randint(1, 9)
+        nxt = fn(cur, k)
+        if nxt <= 0:
+            return None
+        steps.append((nm, k, sy))
+        cur = nxt
+    if cur > 200:
+        return None
+    rows = [["Başla", f"Sayı: {x0}"]] + [[f"Adım {i + 1}", f"{k} {nm}"] for i, (nm, k, sy) in enumerate(steps)]
+    rows[1:] = [[f"Adım {i + 1}", (f"Sayıyı {k} ile çarp" if sy == "×" else f"Sayıya {k} ekle" if sy == "+" else f"Sayıdan {k} çıkar")] for i, (nm, k, sy) in enumerate(steps)]
+    sh = _gx_tbl("Algoritma", ["Aşama", "İşlem"], rows)
+    o = _m6o(cur, [cur + 1, cur - 1, cur + 2, cur * 2, cur - 2, cur + 10], lambda v: str(v))
+    q = "Tabloda adımları verilen algoritma başlangıç sayısına sırasıyla uygulandığında elde edilen son sayı kaçtır?"
+    tr = f"{x0}"
+    val = x0
+    for nm, k, sy in steps:
+        nv = dict(zip(("×", "+", "−"), (lambda a, b: a * b, lambda a, b: a + b, lambda a, b: a - b)))[sy](val, k)
+        tr += f" {sy} {k} = {nv};"
+        val = nv
+    return _mf_raw(subject, "Algoritma", q, o, "Adımlar sırasıyla uygulanır: " + tr + f" Sonuç {cur}.", shape=sh) if o else None
+
+
+for _f, _d, _cd, _kw in ((_mf7_ce_cevre, 2, "MAT.7.2.1", ("cebirsel ifade", "cebirsel")), (_mf7_ce_carp, 3, "MAT.7.2.1", ("cebirsel ifade", "cebirsel")),
+                         (_mf7_dn_problem, 3, "MAT.7.2.2", ("denklem", "cebirsel")), (_mf7_esitsizlik, 3, "MAT.7.2.2", ("eşitsizlik", "denklem")),
+                         (_mf7_ispat, 4, "MAT.7.2.3", ("ispat", "cebirsel")), (_mf7_algo, 3, "MAT.7.2.4", ("algoritma", "işlem"))):
+    _MF_GENS.append((_vy_wrap(_f), _kw, (7,)))
+    _DIFF_OF[_f.__name__] = _d
+    _MF_ITEMCODE[_f.__name__] = [_cd]
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",

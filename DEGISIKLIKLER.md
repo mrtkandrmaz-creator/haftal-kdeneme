@@ -656,3 +656,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Yeni kalıplar (hepsi tablolu; metindeki değerler tabloda da var): `_mf7_rs_ondalik` (MAT.7.1.2, kesir→ondalık), `_mf7_rs_devirli` (7.1.2, hangisi devirli), `_mf7_rs_sirala` (7.1.3, negatifli en büyük/en küçük/2. sıra), `_mf7_rs_islem` (7.1.4, meyve miktarı toplam/fark, kesir+ondalık karışık), `_mf7_dorantili` (7.1.7, eksik değer / birim fiyat / adet).
 - Havuz: pool/7/matematik 625 kayıt (7.1.1, 7.1.2, 7.1.3, 7.1.4, 7.1.5, 7.1.6, 7.1.7).
 - Sıradaki temalar: 2. Tema cebirsel ifadeler/denklem (7.2.x), 3. Dönüşüm (7.3.x), 4. Geometrik nicelikler (prizma, daire, eşkenar dörtgen/yamuk), 5. Geometrik şekiller (kenarortay/açıortay/yükseklik), 6. İstatistik, 7. Olasılık.
+
+## 7. sınıf Matematik, 2. Tema (İşlemlerle Cebirsel Düşünme ve Değişimler)
+- Yeni kalıplar (tablolu): `_mf7_ce_cevre` (7.2.1, üçgenin çevresi cebirsel ifade), `_mf7_ce_carp` (7.2.1, rasyonel sayıyla çarpma), `_mf7_dn_problem` (7.2.2, denklem kurma), `_mf7_esitsizlik` (7.2.2, en büyük/küçük doğal sayı), `_mf7_ispat` (7.2.3, ardışık sayı toplamları), `_mf7_algo` (7.2.4, adımlı algoritma).
+- Havuz pool/7/matematik: 895 kayıt. Not: tek satırlı tablo kalite kapısından geçmiyor; tablolar en az 2 satır.
