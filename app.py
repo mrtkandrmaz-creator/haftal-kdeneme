@@ -38078,7 +38078,10 @@ _PLN6 = ["Yüz binler", "On binler", "Binler", "Yüzler", "Onlar", "Birler"]
 
 def _mf6n_bd_artir(subject):
     ds = _s6_n()
-    i = random.choice([k for k in range(6) if ds[k] <= 7])
+    _ok = [k for k in range(6) if ds[k] <= 7]
+    if not _ok:
+        return None  # tüm rakamlar 8-9 ise artırılacak basamak yok
+    i = random.choice(_ok)
     a = random.choice([1, 2, 3, 4])
     lb = random.choice(_KS_L)
     pos = 5 - i
