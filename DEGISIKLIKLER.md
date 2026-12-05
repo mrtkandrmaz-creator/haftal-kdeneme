@@ -644,3 +644,10 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - 6. sınıf havuzunda 5. sınıf kazanım kodlu (MAT.5.x) 101 ve kodsuz 2 kayıt vardı (5. sınıf kalıplarından sızmış, 6. sınıf ekranından seçilemiyordu); silindi. Havuz 1281 → 1178.
 - MAT.6.4.1 (uzunluk/alan birimleri) ve MAT.6.4.4 (çevre–çap ilişkisi) için hiç soru yoktu. İki yeni kalıp: `_mf6_bu_uzunluk` (km→cm tablosu, dikdörtgenin m² → cm² alanı, 1 m² = 10 000 cm²), `_mf6_bu_cevrecap` (çap–çevre ölçüm tablosu, çap k katına çıkınca çevre). Her soruda değerler şekil/tabloda da var. Havuza 33 + 40 kayıt eklendi.
 - Açık: MAT.6.3.2 (iki paralel, iki kesen) yalnız 5 kayıt; şekil çizicisi tek kesen destekliyor. 6. sınıfın diğer dersleri (Fen, Türkçe, Sosyal, İngilizce, Din) tek dosyalı eski havuzda; kazanım kodu yok, ünite adları ekranla eşleşiyor.
+
+## 6. sınıf diğer dersler: havuz denetimi
+- Fen, Türkçe, Sosyal, İngilizce, Din (4 667 kayıt) için otomatik denetim: cevap şıkta mı, tekrarlı şık/soru, "şekilde/tabloda" diyen ama şekli olmayan soru, metindeki değerler şekilde var mı, kalite kapısından (`_norm_q`) geçiyor mu.
+- Bulgular: kalıbı şekilli olduğu halde şekilsiz kalmış eski kayıtlar (`_ff_yn_ay`, `_ff_yn2_dina_ay` "şekildeki değer" diyor ama dinamometre yok, `_ff_yn_ampul`) silindi (5. sınıftan 4, 6. sınıftan 3); kalite kapısından geçmeyen 1 Fen kaydı silindi.
+- `_en6_ride_height`: çocuğun boyu (ör. 125 cm) şekilde yoktu; tablo başlığına "(Selin: 125 cm tall)" eklendi, 37 eski kayıt yenisiyle değiştirildi.
+- Kalan işaretler yanlış alarm: "Konu: 6. sınıf Fen" öneki, "1 dakika/2 saniye" gibi süreler, "belirli şekilde" sözcüğü.
+- Bilinçli bırakılan: `_tf_dk_kermes` "50 ₺ veren öğrenci" (ödenen para şekilde yok; para üstü sorusu için gerekli değil).

@@ -33547,7 +33547,7 @@ def _en6_ride_height(subject):
     ans = next(let[k] for k in range(4) if mins[order[k]] == mins[3])
     nm = random.choice(["Selin", "Mia", "Deniz", "Tom", "Ela", "Can"])
     q = f"The table shows the minimum height for four rides at the fair. {nm} is {h} cm tall. Which ride is {nm} too short for?"
-    sh = _en_tab3("Fair rides", ["Letter", "Ride", "Minimum height (cm)"], rows)
+    sh = _en_tab3(f"Fair rides ({nm}: {h} cm tall)", ["Letter", "Ride", "Minimum height (cm)"], rows)
     return _mf_raw(subject, "Rides", q, (sorted(let), ans), f"{nm} is {h} cm tall. Only the ride with a minimum height of {mins[3]} cm is higher than {h} cm.", shape=sh)
 
 
