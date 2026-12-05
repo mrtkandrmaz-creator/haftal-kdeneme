@@ -651,3 +651,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `_en6_ride_height`: çocuğun boyu (ör. 125 cm) şekilde yoktu; tablo başlığına "(Selin: 125 cm tall)" eklendi, 37 eski kayıt yenisiyle değiştirildi.
 - Kalan işaretler yanlış alarm: "Konu: 6. sınıf Fen" öneki, "1 dakika/2 saniye" gibi süreler, "belirli şekilde" sözcüğü.
 - Bilinçli bırakılan: `_tf_dk_kermes` "50 ₺ veren öğrenci" (ödenen para şekilde yok; para üstü sorusu için gerekli değil).
+
+## 7. sınıf Matematik, 1. Tema (Sayılar ve Nicelikler)
+- Yeni kalıplar (hepsi tablolu; metindeki değerler tabloda da var): `_mf7_rs_ondalik` (MAT.7.1.2, kesir→ondalık), `_mf7_rs_devirli` (7.1.2, hangisi devirli), `_mf7_rs_sirala` (7.1.3, negatifli en büyük/en küçük/2. sıra), `_mf7_rs_islem` (7.1.4, meyve miktarı toplam/fark, kesir+ondalık karışık), `_mf7_dorantili` (7.1.7, eksik değer / birim fiyat / adet).
+- Havuz: pool/7/matematik 625 kayıt (7.1.1, 7.1.2, 7.1.3, 7.1.4, 7.1.5, 7.1.6, 7.1.7).
+- Sıradaki temalar: 2. Tema cebirsel ifadeler/denklem (7.2.x), 3. Dönüşüm (7.3.x), 4. Geometrik nicelikler (prizma, daire, eşkenar dörtgen/yamuk), 5. Geometrik şekiller (kenarortay/açıortay/yükseklik), 6. İstatistik, 7. Olasılık.

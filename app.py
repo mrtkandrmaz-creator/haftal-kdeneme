@@ -37770,6 +37770,157 @@ for _f, _d, _cd in ((_mf6_bu_uzunluk, 2, "MAT.6.4.1"), (_mf6_bu_cevrecap, 2, "MA
     _MF_ITEMCODE[_f.__name__] = [_cd]
 
 
+# ---- 7. sınıf Matematik, 1. Tema (Sayılar ve Nicelikler): rasyonel sayılar (MAT.7.1.2-4) ve doğru orantı (MAT.7.1.7)
+from fractions import Fraction as _Fr7
+
+
+def _r7s(v):
+    """Rasyonel sayı → 'a/b' (negatifse −a/b)."""
+    v = _Fr7(v)
+    sg = "−" if v < 0 else ""
+    v = abs(v)
+    return f"{sg}{v.numerator}" if v.denominator == 1 else f"{sg}{v.numerator}/{v.denominator}"
+
+
+def _r7d(v):
+    """Sonlu ondalık rasyonel → ondalık virgüllü yazım."""
+    v = _Fr7(v)
+    sg = "−" if v < 0 else ""
+    v = abs(v)
+    t = f"{float(v):.4f}".rstrip("0").rstrip(".")
+    return sg + t.replace(".", ",")
+
+
+def _r7_sonlu(d):
+    return all(p in (2, 5) for p in _r7_asal(d))
+
+
+def _r7_asal(n):
+    out, k = [], 2
+    while k * k <= n:
+        while n % k == 0:
+            out.append(k)
+            n //= k
+        k += 1
+    if n > 1:
+        out.append(n)
+    return out
+
+
+_R7_SONLU = [_Fr7(a, b) for b in (2, 4, 5, 8, 10, 20, 25) for a in range(1, 3 * b) if _Fr7(a, b).denominator == b and _Fr7(a, b) < 3]
+_R7_DEVIR = [_Fr7(a, b) for b in (3, 6, 9, 11) for a in range(1, 2 * b) if _Fr7(a, b).denominator == b]
+
+
+def _mf7_rs_ondalik(subject):
+    ks = random.sample(_R7_SONLU, 3)
+    k = ks[0]
+    harf = random.sample("KLMNPRST", 3)
+    rows = [[h, _r7s(x)] for h, x in zip(harf, ks)]
+    sh = _gx_tbl("Rasyonel sayılar", ["Sayı", "Kesir"], rows)
+    ans = _r7d(k)
+    wr = [_r7d(_Fr7(k.denominator, k.numerator)), _r7d(k + _Fr7(1, 10)), _r7d(k - _Fr7(1, 10)), _r7d(k * 10), _r7d(k / 10)]
+    wr = [w for w in dict.fromkeys(wr) if w != ans and not w.startswith("−")]
+    o = _m6o(ans, wr, lambda v: v)
+    q = f"Tabloda üç rasyonel sayı kesir olarak verilmiştir. {harf[0]} sayısının ondalık gösterimi aşağıdakilerden hangisidir?"
+    return _mf_raw(subject, "Rasyonel sayıların ondalık gösterimi", q, o, f"{_r7s(k)} = {k.numerator} ÷ {k.denominator} = {ans}.", shape=sh) if o else None
+
+
+def _mf7_rs_devirli(subject):
+    dv = random.choice(_R7_DEVIR)
+    sn = random.sample([x for x in _R7_SONLU if x.denominator > 1], 3)
+    its = [dv] + sn
+    random.shuffle(its)
+    harf = list("KLMN")
+    rows = [[h, _r7s(x)] for h, x in zip(harf, its)]
+    sh = _gx_tbl("Rasyonel sayılar", ["Sayı", "Kesir"], rows)
+    ans = harf[its.index(dv)]
+    o = (sorted(harf), ans)
+    q = "Tabloda verilen kesirlerden hangisinin ondalık gösterimi sonlu değil, devirlidir?"
+    return _mf_raw(subject, "Rasyonel sayıların ondalık gösterimi", q, o, f"{_r7s(dv)} kesrinin paydası {dv.denominator} olduğundan 2 ve 5 dışında asal çarpan içerir; ondalık gösterimi devirlidir. Diğerlerinin payda çarpanları yalnız 2 ve 5'tir.", shape=sh)
+
+
+def _mf7_rs_sirala(subject):
+    pool = [_Fr7(-3, 4), _Fr7(-1, 2), _Fr7(-2, 5), _Fr7(-7, 10), _Fr7(-3, 2), _Fr7(-5, 4), _Fr7(1, 4), _Fr7(3, 5), _Fr7(1, 2), _Fr7(7, 4), _Fr7(3, 2), _Fr7(4, 5), _Fr7(-9, 10), _Fr7(0), _Fr7(5, 8), _Fr7(-5, 8)]
+    xs = random.sample(pool, 4)
+    harf = list("KLMN")
+    dec = [random.random() < .5 and x.denominator in (2, 4, 5, 8, 10) and x != 0 for x in xs]
+    rows = [[h, _r7d(x) if d else _r7s(x)] for h, x, d in zip(harf, xs, dec)]
+    sh = _gx_tbl("Rasyonel sayılar", ["Sayı", "Değer"], rows)
+    kind = random.choice(["en büyük", "en küçük", "ikinci"])
+    srt = sorted(xs)
+    if kind == "en büyük":
+        tgt, q = srt[-1], "Tabloda verilen rasyonel sayılardan en büyüğü hangi harfle gösterilmiştir?"
+    elif kind == "en küçük":
+        tgt, q = srt[0], "Tabloda verilen rasyonel sayılardan en küçüğü hangi harfle gösterilmiştir?"
+    else:
+        tgt, q = srt[1], "Tablodaki sayılar küçükten büyüğe sıralandığında ikinci sırada hangi harfle gösterilen sayı yer alır?"
+    ans = harf[xs.index(tgt)]
+    ex = "Sayılar küçükten büyüğe: " + " < ".join(f"{harf[xs.index(x)]} ({_r7d(x) if _r7_sonlu(x.denominator) else _r7s(x)})" for x in srt) + f". Cevap {ans}."
+    return _mf_raw(subject, "Rasyonel sayıları karşılaştırma ve sıralama", q, (harf, ans), ex, shape=sh)
+
+
+def _mf7_rs_islem(subject):
+    its = random.sample([("Elma", "kg"), ("Armut", "kg"), ("Üzüm", "kg"), ("Portakal", "kg"), ("Mandalina", "kg")], 3)
+    vals = [random.choice([_Fr7(1, 2), _Fr7(3, 4), _Fr7(5, 4), _Fr7(3, 2), _Fr7(7, 4), _Fr7(2, 5), _Fr7(4, 5), _Fr7(11, 10), _Fr7(13, 10), _Fr7(5, 2), _Fr7(9, 4)]) for _ in range(3)]
+    show = [random.random() < .5 for _ in range(3)]
+    rows = [[n, (_r7d(v) if sh_ else _r7s(v)) + " " + u] for (n, u), v, sh_ in zip(its, vals, show)]
+    sh = _gx_tbl("Market alışverişi", ["Meyve", "Miktar"], rows)
+    kind = random.choice(["toplam", "fark"])
+    if kind == "toplam":
+        t = sum(vals)
+        q = "Tabloda bir kişinin aldığı meyve miktarları verilmiştir. Toplam kaç kilogram meyve almıştır?"
+        ex = f"{' + '.join(_r7d(v) for v in vals)} = {_r7d(t)} kg."
+    else:
+        i, j = sorted(random.sample(range(3), 2), key=lambda k: -vals[k])
+        t = vals[i] - vals[j]
+        if t == 0:
+            return None
+        q = f"Tabloda bir kişinin aldığı meyve miktarları verilmiştir. {its[i][0]} miktarı {its[j][0]} miktarından kaç kilogram fazladır?"
+        ex = f"{_r7d(vals[i])} − {_r7d(vals[j])} = {_r7d(t)} kg."
+    ans = _r7d(t) + " kg"
+    wr = [_r7d(t + _Fr7(1, 4)) + " kg", _r7d(t - _Fr7(1, 4)) + " kg", _r7d(t + _Fr7(1, 2)) + " kg", _r7d(t * 2) + " kg", _r7d(t + _Fr7(1, 10)) + " kg", _r7d(t - _Fr7(1, 10)) + " kg"]
+    wr = [w for w in dict.fromkeys(wr) if w != ans and not w.startswith("−")]
+    o = _m6o(ans, wr, lambda v: v)
+    return _mf_raw(subject, "Rasyonel sayılarla işlemler", q, o, ex, shape=sh) if o else None
+
+
+def _mf7_dorantili(subject):
+    k = random.choice([3, 4, 5, 6, 8, 12, 15])
+    a, b = random.sample(range(2, 11), 2)
+    nm, un, un2 = random.choice([("Defter", "adet", "TL"), ("Kalem", "adet", "TL"), ("Kitap", "adet", "TL"), ("Simit", "adet", "TL"), ("Bilet", "adet", "TL")])
+    c = random.choice([x for x in range(2, 14) if x not in (a, b)])
+    kind = random.choice(["eksik", "sabit", "ters"])
+    if kind == "eksik":
+        rows = [[str(a), str(a * k)], [str(b), str(b * k)], [str(c), "?"]]
+        ans = c * k
+        q = f"Tabloda {nm.lower()} sayısı ile ödenen ücret arasındaki ilişki verilmiştir. Bu iki nicelik doğru orantılı olduğuna göre ? yerine hangi sayı gelmelidir?"
+        ex = f"Birinin fiyatı {a * k} ÷ {a} = {k} TL olduğundan {c} adet için {c} × {k} = {ans} TL ödenir."
+        o = _m6o(ans, [ans + k, ans - k, c + k, a * k + c, ans * 2, ans + 2 * k], lambda v: f"{v} TL")
+    elif kind == "sabit":
+        rows = [[str(a), str(a * k)], [str(b), str(b * k)], [str(c), str(c * k)]]
+        ans = k
+        q = "Tabloda doğru orantılı iki nicelik verilmiştir. Bir tane için ödenen ücret kaç TL'dir?"
+        ex = f"{a * k} ÷ {a} = {k} TL."
+        o = _m6o(ans, [k + 1, k - 1 if k > 1 else k + 2, k * 2, a, a * k, k + 2], lambda v: f"{v} TL")
+    else:
+        t = c * k
+        rows = [[str(a), str(a * k)], [str(b), str(b * k)], ["?", str(t)]]
+        ans = c
+        q = f"Tabloda {nm.lower()} sayısı ile ödenen ücret verilmiştir. Bu iki nicelik doğru orantılı olduğuna göre {t} TL ödenen {nm.lower()} sayısı (?) kaçtır?"
+        ex = f"Birinin fiyatı {k} TL olduğundan {t} ÷ {k} = {c} adet."
+        o = _m6o(ans, [c + 1, c - 1 if c > 1 else c + 3, c * 2, k, a + b, c + 2], lambda v: f"{v} adet")
+    sh = _gx_tbl("Doğru orantı", [f"{nm} sayısı ({un})", f"Ücret ({un2})"], rows)
+    return _mf_raw(subject, "Doğru orantı", q, o, ex, shape=sh) if o else None
+
+
+for _f, _d, _cd, _kw in ((_mf7_rs_ondalik, 2, "MAT.7.1.2", ("rasyonel", "ondalık")), (_mf7_rs_devirli, 3, "MAT.7.1.2", ("rasyonel", "ondalık")),
+                         (_mf7_rs_sirala, 3, "MAT.7.1.3", ("rasyonel", "kesir")), (_mf7_rs_islem, 3, "MAT.7.1.4", ("rasyonel", "kesir", "ondalık")),
+                         (_mf7_dorantili, 3, "MAT.7.1.7", ("orantı", "doğru orantı"))):
+    _MF_GENS.append((_vy_wrap(_f), _kw, (7,)))
+    _DIFF_OF[_f.__name__] = _d
+    _MF_ITEMCODE[_f.__name__] = [_cd]
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",
