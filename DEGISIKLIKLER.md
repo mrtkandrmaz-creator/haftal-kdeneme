@@ -630,3 +630,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Hata düzeltmesi: `_mf_cember_cap` "yarıçapı r cm" derken şekil "Çap: r cm" yazıyordu; şekil artık yarıçapı gösterir (havuzdaki 60 kayıt düzeltildi). Çember çizicisi `radius` alanını yarıçap sayar, çap = 2 × yarıçap yazar (`_circle_ok` ile aynı kural).
 - Kapsam dışı: `_mf_yn_cevre_roman` (I-II-III yargılı, metin uzun; geometri kapısı şekilli soruda kısa metin ister).
 - Havuzdan bu kalıpların eski şekilsiz 855 kaydı silindi; haftalık yerel havuz derlemesi şekilli olarak yeniden üretir.
+
+## 6. sınıf Matematik: Oran / Tam Sayılar 7. sınıfa taşındı
+- Sorun: 6. sınıf havuzunda kazanım kodu (kz) olmayan 402 kayıt vardı. Bunlar "Tam sayılar" ve "Oran" soruları; Maarif programında bu konular 7. sınıfta (MAT.7.1.1, 7.1.5, 7.1.6), 6. sınıf ekranındaki temalarda yer almadığı için hiç seçilemiyordu.
+- `app.py`: `_mf6_ts_*`, `_mf6_or_*`, `_mf_prop` ailelerinin sınıfı 7 oldu; kazanım kodları: tam sayı → MAT.7.1.1, oran → MAT.7.1.5, orantı (`_mf6_or_tarif`, `_mf6_or_karisim`, `_mf_prop`) → MAT.7.1.6.
+- Havuz: 402 kayıt pool/6/matematik'ten pool/7/matematik'e taşındı (400 kayıt, 1. Tema: Sayılar ve Nicelikler (1)/(2)); 6. sınıf Matematik 1281 kayıt.
+- Not: `konu_saflik` testi (5. sınıf `_mf_ca_tur`, MAT.5.4.x) bu işten önce de başarısızdı; ayrıca ele alınacak. run_checks 25/26.

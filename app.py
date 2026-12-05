@@ -13015,7 +13015,7 @@ def _mf_ident(subject):
 _MF_GENS += [
     (_mf_gcdlcm, ("ebob", "ekok", "çarpan", "asal", "doğal sayı"), (5, 6)),
     (_mf_intops, ("tam sayı",), (6, 7)),
-    (_mf_prop, ("oran", "orantı"), (6, 7)),
+    (_mf_prop, ("oran", "orantı"), (7,)),
     (_mf_fracops, ("kesir", "rasyonel"), (6, 7)),
     (_mf_eq1, ("denklem", "cebirsel"), (6, 7, 8)),
     (_mf_discount, ("yüzde", "problem"), (6, 7)),
@@ -36512,10 +36512,15 @@ _M6_FAMS = [
     (_mf6_ce_t1, 1, "cebirsel", "MAT.6.2.1"), (_mf6_ce_t2, 2, "cebirsel", "MAT.6.2.1"), (_mf6_ce_t3, 3, "cebirsel", "MAT.6.2.1"), (_mf6_ce_t4, 4, "cebirsel", "MAT.6.2.1"),
 ]
 _M6_KW = {"tam sayı": ("tam sayı", "mutlak değer"), "veri": ("veri", "ortalama", "grafik"), "doğal sayı": ("çarpan", "asal", "ebob", "ekok", "doğal sayı"), "cebirsel": ("cebirsel", "denklem", "eşitlik", "değişken")}
+# "Tam sayı" ve "oran" Maarif programında 7. sınıf konusudur (MAT.7.1.1, MAT.7.1.5-6); 6. sınıf ekranı Maarif temalarını kullandığı için bu kalıplar 7. sınıfa bağlandı
+_M7_MOVED = {"tam sayı": ["MAT.7.1.1"], "oran": ["MAT.7.1.5"]}
+_M7_ORANTI = ("_mf6_or_karisim", "_mf6_or_tarif")
 for _f, _d, _kk, _cd in _M6_FAMS:
-    _MF_GENS.append((_vy_wrap(_f), _M6_KW[_kk], (6,)))
+    _MF_GENS.append((_vy_wrap(_f), _M6_KW[_kk], (7,) if _kk in _M7_MOVED else (6,)))
     _DIFF_OF[_f.__name__] = _d
-    if _cd:
+    if _kk in _M7_MOVED:
+        _MF_ITEMCODE[_f.__name__] = ["MAT.7.1.6"] if _f.__name__ in _M7_ORANTI else list(_M7_MOVED[_kk])
+    elif _cd:
         _MF_ITEMCODE[_f.__name__] = [_cd]
 
 
@@ -37012,9 +37017,11 @@ _M6B_FAMS = [
 ]
 _M6B_KW = {"alan": ("alan", "çevre", "çember", "üçgen"), "kesir": ("kesir",), "oran": ("oran", "orantı"), "ond": ("ondalık", "yüzde"), "geo": ("paralel doğrular", "dörtgenlerin", "açılar ve dörtgen", "geometrik")}
 for _f, _d, _kk, _cd in _M6B_FAMS:
-    _MF_GENS.append((_vy_wrap(_f), _M6B_KW[_kk], (6,)))
+    _MF_GENS.append((_vy_wrap(_f), _M6B_KW[_kk], (7,) if _kk in _M7_MOVED else (6,)))
     _DIFF_OF[_f.__name__] = _d
-    if _cd:
+    if _kk in _M7_MOVED:
+        _MF_ITEMCODE[_f.__name__] = ["MAT.7.1.6"] if _f.__name__ in _M7_ORANTI else list(_M7_MOVED[_kk])
+    elif _cd:
         _MF_ITEMCODE[_f.__name__] = [_cd]
 
 
@@ -37303,7 +37310,8 @@ _M6D = [(_mf6_ts_karsit, 2, ("tam sayı", "mutlak değer"), None), (_mf6_ts_mutl
 _M6D_IT = {"_mf6_ts_karsit": "Sayı doğrusunda karşıt sayı", "_mf6_ts_mutlak_en": "Mutlak değer karşılaştırma", "_mf6_ts_bilanco": "Kâr ve zarar toplamı", "_mf6_ts_sicaklik_fark": "Sıcaklık farkı",
            "_mf6_or_karsilastir": "Oranları karşılaştırma", "_mf6_or_tarif": "Tarifte orantı"}
 for _f, _d, _kw, _cd in _M6D:
-    _MF_GENS.append((_dl6_tag(_vy_wrap(_f), _f.__name__, _M6D_IT[_f.__name__], False), _kw, (6,)))
+    _MF_GENS.append((_dl6_tag(_vy_wrap(_f), _f.__name__, _M6D_IT[_f.__name__], False), _kw, (7,)))  # tam sayı / oran: Maarif'te 7. sınıf
+    _MF_ITEMCODE[_f.__name__] = ["MAT.7.1.6"] if _f.__name__ == "_mf6_or_tarif" else (["MAT.7.1.5"] if _f.__name__ == "_mf6_or_karsilastir" else ["MAT.7.1.1"])
     _DIFF_OF[_f.__name__] = _d
 
 
@@ -37698,9 +37706,11 @@ _M6B_FAMS = [
 ]
 _M6B_KW = {"alan": ("alan", "çevre", "çember", "üçgen", "paralelkenar"), "kesir": ("kesir", "rasyonel"), "oran": ("oran", "orantı"), "ond": ("ondalık", "yüzde"), "par": ("paralel", "kesen", "dörtgen", "açılar")}
 for _f, _d, _kk, _cd in _M6B_FAMS:
-    _MF_GENS.append((_vy_wrap(_f), _M6B_KW[_kk], (6,)))
+    _MF_GENS.append((_vy_wrap(_f), _M6B_KW[_kk], (7,) if _kk in _M7_MOVED else (6,)))
     _DIFF_OF[_f.__name__] = _d
-    if _cd:
+    if _kk in _M7_MOVED:
+        _MF_ITEMCODE[_f.__name__] = ["MAT.7.1.6"] if _f.__name__ in _M7_ORANTI else list(_M7_MOVED[_kk])
+    elif _cd:
         _MF_ITEMCODE[_f.__name__] = [_cd]
 
 
