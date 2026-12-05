@@ -34280,6 +34280,7 @@ for _n in ('_mf_gv_izg_fark', '_mf_gv_izg_iki', '_mf_gv_izg_enbuyuk', '_mf_gv_iz
     _MF_ITEMCODE[_n] = ['MAT.5.4.2']
 for _n in ('_mf_tab_alan_enkisa', '_mf_tab_cevre_enbuyuk', '_mf_tab_alan_hangisi'):
     _MF_ITEMCODE[_n] = ['MAT.5.4.3']
+_MF_ITEMCODE['_mf_ca_tur'] = ['MAT.5.4.4']  # tur problemi: çevre problemi kazanımı (4 kodla etiketli kalıyordu)
 _MF_ITEMCODE['_mf_cem_yaricap'] = ['MAT.5.3.1']  # kardeş _mf_cem_* kalıpları gibi: çember ögeleri (kodsuz kalınca 5.3.5-7 ünitesine sızıyordu)
 
 

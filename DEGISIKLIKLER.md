@@ -636,3 +636,6 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `app.py`: `_mf6_ts_*`, `_mf6_or_*`, `_mf_prop` ailelerinin sınıfı 7 oldu; kazanım kodları: tam sayı → MAT.7.1.1, oran → MAT.7.1.5, orantı (`_mf6_or_tarif`, `_mf6_or_karisim`, `_mf_prop`) → MAT.7.1.6.
 - Havuz: 402 kayıt pool/6/matematik'ten pool/7/matematik'e taşındı (400 kayıt, 1. Tema: Sayılar ve Nicelikler (1)/(2)); 6. sınıf Matematik 1281 kayıt.
 - Not: `konu_saflik` testi (5. sınıf `_mf_ca_tur`, MAT.5.4.x) bu işten önce de başarısızdı; ayrıca ele alınacak. run_checks 25/26.
+
+## 5. sınıf: `konu_saflik` hatası giderildi
+- `_mf_ca_tur` (parkın çevresinde tur atma) kazanım kodsuzdu ve havuzdaki 16 kaydı 4 kazanımla (MAT.5.4.1-4) etiketliydi. Kalıp MAT.5.4.4'e (çevre problemleri) bağlandı, kayıtların `kz` değeri düzeltildi. run_checks 26/26.
