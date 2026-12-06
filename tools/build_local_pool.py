@@ -165,7 +165,11 @@ def main():
         reg = {"Matematik": [(f, k) for f, k, gr in ai._MF_GENS if int(g) in gr], "Fen Bilimleri": ai._FF_GENS, "Sosyal Bilgiler": ai._SF_GENS,
                "Türkçe": ai._TF_GENS, "Din Kültürü ve Ahlak Bilgisi": ai._DF_GENS, "İngilizce": ai._EF_GENS}
         _g6 = getattr(ai, "_G6_ONLY", set())
-        reg = {k: (v if k == "Matematik" else [(f, kw) for f, kw in v if (f.__name__ in _g6) == (str(g) == "6") or (f.__name__ not in _g6)]) for k, v in reg.items()}
+        _g7 = getattr(ai, "_G7_ONLY", set())
+        # yalnız 6. ya da yalnız 7. sınıfa ait aileler başka sınıfın havuzuna girmez
+        reg = {k: (v if k == "Matematik" else [(f, kw) for f, kw in v if not (f.__name__ in _g6 and str(g) != "6") and not (f.__name__ in _g7 and str(g) != "7")]) for k, v in reg.items()}
+        if str(g) == "7":  # 7. sınıf Fen: başka sınıfların kalıpları (düzey uyumsuzluğu) kullanılmaz, yalnız 7. sınıfa özgü aileler
+            reg["Fen Bilimleri"] = [(f, kw) for f, kw in reg["Fen Bilimleri"] if f.__name__ in _g7]
         for sj, fams in reg.items():
             if want and sj not in want:
                 continue

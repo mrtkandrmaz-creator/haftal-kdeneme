@@ -669,3 +669,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - 7. Olasılık: tümleyen olay, eşit olasılıklı olaylar, ayrık olaylar (7.7.1-3).
 - Havuz pool/7/matematik: 1856 kayıt; 7 temanın hepsi ekrandan soru veriyor. `tools/tests/test_mat7.py`: 33 kalıp şekilli, kalite kapısından geçer, metindeki değerler şekilde (tablo, grafik, daire).
 - Sınırlar: 7.2 ve 7.3 dışında 7.4.1 (eş küplerle yapı görünümleri) yok (3B çizici yok); prizma ve yamuk/eşkenar dörtgen soruları tablo ile veriliyor, çizimli değil; koordinat düzlemi çizilmiyor (yansıma sorularında nokta koordinatları tabloda).
+
+## 7. sınıf Fen Bilimleri
+- Yeni 7. sınıfa özgü aileler (`_G7_ONLY`): hesaplı/tablolu 8 kalıp (`_ff7_is_guc`, `_ff7_kaldirac`, `_ff7_ohm`, `_ff7_direnc`, `_ff7_atom`, `_ff7_zincir`, `_ff7_yansima`, `_ff7_mitoz`) ve 14 konu için 35 bilgi sorusu (`_F7_FACT`; Güneş Sistemi, hücre bölünmeleri, iş-enerji, basit makineler, element-bileşik, karışımlar, atom, ışık, elektrik devreleri, fotosentez, besin zinciri, madde döngüleri).
+- `tools/build_local_pool.py`: 7. sınıf Fen için yalnız 7. sınıfa özgü aileler kullanılır (5./6. sınıf kalıplarının düzey uyumsuzluğu önlenir); yalnız-6/yalnız-7 aileler başka sınıfa girmez. Havuz tablolu sorular için `build_local_pool` yerine, tablo değerlerini de denetleyen bir üretimle (aynı soru+şekil+cevap tekrarı elenerek) kuruldu.
+- Havuz pool/7/fen_bilimleri: 354 soru, 7 ünitenin hepsi ekrandan soru veriyor.
+- Açık: bilgi soruları yalnız 35 (konu başına 1-5); öğretmen/MEB kitabıyla doğrulanıp genişletilmeli. Ünite başına Fen soru sayısı ~20-100; Matematik 7 kadar zengin değil.

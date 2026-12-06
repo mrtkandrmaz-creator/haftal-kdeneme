@@ -11,7 +11,8 @@ C = cur.C["5"]
 SUBJ = ["Matematik", "Fen Bilimleri", "Sosyal Bilgiler", "Türkçe", "Din Kültürü ve Ahlak Bilgisi", "İngilizce"]
 
 _G6 = getattr(ai, "_G6_ONLY", set())
-REG = {"Matematik": [(f, k) for f, k, g in ai._MF_GENS if 5 in g], "Fen Bilimleri": [(f, k) for f, k in ai._FF_GENS if f.__name__ not in _G6], "Sosyal Bilgiler": [(f, k) for f, k in ai._SF_GENS if f.__name__ not in _G6],
+_G67 = _G6 | getattr(ai, "_G7_ONLY", set())
+REG = {"Matematik": [(f, k) for f, k, g in ai._MF_GENS if 5 in g], "Fen Bilimleri": [(f, k) for f, k in ai._FF_GENS if f.__name__ not in _G67], "Sosyal Bilgiler": [(f, k) for f, k in ai._SF_GENS if f.__name__ not in _G6],
        "Türkçe": ai._TF_GENS, "Din Kültürü ve Ahlak Bilgisi": ai._DF_GENS, "İngilizce": ai._EF_GENS}
 # Bilerek az soru üreten / tek tür soru üreten aileler (kural: sorun değil, ama çökme ve OFF yine yasak)
 LOW_OK = {"_mf_place", "_mf_fr_addsub", "_ff_boil"}

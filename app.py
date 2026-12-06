@@ -38474,6 +38474,235 @@ for _f, _d, _cd, _kw in ((_mf7_ist_merkez, 3, "MAT.7.6.1", ("veri", "ortalama", 
     _MF_ITEMCODE[_f.__name__] = [_cd]
 
 
+# ---- 7. SINIF FEN BİLİMLERİ (Maarif üniteleri): hesaplı kalıplar + bilgi bankası; yalnız 7. sınıfta seçilir
+_G7_ONLY = set()
+
+
+def _ff7_tbl(title, h, rows):
+    return {"type": "table", "title": title, "headers": h, "rows": rows}
+
+
+def _ff7_is_guc(subject):
+    F = random.choice([10, 20, 25, 30, 40, 50, 60, 80, 100])
+    x = random.choice([2, 3, 4, 5, 6, 8, 10])
+    W = F * x
+    if random.random() < .5:
+        sh = _ff7_tbl("İş bilgisi", ["Büyüklük", "Değer"], [["Uygulanan kuvvet", f"{F} N"], ["Kuvvet yönünde alınan yol", f"{x} m"]])
+        q = "Tabloda bir cisme uygulanan kuvvet ve kuvvet yönünde aldığı yol verilmiştir. Kuvvetin yaptığı iş kaç joule'dür?"
+        o = _mf_opts(W, [W + F, W - x, F + x, W * 2, W // 2 if W % 2 == 0 else W + 5, W + 10], lambda v: f"{v} J", sort=False)
+        ex = f"İş = kuvvet × yol = {F} × {x} = {W} J."
+    else:
+        t = random.choice([2, 4, 5, 10])
+        if W % t:
+            return None
+        P = W // t
+        sh = _ff7_tbl("Güç bilgisi", ["Büyüklük", "Değer"], [["Yapılan iş", f"{W} J"], ["Geçen süre", f"{t} s"]])
+        q = "Tabloda bir motorun kuvvetiyle yaptığı iş ve geçen süre verilmiştir. Motorun gücü kaç watt'tır?"
+        o = _mf_opts(P, [P + t, P * 2, P - 1, W, W + t, P + 5], lambda v: f"{v} W", sort=False)
+        ex = f"Güç = iş ÷ zaman = {W} ÷ {t} = {P} W."
+    return _mf_raw(subject, "İş, enerji ve güç", q, o, ex, shape=sh) if o else None
+
+
+def _ff7_kaldirac(subject):
+    kk = random.choice([2, 3, 4, 5, 6])
+    yk = random.choice([1, 2, 3])
+    Y = random.choice([20, 30, 40, 60, 80, 100])
+    if (Y * yk) % kk or kk == yk:
+        return None
+    F = Y * yk // kk
+    sh = _ff7_tbl("Kaldıraç bilgisi", ["Büyüklük", "Değer"], [["Yükün ağırlığı", f"{Y} N"], ["Yük kolu", f"{yk} birim"], ["Kuvvet kolu", f"{kk} birim"]])
+    q = "Tabloda ölçüleri verilen kaldıraç dengede olduğuna göre uygulanması gereken kuvvet kaç newton'dur? (Kaldıraç ağırlığı önemsenmiyor.)"
+    o = _mf_opts(F, [Y, F + 10, F * 2, Y * yk, F - 5 if F > 5 else F + 15, Y + kk], lambda v: f"{v} N", sort=False)
+    ex = f"Kuvvet × kuvvet kolu = yük × yük kolu → F × {kk} = {Y} × {yk} → F = {F} N."
+    return _mf_raw(subject, "Basit makineler", q, o, ex, shape=sh) if o else None
+
+
+def _ff7_ohm(subject):
+    R = random.choice([2, 4, 5, 10, 20, 25])
+    I = random.choice([1, 2, 3, 4, 5])
+    V = R * I
+    kind = random.choice(["I", "V", "R"])
+    if kind == "I":
+        sh = _ff7_tbl("Devre bilgisi", ["Büyüklük", "Değer"], [["Gerilim", f"{V} V"], ["Direnç", f"{R} Ω"]])
+        q = "Tabloda bir devre elemanının uçları arasındaki gerilim ve direnci verilmiştir. Üzerinden geçen akım şiddeti kaç amperdir?"
+        ans, un = I, "A"
+        ex = f"I = V ÷ R = {V} ÷ {R} = {I} A."
+    elif kind == "V":
+        sh = _ff7_tbl("Devre bilgisi", ["Büyüklük", "Değer"], [["Akım şiddeti", f"{I} A"], ["Direnç", f"{R} Ω"]])
+        q = "Tabloda bir direncin akım şiddeti ve direnç değeri verilmiştir. Direncin uçları arasındaki gerilim kaç volttur?"
+        ans, un = V, "V"
+        ex = f"V = I × R = {I} × {R} = {V} V."
+    else:
+        sh = _ff7_tbl("Devre bilgisi", ["Büyüklük", "Değer"], [["Gerilim", f"{V} V"], ["Akım şiddeti", f"{I} A"]])
+        q = "Tabloda bir direncin uçları arasındaki gerilim ve üzerinden geçen akım şiddeti verilmiştir. Direncin değeri kaç ohm'dur?"
+        ans, un = R, "Ω"
+        ex = f"R = V ÷ I = {V} ÷ {I} = {R} Ω."
+    o = _mf_opts(ans, [ans + 1, ans * 2, ans + 5, max(ans - 1, 1), ans + 10, V + I], lambda v: f"{v} {un}", sort=False)
+    return _mf_raw(subject, "Ohm yasası", q, o, ex, shape=sh) if o else None
+
+
+def _ff7_direnc(subject):
+    r1, r2 = random.sample([2, 3, 4, 5, 6, 8, 10, 12], 2)
+    if random.random() < .5:
+        sh = _ff7_tbl("Dirençler", ["Direnç", "Değer"], [["R1", f"{r1} Ω"], ["R2", f"{r2} Ω"], ["Bağlantı", "Seri"]])
+        ans = r1 + r2
+        q = "Tabloda değerleri verilen iki direnç birbirine seri bağlanmıştır. Eş değer direnç kaç ohm'dur?"
+        ex = f"Seri bağlamada dirençler toplanır: {r1} + {r2} = {ans} Ω."
+        wr = [abs(r1 - r2), r1 * r2, ans + 2, ans - 1, max(r1, r2), ans + 5]
+    else:
+        r = random.choice([4, 6, 8, 10, 12, 20])
+        sh = _ff7_tbl("Dirençler", ["Direnç", "Değer"], [["R1", f"{r} Ω"], ["R2", f"{r} Ω"], ["Bağlantı", "Paralel"]])
+        ans = r // 2
+        q = "Tabloda değerleri verilen iki özdeş direnç birbirine paralel bağlanmıştır. Eş değer direnç kaç ohm'dur?"
+        ex = f"Özdeş iki direncin paralel eş değeri tek direncin yarısıdır: {r} ÷ 2 = {ans} Ω."
+        wr = [r, 2 * r, ans + 2, ans - 1 if ans > 1 else 7, r + 2, ans * 3]
+    o = _mf_opts(ans, wr, lambda v: f"{v} Ω", sort=False)
+    return _mf_raw(subject, "Elektrik devreleri", q, o, ex, shape=sh) if o else None
+
+
+def _ff7_atom(subject):
+    z = random.randint(3, 20)
+    n = random.randint(z, z + 8)
+    A = z + n
+    kind = random.choice(["notron", "elektron", "proton"])
+    if kind == "notron":
+        sh = _ff7_tbl("X atomu", ["Bilgi", "Değer"], [["Atom numarası (proton sayısı)", str(z)], ["Kütle numarası", str(A)]])
+        ans, q = n, "Madde atomlardan oluşur. Tabloda bilgileri verilen X elementinin atomunun nötron sayısı kaçtır?"
+        ex = f"Nötron sayısı = kütle numarası − proton sayısı = {A} − {z} = {n}."
+    elif kind == "elektron":
+        sh = _ff7_tbl("X atomu", ["Bilgi", "Değer"], [["Atom numarası (proton sayısı)", str(z)], ["Nötron sayısı", str(n)]])
+        ans, q = z, "Madde atomlardan oluşur. Tabloda bilgileri verilen X elementinin atomu nötr olduğuna göre elektron sayısı kaçtır?"
+        ex = f"Nötr atomda elektron sayısı proton sayısına eşittir: {z}."
+    else:
+        sh = _ff7_tbl("X atomu", ["Bilgi", "Değer"], [["Kütle numarası", str(A)], ["Nötron sayısı", str(n)]])
+        ans, q = z, "Madde atomlardan oluşur. Tabloda bilgileri verilen X elementinin atomunun proton sayısı (atom numarası) kaçtır?"
+        ex = f"Proton sayısı = kütle numarası − nötron sayısı = {A} − {n} = {z}."
+    o = _mf_opts(ans, [ans + 1, ans - 1 if ans > 1 else ans + 4, ans + 2, A, z + n + 1 if kind != "proton" else n, ans + 3], lambda v: str(v), sort=False)
+    return _mf_raw(subject, "Atom", q, o, ex, shape=sh) if o else None
+
+
+def _ff7_zincir(subject):
+    E = random.choice([1000, 2000, 5000, 10000, 20000, 50000])
+    k = random.choice([2, 3])
+    ans = E // (10 ** k)
+    ad = {2: "ikinci", 3: "üçüncü"}[k]
+    sh = _ff7_tbl("Besin zinciri", ["Basamak", "Canlı"], [["1. basamak", f"Ot ({E} kJ)"], ["2. basamak", "Çekirge"], ["3. basamak", "Kurbağa"], ["4. basamak", "Yılan"]])
+    q = f"Tabloda bir besin zincirinin basamakları verilmiştir. Her basamakta enerjinin yaklaşık onda biri bir üst basamağa aktarıldığına göre {k + 1}. basamaktaki canlıya yaklaşık kaç kJ enerji ulaşır?"
+    o = _mf_opts(ans, [ans * 10, ans // 10 if ans >= 10 else ans + 7, E // 2, E // 10 if k != 1 else E, ans + 50, ans * 2], lambda v: f"{v} kJ", sort=False)
+    ex = f"Her basamakta enerji 10 kat azalır: {E} → " + " → ".join(str(E // 10 ** i) for i in range(1, k + 1)) + f"; {k + 1}. basamakta {ans} kJ."
+    return _mf_raw(subject, "Besin zinciri ve enerji akışı", q, o, ex, shape=sh) if o else None
+
+
+def _ff7_yansima(subject):
+    a = random.choice([20, 25, 30, 35, 40, 45, 50, 60, 65, 70])
+    if random.random() < .5:
+        sh = _ff7_tbl("Işık yansıması", ["Bilgi", "Değer"], [["Gelme açısı (normale göre)", f"{a}°"], ["Yüzey", "Düz ayna"]])
+        ans, q = a, "Tabloda bilgileri verilen ışık ışını düz aynadan yansıyor. Yansıma açısı kaç derecedir?"
+        ex = f"Yansıma kanununa göre yansıma açısı gelme açısına eşittir: {a}°."
+        wr = [90 - a, 2 * a, a + 10, 180 - a, a - 10, 90 + a]
+    else:
+        sh = _ff7_tbl("Işık yansıması", ["Bilgi", "Değer"], [["Işının yüzeyle yaptığı açı", f"{a}°"], ["Yüzey", "Düz ayna"]])
+        ans, q = 90 - a, "Tabloda bilgileri verilen ışık ışını düz aynaya yüzeyle verilen açıyla geliyor. Yansıma açısı (normale göre) kaç derecedir?"
+        ex = f"Gelme açısı = 90° − {a}° = {90 - a}°; yansıma açısı gelme açısına eşittir: {90 - a}°."
+        wr = [a, 2 * a, 90 + a, 180 - a, a + 10, 2 * (90 - a)]
+    o = _mf_opts(ans, wr, lambda v: f"{v}°", sort=False)
+    return _mf_raw(subject, "Işığın yansıması", q, o, ex, shape=sh) if o else None
+
+
+def _ff7_mitoz(subject):
+    n2 = random.choice([8, 12, 14, 16, 20, 24, 36, 46])
+    kind = random.choice(["mitoz", "mayoz"])
+    sh = _ff7_tbl("Ana hücre", ["Bilgi", "Değer"], [["Kromozom sayısı (2n)", str(n2)], ["Bölünme", "Mitoz" if kind == "mitoz" else "Mayoz"]])
+    if kind == "mitoz":
+        ans = n2
+        q = "Tabloda kromozom sayısı verilen ana hücre mitoz bölünme geçiriyor. Oluşan her yavru hücrenin kromozom sayısı kaç olur?"
+        ex = f"Mitozda kromozom sayısı değişmez: {n2}."
+    else:
+        ans = n2 // 2
+        q = "Tabloda kromozom sayısı verilen ana hücre mayoz bölünme geçiriyor. Oluşan her yavru hücrenin kromozom sayısı kaç olur?"
+        ex = f"Mayozda kromozom sayısı yarıya iner: {n2} ÷ 2 = {ans}."
+    o = _mf_opts(ans, [n2 * 2, n2 // 2 if kind == "mitoz" else n2, n2 // 4, n2 + 2, n2 - 2, ans + 4], lambda v: str(v), sort=False)
+    return _mf_raw(subject, "Hücre bölünmeleri", q, o, ex, shape=sh) if o else None
+
+
+_F7_FACT = [
+    ("Gök cisimleri", "Aşağıdakilerden hangisi kendi ışığını yayan bir gök cismidir?", "Yıldız", ["Gezegen", "Uydu", "Asteroit"], "Yıldızlar çekirdeğindeki tepkimelerle kendi ışığını üretir; gezegen ve uydular yalnızca ışık yansıtır."),
+    ("Gök cisimleri", "Işık yılı aşağıdaki büyüklüklerden hangisinin birimidir?", "Uzaklık", ["Zaman", "Hız", "Kütle"], "Işık yılı, ışığın bir yılda aldığı yoldur; bir uzunluk (uzaklık) birimidir."),
+    ("Gök cisimleri", "Güneş Sistemi hangi galaksinin içinde yer alır?", "Samanyolu", ["Andromeda", "Üçgen", "Büyük Macellan"], "Güneş ve gezegenleri Samanyolu Galaksisi'nde bulunur."),
+    ("Gök cisimleri", "Kuyruklu yıldızın kuyruğu Güneş'e göre hangi yöndedir?", "Güneş'ten uzağa doğru", ["Güneş'e doğru", "Hareket yönünün tersi", "Daima kuzeye doğru"], "Güneş rüzgârı kuyruğu her zaman Güneş'ten uzağa doğru iter."),
+    ("Uzay araştırmaları", "Dünya çevresinde dolanarak gözlem ve haberleşme için kullanılan yapay gök cismi aşağıdakilerden hangisidir?", "Yapay uydu", ["Asteroit", "Kuyruklu yıldız", "Meteor"], "Yapay uydular insan yapımıdır ve Dünya çevresinde yörüngede dolanır."),
+    ("Hücre bölünmesi", "Mitoz bölünme sonunda bir ana hücreden kaç yavru hücre oluşur?", "2", ["1", "3", "4"], "Mitozda bir hücre, ana hücreyle aynı kromozom sayısına sahip iki yavru hücreye bölünür."),
+    ("Hücre bölünmesi", "Mayoz bölünme sonunda oluşan hücrelerin kromozom sayısı ana hücreye göre nasıldır?", "Yarıya iner", ["İki katına çıkar", "Aynı kalır", "Dörtte birine iner"], "Mayozda kromozom sayısı yarıya iner; böylece eşey hücreleri oluşur."),
+    ("Hücre bölünmesi", "Büyüme ve yaralanan dokuların onarımı hangi hücre bölünmesiyle gerçekleşir?", "Mitoz", ["Mayoz", "Kalıtım", "Sindirim"], "Vücut hücreleri mitozla çoğalarak büyüme ve onarımı sağlar."),
+    ("Hücre bölünmesi", "Mayoz bölünme insanda hangi hücrelerde gerçekleşir?", "Eşey ana hücrelerinde", ["Deri hücrelerinde", "Kas hücrelerinde", "Sinir hücrelerinde"], "Mayoz yalnızca üreme (eşey) hücrelerinin oluştuğu ana hücrelerde görülür."),
+    ("Hücre bölünmesi", "Kalıtsal bilginin saklandığı molekül aşağıdakilerden hangisidir?", "DNA", ["Glikoz", "Selüloz", "Yağ asidi"], "Kalıtsal bilgi, kromozomlarda bulunan DNA'da saklanır."),
+    ("İş ve enerji", "Bir kişi duvarı iterken duvar hareket etmiyorsa fen bilimleri açısından yapılan iş nasıldır?", "Sıfırdır", ["Pozitiftir", "Negatiftir", "Kuvvete eşittir"], "İş için kuvvet yönünde yol alınması gerekir; yol sıfırsa iş de sıfırdır."),
+    ("İş ve enerji", "İş birimi aşağıdakilerden hangisidir?", "Joule", ["Newton", "Watt", "Pascal"], "İş ve enerji joule (J) ile ölçülür; watt güç, newton kuvvet birimidir."),
+    ("İş ve enerji", "Kinetik enerji hangi büyüklüklere bağlıdır?", "Kütle ve hıza", ["Kütle ve yüksekliğe", "Yalnız yüksekliğe", "Sıcaklığa ve hacme"], "Hareket enerjisi cismin kütlesine ve hızına bağlıdır."),
+    ("Basit makineler", "Basit makineler için aşağıdakilerden hangisi doğrudur?", "Kuvvetten kazanç sağlarken yoldan kayıp olur", ["İşten kazanç sağlar", "Hem kuvvetten hem yoldan kazanç sağlar", "Enerji üretir"], "Basit makineler işten kazanç sağlamaz; kuvvetten kazanılırsa yoldan kaybedilir."),
+    ("Enerji dönüşümü", "Hidroelektrik santralde enerji dönüşümü hangi seçenekte doğru verilmiştir?", "Suyun hareket enerjisi → elektrik enerjisi", ["Elektrik enerjisi → hareket enerjisi", "Isı enerjisi → ışık enerjisi", "Kimyasal enerji → ses enerjisi"], "Akan suyun hareket enerjisi türbin ve jeneratör ile elektrik enerjisine dönüşür."),
+    ("Element ve bileşik", "Aşağıdakilerden hangisi bileşiktir?", "Su", ["Oksijen", "Demir", "Altın"], "Su, hidrojen ve oksijen elementlerinin birleşmesiyle oluşan bir bileşiktir."),
+    ("Element ve bileşik", "Demir elementinin sembolü aşağıdakilerden hangisidir?", "Fe", ["De", "Dm", "Dr"], "Demirin sembolü Fe'dir."),
+    ("Karışımların ayrılması", "Tuzlu sudan tuzu ayırmak için hangi yöntem kullanılır?", "Buharlaştırma", ["Süzme", "Mıknatısla ayırma", "Ayırma hunisi"], "Su buharlaşınca tuz kalır; çözünmüş maddeler süzmeyle ayrılamaz."),
+    ("Karışımların ayrılması", "Demir tozu ile kum karışımı en kolay nasıl ayrılır?", "Mıknatısla", ["Buharlaştırarak", "Ayırma hunisiyle", "Damıtarak"], "Demir mıknatıs tarafından çekilir, kum çekilmez."),
+    ("Karışımların ayrılması", "Zeytinyağı–su karışımı hangi araçla ayrılır?", "Ayırma hunisi", ["Süzgeç kâğıdı", "Mıknatıs", "Elek"], "Birbiri içinde çözünmeyen ve yoğunlukları farklı sıvılar ayırma hunisiyle ayrılır."),
+    ("Atom", "Atom çekirdeğinde hangi tanecikler bulunur?", "Proton ve nötron", ["Proton ve elektron", "Nötron ve elektron", "Yalnız elektron"], "Elektronlar çekirdeğin dışında, enerji düzeylerinde dolanır."),
+    ("Işık", "Işık havadan suya geçerken doğrultusu nasıl değişir?", "Normale yaklaşır", ["Normalden uzaklaşır", "Değişmez", "Tamamen geri döner"], "Işık, yoğun ortama geçerken normale yaklaşacak biçimde kırılır."),
+    ("Işık", "Beyaz ışık prizmadan geçirilirse ne olur?", "Renklerine ayrılır", ["Hiç değişmez", "Yalnız kırmızıya dönüşür", "Tamamen soğurulur"], "Prizma farklı renkleri farklı açıyla kırarak beyaz ışığı renklerine ayırır."),
+    ("Işık", "Kırmızı ışık altında yeşil bir yaprak nasıl görünür?", "Siyah", ["Yeşil", "Kırmızı", "Sarı"], "Yeşil yaprak kırmızı ışığı soğurur, yansıtmadığı için siyah görünür."),
+    ("Elektrik devreleri", "Akım şiddetinin birimi aşağıdakilerden hangisidir?", "Amper", ["Volt", "Ohm", "Watt"], "Akım amper (A), gerilim volt (V), direnç ohm (Ω) ile ölçülür."),
+    ("Elektrik devreleri", "Ampermetre devreye nasıl bağlanır?", "Seri", ["Paralel", "Karışık", "Hiç bağlanmaz"], "Ampermetre akımı ölçtüğü elemanla seri bağlanır; voltmetre paralel bağlanır."),
+    ("Elektrik devreleri", "Voltmetre devreye nasıl bağlanır?", "Paralel", ["Seri", "Yalnız pilin içine", "Anahtarın arkasına"], "Voltmetre gerilimini ölçtüğü elemana paralel bağlanır."),
+    ("Elektrik devreleri", "Paralel bağlı lambalardan biri devreden çıkarılırsa diğer lambalar nasıl etkilenir?", "Yanmaya devam eder", ["Hemen söner", "Daha az parlar", "Daha çok parlar"], "Paralel kollar birbirinden bağımsızdır; bir koldaki kesinti diğerlerini etkilemez."),
+    ("Elektrik devreleri", "Seri bağlı lambalardan biri devreden çıkarılırsa diğer lambalar için ne söylenebilir?", "Hepsi söner", ["Hepsi yanmaya devam eder", "Daha çok parlar", "Yalnız yanındaki söner"], "Seri bağlamada devre tek yoldan oluşur; bir kopukluk akımı keser."),
+    ("Fotosentez", "Fotosentezin ürünleri aşağıdakilerden hangisidir?", "Glikoz ve oksijen", ["Karbondioksit ve su", "Glikoz ve karbondioksit", "Oksijen ve azot"], "Bitkiler ışık, su ve karbondioksit kullanarak glikoz ve oksijen üretir."),
+    ("Fotosentez", "Fotosentezin gerçekleştiği hücre organeli hangisidir?", "Kloroplast", ["Mitokondri", "Çekirdek", "Koful"], "Klorofil taşıyan kloroplastlarda fotosentez yapılır."),
+    ("Besin zinciri", "Bir besin zincirinin ilk halkasında hangi canlılar yer alır?", "Üreticiler", ["Otçullar", "Etçiller", "Ayrıştırıcılar"], "Üreticiler (bitkiler) fotosentezle besin üretir ve zincirin başlangıcıdır."),
+    ("Besin zinciri", "Ölü canlı kalıntılarını ayrıştırarak maddeleri doğaya geri kazandıran canlılara ne denir?", "Ayrıştırıcılar", ["Üreticiler", "Otçul tüketiciler", "Etçil tüketiciler"], "Bakteri ve mantarlar ayrıştırıcıdır ve madde döngüsünü sürdürür."),
+    ("Madde döngüleri", "Karbon döngüsünde canlılardan atmosfere karbondioksit veren olay hangisidir?", "Solunum", ["Fotosentez", "Çözünme", "Donma"], "Canlılar solunumla karbondioksit verir; fotosentez ise karbondioksiti kullanır."),
+]
+_F7_KW = {"Gök cisimleri": ("uzay", "gök", "güneş sistemi"), "Uzay araştırmaları": ("uzay", "güneş sistemi"), "Hücre bölünmesi": ("hücre", "mitoz", "mayoz", "kalıtım"),
+          "İş ve enerji": ("kuvvet ve enerji", "iş-enerji", "iş"), "Basit makineler": ("basit makine", "kuvvet ve enerji"), "Enerji dönüşümü": ("enerji dönüşümü", "kuvvet ve enerji"),
+          "Element ve bileşik": ("element", "saf madde"), "Karışımların ayrılması": ("karışım", "saf madde"), "Atom": ("atom", "saf madde"),
+          "Işık": ("ışığın madde", "yansıma", "kırılma", "renk"), "Elektrik devreleri": ("elektrik", "akım", "direnç", "ohm"),
+          "Fotosentez": ("fotosentez", "canlılar ve enerji"), "Besin zinciri": ("besin zinciri", "canlılar ve enerji"), "Madde döngüleri": ("madde döngü", "canlılar ve enerji")}
+
+
+_F7_UNIT = {"Gök cisimleri": "Güneş Sistemi ve Ötesi", "Uzay araştırmaları": "Güneş Sistemi ve Ötesi", "Hücre bölünmesi": "Hücre ve Bölünmeler", "İş ve enerji": "Kuvvet ve Enerji",
+            "Basit makineler": "Kuvvet ve Enerji", "Enerji dönüşümü": "Kuvvet ve Enerji", "Element ve bileşik": "Saf Madde ve Karışımlar", "Karışımların ayrılması": "Saf Madde ve Karışımlar",
+            "Atom": "Saf Madde ve Karışımlar", "Işık": "Işığın Madde ile Etkileşimi", "Elektrik devreleri": "Elektrik Devreleri", "Fotosentez": "Canlılar ve Enerji İlişkileri",
+            "Besin zinciri": "Canlılar ve Enerji İlişkileri", "Madde döngüleri": "Canlılar ve Enerji İlişkileri"}
+
+
+def _f7_fact_fam(tp):
+    L = [x for x in _F7_FACT if x[0] == tp]
+
+    un = _F7_UNIT[tp]
+
+    def fn(subject):
+        t, q, c, w, ex = random.choice(L)
+        return _fact_q(subject, un + ": " + t, q, c, w, ex)
+    fn.__name__ = "_ff7_fact_" + tp.lower().translate(str.maketrans("ıöüşçğâî ", "iouscgai_"))
+    return fn
+
+
+_F7_CALC = ((_ff7_is_guc, 3, "İş-enerji", ("kuvvet ve enerji", "iş-enerji", "iş")), (_ff7_kaldirac, 3, "Basit makineler", ("basit makine", "kuvvet ve enerji")),
+            (_ff7_ohm, 3, "Ohm yasası", ("elektrik", "ohm", "akım")), (_ff7_direnc, 3, "Bağlantı", ("elektrik", "bağlantı", "direnç")),
+            (_ff7_atom, 3, "Atom", ("atom", "saf madde")), (_ff7_zincir, 3, "Besin zinciri", ("besin zinciri", "canlılar ve enerji")),
+            (_ff7_yansima, 2, "Yansıma", ("ışığın madde", "yansıma")), (_ff7_mitoz, 2, "Mitoz-Mayoz", ("hücre", "mitoz", "mayoz")))
+for _f, _d, _it, _kw in _F7_CALC:
+    _f.ITEM = _it
+    _FF_GENS.append((_vy_tag(_f, "7. sınıf Fen"), _kw))
+    _DIFF_OF[_f.__name__] = _d
+    _G7_ONLY.add(_f.__name__)
+for _tp in sorted({x[0] for x in _F7_FACT}):
+    _f = _f7_fact_fam(_tp)
+    _f.ITEM = _tp
+    _FF_GENS.append((_f, _F7_KW[_tp]))
+    _DIFF_OF[_f.__name__] = 2
+    _G7_ONLY.add(_f.__name__)
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",

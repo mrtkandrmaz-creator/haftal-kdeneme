@@ -1,0 +1,13 @@
+{
+"v": 2,
+"units": {
+"gunes_sistemi_ve_otesi_01f8.json": "Güneş Sistemi ve Ötesi",
+"hucre_ve_bolunmeler_17dc.json": "Hücre ve Bölünmeler",
+"kuvvet_ve_enerji_68a9.json": "Kuvvet ve Enerji",
+"saf_madde_ve_karisimlar_a593.json": "Saf Madde ve Karışımlar",
+"isigin_madde_ile_etkilesimi_c4e9.json": "Işığın Madde ile Etkileşimi",
+"elektrik_devreleri_5ca8.json": "Elektrik Devreleri",
+"canlilar_ve_enerji_iliskileri_e578.json": "Canlılar ve Enerji İlişkileri"
+},
+"kz": {}
+}
