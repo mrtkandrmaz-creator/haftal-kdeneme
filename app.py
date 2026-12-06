@@ -38703,6 +38703,144 @@ for _tp in sorted({x[0] for x in _F7_FACT}):
     _G7_ONLY.add(_f.__name__)
 
 
+# ---- 7. SINIF SOSYAL BİLGİLER (Maarif üniteleri): tablolu hesaplı kalıplar + bilgi bankası; yalnız 7. sınıfta seçilir
+def _sf7_yogunluk(subject):
+    il = random.sample(["Bolu", "Düzce", "Sakarya", "Bilecik", "Kütahya", "Afyon", "Bartın", "Karabük", "Çankırı", "Kırıkkale"], 3)
+    alan = [random.choice([2, 3, 4, 5, 6, 8, 10]) * 1000 for _ in il]
+    yog = [random.choice([20, 25, 40, 50, 60, 80, 100, 120]) for _ in il]
+    nuf = [a * y for a, y in zip(alan, yog)]
+    i = random.randrange(3)
+    sh = {"type": "table", "title": "İllerin nüfusu ve yüz ölçümü", "headers": ["İl", "Nüfus (kişi)", "Yüz ölçümü (km²)"], "rows": [[n, str(p_), str(a)] for n, p_, a in zip(il, nuf, alan)]}
+    q = f"Tabloda üç ilin nüfusu ve yüz ölçümü verilmiştir. {il[i]} ilinin nüfus yoğunluğu (km² başına düşen kişi sayısı) kaçtır?"
+    ans = yog[i]
+    o = _mf_opts(ans, [ans * 2, ans + 10, max(ans - 10, 5), nuf[i] // 1000 if nuf[i] // 1000 != ans else ans + 15, alan[i] // 100, ans + 20], lambda v: f"{v} kişi/km²", sort=False)
+    ex = f"Nüfus yoğunluğu = nüfus ÷ yüz ölçümü = {nuf[i]} ÷ {alan[i]} = {ans} kişi/km²."
+    return _mf_raw(subject, "Ülkemizin Nüfusu ve Yerleşme", q, o, ex, shape=sh) if o else None
+
+
+def _sf7_net_goc(subject):
+    il = random.choice(["Ankara", "İzmir", "Bursa", "Konya", "Antalya", "Kocaeli", "Samsun", "Eskişehir"])
+    al = random.choice([12000, 15000, 18000, 20000, 25000, 30000, 40000])
+    ver = random.choice([8000, 10000, 14000, 16000, 22000, 28000, 35000])
+    if al == ver:
+        return None
+    net = al - ver
+    sh = {"type": "table", "title": f"{il} ilinin bir yıllık göç verileri", "headers": ["Göç türü", "Kişi sayısı"], "rows": [["Aldığı göç", str(al)], ["Verdiği göç", str(ver)]]}
+    q = "Tabloda bir ilin bir yıl içinde aldığı ve verdiği göç sayıları verilmiştir. Bu ilin net göç sayısı (aldığı göç − verdiği göç) kaçtır?"
+    ans = f"{abs(net)} kişi {'artış' if net > 0 else 'azalış'}"
+    wr = [f"{abs(net)} kişi {'azalış' if net > 0 else 'artış'}", f"{al + ver} kişi artış", f"{al + ver} kişi azalış", f"{al} kişi artış", f"{ver} kişi azalış", f"{abs(net) + 2000} kişi {'artış' if net > 0 else 'azalış'}"]
+    o = _mf_opts(ans, wr, lambda v: v, sort=False)
+    ex = f"Net göç = {al} − {ver} = {net}. Sonuç {abs(net)} kişilik {'nüfus artışı' if net > 0 else 'nüfus azalışıdır'} (il {'göç alan' if net > 0 else 'göç veren'} konumdadır)."
+    return _mf_raw(subject, "Ülkemizin Nüfusu ve Yerleşme", q, o, ex, shape=sh) if o else None
+
+
+_SF7_OLAY = [("Malazgirt Meydan Muharebesi", 1071, "Türklerin Anadolu'ya Yerleşmesi"), ("Kösedağ Savaşı", 1243, "Türklerin Anadolu'ya Yerleşmesi"),
+             ("Osmanlı Devleti'nin kuruluşu", 1299, "Osmanlı Devleti'nin Kuruluşu"), ("Bursa'nın fethi", 1326, "Osmanlı Devleti'nin Kuruluşu"),
+             ("İstanbul'un fethi", 1453, "Osmanlı Devleti'nin Kuruluşu"), ("Mohaç Meydan Muharebesi", 1526, "Osmanlı Devleti'nin Kuruluşu"),
+             ("Çaldıran Savaşı", 1514, "Osmanlı Devleti'nin Kuruluşu"), ("Ridaniye Savaşı", 1517, "Osmanlı Devleti'nin Kuruluşu")]
+
+
+def _sf7_zaman(subject):
+    (a, ya, ua), (b, yb, ub) = random.sample(_SF7_OLAY, 2)
+    if ya > yb:
+        (a, ya, ua), (b, yb, ub) = (b, yb, ub), (a, ya, ua)
+    ev = [[a, str(ya)], [b, str(yb)]]
+    sh = {"type": "table", "title": "Tarihî olaylar", "headers": ["Olay", "Yıl"], "rows": ev}
+    kind = random.choice(["fark", "once"])
+    unit = ua if ua == ub else "Osmanlı Devleti'nin Kuruluşu"
+    if kind == "fark":
+        d = yb - ya
+        q = "Tabloda iki tarihî olay ve yılları verilmiştir. Bu iki olay arasında kaç yıl vardır?"
+        o = _mf_opts(d, [d + 10, d - 10, d + 100, d + 20, d - 20, d + 1], lambda v: f"{v} yıl", sort=False)
+        ex = f"{yb} − {ya} = {d} yıl."
+    else:
+        q = "Tabloda iki tarihî olay ve yılları verilmiştir. Hangisi daha önce gerçekleşmiştir?"
+        o = ([a, b, "İkisi aynı yıl olmuştur", "Tabloya göre karşılaştırılamaz"], a)
+        ex = f"{ya} yılı {yb} yılından önce olduğundan {a} daha önce gerçekleşmiştir."
+    return _mf_raw(subject, unit, q, o, ex, shape=sh) if o else None
+
+
+def _sf7_butce(subject):
+    gel = random.choice([8000, 10000, 12000, 15000, 20000])
+    kal = [random.choice([20, 25, 30, 35]), random.choice([10, 15, 20]), random.choice([5, 10, 15])]
+    gid = [gel * p_ // 100 for p_ in kal]
+    ad = ["Kira", "Gıda", "Fatura"]
+    top = sum(gid)
+    ar = gel - top
+    if ar <= 0:
+        return None
+    sh = {"type": "table", "title": "Bir ailenin aylık bütçesi", "headers": ["Kalem", "Tutar (TL)"], "rows": [["Gelir", str(gel)]] + [[a, str(g)] for a, g in zip(ad, gid)]}
+    q = "Tabloda bir ailenin aylık geliri ve giderleri verilmiştir. Gider kalemlerinden sonra aileye kalan, yani tasarruf edilebilecek tutar kaç TL'dir?"
+    o = _mf_opts(ar, [top, ar + 500, ar - 500, gel + top, gel - gid[0], ar + 1000, ar - 1000], lambda v: f"{v} TL", sort=False)
+    ex = f"Toplam gider = {' + '.join(map(str, gid))} = {top} TL; kalan = {gel} − {top} = {ar} TL."
+    return _mf_raw(subject, "Ekonomi ve Sosyal Hayat", q, o, ex, shape=sh) if o else None
+
+
+_SF7_FACT = [
+    ("İletişim ve İnsan İlişkileri", "Aşağıdakilerden hangisi iletişimin temel öğelerinden biri değildir?", "Hava durumu", ["Kaynak", "Mesaj", "Alıcı"], "İletişimin temel öğeleri kaynak, mesaj, kanal, alıcı ve geri bildirimdir; hava durumu bir öğe değildir."),
+    ("İletişim ve İnsan İlişkileri", "İletişimde alıcının, kaynağa verdiği tepkiye ne ad verilir?", "Geri bildirim", ["Kanal", "Kod", "Gürültü"], "Alıcının mesaja verdiği karşılık geri bildirimdir."),
+    ("İletişim ve İnsan İlişkileri", "Aynı anda çok sayıda kişiye ulaşan televizyon, radyo ve gazete gibi araçlara ne denir?", "Kitle iletişim araçları", ["Kişisel iletişim araçları", "Sözsüz iletişim araçları", "Yüz yüze iletişim"], "Geniş kitlelere ulaşan araçlara kitle iletişim araçları denir."),
+    ("İletişim ve İnsan İlişkileri", "Karşımızdaki kişiyi kesmeden, dikkatle dinlemek etkili iletişimde hangi becerinin göstergesidir?", "Etkin dinleme", ["Tartışmayı kazanma", "Konuyu değiştirme", "Sözsüz iletişimden kaçınma"], "Etkin dinleme, karşıdakini anlamaya çalışarak dinlemektir ve etkili iletişimin temelidir."),
+    ("İletişim ve İnsan İlişkileri", "Kendimizi karşımızdakinin yerine koyarak onun duygularını anlamaya çalışmaya ne ad verilir?", "Empati", ["Önyargı", "Kıyaslama", "Genelleme"], "Empati, başkasının duygularını onun yerinde olarak anlamaktır."),
+    ("İletişim ve İnsan İlişkileri", "Aşağıdakilerden hangisi sözsüz iletişim örneğidir?", "Jest ve mimikler", ["Telefonla konuşma", "Mektup yazma", "E-posta gönderme"], "Beden dili, jest ve mimikler sözsüz iletişim araçlarıdır."),
+    ("Türklerin Anadolu'ya Yerleşmesi", "Malazgirt Meydan Muharebesi hangi iki devlet arasında yapılmıştır?", "Büyük Selçuklu Devleti ile Bizans", ["Osmanlı ile Bizans", "Anadolu Selçuklu ile Moğollar", "Büyük Selçuklu ile Harezmşahlar"], "1071'de Alp Arslan komutasındaki Büyük Selçuklu ordusu Bizans ordusunu yendi."),
+    ("Türklerin Anadolu'ya Yerleşmesi", "Malazgirt Zaferi'nin en önemli sonucu aşağıdakilerden hangisidir?", "Anadolu'nun kapılarının Türklere açılması", ["Moğol istilasının başlaması", "İstanbul'un fethedilmesi", "Haçlı Seferleri'nin sona ermesi"], "Zaferden sonra Türkmenler Anadolu'ya yerleşmeye ve burada devletler kurmaya başladı."),
+    ("Türklerin Anadolu'ya Yerleşmesi", "Malazgirt Savaşı'nda Türk ordusunun komutanı kimdir?", "Alp Arslan", ["Melikşah", "Tuğrul Bey", "Çağrı Bey"], "Savaşta Büyük Selçuklu Sultanı Alp Arslan, Bizans imparatoru Romanos Diogenes'i yenmiştir."),
+    ("Türklerin Anadolu'ya Yerleşmesi", "Anadolu Selçuklu Devleti'nin kurucusu aşağıdakilerden hangisidir?", "Kutalmışoğlu Süleyman Şah", ["Osman Bey", "Alp Arslan", "I. Murat"], "Anadolu Selçuklu Devleti 1077'de Kutalmışoğlu Süleyman Şah tarafından kurulmuştur."),
+    ("Türklerin Anadolu'ya Yerleşmesi", "Anadolu Selçuklu Devleti'nin uzun süre başkentliğini yapan şehir hangisidir?", "Konya", ["Bursa", "Edirne", "Sivas"], "Anadolu Selçuklularının en uzun süreli başkenti Konya'dır."),
+    ("Türklerin Anadolu'ya Yerleşmesi", "Anadolu Selçuklu Devleti'nin zayıflamasında etkili olan 1243 tarihli savaş hangisidir?", "Kösedağ Savaşı", ["Malazgirt Savaşı", "Mohaç Savaşı", "Çaldıran Savaşı"], "Kösedağ'da Moğollara yenilen Anadolu Selçuklu Devleti güç kaybetti."),
+    ("Osmanlı Devleti'nin Kuruluşu", "Osmanlı Devleti'nin kurucusu kimdir?", "Osman Bey", ["Orhan Bey", "Ertuğrul Gazi", "I. Murat"], "Söğüt ve çevresinde başlayan beyliği Osman Bey devlete dönüştürdü."),
+    ("Osmanlı Devleti'nin Kuruluşu", "Osmanlı Beyliği'nin ilk yerleştiği ve Ertuğrul Gazi'ye verilen yer neresidir?", "Söğüt", ["Bursa", "Konya", "Edirne"], "Beyliğin merkezi Söğüt ve Domaniç çevresidir."),
+    ("Osmanlı Devleti'nin Kuruluşu", "Osmanlı'nın ilk başkenti olan Bursa kimin zamanında fethedilmiştir?", "Orhan Bey", ["Osman Bey", "Fatih Sultan Mehmet", "Yavuz Sultan Selim"], "Bursa 1326'da Orhan Bey zamanında alınmış ve başkent yapılmıştır."),
+    ("Osmanlı Devleti'nin Kuruluşu", "İstanbul'u fethederek Bizans'a son veren padişah kimdir?", "Fatih Sultan Mehmet", ["Yavuz Sultan Selim", "Kanuni Sultan Süleyman", "II. Bayezid"], "1453'te İstanbul'u alan Fatih Sultan Mehmet'tir."),
+    ("Osmanlı Devleti'nin Kuruluşu", "İstanbul'un fethinin ardından aşağıdakilerden hangisi gerçekleşmiştir?", "Orta Çağ sona erip Yeni Çağ başlamıştır", ["Anadolu Selçuklu Devleti kurulmuştur", "Malazgirt Zaferi kazanılmıştır", "Moğol istilası başlamıştır"], "İstanbul'un fethi (1453) Orta Çağ'ın sonu ve Yeni Çağ'ın başlangıcı sayılır."),
+    ("Osmanlı Devleti'nin Kuruluşu", "Osmanlı'nın Mısır'ı fethetmesiyle aşağıdakilerden hangisi gerçekleşmiştir?", "Halifelik Osmanlı'ya geçmiştir", ["İstanbul fethedilmiştir", "Bursa başkent olmuştur", "Kosova Savaşı yapılmıştır"], "Yavuz Sultan Selim zamanında Mısır'ın alınmasıyla halifelik Osmanlı'ya geçti."),
+    ("Ülkemizin Nüfusu ve Yerleşme", "İnsanların daha iyi yaşam koşulları için bir yerden başka bir yere gitmesine ne denir?", "Göç", ["Nüfus sayımı", "Doğum", "Kentleşme oranı"], "Yer değiştirme hareketlerine göç denir."),
+    ("Ülkemizin Nüfusu ve Yerleşme", "Kırsal alanlardan şehirlere göç sonucunda aşağıdakilerden hangisi artar?", "Şehirlerdeki nüfus yoğunluğu", ["Köylerin nüfusu", "Tarım alanları", "Kırsal yerleşme sayısı"], "Kırdan kente göç, şehirlerin nüfusunu ve yoğunluğunu artırır."),
+    ("Ülkemizin Nüfusu ve Yerleşme", "Türkiye'de nüfusun en yoğun olduğu coğrafi bölge aşağıdakilerden hangisidir?", "Marmara", ["Doğu Anadolu", "İç Anadolu", "Karadeniz"], "Sanayi ve ticaret imkânları nedeniyle nüfus en çok Marmara Bölgesi'nde toplanmıştır."),
+    ("Ülkemizin Nüfusu ve Yerleşme", "Nüfusun dağılışını etkileyen faktörlerden biri aşağıdakilerden hangisidir?", "İklim ve yer şekilleri", ["Yalnızca bayraklar", "Okul renkleri", "Ad günü sayısı"], "İklim, yer şekilleri, su kaynakları ve ekonomik faaliyetler nüfus dağılışını etkiler."),
+    ("Ülkemizin Nüfusu ve Yerleşme", "Doğum sayısının ölüm sayısından fazla olması nüfusu nasıl etkiler?", "Nüfus artar", ["Nüfus azalır", "Nüfus değişmez", "Nüfus yoğunluğu sıfırlanır"], "Doğal artış, doğum ile ölüm arasındaki farktır; doğum fazlaysa nüfus artar."),
+    ("Ekonomi ve Sosyal Hayat", "Gelirin giderden fazla olan kısmına ne ad verilir?", "Tasarruf", ["Borç", "Vergi", "Enflasyon"], "Gelirden gider çıkarılınca kalan kısım tasarruftur."),
+    ("Ekonomi ve Sosyal Hayat", "Satın aldığı ürünün bozuk çıkması durumunda tüketicinin başvurabileceği kurum aşağıdakilerden hangisidir?", "Tüketici hakem heyeti", ["Belediye meclisi", "Muhtarlık", "Spor kulübü"], "Tüketici uyuşmazlıklarında tüketici hakem heyetlerine başvurulur."),
+    ("Ekonomi ve Sosyal Hayat", "Bilinçli bir tüketici alışveriş yaparken aşağıdakilerden hangisini yapmalıdır?", "Fiyat ve kalite karşılaştırması yapmalıdır", ["Yalnız reklama bakmalıdır", "Fişi atmalıdır", "Son kullanma tarihine bakmamalıdır"], "Bilinçli tüketici ürünü, fiyatı ve kalitesini karşılaştırır ve belgelerini saklar."),
+    ("Ekonomi ve Sosyal Hayat", "Aşağıdakilerden hangisi bir tüketici hakkıdır?", "Ayıplı maldan dolayı değiştirme veya iade talep etme", ["Aldığı malı zararına satma zorunluluğu", "Reklamlara uymak zorunda olma", "İndirimli ürünü almak zorunda kalma"], "Ayıplı mal durumunda tüketici ücretsiz onarım, değiştirme ya da iade isteyebilir."),
+    ("Ekonomi ve Sosyal Hayat", "Bir ailenin gelirini ve giderlerini planlamasına ne ad verilir?", "Bütçe yapma", ["Reklam verme", "Göç etme", "Dış ticaret"], "Bütçe, gelir ve giderlerin önceden planlanmasıdır."),
+    ("Zaman İçinde Bilim", "Aşağıdaki bilim insanlarından hangisi cebir biliminin kurucusu olarak kabul edilir?", "El-Harezmi", ["Cezeri", "Piri Reis", "Uluğ Bey"], "El-Harezmi, cebir alanındaki çalışmalarıyla tanınır."),
+    ("Zaman İçinde Bilim", "El-Kanun fi't-Tıb adlı eserin yazarı kimdir?", "İbn-i Sina", ["Farabi", "Biruni", "Cezeri"], "İbn-i Sina'nın tıp eseri yüzyıllarca Avrupa'da okutulmuştur."),
+    ("Zaman İçinde Bilim", "Semerkant'ta rasathane kuran Türk bilim insanı ve hükümdar kimdir?", "Uluğ Bey", ["Ali Kuşçu", "Piri Reis", "Cezeri"], "Uluğ Bey, Semerkant Rasathanesi'ni kurmuş ve yıldız cetveli hazırlatmıştır."),
+    ("Zaman İçinde Bilim", "Kitab-ı Bahriye adlı denizcilik eserini yazan Osmanlı denizcisi kimdir?", "Piri Reis", ["Uluğ Bey", "Biruni", "Cezeri"], "Piri Reis, dünya haritasını 1513'te çizmiş ve Kitab-ı Bahriye'yi yazmıştır."),
+    ("Zaman İçinde Bilim", "Su saati ve otomatik makineler tasarlayan, 'robot bilimin öncüsü' sayılan bilim insanı kimdir?", "Cezeri", ["İbn-i Sina", "El-Harezmi", "Farabi"], "Cezeri, el yazması eserinde otomatik makineleri ve su saatlerini anlatmıştır."),
+    ("Zaman İçinde Bilim", "Dünya'nın yarıçapını hesaplayan Türk-İslam bilim insanı aşağıdakilerden hangisidir?", "Biruni", ["Cezeri", "İbn-i Sina", "Piri Reis"], "Biruni, astronomi ve coğrafya alanındaki çalışmalarıyla Dünya'nın yarıçapını hesaplamıştır."),
+    ("Zaman İçinde Bilim", "Matbaayı geliştirerek bilginin yayılmasını hızlandıran kişi kimdir?", "Gutenberg", ["Piri Reis", "Uluğ Bey", "Farabi"], "Gutenberg'in hareketli harfli matbaası kitapların çok sayıda basılmasını sağladı."),
+]
+_SF7_KW = {"İletişim ve İnsan İlişkileri": ("iletişim",), "Türklerin Anadolu'ya Yerleşmesi": ("malazgirt", "anadolu", "selçuklu"), "Osmanlı Devleti'nin Kuruluşu": ("osmanlı", "beylik", "fetih"),
+           "Ülkemizin Nüfusu ve Yerleşme": ("nüfus", "göç", "yerleşme"), "Ekonomi ve Sosyal Hayat": ("meslek", "bütçe", "tüketici", "ekonomi"), "Zaman İçinde Bilim": ("bilim", "buluş")}
+
+
+def _sf7_fact_fam(un):
+    L = [x for x in _SF7_FACT if x[0] == un]
+
+    def fn(subject):
+        t, q, c, w, ex = random.choice(L)
+        return _fact_q(subject, t, q, c, w, ex)
+    fn.__name__ = "_sf7_fact_" + un.lower().translate(str.maketrans("ıöüşçğâî' ", "iouscgai__"))
+    return fn
+
+
+for _f, _d, _it, _kw in ((_sf7_yogunluk, 3, "Nüfus", ("nüfus", "yerleşme")), (_sf7_net_goc, 3, "Göç", ("göç", "nüfus")), (_sf7_zaman, 2, "Fetihler", ("malazgirt", "anadolu", "osmanlı", "fetih")),
+                         (_sf7_butce, 2, "Bütçe", ("bütçe", "ekonomi"))):
+    _f.ITEM = _it
+    _SF_GENS.append((_f, _kw))
+    _DIFF_OF[_f.__name__] = _d
+    _G7_ONLY.add(_f.__name__)
+for _un in _SF7_KW:
+    _f = _sf7_fact_fam(_un)
+    _f.ITEM = _un
+    _SF_GENS.append((_f, _SF7_KW[_un]))
+    _DIFF_OF[_f.__name__] = 2
+    _G7_ONLY.add(_f.__name__)
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",

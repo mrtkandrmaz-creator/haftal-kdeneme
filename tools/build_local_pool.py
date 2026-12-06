@@ -170,6 +170,7 @@ def main():
         reg = {k: (v if k == "Matematik" else [(f, kw) for f, kw in v if not (f.__name__ in _g6 and str(g) != "6") and not (f.__name__ in _g7 and str(g) != "7")]) for k, v in reg.items()}
         if str(g) == "7":  # 7. sınıf Fen: başka sınıfların kalıpları (düzey uyumsuzluğu) kullanılmaz, yalnız 7. sınıfa özgü aileler
             reg["Fen Bilimleri"] = [(f, kw) for f, kw in reg["Fen Bilimleri"] if f.__name__ in _g7]
+            reg["Sosyal Bilgiler"] = [(f, kw) for f, kw in reg["Sosyal Bilgiler"] if f.__name__ in _g7]
         for sj, fams in reg.items():
             if want and sj not in want:
                 continue

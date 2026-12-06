@@ -675,3 +675,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `tools/build_local_pool.py`: 7. sınıf Fen için yalnız 7. sınıfa özgü aileler kullanılır (5./6. sınıf kalıplarının düzey uyumsuzluğu önlenir); yalnız-6/yalnız-7 aileler başka sınıfa girmez. Havuz tablolu sorular için `build_local_pool` yerine, tablo değerlerini de denetleyen bir üretimle (aynı soru+şekil+cevap tekrarı elenerek) kuruldu.
 - Havuz pool/7/fen_bilimleri: 354 soru, 7 ünitenin hepsi ekrandan soru veriyor.
 - Açık: bilgi soruları yalnız 35 (konu başına 1-5); öğretmen/MEB kitabıyla doğrulanıp genişletilmeli. Ünite başına Fen soru sayısı ~20-100; Matematik 7 kadar zengin değil.
+
+## 7. sınıf Sosyal Bilgiler
+- 7. sınıfa özgü aileler (`_G7_ONLY`): tablolu hesaplı 4 kalıp (`_sf7_yogunluk` nüfus yoğunluğu, `_sf7_net_goc`, `_sf7_zaman` olaylar arası yıl/önce-sonra, `_sf7_butce`) ve 6 ünite için 34 bilgi sorusu (`_SF7_FACT`: iletişim, Malazgirt/Anadolu Selçuklu, Osmanlı'nın kuruluşu ve fetihler, nüfus-göç, ekonomi-tüketici, bilim insanları).
+- `build_local_pool.py`: 7. sınıf Sosyal de yalnız 7. sınıfa özgü ailelerle kurulur. Havuz pool/7/sosyal_bilgiler: 197 soru, 6 ünitenin hepsi soru veriyor.
+- Açık: bilgi soruları öğretmen/MEB kitabıyla doğrulanmalı; harita/kronoloji görselleri yok (yalnız tablo).
