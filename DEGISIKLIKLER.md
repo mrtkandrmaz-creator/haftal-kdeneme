@@ -680,3 +680,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - 7. sınıfa özgü aileler (`_G7_ONLY`): tablolu hesaplı 4 kalıp (`_sf7_yogunluk` nüfus yoğunluğu, `_sf7_net_goc`, `_sf7_zaman` olaylar arası yıl/önce-sonra, `_sf7_butce`) ve 6 ünite için 34 bilgi sorusu (`_SF7_FACT`: iletişim, Malazgirt/Anadolu Selçuklu, Osmanlı'nın kuruluşu ve fetihler, nüfus-göç, ekonomi-tüketici, bilim insanları).
 - `build_local_pool.py`: 7. sınıf Sosyal de yalnız 7. sınıfa özgü ailelerle kurulur. Havuz pool/7/sosyal_bilgiler: 197 soru, 6 ünitenin hepsi soru veriyor.
 - Açık: bilgi soruları öğretmen/MEB kitabıyla doğrulanmalı; harita/kronoloji görselleri yok (yalnız tablo).
+
+## 6. sınıf Matematik: zayıf kazanımlar güçlendirildi
+- Havuzda az kalan kazanımlar yeniden üretildi (kalıp zaten vardı, havuz küçüktü): MAT.6.3.2 (paralel doğru + kesen, 5 → 80), 6.1.8 (10 → 80), 6.4.6 (18 → 80), 6.1.5 (23 → 80), 6.1.6 (26 → 80), 6.3.3 (28 → 80). Her kayıt kalite kapısından ve şekil–metin değer denetiminden geçti. 6. sınıf Matematik: 1621 kayıt; en az kazanım 25 soru (6.6.1, 6.1.1, 6.1.2: kalıp sayısı az/şekil denetimi sıkı).
+- Fen/Türkçe/Sosyal/İngilizce/Din (6. sınıf): her ünitede 74–150 soru.
