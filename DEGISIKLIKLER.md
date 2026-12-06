@@ -700,3 +700,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Açılar/dörtgenler: `_mf6_pl_olcu2` (6.3.1, paralel doğru + kesen, geniş açı aralığı), `_mf6_dg_aci2` (6.3.4, paralelkenar/eşkenar dörtgen açıları), `_mf6_ucgen_aci` (6.3.4, üçgen/ikizkenar üçgen açıları); şekilli.
 - Havuz birim adı düzeltmesi: MAT.6.3.x kayıtlarından 387'si "Alan ve Çevre" adıyla kalmıştı, "Açılar ve Dörtgenler" yapıldı. Ünite başına: Ondalık 723, Açılar ve Dörtgenler 827. 6. sınıf Matematik havuzu 6128 soru.
 - `_mf6_od_kesir2`: yalnız 2 kayıt (şekil-değer denetimi sıkı; 10'un kuvveti paydalar tabloda "Payda" satırıyla çakışıyor), geliştirilebilir.
+
+## 6. sınıf: havuz 5. sınıf düzeyine çıkarıldı
+- Ünite başına en çok 150 olan sınır kaldırıldı; 6. sınıfta zaten onaylı kalıplar yeni sayı/tablo/şekil değerleriyle çekildi (aynı soru+şekil+cevap tekrarı elendi, `_on_topic` ve ünite denetimi uygulandı).
+- Toplam (5. sınıf karşılaştırması): Matematik 23 028 (5.: 19 778), Fen 19 915 (18 320), Türkçe 13 060 (8 784), Sosyal 12 034 (6 549), İngilizce 9 364 (6 723), Din 8 430 (4 480). En küçük ünite 740 soru. pool/6 = 2,4 MB (pool/5 = 4,9 MB).
+- Örneklem denetimi (her dersten 1 500 rastgele soru): "şekil var ama metindeki değer şekilde yok" Matematik %13, Fen %3; kalanı sorunun kendi parametreleri (bölen "3 ile", "5 günlük ortalama", "2 saat çalışırsa"), ders bilgisi hataları değil. Sosyal "görsel diyor ama yok" uyarısı yanlış alarm (I/II/III önermelerinde "fotoğraf" sözcüğü).
+- Uyarı: sayı çok arttı ama çeşitlilik aynı kalıplardan; metin kalıbı çeşidi 5. sınıfla benzer düzeyde yüksek tekrar içerir. Öğretmen kontrolü hâlâ yok.
