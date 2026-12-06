@@ -38971,6 +38971,147 @@ for _f, _d, _cd, _kw in ((_mf6_bu_birim2, 2, "MAT.6.4.1", ("alan", "uzunluk", "b
     _MF_ITEMCODE[_f.__name__] = [_cd]
 
 
+# ---- 6. sınıf Matematik: Ondalık Gösterim (MAT.6.1.5) ve Açılar/Dörtgenler (MAT.6.3.1, 6.3.4) için ek kalıplar
+def _d6(x):
+    """Ondalık sayıyı Türkçe virgüllü yaz (gereksiz sıfırlar atılır)."""
+    t = f"{x:.4f}".rstrip("0").rstrip(".")
+    return t.replace(".", ",")
+
+
+def _mf6_od_basamak(subject):
+    ip = random.randint(1, 99)
+    fr = "".join(random.choice("123456789") for _ in range(random.choice([2, 3])))
+    num = f"{ip},{fr}"
+    k = random.randrange(len(fr))
+    dig = fr[k]
+    val = f"0,{'0' * k}{dig}"
+    sh = _gx_tbl("Ondalık sayı", ["Bilgi", "Değer"], [["Sayı", num], ["İncelenen rakam", f"{dig} ({k + 1}. ondalık basamak)"]])
+    wr = [f"0,{'0' * (k - 1)}{dig}" if k else f"{dig}0", f"0,{'0' * (k + 1)}{dig}", dig, f"{dig}0", f"0,{dig}{'0' * k}", f"{dig}00"]
+    wr = [w for w in dict.fromkeys(wr) if w != val]
+    o = _m6o(val, wr, lambda x: x)
+    q = "Tabloda verilen ondalık sayıda belirtilen rakamın basamak değeri aşağıdakilerden hangisidir?"
+    ex = f"{k + 1}. ondalık basamaktaki {dig} rakamının basamak değeri {dig}/{10 ** (k + 1)} = {val}'dir."
+    return _mf_raw(subject, "Ondalık gösterimde basamak değeri", q, o, ex, shape=sh) if o else None
+
+
+def _mf6_od_kesir2(subject):
+    n = random.choice([2, 3])
+    den = 10 ** n
+    num = random.randint(1, den - 1)
+    if num % 10 == 0:
+        return None
+    dec = f"0,{str(num).zfill(n)}"
+    kind = random.choice(["k2d", "d2k"])
+    if kind == "k2d":
+        sh = _gx_tbl("Kesir", ["Bilgi", "Değer"], [["Kesir", f"{num}/{den}"], ["Payda", str(den)]])
+        q = "Tabloda payda 10'un kuvveti olan bir kesir verilmiştir. Bu kesrin ondalık gösterimi aşağıdakilerden hangisidir?"
+        wr = [f"0,{str(num).zfill(n + 1)}", f"{str(num).zfill(n)[:1]},{str(num).zfill(n)[1:]}" if n > 1 else f"{num},0", f"0,{str(num)[::-1].zfill(n)}", f"0,0{str(num).zfill(n)}", f"{num},0", f"0,{str(num + 1).zfill(n)}"]
+        wr = [w for w in dict.fromkeys(wr) if w != dec]
+        o = _m6o(dec, wr, lambda x: x)
+        ex = f"{num}/{den} kesrinde payda {den} olduğundan virgülden sonra {n} basamak yazılır: {dec}."
+    else:
+        sh = _gx_tbl("Ondalık sayı", ["Bilgi", "Değer"], [["Sayı", dec], ["Virgülden sonraki basamak sayısı", str(n)]])
+        q = "Tabloda bir ondalık sayı verilmiştir. Bu sayının paydası 10'un kuvveti olan kesir gösterimi aşağıdakilerden hangisidir?"
+        ans = f"{num}/{den}"
+        wr = [f"{num}/{den // 10}", f"{num}/{den * 10}", f"{num * 10}/{den}", f"{num + 1}/{den}", f"{den}/{num}", f"{num}/{100 if n == 3 else 1000}"]
+        wr = [w for w in dict.fromkeys(wr) if w != ans]
+        o = _m6o(ans, wr, lambda x: x)
+        ex = f"{dec} sayısında {n} ondalık basamak vardır; paydası {den}, payı {num} olur: {ans}."
+    return _mf_raw(subject, "Ondalık gösterim ve kesir", q, o, ex, shape=sh) if o else None
+
+
+def _mf6_od_sirala(subject):
+    base = random.randint(1, 20)
+    vals = set()
+    while len(vals) < 4:
+        vals.add(round(base + random.randint(0, 99) / 100, 2))
+    xs = list(vals)
+    random.shuffle(xs)
+    harf = list("KLMN")
+    sh = _gx_tbl("Ondalık sayılar", ["Sayı", "Değer"], [[h, _d6(x)] for h, x in zip(harf, xs)])
+    kind = random.choice(["büyük", "küçük"])
+    tgt = max(xs) if kind == "büyük" else min(xs)
+    q = f"Tabloda dört ondalık sayı verilmiştir. En {kind} sayı hangi harfle gösterilmiştir?"
+    srt = sorted(xs)
+    ex = "Küçükten büyüğe: " + " < ".join(f"{harf[xs.index(x)]} ({_d6(x)})" for x in srt) + f". Cevap {harf[xs.index(tgt)]}."
+    return _mf_raw(subject, "Ondalık sayıları sıralama", q, (harf, harf[xs.index(tgt)]), ex, shape=sh)
+
+
+def _mf6_od_cozumle(subject):
+    a = random.randint(1, 9)
+    b = random.randint(1, 9)
+    c = random.randint(1, 9)
+    num = f"{a},{b}{c}"
+    sh = _gx_tbl("Çözümleme", ["Basamak", "Rakam"], [["Birler", str(a)], ["Onda birler", str(b)], ["Yüzde birler", str(c)]])
+    q = "Tabloda bir ondalık sayının basamaklarındaki rakamlar verilmiştir. Bu bilgilere göre sayı aşağıdakilerden hangisidir?"
+    wr = [f"{a},{c}{b}", f"{b},{a}{c}", f"{a}{b},{c}", f"{a},{b}0{c}", f"{c},{b}{a}", f"{a},{b}"]
+    wr = [w for w in dict.fromkeys(wr) if w != num]
+    o = _m6o(num, wr, lambda x: x)
+    ex = f"{a} birim + {b}/10 + {c}/100 = {num}."
+    return _mf_raw(subject, "Ondalık gösterimin çözümlenmesi", q, o, ex, shape=sh) if o else None
+
+
+def _mf6_pl_olcu2(subject):
+    nm, kind, pairs = random.choice(_PAR_REL)
+    g, a = random.choice(pairs)
+    th = random.choice([t for t in range(20, 161, 5) if t != 90])
+    ans = th if kind == "eq" else 180 - th
+    sh, va, vb = _par_shape(g, a, f"{th}°", "x")
+    if not _par_ok(sh):
+        return None
+    o = _m6o(ans, [180 - ans, ans + 10, ans - 10 if ans > 10 else ans + 25, 90 - ans if ans < 90 else ans - 90, ans + 20, 360 - ans if 360 - ans != ans else ans + 5], lambda v: f"{v}°")
+    q = f"Şekilde d1 // d2 ve k kesendir. m({va[1] + va[0] + va[2]}) = {th}° olduğuna göre m({vb[1] + vb[0] + vb[2]}) = x kaç derecedir?"
+    return _mf_raw(subject, "Paralel doğrular ve kesen", q, o, f"{nm[:-7]} açılarda " + ("ölçüler eşittir" if kind == "eq" else "ölçüler toplamı 180°'dir") + f" → x = {ans}°.", shape=sh) if o else None
+
+
+def _mf6_dg_aci2(subject):
+    kind = random.choice(["parallelogram", "rhombus"])
+    th = random.choice([t for t in range(30, 151, 5) if t != 90])
+    lab = ["A", "B", "C", "D"]
+    rel = random.choice(["kars", "ard"])
+    if rel == "kars":
+        ask, ans = "C", th
+        rs = "karşılıklı açılar eşittir"
+    else:
+        ask, ans = random.choice(["B", "D"]), 180 - th
+        rs = "ardışık açıların toplamı 180°'dir"
+    sh = {"type": "geo", "sub_type": "quad", "kind": kind, "labels": lab, "angles": {"A": f"{th}°", ask: "x"}}
+    nmk = "paralelkenarda" if kind == "parallelogram" else "eşkenar dörtgende"
+    o = _m6o(ans, [180 - ans, ans + 10, ans - 10 if ans > 10 else ans + 25, 360 - th - ans if 360 - th - ans != ans else ans + 5, 90, ans + 20], lambda v: f"{v}°")
+    q = f"Şekildeki ABCD {'paralelkenarında' if kind == 'parallelogram' else 'eşkenar dörtgeninde'} m(A) = {th}° olduğuna göre x ile gösterilen m({ask}) kaç derecedir?"
+    return _mf_raw(subject, "Dörtgenlerde açılar", q, o, f"{nmk.capitalize()} {rs}: x = {ans}°.", shape=sh) if o else None
+
+
+def _mf6_ucgen_aci(subject):
+    kind = random.choice(["scalene", "isosceles"])
+    if kind == "scalene":
+        a, b = random.randint(25, 80), random.randint(25, 80)
+        if a + b >= 150:
+            return None
+        ans = 180 - a - b
+        sh = {"type": "geo", "sub_type": "triangle", "kind": "scalene", "labels": ["A", "B", "C"], "angles": {"A": f"{a}°", "B": f"{b}°", "C": "x"}}
+        q = f"Şekildeki ABC üçgeninde m(A) = {a}° ve m(B) = {b}° olduğuna göre x ile gösterilen m(C) kaç derecedir?"
+        ex = f"Üçgenin iç açıları toplamı 180°'dir: x = 180° − {a}° − {b}° = {ans}°."
+        wr = [a + b, 180 - a, 180 - b, ans + 10, ans - 10 if ans > 10 else ans + 15, 360 - a - b]
+    else:
+        ap = random.choice([t for t in range(20, 141, 10)])
+        ans = (180 - ap) // 2
+        sh = {"type": "geo", "sub_type": "triangle", "kind": "isosceles", "labels": ["A", "B", "C"], "apex": "A", "ticks": True, "angles": {"A": f"{ap}°", "B": "x"}}
+        q = f"Şekildeki ABC ikizkenar üçgeninde |AB| = |AC| ve m(A) = {ap}° olduğuna göre x ile gösterilen m(B) kaç derecedir?"
+        ex = f"Taban açıları eşittir: x = (180° − {ap}°) ÷ 2 = {ans}°."
+        wr = [180 - ap, ap, 180 - 2 * ap if 180 - 2 * ap > 0 else ans + 10, ans + 10, ans - 5 if ans > 5 else ans + 15, 90 - ap if ap < 90 else ans + 20]
+    o = _m6o(ans, wr, lambda v: f"{v}°")
+    return _mf_raw(subject, "Üçgende açılar", q, o, ex, shape=sh) if o else None
+
+
+for _f, _d, _cd, _kw in ((_mf6_od_basamak, 2, "MAT.6.1.5", ("ondalık", "basamak")), (_mf6_od_kesir2, 2, "MAT.6.1.5", ("ondalık", "kesir")), (_mf6_od_sirala, 2, "MAT.6.1.5", ("ondalık",)),
+                         (_mf6_od_cozumle, 2, "MAT.6.1.5", ("ondalık", "basamak")), (_mf6_pl_olcu2, 3, "MAT.6.3.1", ("paralel", "kesen")),
+                         (_mf6_dg_aci2, 3, "MAT.6.3.4", ("dörtgen", "paralelkenar")), (_mf6_ucgen_aci, 2, "MAT.6.3.4", ("üçgen", "dörtgen"))):
+    _MF_GENS.append((_vy_wrap(_f), _kw, (6,)))
+    _DIFF_OF[_f.__name__] = _d
+    _MF_ITEMCODE[_f.__name__] = [_cd]
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",

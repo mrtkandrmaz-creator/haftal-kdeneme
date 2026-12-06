@@ -694,3 +694,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## 6. sınıf Matematik: ek kalıplar
 - Az soru üreten kazanımlar için 5 yeni tablolu/şekilli kalıp: `_mf6_bu_birim2` (MAT.6.4.1, m–cm, km–m, dm²/m² → cm²), `_mf6_bu_cevre2` (6.4.4, çevre ÷ çap sabiti), `_mf6_ol_deney` (6.6.1, para/zar deneyi tablosu), `_mf6_bol_say` (6.1.2, bölünebilme), `_mf6_asal_say` (6.1.1, asal sayı). Her biri 120 soru, havuz 5406.
 - `_mf6_bol_say`: bölen ("3 ile") tabloda yok, sorunun parametresidir; şekil-değer denetimi bu kalıp için bilerek atlandı.
+
+## 6. sınıf Matematik: Açılar ve Dörtgenler, Ondalık Gösterim için yeni kalıplar
+- Ondalık (MAT.6.1.5): `_mf6_od_basamak` (basamak değeri), `_mf6_od_kesir2` (ondalık ↔ 10'un kuvveti paydalı kesir), `_mf6_od_sirala`, `_mf6_od_cozumle` (tablolu).
+- Açılar/dörtgenler: `_mf6_pl_olcu2` (6.3.1, paralel doğru + kesen, geniş açı aralığı), `_mf6_dg_aci2` (6.3.4, paralelkenar/eşkenar dörtgen açıları), `_mf6_ucgen_aci` (6.3.4, üçgen/ikizkenar üçgen açıları); şekilli.
+- Havuz birim adı düzeltmesi: MAT.6.3.x kayıtlarından 387'si "Alan ve Çevre" adıyla kalmıştı, "Açılar ve Dörtgenler" yapıldı. Ünite başına: Ondalık 723, Açılar ve Dörtgenler 827. 6. sınıf Matematik havuzu 6128 soru.
+- `_mf6_od_kesir2`: yalnız 2 kayıt (şekil-değer denetimi sıkı; 10'un kuvveti paydalar tabloda "Payda" satırıyla çakışıyor), geliştirilebilir.
