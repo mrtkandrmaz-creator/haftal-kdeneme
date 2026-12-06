@@ -684,3 +684,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## 6. sınıf Matematik: zayıf kazanımlar güçlendirildi
 - Havuzda az kalan kazanımlar yeniden üretildi (kalıp zaten vardı, havuz küçüktü): MAT.6.3.2 (paralel doğru + kesen, 5 → 80), 6.1.8 (10 → 80), 6.4.6 (18 → 80), 6.1.5 (23 → 80), 6.1.6 (26 → 80), 6.3.3 (28 → 80). Her kayıt kalite kapısından ve şekil–metin değer denetiminden geçti. 6. sınıf Matematik: 1621 kayıt; en az kazanım 25 soru (6.6.1, 6.1.1, 6.1.2: kalıp sayısı az/şekil denetimi sıkı).
 - Fen/Türkçe/Sosyal/İngilizce/Din (6. sınıf): her ünitede 74–150 soru.
+
+## 6. sınıf: soru sayıları artırıldı
+- Önce 6. sınıf havuzu ünite başına en çok 150 soruyla sınırlıydı (5. sınıfta yüzlerce–binlerce). Havuzda zaten bulunan (onaylı) 6. sınıf ve ortak kalıplar, yeni değişkenlerle (şekil/tablo/grafik) yeniden çekildi; aynı soru+şekil+cevap tekrarı elendi, ünite konu denetimi (`_on_topic`, `topic_other_unit`) ve kalite kapısı uygulandı.
+- Sonuç: Matematik 1621 → 4806, Fen 925 → 3683, Türkçe 1020 → 3060, Sosyal 900 → 3043, İngilizce 1128 → 3098, Din 690 → 2114. En küçük ünite 240 soru. Şekilli oran: Matematik %100, Fen %80, Sosyal %71, İngilizce %78.
+- Temizlik: 55 tam tekrar, "tabloya yazıyor" diyen şekilsiz 1 Fen, 1 Sosyal kaydı silindi; kalan "değer-şekilde-yok" işaretleri sorunun kendi parametreleridir (ör. "2 saat çalışırsa").
+- Not: bazı alt kalıplar sınırlı (Matematik'te Açılar ve Dörtgenler, Ondalık Gösterim ~360-400); yeni kalıp gerekir.
