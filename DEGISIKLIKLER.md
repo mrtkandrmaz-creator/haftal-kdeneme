@@ -690,3 +690,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Sonuç: Matematik 1621 → 4806, Fen 925 → 3683, Türkçe 1020 → 3060, Sosyal 900 → 3043, İngilizce 1128 → 3098, Din 690 → 2114. En küçük ünite 240 soru. Şekilli oran: Matematik %100, Fen %80, Sosyal %71, İngilizce %78.
 - Temizlik: 55 tam tekrar, "tabloya yazıyor" diyen şekilsiz 1 Fen, 1 Sosyal kaydı silindi; kalan "değer-şekilde-yok" işaretleri sorunun kendi parametreleridir (ör. "2 saat çalışırsa").
 - Not: bazı alt kalıplar sınırlı (Matematik'te Açılar ve Dörtgenler, Ondalık Gösterim ~360-400); yeni kalıp gerekir.
+
+## 6. sınıf Matematik: ek kalıplar
+- Az soru üreten kazanımlar için 5 yeni tablolu/şekilli kalıp: `_mf6_bu_birim2` (MAT.6.4.1, m–cm, km–m, dm²/m² → cm²), `_mf6_bu_cevre2` (6.4.4, çevre ÷ çap sabiti), `_mf6_ol_deney` (6.6.1, para/zar deneyi tablosu), `_mf6_bol_say` (6.1.2, bölünebilme), `_mf6_asal_say` (6.1.1, asal sayı). Her biri 120 soru, havuz 5406.
+- `_mf6_bol_say`: bölen ("3 ile") tabloda yok, sorunun parametresidir; şekil-değer denetimi bu kalıp için bilerek atlandı.

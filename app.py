@@ -38841,6 +38841,136 @@ for _un in _SF7_KW:
     _G7_ONLY.add(_f.__name__)
 
 
+# ---- 6. sınıf Matematik: az soru üreten kazanımlar için ek kalıplar (MAT.6.1.1, 6.1.2, 6.4.1, 6.4.4, 6.6.1)
+def _mf6_bu_birim2(subject):
+    v = random.randint(0, 3)
+    if v == 0:
+        m, c = random.randint(1, 9), random.randint(5, 95)
+        ans = m * 100 + c
+        sh = _gx_tbl("Uzunluk ölçümü", ["Bilgi", "Değer"], [["Ölçülen uzunluk", f"{m} m {c} cm"], ["1 m", "100 cm"]])
+        q = "Tabloda bir uzunluğun metre ve santimetre cinsinden ölçüsü verilmiştir. Bu uzunluk toplam kaç santimetredir?"
+        o = _m6o(ans, [m * 10 + c, m * 1000 + c, m + c, ans + 100, ans - 100 if ans > 100 else ans + 200, m * 100 + c * 10], lambda x: f"{x} cm")
+        ex = f"{m} m = {m * 100} cm; {m * 100} + {c} = {ans} cm."
+    elif v == 1:
+        k, m = random.randint(1, 9), random.randint(50, 950)
+        ans = k * 1000 + m
+        sh = _gx_tbl("Yol uzunluğu", ["Bilgi", "Değer"], [["Yolun uzunluğu", f"{k} km {m} m"], ["1 km", "1000 m"]])
+        q = "Tabloda bir yolun kilometre ve metre cinsinden uzunluğu verilmiştir. Bu yol toplam kaç metredir?"
+        o = _m6o(ans, [k * 100 + m, k * 10000 + m, k + m, ans + 1000, ans - 1000 if ans > 1000 else ans + 2000, k * 1000 + m * 10], lambda x: f"{x} m")
+        ex = f"{k} km = {k * 1000} m; {k * 1000} + {m} = {ans} m."
+    elif v == 2:
+        a, b = random.randint(2, 9), random.randint(2, 9)
+        ans = a * b * 100
+        sh = _gx_rect(a, b, "dm")
+        q = "Şekilde kenar uzunlukları desimetre cinsinden verilen dikdörtgenin alanı kaç santimetrekaredir? (1 dm = 10 cm)"
+        o = _m6o(ans, [a * b, a * b * 10, a * b * 1000, 2 * (a + b) * 10, ans + 100, a * b * 100 + 10], lambda x: f"{x} cm²")
+        ex = f"Alan = {a} × {b} = {a * b} dm². 1 dm² = 10 × 10 = 100 cm² olduğundan {a * b} dm² = {ans} cm²."
+    else:
+        a, b = random.randint(2, 20), random.randint(2, 20)
+        ans = a * b * 10000
+        sh = _gx_rect(a, b, "m")
+        q = "Şekilde kenar uzunlukları metre cinsinden verilen dikdörtgen biçimli tarlanın alanı kaç santimetrekaredir? (1 m = 100 cm)"
+        o = _m6o(ans, [a * b, a * b * 100, a * b * 1000, a * b * 100000, 2 * (a + b) * 100, ans + 10000], lambda x: f"{x} cm²")
+        ex = f"Alan = {a} × {b} = {a * b} m². 1 m² = 10 000 cm² olduğundan {a * b} m² = {ans} cm²."
+    return _mf_raw(subject, "Uzunluk ve alan birimleri", q, o, ex, shape=sh) if o else None
+
+
+def _mf6_bu_cevre2(subject):
+    d1, d2 = random.sample(range(4, 61, 2), 2)
+    ask = random.choice(["cevre", "cap"])
+    sh_rows = [["K çemberi", f"{d1} cm", f"{3 * d1} cm"], ["Çevre ÷ çap", "3", "3"]]
+    if ask == "cevre":
+        sh_rows = [["K çemberi", f"{d1} cm", f"{3 * d1} cm"], ["L çemberi", f"{d2} cm", "?"]]
+        q = "Tabloda K çemberinin çapı ile çevresi verilmiştir. Bir çemberin çevre uzunluğunun çapına oranı sabit olduğuna göre çapı verilen L çemberinin çevre uzunluğu kaç santimetredir?"
+        ans = 3 * d2
+        o = _m6o(ans, [d2 + 3, d2 * 2, d2 * 4, 3 * d1, ans + 6, d2 * 3 + 3], lambda x: f"{x} cm")
+        ex = f"Çevre ÷ çap = {3 * d1} ÷ {d1} = 3; L için çevre = 3 × {d2} = {ans} cm."
+    else:
+        sh_rows = [["K çemberi", f"{d1} cm", f"{3 * d1} cm"], ["L çemberi", "?", f"{3 * d2} cm"]]
+        q = "Tabloda K çemberinin çapı ile çevresi, L çemberinin ise çevresi verilmiştir. Çevre uzunluğunun çapına oranı her çemberde aynı olduğuna göre L çemberinin çapı kaç santimetredir?"
+        ans = d2
+        o = _m6o(ans, [d2 * 3, d2 + 3, d2 * 2, d1, ans + 4, ans + 2], lambda x: f"{x} cm")
+        ex = f"Çevre ÷ çap = {3 * d1} ÷ {d1} = 3; L için çap = {3 * d2} ÷ 3 = {d2} cm."
+    sh = _gx_tbl("Çemberlerin ölçümleri", ["Çember", "Çap", "Çevre"], sh_rows)
+    return _mf_raw(subject, "Çemberin uzunluğu ve çap", q, o, ex, shape=sh) if o else None
+
+
+def _mf6_ol_deney(subject):
+    v = random.choice(["para", "zar"])
+    if v == "para":
+        n = random.choice([20, 30, 40, 50, 60, 100])
+        y = random.randint(n // 4, 3 * n // 4)
+        ask = random.choice(["Yazı", "Tura"])
+        sh = _gx_tbl("Para atma deneyi", ["Sonuç", "Gelme sayısı"], [["Yazı", str(y)], ["Tura", str(n - y)], ["Toplam atış", str(n)]])
+        k = y if ask == "Yazı" else n - y
+        q = f"Tabloda bir paranın {n} kez atılmasıyla elde edilen sonuçlar verilmiştir. Bu deneye göre {ask.lower()} gelme olasılığı kaçtır?"
+        ans = f"{k}/{n}"
+        wr = [f"{n - k}/{n}", f"{k}/{n - k}" if n - k else f"{k + 1}/{n}", f"{n}/{k}", f"{k + 1}/{n}", f"{k}/{n + 10}", f"{k - 1}/{n}" if k > 1 else f"{k + 2}/{n}"]
+    else:
+        fr = [random.randint(2, 9) for _ in range(6)]
+        n = sum(fr)
+        sh = _gx_tbl("Zar atma deneyi", ["Gelen yüz", "Gelme sayısı"], [[str(i + 1), str(x)] for i, x in enumerate(fr)] + [["Toplam atış", str(n)]])
+        kind = random.choice(["cift", "bes"])
+        if kind == "cift":
+            k = fr[1] + fr[3] + fr[5]
+            q = f"Tabloda bir zarın {n} kez atılmasıyla elde edilen sonuçlar verilmiştir. Bu deneye göre zarın çift sayı gelme olasılığı kaçtır?"
+            wr = [f"{fr[0] + fr[2] + fr[4]}/{n}", f"{k}/{n - k}" if n - k else f"{k + 1}/{n}", f"{n}/{k}", f"{k + 1}/{n}", f"3/{n}", f"{k - 1}/{n}"]
+        else:
+            k = fr[4]
+            q = f"Tabloda bir zarın {n} kez atılmasıyla elde edilen sonuçlar verilmiştir. Bu deneye göre zarın 5 gelme olasılığı kaçtır?"
+            wr = [f"{fr[3]}/{n}", f"{fr[5]}/{n}", f"{k}/{n - k}", f"{n}/{k}", f"{k + 1}/{n}", f"1/6"]
+        ans = f"{k}/{n}"
+    wr = [w for w in dict.fromkeys(wr) if w != ans and int(w.split("/")[0]) >= 0]
+    o = _m6o(ans, wr, lambda x: x)
+    ex = f"Deneysel olasılık = istenen sonucun gelme sayısı ÷ toplam deney sayısı = {ans}."
+    return _mf_raw(subject, "Deneysel olasılık", q, o, ex, shape=sh) if o else None
+
+
+def _mf6_bol_say(subject):
+    d = random.choice([2, 3, 4, 5, 6, 9, 10])
+    rule = {2: lambda x: x % 2 == 0, 3: lambda x: x % 3 == 0, 4: lambda x: x % 4 == 0, 5: lambda x: x % 5 == 0, 6: lambda x: x % 6 == 0, 9: lambda x: x % 9 == 0, 10: lambda x: x % 10 == 0}[d]
+    pool = [x for x in range(100, 1000) if rule(x)]
+    non = [x for x in range(100, 1000) if not rule(x)]
+    good = random.choice(pool)
+    bad = random.sample(non, 3)
+    xs = [good] + bad
+    random.shuffle(xs)
+    harf = list("KLMN")
+    sh = _gx_tbl("Sayılar", ["Sayı", "Değer"], [[h, str(x)] for h, x in zip(harf, xs)])
+    q = f"Tabloda dört sayı verilmiştir. Bunlardan hangisi {d} ile tam bölünür?"
+    o = (harf, harf[xs.index(good)])
+    ex = f"{good} sayısı {d} ile tam bölünür; diğerleri bölünmez."
+    return _mf_raw(subject, "Bölünebilme kuralları", q, o, ex, shape=sh)
+
+
+def _mf6_asal_say(subject):
+    asal = [p_ for p_ in range(11, 100) if all(p_ % k for k in range(2, int(p_ ** .5) + 1))]
+    bil = [x for x in range(12, 100) if x not in asal and x % 2 == 1 or x in (15, 21, 27, 33, 35, 39, 49, 51, 55, 57, 63, 65, 69, 77, 85, 87, 91, 93, 95)]
+    bil = [x for x in set(bil) if x not in asal and x > 10]
+    kind = random.choice(["asal", "degil"])
+    if kind == "asal":
+        good = random.choice(asal)
+        xs = [good] + random.sample(bil, 3)
+        q = "Tabloda dört sayı verilmiştir. Bunlardan hangisi asal sayıdır?"
+        ex = f"{good} yalnızca 1 ve kendisine bölünür; diğer sayıların başka bölenleri vardır."
+    else:
+        good = random.choice(bil)
+        xs = [good] + random.sample(asal, 3)
+        q = "Tabloda dört sayı verilmiştir. Bunlardan hangisi asal sayı değildir?"
+        ex = f"{good} sayısının 1 ve kendisinden başka bölenleri vardır; diğerleri asaldır."
+    random.shuffle(xs)
+    harf = list("KLMN")
+    sh = _gx_tbl("Sayılar", ["Sayı", "Değer"], [[h, str(x)] for h, x in zip(harf, xs)])
+    return _mf_raw(subject, "Asal sayılar", q, (harf, harf[xs.index(good)]), ex, shape=sh)
+
+
+for _f, _d, _cd, _kw in ((_mf6_bu_birim2, 2, "MAT.6.4.1", ("alan", "uzunluk", "birim")), (_mf6_bu_cevre2, 3, "MAT.6.4.4", ("çember", "çevre")),
+                         (_mf6_ol_deney, 3, "MAT.6.6.1", ("olasılık", "deney")), (_mf6_bol_say, 2, "MAT.6.1.2", ("bölünebilme", "bölünür")), (_mf6_asal_say, 2, "MAT.6.1.1", ("asal", "çarpan"))):
+    _MF_GENS.append((_vy_wrap(_f), _kw, (6,)))
+    _DIFF_OF[_f.__name__] = _d
+    _MF_ITEMCODE[_f.__name__] = [_cd]
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",
