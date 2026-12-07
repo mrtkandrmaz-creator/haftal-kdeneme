@@ -39876,6 +39876,123 @@ for _n, _u, _t, _g in (("_en5_rd_school", "School Life", "Clubs", _r_school), ("
 
 
 
+# ---- 5. SINIF TÜRKÇE: dil bilgisi / yazım / sözcük çalışması aileleri (yalnız 5. sınıf)
+def _tfpair(name, unit, topic, pairs, q, ex):
+    def fn(subject):
+        i = random.randrange(len(pairs))
+        c = pairs[i][0]
+        w = random.sample([p[1] for j, p in enumerate(pairs) if j != i], 3)
+        return _fact_q(subject, unit + ": " + topic, q, c, w, ex)
+    fn.__name__ = name
+    fn.ITEM = unit
+    return fn
+
+
+_TP_DEDA = [("Ece de bizimle gelecek.", "Ecede bizimle gelecek."), ("Mert de resim yapmayı seviyor.", "Mertde resim yapmayı seviyor."), ("Çantam sınıfta kalmış.", "Çantam sınıf ta kalmış."), ("Defterim masada duruyor.", "Defterim masa da duruyor."),
+            ("Zeynep de kütüphaneye gitti.", "Zeynepde kütüphaneye gitti."), ("Parkta çocuklar oynuyor.", "Park ta çocuklar oynuyor."), ("Ahmet de ödevini bitirdi.", "Ahmetde ödevini bitirdi."),
+            ("Annem mutfakta yemek yapıyor.", "Annem mutfak ta yemek yapıyor."), ("Kedi ağaçta uyuyor.", "Kedi ağaç ta uyuyor."), ("Ders çalışmak da önemlidir.", "Ders çalışmakda önemlidir."), ("Ali de Veli de geldi.", "Alide Velide geldi.")]
+_TP_KI = [("Biliyorum ki sen başaracaksın.", "Biliyorumki sen başaracaksın."), ("Öyle yorgundum ki hemen uyudum.", "Öyle yorgundumki hemen uyudum."), ("Annem dedi ki erken gel.", "Annem dediki erken gel."), ("Gördüm ki kapı açıktı.", "Gördümki kapı açıktı."),
+          ("Dünkü maç çok heyecanlıydı.", "Dün ki maç çok heyecanlıydı."), ("Evdeki kitaplar yeni.", "Evde ki kitaplar yeni."), ("Masadaki defter benim.", "Masada ki defter benim."), ("Bahçedeki çiçekler açtı.", "Bahçede ki çiçekler açtı."),
+          ("Bugünkü ders çok güzeldi.", "Bugün ki ders çok güzeldi.")]
+_TP_MI = [("Sen de geliyor musun?", "Sen de geliyormusun?"), ("Bu kitabı okudun mu?", "Bu kitabı okudunmu?"), ("Yarın okula gelecek misin?", "Yarın okula gelecekmisin?"), ("Hava soğuk mu?", "Hava soğukmu?"), ("Ödevini bitirdin mi?", "Ödevini bitirdinmi?"),
+          ("Bu çanta senin mi?", "Bu çanta seninmi?"), ("Dün sinemaya gittiniz mi?", "Dün sinemaya gittinizmi?"), ("Kardeşin uyudu mu?", "Kardeşin uyudumu?")]
+_TP_BH = [("Atatürk 1881'de Selanik'te doğdu.", "atatürk 1881'de selanik'te doğdu."), ("Ankara, Türkiye'nin başkentidir.", "ankara, Türkiye'nin başkentidir."), ("Dün Ece ile parka gittik.", "Dün ece ile parka gittik."),
+          ("Sınıfımız Fatih İlkokulu'nun en büyük sınıfıdır.", "Sınıfımız fatih ilkokulu'nun en büyük sınıfıdır."), ("Fırat ve Dicle nehirleri Mezopotamya'dan geçer.", "fırat ve dicle nehirleri mezopotamya'dan geçer."), ("Zeynep, İzmir'de yaşıyor.", "zeynep, izmir'de yaşıyor."),
+          ("Yarın Mert'le Eskişehir'e gideceğiz.", "yarın mert'le eskişehir'e gideceğiz."), ("Sakarya Nehri Karadeniz'e dökülür.", "sakarya Nehri karadeniz'e dökülür.")]
+for _n, _u, _t, _p, _q, _e in (("_tf5_deda", "İletişim ve Sosyal İlişkiler", "Olumlu dil", _TP_DEDA, "Aşağıdaki cümlelerin hangisinde “de/da” yazım kuralına uygun kullanılmıştır?", "Bağlaç olan de/da ayrı, bulunma hâli eki olan -de/-da bitişik yazılır."),
+                               ("_tf5_ki", "İletişim ve Sosyal İlişkiler", "Olumlu dil", _TP_KI, "Aşağıdaki cümlelerin hangisinde “ki” yazım kuralına uygun kullanılmıştır?", "Bağlaç olan ki ayrı, aitlik bildiren -ki eki bitişik yazılır."),
+                               ("_tf5_mi", "İletişim ve Sosyal İlişkiler", "Olumlu dil", _TP_MI, "Aşağıdaki cümlelerin hangisinde soru eki “mı/mi” doğru yazılmıştır?", "Soru eki mı/mi kendinden önceki sözcükten ayrı yazılır."),
+                               ("_tf5_buyuk", "Atatürk'ü Tanımak", "Atatürk'ün hayatı", _TP_BH, "Aşağıdaki cümlelerin hangisinde büyük harflerin kullanımı bakımından yanlışlık yoktur?", "Özel adlar (kişi, yer, kurum, nehir adları) ve cümle başı büyük harfle başlar.")):
+    _f = _tfpair(_n, _u, _t, _p, _q, _e)
+    _reg5(_f, _TF_GENS, (_t.lower() if "İ" in _u else _u.lower(),), 2)
+
+_TS_SORU = ["Bugün hava nasıl olacak", "Yarın bize gelecek misin", "Ödevini yaptın mı", "Bu kitabı kim yazdı", "Kaçta buluşacağız", "Okula nasıl gidiyorsun", "Çantanı nereye koydun", "Dün akşam ne izledin"]
+_TS_DUZ = ["Bugün hava çok güzel", "Yarın size geleceğim", "Ödevimi yaptım", "Bu kitabı Ece yazdı", "Saat beşte buluşacağız", "Okula yürüyerek gidiyorum", "Çantamı sıranın yanına koydum", "Dün akşam film izledim"]
+_TS_UNL = ["Ne güzel bir gün", "Yaşasın tatil başladı", "Aferin sana", "Vay canına bu ne büyük bir ağaç", "Çok yaşa Türkiye", "Eyvah ışıklar söndü"]
+
+
+def _tf5_noktalama(subject):
+    k = random.choice(["soru", "duz", "unl"])
+    src = {"soru": _TS_SORU, "duz": _TS_DUZ, "unl": _TS_UNL}[k]
+    others = [x for kk, l in (("soru", _TS_SORU), ("duz", _TS_DUZ), ("unl", _TS_UNL)) if kk != k for x in l]
+    c = random.choice(src)
+    w = random.sample(others, 3)
+    nm = {"soru": "soru işareti (?)", "duz": "nokta (.)", "unl": "ünlem işareti (!)"}[k]
+    return _fact_q(subject, "Sağlıklı Yaşıyorum: Bilgilendirici metin", f"Aşağıdaki cümlelerden hangisinin sonuna {nm} konmalıdır?", c, w, {"soru": "Soru anlamı taşıyan cümlenin sonuna soru işareti konur.", "duz": "Bilgi veren (haber) cümlesinin sonuna nokta konur.", "unl": "Sevinç, şaşkınlık, seslenme bildiren cümlenin sonuna ünlem konur."}[k])
+
+
+_tf5_noktalama.ITEM = "Sağlıklı Yaşıyorum"
+_reg5(_tf5_noktalama, _TF_GENS, ("bilgilendirici metin",), 2)
+_TR_ALF = "abcçdefgğhıijklmnoöprsştuüvyz"
+_TR_W = ["armut", "balık", "çiçek", "defter", "elma", "fındık", "gül", "hava", "ırmak", "incir", "kalem", "limon", "masa", "nehir", "okul", "ördek", "pencere", "resim", "sınıf", "şemsiye", "tahta", "uçak", "ütü", "vapur", "yaprak", "zeytin", "bahçe", "çanta", "dağ", "ev", "kitap", "oyun", "sandık", "yıldız"]
+
+
+def _tf5_alfabe(subject):
+    ws = random.sample(_TR_W, 4)
+    key = lambda w: [_TR_ALF.index(ch) for ch in w]
+    srt = sorted(ws, key=key)
+    c = ", ".join(srt)
+    perms = set()
+    while len(perms) < 3:
+        p = ws[:]
+        random.shuffle(p)
+        if p != srt:
+            perms.add(", ".join(p))
+    return _fact_q(subject, "Oyun Dünyası: Söz varlığı", "Aşağıdaki sözcük gruplarından hangisi Türk alfabesindeki sıraya göre dizilmiştir?", c, list(perms), "Sözcükler ilk harflerinin alfabedeki sırasına göre dizilir: " + c + ".")
+
+
+_tf5_alfabe.ITEM = "Oyun Dünyası"
+_reg5(_tf5_alfabe, _TF_GENS, ("oyun dünyası",), 2)
+_TH_W = ["masa", "kalem", "okul", "defter", "çiçek", "bahçe", "kitap", "arkadaş", "kelebek", "öğretmen", "pencere", "bilgisayar", "elma", "ağaç", "sınıf", "çanta", "uçurtma", "balon", "oyun", "bayram", "deniz", "ev", "kuş", "yıldız"]
+_VOW = "aeıioöuü"
+
+
+def _tf5_hece(subject):
+    ws = random.sample(_TH_W, 5)
+    hc = lambda w: sum(1 for ch in w if ch in _VOW)
+    n = random.choice([1, 2, 3, 4])
+    ans = sum(1 for w in ws if hc(w) == n)
+    nm = {1: "bir", 2: "iki", 3: "üç", 4: "dört"}[n]
+    sh = {"type": "table", "title": "Sözcükler", "headers": ["Sözcük", "Harf sayısı"], "rows": [[w, str(len(w))] for w in ws]}
+    o = _mf_opts(ans, [ans + 1, ans + 2, ans - 1, ans + 3], str, sort=True)
+    return _mf_raw(subject, "Oyun Dünyası: Söz varlığı", f"Tabloda verilen sözcüklerden kaç tanesi {nm} hecelidir?", o, "Türkçede her ünlü bir hece oluşturur: " + ", ".join(f"{w} ({hc(w)} hece)" for w in ws) + f". {nm.capitalize()} heceli sözcük sayısı {ans}.", shape=sh) if o else None
+
+
+_tf5_hece.ITEM = "Oyun Dünyası"
+_reg5(_tf5_hece, _TF_GENS, ("oyun dünyası",), 2)
+_TK = [("gözlük", "göz"), ("kitaplık", "kitap"), ("çiçekçi", "çiçek"), ("balıkçı", "balık"), ("sulu", "su"), ("başlık", "baş"), ("dişçi", "diş"), ("okuyucu", "oku"), ("tuzluk", "tuz"), ("sütçü", "süt"), ("kalemlik", "kalem"), ("yazar", "yaz"), ("evcil", "ev"), ("saatçi", "saat"), ("odunluk", "odun")]
+
+
+def _tf5_kok(subject):
+    i = random.randrange(len(_TK))
+    w, k = _TK[i]
+    wr = random.sample([x[1] for j, x in enumerate(_TK) if j != i and x[1] != k], 3)
+    return _fact_q(subject, "Geleneklerimiz: Deyim ve atasözü", f"“{w}” sözcüğünün kökü aşağıdakilerden hangisidir?", k, wr, f"{w} sözcüğü {k} köküne ek getirilerek türetilmiştir.")
+
+
+_tf5_kok.ITEM = "Geleneklerimiz"
+_reg5(_tf5_kok, _TF_GENS, ("geleneklerimiz",), 2)
+_TES = [("yüz", "yüz (surat) sözcüğü", ["Çocuğun yüzü sevinçten güldü.", "Sabah kalkınca yüzünü yıkadı.", "Annesine bakarken yüzü kızardı."], "yüz (sayı) sözcüğü", ["Kütüphanede yüz kitap var.", "Yüz kişilik salon doldu.", "Kasadan yüz lira aldı."]),
+        ("çay", "çay (içecek) sözcüğü", ["Babam sabahları çay içer.", "Misafirlere sıcak çay ikram ettik.", "Çayı demleyip bardaklara doldurdu."], "çay (akarsu) sözcüğü", ["Köyün yanından berrak bir çay akıyor.", "Çocuklar çayın kenarında oynadı.", "Yağmurdan sonra çay coştu."]),
+        ("yaz", "yaz (mevsim) sözcüğü", ["Yaz tatilinde denize gideceğiz.", "Yaz aylarında günler uzar.", "Bu yaz dedemlerde kalacağız."], "yaz (yazmak) sözcüğü", ["Defterine adını yaz.", "Tahtadaki soruyu yaz.", "Mektubu temiz bir el yazısıyla yaz."]),
+        ("gül", "gül (çiçek) sözcüğü", ["Bahçede kırmızı bir gül açtı.", "Annem vazoya gül koydu.", "Gülün dikenlerine dikkat et."], "gül (gülmek) sözcüğü", ["Komik şeye bak da gül.", "Gül ama başkasıyla alay etme.", "Mutlu olunca içinden gelerek gül."]),
+        ("at", "at (hayvan) sözcüğü", ["At koşarken toprağı titretti.", "Çiftlikte beyaz bir at besliyorlar.", "Atın yelesi rüzgârda dalgalandı."], "at (atmak) sözcüğü", ["Çöpü kutuya at.", "Topu bana at.", "Kâğıdı sepete at."])]
+
+
+def _tf5_essesli(subject):
+    w, na, la, nb, lb = random.choice(_TES)
+    if random.random() < 0.5:
+        na, la, nb, lb = nb, lb, na, la
+    c = random.choice(la)
+    wr = random.sample(lb, 3)
+    return _fact_q(subject, "Oyun Dünyası: Söz varlığı", f"Aşağıdaki cümlelerin hangisinde {na} kullanılmıştır?", c, wr, f"“{w}” sözcüğü yazılışı aynı, anlamları farklı (eş sesli) bir sözcüktür; doğru cümlede {na.split(' ')[1]} anlamı vardır.")
+
+
+_tf5_essesli.ITEM = "Oyun Dünyası"
+_reg5(_tf5_essesli, _TF_GENS, ("oyun dünyası",), 2)
+
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",

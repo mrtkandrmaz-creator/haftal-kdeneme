@@ -717,3 +717,6 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - İngilizce (2. aşama): 10 dilbilgisi boşluk doldurma ailesi `_en5_gap_*` (Simple Present, mustn't/imperatives, there is/are, question tag, Present Progressive, comparatives, possessive, much/many/have got, can/must, be going to) ve 8 okuma parçası ailesi `_en5_rd_*` (kısa metin + 3-4 soru türü; yerine göre isim/saat/gün/yer değişir).
 - Life in Nature: hayvan bankası 6 → 18 hayvana, tanım bankası 6 → 14, diyalog bankası 6 → 12 çifte çıktı; tablolu `_en5_animal_tbl` (uçar/yüzer sayma) eklendi.
 - Not: gizli-cevap kuralı (`leaks_answer`) nedeniyle cevabı tabloda aynen yazan "tablodan oku" soruları elendi; İngilizce tablo soruları sayı/hesap istiyor.
+
+## 5. sınıf Türkçe: dil bilgisi / yazım ailesi eklendi
+- Yeni aileler (yalnız 5. sınıf): `_tf5_deda`, `_tf5_ki`, `_tf5_mi` (yazım kuralları; her şıkta tek doğru cümle), `_tf5_buyuk` (büyük harf), `_tf5_noktalama` (soru/nokta/ünlem), `_tf5_alfabe` (alfabetik sıra, hesaplanan), `_tf5_hece` (tablolu hece sayma), `_tf5_kok` (kök bulma), `_tf5_essesli` (eş sesli sözcük).
