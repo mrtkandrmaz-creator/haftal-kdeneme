@@ -39112,6 +39112,486 @@ for _f, _d, _cd, _kw in ((_mf6_od_basamak, 2, "MAT.6.1.5", ("ondalık", "basamak
     _MF_ITEMCODE[_f.__name__] = [_cd]
 
 
+# ---- 5. SINIF ÇEŞİTLİLİK: yeni soru kalıpları (kavram-açıklama bankaları, senaryo, tablo, hesap). Yalnız 5. sınıfta seçilir
+_G5_ONLY = set()
+_L5 = list("KLMNPRST")
+
+
+def _p5_fam(name, subject_, unit, topic, pairs, qa, qb, hk, hv, scen=(), tbl_title=None, kws=(), en=False):
+    """pairs: (anahtar, değer) – anahtar ve değerler bankada tekrarsızdır. qa: anahtar → değer sorusu ({k}); qb: değer → anahtar sorusu ({v})."""
+    keys = [k for k, _ in pairs]
+    vals = [v for _, v in pairs]
+    tp = unit + ": " + topic
+
+    def fn(subject):
+        form = random.choice(["a", "b", "c", "d", "e"] if scen else ["a", "b", "c", "d"])
+        if form == "e":
+            qx, ans, ex = random.choice(scen)
+            wr = random.sample([k for k in keys if k != ans], min(5, len(keys) - 1))
+            return _fact_q(subject, tp, qx, ans, wr, ex)
+        i = random.randrange(len(pairs))
+        k, v = pairs[i]
+        others = [j for j in range(len(pairs)) if j != i]
+        if form == "a":
+            wr = [vals[j] for j in random.sample(others, min(5, len(others)))]
+            return _fact_q(subject, tp, qa.format(k=k), v, wr, f"{k}: {v}.")
+        if form == "b":
+            wr = [keys[j] for j in random.sample(others, min(5, len(others)))]
+            return _fact_q(subject, tp, qb.format(v=v), k, wr, f"{v} ifadesi {k} için söylenir.")
+        if form == "c":
+            ids = [i] + random.sample(others, 3)
+            random.shuffle(ids)
+            rows = [[pairs[j][0], pairs[j][1] if j != i else "?"] for j in ids]
+            sh = {"type": "table", "title": tbl_title or f"{hk} ve {hv}", "headers": [hk, hv], "rows": rows}
+            wr = [vals[j] for j in random.sample([x for x in others if x not in ids], min(5, len([x for x in others if x not in ids])))]
+            if len(wr) < 3:
+                wr = [vals[j] for j in random.sample(others, 4)]
+            allv = [v] + wr[:3]
+            random.shuffle(allv)
+            qc = ("In the table, one row is not complete. It is shown with “?”.\nWhich one completes the table correctly?" if en else f"Tabloda bir satırın {hv.lower()} bilgisi “?” ile gösterilmiştir.\nBuna göre “?” yerine aşağıdakilerden hangisi gelmelidir?")
+            return _mf_raw(subject, tp, qc, (allv, v), f"{k}: {v}.", shape=sh)
+        ids = [i] + random.sample(others, 3)
+        random.shuffle(ids)
+        lab = _L5[:4]
+        rows = [[lab[n], pairs[j][0]] for n, j in enumerate(ids)]
+        sh = {"type": "table", "title": tbl_title or f"{hk}", "headers": ["Harf", hk], "rows": rows}
+        c = lab[ids.index(i)]
+        qd = (f"Look at the table. Which letter shows the word for “{v}”?" if en else f"Tabloda dört {hk.lower()} harflerle gösterilmiştir.\nBuna göre “{v}” ifadesi hangi harfle gösterilen {hk.lower()} için söylenir?")
+        return _mf_raw(subject, tp, qd, (lab, c), f"{c} harfli satırdaki {k}, “{v}” ifadesine uygundur.", shape=sh)
+    fn.__name__ = name
+    fn.ITEM = unit
+    return fn
+
+
+def _reg5(fn, subject_reg, kws, d=2):
+    subject_reg.append((fn, tuple(k.replace("İ", "i").replace("I", "ı").lower() for k in kws)))
+    _DIFF_OF[fn.__name__] = d
+    _G5_ONLY.add(fn.__name__)
+
+
+_N = random.choice
+# --- FEN
+_P5_FEN = [
+    ("_ff5_org_gorev", "Hücre Organelleri (Ek)", "Hücre organelleri: mitokondri, endoplazmik retikulum, Golgi aygıtı, lizozom, ribozom",
+     [("Mitokondri", "Besinlerden enerji elde edilen organel"), ("Ribozom", "Protein üretilen organel"), ("Lizozom", "Hücre içinde besin ve yıpranmış parçaların sindirildiği organel"),
+      ("Golgi aygıtı", "Maddelerin paketlenip hücre dışına gönderilmeye hazırlandığı organel"), ("Endoplazmik retikulum", "Hücre içinde madde taşınmasını sağlayan kanal ağı")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” aşağıdakilerden hangisidir?", "Organel", "Görevi",
+     [("Kas hücreleri çok enerji harcadığı için bu hücrelerde sayısı fazla olan organel aşağıdakilerden hangisidir?", "Mitokondri", "Enerji ihtiyacı fazla olan hücrelerde enerji üreten mitokondri çok bulunur."),
+      ("Bir hücre salgıladığı protein yapılı maddeyi üretmek için çok sayıda organel kullanıyor. Proteinlerin üretildiği organel hangisidir?", "Ribozom", "Protein üretimi ribozomlarda yapılır."),
+      ("Hücreye giren bir besin parçacığı hücre içinde küçük parçalara ayrılıyor. Bu işi yapan organel hangisidir?", "Lizozom", "Lizozom, hücre içi sindirimi yapar."),
+      ("Hücrede üretilen maddeler paketlenerek hücre dışına gönderilecektir. Paketleme işini yapan organel hangisidir?", "Golgi aygıtı", "Golgi aygıtı maddeleri paketler ve salgılanmasını sağlar."),
+      ("Hücrenin bir bölgesinde üretilen maddeler başka bölgesine kanallarla taşınıyor. Bu taşımayı sağlayan yapı hangisidir?", "Endoplazmik retikulum", "Endoplazmik retikulum madde taşıma ağıdır.")]),
+    ("_ff5_dh_gorev", "Destek ve Hareket Sistemi", "Destek ve hareket sistemi: kemik, eklem ve kas",
+     [("Kafatası", "Beyni koruyan kemik yapı"), ("Kaburga kemikleri", "Kalp ve akciğerleri koruyan kemikler"), ("Omurga", "Omuriliği koruyan ve vücuda destek olan kemik dizisi"),
+      ("Diz eklemi", "Bacağın yalnızca bir yönde bükülmesini sağlayan menteşe eklem"), ("Omuz eklemi", "Kolun her yöne hareket etmesini sağlayan eklem"),
+      ("Kafatası kemikleri arasındaki eklem", "Hareket etmeyen (oynamaz) eklem"), ("İskelet kası", "İsteğimizle çalışan ve kemikleri hareket ettiren kas"),
+      ("Düz kas", "Mide ve bağırsak duvarında bulunan, isteğimiz dışında çalışan kas"), ("Kalp kası", "Yalnızca kalpte bulunan ve durmadan çalışan kas"),
+      ("Kıkırdak", "Eklemlerde kemik uçlarının sürtünmesini azaltan esnek doku"), ("Tendon", "Kası kemiğe bağlayan yapı"), ("Bağ", "Kemikleri birbirine bağlayan yapı")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” aşağıdakilerden hangisidir?", "Yapı", "Görevi / özelliği",
+     []),
+    ("_ff5_yd_gorev", "Hücre ve Yapı Düzeyleri", "Bitki ve hayvan hücresi: hücre zarı, sitoplazma, çekirdek, hücre duvarı, kloroplast, koful",
+     [("Hücre zarı", "Hücreye giren ve çıkan maddeleri denetleyen yapı"), ("Çekirdek", "Hücrenin yönetim merkezi olan yapı"), ("Sitoplazma", "Organellerin içinde bulunduğu akışkan ortam"),
+      ("Hücre duvarı", "Bitki hücresine şekil verip destek sağlayan yapı"), ("Kloroplast", "Bitki hücresinde fotosentez yapılan organel"), ("Koful", "Su ve besin maddelerinin depolandığı yapı"),
+      ("Doku", "Benzer yapı ve görevdeki hücrelerin oluşturduğu topluluk"), ("Organ", "Farklı dokuların birleşmesiyle oluşan, belirli bir görevi olan yapı"),
+      ("Sistem", "Ortak bir görev için bir araya gelen organlar topluluğu"), ("Organizma", "Sistemlerin birleşmesiyle oluşan canlı")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” aşağıdakilerden hangisidir?", "Yapı", "Tanımı / görevi",
+     [("Kalp hangi yapı düzeyine örnektir?", "Organ", "Kalp, farklı dokulardan oluşan bir organdır."),
+      ("Hücre, doku, organ, sistem ve organizma sıralamasında dokudan hemen sonra gelen yapı hangisidir?", "Organ", "Sıralama: hücre → doku → organ → sistem → organizma."),
+      ("Hücre, doku, organ, sistem ve organizma sıralamasında organdan hemen sonra gelen yapı hangisidir?", "Sistem", "Organlar bir araya gelerek sistemi oluşturur."),
+      ("Yalnızca bitki hücresinde bulunan ve fotosentez yapan organel hangisidir?", "Kloroplast", "Hayvan hücrelerinde kloroplast bulunmaz."),
+      ("Hayvan hücresinde bulunmayan, bitki hücresinde bulunan ve hücreye dayanıklılık kazandıran yapı hangisidir?", "Hücre duvarı", "Hücre duvarı yalnızca bitki hücresinde bulunur.")]),
+]
+for _n, _u, _t, _p, _qa, _qb, _hk, _hv, _sc in _P5_FEN:
+    _f = _p5_fam(_n, "Fen Bilimleri", _u, _t, _p, _qa, _qb, _hk, _hv, _sc)
+    _reg5(_f, _FF_GENS, (_u,), 2)
+
+# --- SOSYAL
+_P5_SOS = [
+    ("_sf5_by_kavram", "Birlikte Yaşamak", "Gruplar ve roller; kültürel özelliklere saygı; yardımlaşma ve dayanışma",
+     [("Grup", "Ortak amaç için bir araya gelen insan topluluğu"), ("Rol", "Bir kişinin grup içinde yerine getirmesi beklenen davranışlar"), ("Kültür", "Bir toplumun yaşam biçimini, gelenek ve değerlerini kapsayan bütün"),
+      ("Yardımlaşma", "İhtiyaç sahiplerine karşılık beklemeden destek olma"), ("Dayanışma", "Ortak sorunları birlikte çözmek için birlik olma"), ("Hoşgörü", "Farklı düşünce ve davranışlara saygı gösterme"),
+      ("Gelenek", "Nesilden nesile aktarılan ortak alışkanlıklar"), ("Sorumluluk", "Üstlendiği görevi yerine getirme bilinci")],
+     "{k} kavramı için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdaki kavramlardan hangisini açıklar?", "Kavram", "Açıklama",
+     [("Mahallede çıkan yangında komşular birbirine yardım edip eşyaları kurtarmaya çalışıyor. Bu davranış hangi değerle ilgilidir?", "Yardımlaşma", "Zor durumdaki insanlara destek olmak yardımlaşmadır."),
+      ("Sınıf başkanı olan Ece, arkadaşlarının önerilerini toplayıp öğretmene iletiyor. Ece'nin sınıfta üstlendiği bu görev nedir?", "Rol", "Grup içinde yerine getirilen görevler roldür."),
+      ("Farklı yörelerden gelen öğrenciler okulda kendi yöresel yemeklerini tanıtıyor ve birbirlerinin yemeklerini beğeniyor. Bu etkinlik hangi tutumu geliştirir?", "Hoşgörü", "Farklı kültürlere saygı hoşgörüdür.")]),
+    ("_sf5_ed_kavram", "Evimiz Dünya", "Göreceli konum; doğal ve beşerî çevre; afetler ve farkındalık; komşu devletler",
+     [("Göreceli konum", "Bir yerin çevresindeki bilinen yerlere göre bulunduğu konum"), ("Doğal çevre", "İnsan eli değmeden kendiliğinden oluşan çevre"), ("Beşerî çevre", "İnsanların yaptığı yapılarla oluşan çevre"),
+      ("Deprem", "Yer kabuğunun sarsılması sonucu oluşan doğal afet"), ("Sel", "Yağış sonrası suların taşması ile oluşan doğal afet"), ("Çığ", "Dağlardaki karın kütle hâlinde aşağı kayması"),
+      ("Heyelan", "Yamaçlardaki toprak ve kayaların yer çekimiyle aşağı kayması"), ("Afet bilinci", "Afet öncesinde, sırasında ve sonrasında nasıl davranılacağını bilme")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini açıklar?", "Kavram", "Açıklama",
+     [("Okulumuz, parkın karşısında ve postanenin yanında bulunmaktadır. Bu ifade hangi konum türüne örnektir?", "Göreceli konum", "Bir yerin çevresindeki yerlere göre tarif edilmesi göreceli konumdur."),
+      ("Bir gölün, ormanın ve dağın bulunduğu bölgedeki bu doğal yapılar hangi çevreye aittir?", "Doğal çevre", "Doğanın kendiliğinden oluşturduğu yapılar doğal çevreyi oluşturur."),
+      ("Köprü, baraj ve binalar hangi çevre ögeleridir?", "Beşerî çevre", "İnsanlar tarafından yapılan ögeler beşerî çevreyi oluşturur."),]),
+    ("_sf5_om_kavram", "Ortak Mirasımız", "Ortak miras ögeleri; Anadolu'daki ilk yerleşimler; Mezopotamya ve Anadolu medeniyetleri",
+     [("Göbeklitepe", "Şanlıurfa'da bulunan, T biçimli dikili taşlarıyla bilinen en eski tapınak alanlarından biri"), ("Çatalhöyük", "Konya'da bulunan, evlerine çatıdan girilen ilk yerleşim yeri"),
+      ("Sümerler", "Çivi yazısını icat eden Mezopotamya uygarlığı"), ("Lidyalılar", "Parayı ilk kullanan Anadolu uygarlığı"), ("Hititler", "Başkenti Hattuşa olan Anadolu uygarlığı"),
+      ("Frigler", "Başkenti Gordion olan Anadolu uygarlığı"), ("Urartular", "Van Gölü çevresinde kaleler ve sulama kanalları yapan uygarlık"), ("Mezopotamya", "Dicle ve Fırat nehirleri arasındaki verimli bölge")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Yer / uygarlık", "Özelliği",
+     [("Ticarette kolaylık sağlamak için ilk kez para kullanan uygarlık aşağıdakilerden hangisidir?", "Lidyalılar", "Lidyalılar parayı ilk kullanan uygarlıktır."),
+      ("Yazının icadıyla bilgilerin kil tabletlere kaydedilmesini sağlayan uygarlık hangisidir?", "Sümerler", "Sümerler çivi yazısını kullanmıştır.")]),
+    ("_sf5_yd_kurum", "Yaşayan Demokrasimiz", "Demokrasi ve cumhuriyet; etkin vatandaş; hak ve sorumluluklar; başvuru yapılabilecek kurumlar",
+     [("Belediye", "Mahalledeki çöplerin toplanması ve park bakımı gibi hizmetlerden sorumlu kurum"), ("Muhtarlık", "Mahallenin sorunlarını yetkililere ileten yerel yönetim birimi"),
+      ("Nüfus müdürlüğü", "Kimlik belgesi işlemlerinin yapıldığı kurum"), ("Okul müdürlüğü", "Okuldaki sorunlar için ilk başvurulacak yer"), ("Tüketici hakem heyeti", "Bozuk ürün ve haksız satışlarla ilgili şikâyetlerin başvuru yeri"),
+      ("Cumhuriyet", "Devlet başkanının halk tarafından seçildiği yönetim biçimi"), ("Demokrasi", "Halkın kendini yönetme hakkına sahip olduğu yönetim biçimi"), ("Seçme hakkı", "Yasal yaşa gelen vatandaşın oy kullanabilmesi")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Kurum / kavram", "Açıklama",
+     [("Sokağımızdaki aydınlatma lambasının yanmaması sorunu için hangi kuruma başvurulmalıdır?", "Belediye", "Sokak aydınlatması gibi yerel hizmetler belediyenin görevidir."),
+      ("Aldığı ürünün bozuk çıkması üzerine satıcıyla anlaşamayan bir kişi hangi kuruma başvurabilir?", "Tüketici hakem heyeti", "Tüketici sorunları için tüketici hakem heyetine başvurulur.")]),
+    ("_sf5_ek_kavram", "Hayatımızdaki Ekonomi", "Kaynakların verimli kullanımı; ihtiyaç, istek ve bütçe; yaşadığı ildeki ekonomik faaliyetler",
+     [("İhtiyaç", "Yaşamak için vazgeçilmez olan şey"), ("İstek", "Olmasa da yaşamı sürdürebileceğimiz arzu"), ("Bütçe", "Gelir ve giderlerin planlanması"), ("Tasarruf", "Gelirin bir bölümünü ileride kullanmak üzere biriktirme"),
+      ("Gelir", "Çalışarak veya üreterek elde edilen para"), ("Gider", "Alışveriş ve faturalar için yapılan harcama"), ("Üretici", "Mal veya hizmet ortaya koyan kişi"), ("Tüketici", "Üretilen mal ve hizmetleri kullanan kişi")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Kavram", "Açıklama",
+     [("Bir çiftçi tarlasında buğday yetiştirip satıyor. Bu kişi ekonomide hangi rolü üstlenmiştir?", "Üretici", "Mal üreten kişi üreticidir."),
+      ("Ali, her ay harçlığının bir kısmını kumbarasına atıyor. Ali'nin bu davranışı nedir?", "Tasarruf", "Gelirin bir bölümünü biriktirmek tasarruftur."),
+      ("Yaşamak için gerekli olan temiz su ve besin aşağıdakilerden hangisine örnektir?", "İhtiyaç", "Yaşamak için zorunlu olanlar ihtiyaçtır.")]),
+    ("_sf5_tk_kavram", "Teknoloji ve Sosyal Bilimler", "Teknolojik gelişmelerin toplum hayatına etkisi; teknolojik ürünlerin bilinçli kullanımı",
+     [("Matbaa", "Kitapların çok sayıda ve hızlı basılmasını sağlayan icat"), ("Telefon", "Uzaktaki insanlarla anında konuşmayı sağlayan ürün"), ("İnternet", "Bilgiye hızlı ulaşmayı sağlayan dünya çapındaki ağ"),
+      ("Tren", "Uzak mesafelere daha hızlı yolculuk yapılmasını sağlayan ulaşım aracı"), ("Çamaşır makinesi", "Ev işlerini kolaylaştıran teknolojik ürün"), ("Elektrik", "Evlerin aydınlatılmasını ve makinelerin çalışmasını sağlayan enerji"),
+      ("Ekran süresi", "Bilinçli kullanım için sınırlandırılması gereken kullanım süresi"), ("Güvenilir kaynak", "İnternette bilginin doğruluğu için başvurulması gereken kaynak türü")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Ürün / kavram", "Toplum hayatına etkisi",
+     [("Nur, internetten bulduğu bilgiyi kullanmadan önce kitaplardan ve resmî sitelerden doğruluğunu kontrol ediyor. Nur'un bu davranışı hangi kavramla ilgilidir?", "Güvenilir kaynak", "Bilginin doğruluğu güvenilir kaynaklardan kontrol edilir.")]),
+]
+for _n, _u, _t, _p, _qa, _qb, _hk, _hv, _sc in _P5_SOS:
+    _f = _p5_fam(_n, "Sosyal Bilgiler", _u, _t, _p, _qa, _qb, _hk, _hv, _sc)
+    _reg5(_f, _SF_GENS, (_u,), 2)
+
+# --- DİN
+_P5_DIN = [
+    ("_df5_allah_isim", "Allah İnancı", "Allah'ın güzel isimleri; Allah'ın varlığı ve birliği; İhlas suresi",
+     [("er-Rahman", "Çok merhametli olan"), ("el-Halık", "Her şeyi yaratan"), ("er-Rezzak", "Bütün canlılara rızık veren"), ("el-Alîm", "Her şeyi bilen"), ("es-Semî", "Her şeyi işiten"),
+      ("el-Basîr", "Her şeyi gören"), ("el-Gaffâr", "Günahları çok bağışlayan"), ("el-Kâdir", "Her şeye gücü yeten")],
+     "Allah'ın güzel isimlerinden {k} ismi aşağıdakilerden hangisini ifade eder?", "“{v}” anlamına gelen Allah'ın güzel ismi aşağıdakilerden hangisidir?", "Allah'ın ismi", "Anlamı",
+     [("Bir çocuk yanlış yaptığı için pişman olup Allah'tan af diliyor. Bu durum Allah'ın hangi ismiyle ilgilidir?", "el-Gaffâr", "Allah günahları çok bağışlayandır (el-Gaffâr)."),
+      ("Ela, doğadaki her canlının beslenmesini düşünerek Allah'ın hangi ismini hatırlar?", "er-Rezzak", "Allah bütün canlılara rızık verir (er-Rezzak)."),
+      ("Gizli söylenen duaları bile duyduğuna inanan bir kişi Allah'ın hangi ismine inanmaktadır?", "es-Semî", "Allah her şeyi işitir (es-Semî).")]),
+    ("_df5_namaz_terim", "Namaz", "Namaz ibadeti; namazın kılınışı; tahiyyat duası",
+     [("Kıyam", "Namazda ayakta durma"), ("Rükû", "Namazda elleri dizlere koyarak eğilme"), ("Secde", "Namazda alnı ve burnu yere koyma"), ("Kâde", "Namazda oturma"),
+      ("Ezan", "Namaz vaktinin girdiğini bildiren çağrı"), ("Kıble", "Namazda yönelinen Kâbe yönü"), ("Abdest", "Namazdan önce yapılan temizlik"), ("Cuma namazı", "Haftada bir cuma günü öğle vaktinde cemaatle kılınan namaz")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Terim", "Anlamı",
+     [("Namaz kılacak bir kişi, ibadetten önce ağzını, yüzünü ve kollarını yıkayarak temizleniyor. Bu temizliğe ne denir?", "Abdest", "Namazdan önce yapılan temizliğe abdest denir."),
+      ("Bir camide müezzin, minareden namaz vaktinin geldiğini duyuruyor. Bu çağrı nedir?", "Ezan", "Ezan, namaz vaktinin girdiğini bildirir.")]),
+    ("_df5_kuran_kavram", "Kur'an-ı Kerim", "Kur'an-ı Kerim'in iç düzeni; temel özellikleri; Kevser suresi",
+     [("Sure", "Kur'an'ın bölümlerinden her biri"), ("Ayet", "Surelerin her bir bölümü"), ("Cüz", "Kur'an'ın otuz eşit bölümünden her biri"), ("Hafız", "Kur'an'ı baştan sona ezberleyen kişi"),
+      ("Mushaf", "Kur'an'ın kitap hâline getirilmiş yazılı nüshası"), ("Vahiy", "Allah'ın mesajını peygamberine bildirmesi"), ("Ramazan", "Kur'an'ın indirilmeye başlandığı ay"), ("Fatiha suresi", "Mushafın ilk suresi")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Kavram", "Anlamı",
+     [("Kur'an-ı Kerim'in tamamını ezberleyen Ahmet için hangi ifade kullanılır?", "Hafız", "Kur'an'ı ezberleyen kişiye hafız denir.")]),
+    ("_df5_peygamber", "Peygamber Kıssaları", "Peygamberlik; peygamber kıssalarındaki öğütler; Kureyş suresi",
+     [("Hz. Nuh", "Tufandan önce gemi yapan peygamber"), ("Hz. İbrahim", "Oğlu İsmail ile Kâbe'yi inşa eden peygamber"), ("Hz. Yusuf", "Kuyuya atılmasına rağmen sabır ve affediciliğiyle bilinen peygamber"),
+      ("Hz. Musa", "Firavun'a karşı Allah'ın mesajını ileten peygamber"), ("Hz. Eyyûb", "Uzun süren hastalığa sabırla katlanan peygamber"), ("Hz. Yunus", "Balığın karnında Allah'a dua eden peygamber"),
+      ("Hz. Süleyman", "Hayvanlarla konuşabilen peygamber"), ("Hz. Muhammed", "Son peygamber"), ("Hz. Salih", "Deve mucizesi ile bilinen peygamber")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdaki peygamberlerden hangisini anlatır?", "Peygamber", "Kıssadaki özelliği",
+     [("Zor günlerde sabretmenin örnek alındığı, hastalığa sabırla katlanan peygamber aşağıdakilerden hangisidir?", "Hz. Eyyûb", "Hz. Eyyûb sabrıyla örnek olmuştur."),]),
+    ("_df5_mimari", "Mimarimizde Dinî Motifler", "Dinin mimariye etkisi; camilerin bölümleri; cami örnekleri",
+     [("Mihrap", "İmamın önünde durduğu, kıble yönünü gösteren oyuk"), ("Minber", "Cuma hutbesinin okunduğu yüksek yer"), ("Kubbe", "Caminin üstünü örten yarım küre biçimli çatı"), ("Minare", "Ezanın okunduğu ince ve yüksek yapı"),
+      ("Şadırvan", "Cami avlusunda abdest alınan yer"), ("Selimiye Camii", "Edirne'de bulunan, Mimar Sinan'ın ustalık eseri olarak anılan cami"), ("Kocatepe Camii", "Ankara'da bulunan büyük cami"),
+      ("Divriği Ulu Camii", "Sivas'ta bulunan taş işçiliğiyle ünlü cami")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Cami bölümü / örnek", "Açıklama",
+     [("Cuma günü hutbe okuyan imamın çıktığı yer camide hangi bölümdür?", "Minber", "Hutbe minberde okunur."),
+      ("Camide kıble yönünü gösteren bölüm aşağıdakilerden hangisidir?", "Mihrap", "Mihrap kıble yönünü gösterir.")]),
+]
+for _n, _u, _t, _p, _qa, _qb, _hk, _hv, _sc in _P5_DIN:
+    _f = _p5_fam(_n, "Din Kültürü ve Ahlak Bilgisi", _u, _t, _p, _qa, _qb, _hk, _hv, _sc)
+    _reg5(_f, _DF_GENS, ((_u,) if "İ" not in _u else ("evrendeki düzen",)), 2)
+
+
+def _df5_rekat(subject):
+    """Tabloda verilen farz rekât sayıları üzerinden toplama / karşılaştırma."""
+    v = [("Sabah", 2), ("Öğle", 4), ("İkindi", 4), ("Akşam", 3), ("Yatsı", 4)]
+    sh = {"type": "table", "title": "Farz namazların rekât sayıları", "headers": ["Vakit", "Farz rekât sayısı"], "rows": [[a, str(b)] for a, b in v]}
+    kind = random.choice(["top2", "top3", "fark", "gunluk"])
+    if kind == "top2":
+        a, b = random.sample(v, 2)
+        ans, q = a[1] + b[1], f"Tabloya göre {a[0].lower()} ve {b[0].lower()} namazlarının farz rekât sayıları toplamı kaçtır?"
+        ex = f"{a[1]} + {b[1]} = {ans}."
+    elif kind == "top3":
+        s = random.sample(v, 3)
+        ans, q = sum(x[1] for x in s), f"Tabloya göre {s[0][0].lower()}, {s[1][0].lower()} ve {s[2][0].lower()} namazlarının farz rekât sayıları toplamı kaçtır?"
+        ex = " + ".join(str(x[1]) for x in s) + f" = {ans}."
+    elif kind == "fark":
+        a, b = random.choice([(("Öğle", 4), ("Sabah", 2)), (("Yatsı", 4), ("Akşam", 3)), (("İkindi", 4), ("Akşam", 3)), (("Öğle", 4), ("Sabah", 2))])
+        ans, q = a[1] - b[1], f"Tabloya göre {a[0].lower()} namazının farz rekât sayısı, {b[0].lower()} namazının farz rekât sayısından kaç fazladır?"
+        ex = f"{a[1]} − {b[1]} = {ans}."
+    else:
+        ans, q = 17, "Tabloya göre bir günde kılınan beş vakit namazın farz rekât sayıları toplamı kaçtır?"
+        ex = "2 + 4 + 4 + 3 + 4 = 17."
+    o = _mf_opts(ans, [ans + 1, ans - 1, ans + 2, ans - 2, ans + 3], str, sort=True)
+    return _mf_raw(subject, "Namaz: Namaz ibadeti", q, o, ex, shape=sh) if o else None
+
+
+_df5_rekat.ITEM = "Namaz"
+_reg5(_df5_rekat, _DF_GENS, ("namaz",), 2)
+
+
+def _df5_sure(subject):
+    v = [("İhlas", 4), ("Kevser", 3), ("Kureyş", 4)]
+    sh = {"type": "table", "title": "Surelerin ayet sayıları", "headers": ["Sure", "Ayet sayısı"], "rows": [[a, str(b)] for a, b in v]}
+    kind = random.choice(["top", "fark", "cok"])
+    if kind == "top":
+        ans, q, ex = 11, "Tabloya göre üç surenin ayet sayıları toplamı kaçtır?", "4 + 3 + 4 = 11."
+    elif kind == "fark":
+        a = random.choice(["İhlas", "Kureyş"])
+        ans, q, ex = 1, f"Tabloya göre {a} suresinin ayet sayısı Kevser suresinin ayet sayısından kaç fazladır?", "4 − 3 = 1."
+    else:
+        ans, q, ex = 3, "Tabloya göre ayet sayısı en az olan surenin ayet sayısı kaçtır?", "En az ayeti olan sure Kevser'dir; 3 ayettir."
+    o = _mf_opts(ans, [ans + 1, ans + 2, ans - 1, ans + 4, ans + 5], str, sort=True)
+    return _mf_raw(subject, "Kur'an-ı Kerim: Kevser suresi", q, o, ex, shape=sh) if o else None
+
+
+_df5_sure.ITEM = "Kur'an-ı Kerim"
+_reg5(_df5_sure, _DF_GENS, ("kur'an-ı kerim",), 2)
+
+
+# --- İNGİLİZCE (5. sınıf): tanım/diyalog bankaları + profil, menü, ders programı, cümle sıralama
+_E5_Q = "Which sentence describes the word “{k}”?"
+_E5_V = "Read the sentence: “{v}”\nWhich word is it?"
+_P5_EN = [
+    ("_en5_def_school", "School Life", "School places and rules; clubs; Imperatives",
+     [("library", "We borrow books here."), ("gym", "We do sports here."), ("canteen", "We eat snacks here at break time."), ("playground", "We play games outside here."), ("principal's office", "The school principal works here."), ("art room", "We paint pictures here.")]),
+    ("_en5_def_class", "Classroom Life", "Classroom objects; school subjects; timetable",
+     [("ruler", "We measure lines with it."), ("eraser", "We use it to rub out pencil marks."), ("scissors", "We cut paper with them."), ("glue", "We use it to stick paper together."), ("notebook", "We write our notes in it."), ("pencil sharpener", "We use it to make a pencil sharp."), ("timetable", "It shows our lessons for each day.")]),
+    ("_en5_def_personal", "Personal Life", "Body parts and appearance; clothes; daily routines",
+     [("eyes", "We see with them."), ("ears", "We hear sounds with them."), ("scarf", "You wear it around your neck in winter."), ("gloves", "You wear them on your hands when it is cold."), ("boots", "You wear them on your feet in the rain or snow."), ("wake up", "You open your eyes in the morning."), ("brush your teeth", "You clean your teeth with a toothbrush.")]),
+    ("_en5_def_family", "Family Life", "Hobbies and activities; chores",
+     [("wash the dishes", "You clean plates and cups after dinner."), ("water the plants", "You give water to flowers."), ("set the table", "You put plates and forks on the table before dinner."), ("take out the rubbish", "You carry the rubbish bag to the bin."),
+      ("paint pictures", "You use colours to make a picture."), ("collect stamps", "You keep stamps from different countries as a hobby."), ("play chess", "You move pieces on a board with black and white squares.")]),
+    ("_en5_def_city", "Life in the Neighbourhood & City", "Places for recreation; types of houses",
+     [("bakery", "You buy bread and cakes here."), ("hospital", "Doctors and nurses work here."), ("park", "You can play and walk among trees here."), ("museum", "You can see old and important things here."), ("cinema", "You watch films here."), ("pharmacy", "You buy medicine here."), ("flat", "It is a home in a tall building with many families.")]),
+    ("_en5_def_world", "Life in the World", "Food types; ordering in a restaurant",
+     [("honey", "Bees make it and it is sweet."), ("rice", "It is made of small white grains and people cook it with water."), ("lemon", "It is a yellow, sour fruit."), ("milk", "We get it from cows and we drink it."), ("menu", "You read it in a restaurant to choose your food."),
+      ("waiter", "He brings your food to the table in a restaurant."), ("bill", "You ask for it when you want to pay in a restaurant.")]),
+    ("_en5_def_nature", "Life in Nature", "Types of animals; wild animals; habitats",
+     [("octopus", "It lives in the sea and has eight arms."), ("camel", "It lives in the desert and has humps."), ("giraffe", "It has a very long neck."), ("penguin", "It is a bird that cannot fly and lives in cold places."),
+      ("cheetah", "It is the fastest land animal."), ("bat", "It is a small animal that flies at night and sleeps upside down.")]),
+    ("_en5_def_space", "Life in the Universe & Future", "Planet Earth; continents and climate; seasons",
+     [("Sun", "It is the star at the centre of our solar system."), ("Earth", "It is the planet we live on."), ("Mars", "It is called the Red Planet."), ("Saturn", "It is a planet with big rings."), ("Moon", "It goes around the Earth."), ("winter", "It is the coldest season of the year.")]),
+]
+for _n, _u, _t, _p in _P5_EN:
+    _f = _p5_fam(_n, "İngilizce", _u, _t, _p, _E5_Q, _E5_V, "Word", "Sentence", en=True)
+    _reg5(_f, _EF_GENS, (_u,), 2)
+
+_P5_DLG = [
+    ("_en5_dlg_school", "School Life", "School places and rules; Imperatives", [("Where is the library?", "It is next to the gym."), ("What time does school start?", "It starts at half past eight."), ("Which club do you join?", "I join the chess club."),
+      ("Can I run in the corridor?", "No, you mustn't. It is dangerous."), ("What do we do on National Sovereignty Day?", "We have a ceremony at school."), ("What must I do in the library?", "You must be quiet.")]),
+    ("_en5_dlg_class", "Classroom Life", "School subjects; timetable; telling the time", [("What is your favourite subject?", "It is Maths."), ("What day is it today?", "It is Wednesday."), ("What time is it?", "It is half past two."),
+      ("Is there a ruler in your bag?", "Yes, there is."), ("Can I borrow your eraser?", "Sure. Here you are."), ("What do you have on Friday?", "I have Science and Art.")]),
+    ("_en5_dlg_personal", "Personal Life", "Daily routines; clothes; adverbs of frequency", [("What time do you get up?", "I get up at seven o'clock."), ("How often do you brush your teeth?", "I brush them twice a day."), ("What is she wearing?", "She is wearing a red dress."),
+      ("What colour are your eyes?", "They are brown."), ("Do you always eat breakfast?", "Yes, I always eat breakfast."), ("Do you ever go to bed late?", "No, I never go to bed late.")]),
+    ("_en5_dlg_family", "Family Life", "Family members' routines; hobbies; chores; Present Progressive", [("What is your brother doing?", "He is playing football in the garden."), ("What does your mother do on Sundays?", "She cooks lunch."),
+      ("What are your hobbies?", "I like painting and swimming."), ("Who washes the dishes?", "My father does."), ("Are you helping your mother now?", "Yes, I am."), ("How often do you walk the dog?", "I walk it every evening.")]),
+    ("_en5_dlg_city", "Life in the Neighbourhood & City", "Places for recreation; types of houses; There is/are", [("Where is the bakery?", "It is between the bank and the school."), ("Is there a park near your house?", "Yes, there is. It is very big."),
+      ("Whose bike is this?", "It is Ali's bike."), ("Which is bigger, a house or a flat?", "A house is bigger than a flat."), ("What kind of house do you live in?", "I live in a flat."), ("Is there a cinema in your city?", "No, there isn't.")]),
+    ("_en5_dlg_world", "Life in the World", "Food types; ordering in a restaurant; countable/uncountable nouns", [("Would you like some tea?", "Yes, please. I like it with lemon."), ("Can I have a glass of water, please?", "Sure. Here you are."),
+      ("How many eggs are there?", "There are six eggs."), ("How much milk is there?", "There is a lot of milk."), ("What would you like to eat?", "I'd like a chicken sandwich, please."), ("Have you got any bananas?", "Yes, I have got five bananas.")]),
+    ("_en5_dlg_nature", "Life in Nature", "Types of animals; habitats; Can/must", [("What can a bird do?", "It can fly."), ("Where does a polar bear live?", "It lives in the Arctic."), ("Which animal is faster, a cheetah or a turtle?", "A cheetah is faster than a turtle."),
+      ("What must we do in the forest?", "We must keep it clean."), ("What does a giraffe eat?", "It eats leaves."), ("Which is the tallest animal?", "The giraffe is the tallest animal.")]),
+    ("_en5_dlg_space", "Life in the Universe & Future", "Continents and climate; seasons; school holidays; Be going to", [("What is the weather like in summer?", "It is hot and sunny."), ("What are you going to do in the holidays?", "I am going to visit my grandparents."),
+      ("Which planet is the Red Planet?", "It is Mars."), ("How many continents are there?", "There are seven continents."), ("What season comes after winter?", "Spring comes after winter."), ("Where do we live?", "We live on Planet Earth.")]),
+]
+for _n, _u, _t, _p in _P5_DLG:
+    _f = _p5_fam(_n, "İngilizce", _u, _t, _p, "Choose the best reply to the question:\n“{k}”", "Which question fits the reply?\n“{v}”", "Question", "Reply", en=True)
+    _reg5(_f, _EF_GENS, (_u,), 2)
+
+
+def _en5_prof(subject):
+    nm = random.sample(["Ali", "Ece", "Mert", "Zeynep", "Can", "Elif", "Deniz", "Selin"], 4)
+    ag = random.sample([9, 10, 11, 12, 13], 4)
+    hb = random.sample(["swimming", "painting", "chess", "football", "reading", "dancing"], 4)
+    sb = random.sample(["Maths", "Science", "English", "Music", "Art", "P.E."], 4)
+    sh = {"type": "table", "title": "Class club cards", "headers": ["Name", "Age", "Hobby", "Favourite subject"], "rows": [[nm[i], str(ag[i]), hb[i], sb[i]] for i in range(4)]}
+    i = random.randrange(4)
+    k = random.choice(["hobby", "subj", "diff", "sum", "older"])
+    T = "Family Life: Hobbies and activities"
+    if k == "hobby":
+        q, ans, ex = f"How old is the child who likes {hb[i]}?", ag[i], f"The child who likes {hb[i]} is {nm[i]}, {ag[i]} years old."
+    elif k == "subj":
+        q, ans, ex = f"How old is the child whose favourite subject is {sb[i]}?", ag[i], f"{nm[i]}'s favourite subject is {sb[i]}; {nm[i]} is {ag[i]} years old."
+    elif k == "diff":
+        a, b = random.sample(range(4), 2)
+        q, ans, ex = f"How many years is the difference between {nm[a]}'s and {nm[b]}'s ages?", abs(ag[a] - ag[b]), f"{max(ag[a], ag[b])} − {min(ag[a], ag[b])} = {abs(ag[a] - ag[b])}."
+    elif k == "sum":
+        a, b = random.sample(range(4), 2)
+        q, ans, ex = f"What is the total age of {nm[a]} and {nm[b]}?", ag[a] + ag[b], f"{ag[a]} + {ag[b]} = {ag[a] + ag[b]}."
+    else:
+        q, ans, ex = f"How many children are older than {nm[i]}?", sum(1 for x in ag if x > ag[i]), f"Children older than {ag[i]}: {sum(1 for x in ag if x > ag[i])}."
+    o = _mf_opts(ans, [ans + 1, ans + 2, ans - 1, ans - 2, ans + 3, ans + 4], str, sort=True)
+    return _mf_raw(subject, T, "Look at the table.\n" + q, o, ex, shape=sh) if o else None
+
+
+def _tb(r, sh):
+    if r:
+        r["shape"] = sh
+    return r
+
+
+def _en5_menu(subject):
+    it = random.sample([("sandwich", 30), ("pizza", 60), ("salad", 25), ("soup", 20), ("juice", 15), ("tea", 10), ("cake", 35), ("ice cream", 20)], 4)
+    sh = {"type": "table", "title": "Cafe menu (TL)", "headers": ["Food / drink", "Price (TL)"], "rows": [[a, str(b)] for a, b in it]}
+    a, b = random.sample(it, 2)
+    k = random.choice(["sum", "change", "diff"])
+    if k == "sum":
+        ans, q = a[1] + b[1], f"How much are a {a[0]} and a {b[0]}?"
+        ex = f"{a[1]} + {b[1]} = {ans} TL."
+    elif k == "change":
+        pay = 100
+        ans, q = pay - a[1] - b[1], f"Ali buys a {a[0]} and a {b[0]}. He pays 100 TL. How much change does he get?"
+        ex = f"{a[1]} + {b[1]} = {a[1] + b[1]}; 100 − {a[1] + b[1]} = {ans} TL."
+    else:
+        ans, q = abs(a[1] - b[1]), f"How much more is the {(a if a[1] > b[1] else b)[0]} than the {(b if a[1] > b[1] else a)[0]}?"
+        ex = f"{max(a[1], b[1])} − {min(a[1], b[1])} = {ans} TL."
+        if ans == 0:
+            return None
+    o = _mf_opts(ans, [ans + 5, ans - 5, ans + 10, ans - 10, ans + 15], lambda v: f"{v} TL", sort=True)
+    return _mf_raw(subject, "Life in the World: Ordering in a restaurant", "Look at the menu.\n" + q, o, ex, shape=sh) if o else None
+
+
+def _en5_tt(subject):
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+    sbj = ["Maths", "Science", "English", "Music", "Art", "P.E.", "Turkish"]
+    rows = [[d] + random.sample(sbj, 3) for d in days]
+    sh = {"type": "table", "title": "Timetable", "headers": ["Day", "1st lesson", "2nd lesson", "3rd lesson"], "rows": rows}
+    T = "Classroom Life: Timetable"
+    k = random.choice(["count", "day", "first"])
+    if k == "count":
+        sj = random.choice(sbj)
+        ans = sum(r[1:].count(sj) for r in rows)
+        q, ex = f"How many {sj} lessons are there in the timetable in a week?", f"{sj} appears {ans} times in the timetable."
+    elif k == "day":
+        sj = random.choice(sbj)
+        ans = sum(1 for r in rows if sj in r[1:])
+        q, ex = f"On how many days is there a {sj} lesson?", f"{sj} lessons are on {ans} different days."
+    else:
+        sj = random.choice(sbj)
+        ans = sum(1 for r in rows if r[1] == sj)
+        q, ex = f"On how many days is the 1st lesson {sj}?", f"The 1st lesson is {sj} on {ans} days."
+    o = _mf_opts(ans, [ans + 1, ans + 2, ans + 3, ans - 1, ans - 2], str, sort=True)
+    return _mf_raw(subject, T, "Look at the timetable.\n" + q, o, ex, shape=sh) if o else None
+
+
+_E5_SVO = [("She", "plays", "tennis"), ("He", "drinks", "milk"), ("They", "watch", "cartoons"), ("My mother", "cooks", "dinner"), ("We", "study", "English"), ("The boy", "reads", "a book"), ("Ali", "washes", "the dishes"), ("The cat", "drinks", "water")]
+
+
+def _en5_order(subject):
+    s, v, o = random.choice(_E5_SVO)
+    ok = f"{s} {v} {o}."
+    ws = [("The " + s[4:] if False else s), v, o]
+    perms = []
+    import itertools
+    for p in itertools.permutations(range(3)):
+        t = " ".join(ws[i] for i in p)
+        t = t[0].upper() + t[1:] + "."
+        if t != ok:
+            perms.append(t)
+    wr = random.sample(perms, 3)
+    return _fact_q(subject, "School Life: Simple Present", "Which sentence is in the correct order?", ok, wr, f"Correct word order: subject + verb + object → {ok}")
+
+
+for _f, _u, _kw in ((_en5_prof, "Family Life", ("family life",)), (_en5_menu, "Life in the World", ("life in the world",)), (_en5_tt, "Classroom Life", ("classroom life",)), (_en5_order, "School Life", ("school life",))):
+    _f.ITEM = _u
+    _reg5(_f, _EF_GENS, _kw, 2)
+
+
+# --- MATEMATİK (5. sınıf): olasılık ve temel geometri için yeni kalıplar
+def _mf5_pr_zar_say(subject):
+    ev = [("çift sayı gelmesi", 3, "2, 4, 6"), ("tek sayı gelmesi", 3, "1, 3, 5"), ("3'ten büyük bir sayı gelmesi", 3, "4, 5, 6"), ("4'ten küçük bir sayı gelmesi", 3, "1, 2, 3"),
+          ("5'ten büyük bir sayı gelmesi", 1, "6"), ("2'den büyük bir sayı gelmesi", 4, "3, 4, 5, 6"), ("6'dan küçük bir sayı gelmesi", 5, "1, 2, 3, 4, 5"), ("3 ya da 4 gelmesi", 2, "3, 4")]
+    t, n, lst = random.choice(ev)
+    q = f"Hilesiz bir zar atılıyor. Üst yüze {t} olayının gerçekleşmesini sağlayan kaç farklı sonuç vardır?"
+    o = _mf_opts(n, [n + 1, n - 1, n + 2, 6, 2], str, sort=True)
+    return _mf_raw(subject, _PR_T, q, o, f"Uygun sonuçlar: {lst}. Toplam {n} sonuç vardır.") if o else None
+
+
+def _mf5_pr_para_tablo(subject):
+    nm = random.sample(["Ali", "Ece", "Mert", "Zeynep", "Can", "Elif"], 3)
+    tot = random.choice([20, 30, 40])
+    tu = [random.randint(tot // 2 - 6, tot // 2 + 6) for _ in nm]
+    sh = {"type": "table", "title": f"Madeni para deneyi ({tot} atış)", "headers": ["Öğrenci", "Tura", "Yazı"], "rows": [[n, str(t), str(tot - t)] for n, t in zip(nm, tu)]}
+    i = random.randrange(3)
+    k = random.choice(["fark", "tura2", "en"])
+    if k == "fark":
+        ans, q, ex = abs(tu[i] - (tot - tu[i])), f"Tabloya göre {nm[i]}'in deneyinde tura ile yazı sayıları arasındaki fark kaçtır?", f"|{tu[i]} − {tot - tu[i]}| = {abs(tu[i] - (tot - tu[i]))}."
+        if ans == 0:
+            return None
+    elif k == "tura2":
+        a, b = random.sample(range(3), 2)
+        ans, q, ex = tu[a] + tu[b], f"Tabloya göre {nm[a]} ve {nm[b]}'in deneyinde gelen toplam tura sayısı kaçtır?", f"{tu[a]} + {tu[b]} = {tu[a] + tu[b]}."
+    else:
+        if len(set(tu)) < 3:
+            return None
+        j = tu.index(max(tu))
+        o = _mf_opts(nm[j], [x for x in nm if x != nm[j]] + ["Murat"], str, sort=False)
+        return _mf_raw(subject, _PR_T, "Tabloya göre hangi öğrencinin deneyinde en çok tura gelmiştir?", o, f"En çok tura {nm[j]}'in deneyinde gelmiştir ({tu[j]}).", shape=sh) if o else None
+    o = _mf_opts(ans, [ans + 1, ans + 2, ans - 1, ans - 2, ans + 4], str, sort=True)
+    return _mf_raw(subject, _PR_T, q, o, ex, shape=sh) if o else None
+
+
+def _mf5_pr_torba_kars(subject):
+    ca, cb = random.sample(["Kırmızı", "Mavi", "Sarı", "Yeşil"], 2)[0], None
+    a1, a2 = random.randint(1, 6), random.randint(2, 7)
+    b1, b2 = random.randint(1, 6), random.randint(2, 7)
+    na, nb = a1 + a2, b1 + b2
+    if a1 * nb == b1 * na:
+        return None
+    sh = {"type": "table", "title": "Torbalardaki bilyeler", "headers": ["Torba", "Kırmızı", "Mavi"], "rows": [["A", str(a1), str(a2)], ["B", str(b1), str(b2)]]}
+    ans = "A torbası" if a1 * nb > b1 * na else "B torbası"
+    o = _mf_opts(ans, ["B torbası" if ans == "A torbası" else "A torbası", "İkisinde de eşit", "Karşılaştırılamaz"], str, sort=False)
+    ex = f"A'da kırmızı olasılığı {a1}/{na}, B'de {b1}/{nb}. Ortak paydaya getirince {a1 * nb}/{na * nb} ve {b1 * na}/{na * nb}; büyük olan {ans[0]} torbasıdır."
+    return _mf_raw(subject, _PR_T, "Tabloda iki torbadaki bilye sayıları verilmiştir. Her torbadan gözü kapalı birer bilye çekilecektir.\nBuna göre hangi torbadan kırmızı bilye çekme olasılığı daha yüksektir?", o, ex, shape=sh) if o else None
+
+
+def _mf5_pr_kesir(subject):
+    from math import gcd
+    cs = random.sample(["Kırmızı", "Mavi", "Sarı", "Yeşil"], 3)
+    ns = [random.randint(1, 6) for _ in cs]
+    tot = sum(ns)
+    i = random.randrange(3)
+    sh = {"type": "table", "title": "Kutudaki toplar", "headers": ["Renk", "Adet"], "rows": [[c, str(n)] for c, n in zip(cs, ns)]}
+    g = gcd(ns[i], tot)
+    ans = f"{ns[i] // g}/{tot // g}" if tot // g != 1 else "1"
+    if ns[i] == tot:
+        return None
+    wr = [f"{ns[i]}/{tot + 1}", f"{tot - ns[i]}/{tot}", f"{ns[i]}/{ns[(i + 1) % 3]}", f"1/{tot}", f"{ns[i] + 1}/{tot}"]
+    wr = [w for w in wr if w != ans and w != f"{ns[i]}/{tot}"] if g > 1 else [w for w in wr if w != ans]
+    o = _mf_opts(ans, wr, str, sort=False)
+    ex = f"Toplam {tot} top vardır; {cs[i].lower()} top sayısı {ns[i]}. Olasılık = {ns[i]}/{tot}" + (f" = {ans}." if g > 1 else ".")
+    return _mf_raw(subject, _PR_T, f"Tabloda bir kutudaki renkli toplar verilmiştir. Kutudan gözü kapalı bir top çekiliyor.\nÇekilen topun {cs[i].lower()} olma olasılığı aşağıdakilerden hangisidir?", o, ex, shape=sh) if o else None
+
+
+def _mf5_tg_kesis(subject):
+    n = random.choice([2, 3, 4, 5])
+    ans = n * (n - 1) // 2
+    q = f"Bir düzlemde birbirine paralel olmayan ve aynı noktadan geçmeyen {n} doğru çiziliyor. Bu doğrular en çok kaç farklı noktada kesişir?"
+    return _mfn("Paralel ve dik doğrular", q, ans, _wrongs_num(ans, [1, 2, 3]) + [n, 2 * n], f"Her doğru çifti bir noktada kesişir: {n} × {n - 1} ÷ 2 = {ans}.", sort=True)
+
+
+def _mf5_tg_dogru_say(subject):
+    n = random.choice([3, 4, 5, 6])
+    ad = ", ".join("ABCDEF"[:n])
+    ans = n * (n - 1) // 2
+    q = f"Bir doğru üzerinde sırasıyla {ad} noktaları işaretlenmiştir. Bu noktalardan ikisini uç kabul eden kaç farklı doğru parçası adlandırılabilir?"
+    return _mfn("Doğru, ışın, doğru parçası", q, ans, _wrongs_num(ans, [1, 2, 3]) + [n, 2 * n], f"Nokta çiftleri doğru parçasını verir: {n} × {n - 1} ÷ 2 = {ans}.", sort=True)
+
+
+def _mf5_tg_ifade(subject):
+    it = [("Aralarındaki uzaklık her yerde aynı olan ve hiç kesişmeyen iki doğru", "paralel doğrular"), ("Kesiştiklerinde dik açı oluşturan iki doğru", "dik doğrular"),
+          ("Bir noktadan başlayıp bir yönde sonsuza giden çizgi", "ışın"), ("İki ucu belli olan düz çizgi", "doğru parçası"), ("Her iki yönde sonsuza uzanan düz çizgi", "doğru")]
+    pick = random.sample(it, 4)
+    lab = _L5[:4]
+    i = random.randrange(4)
+    sh = {"type": "table", "title": "Geometrik çizimler", "headers": ["Harf", "Tanım"], "rows": [[lab[j], pick[j][0]] for j in range(4)]}
+    nm = pick[i][1]
+    return _mf_raw(subject, "Doğru, ışın, doğru parçası", f"Tabloda dört tanım harflerle gösterilmiştir.\nBuna göre {nm} hangi harfle gösterilen tanımla ilgilidir?", (lab, lab[i]), f"{lab[i]} harfli tanım {nm} için söylenir.", shape=sh)
+
+
+for _f, _kw, _d, _code in ((_mf5_pr_zar_say, ("olasılık",), 2, ["MAT.5.6.2"]), (_mf5_pr_para_tablo, ("olasılık",), 2, ["MAT.5.6.2"]), (_mf5_pr_torba_kars, ("olasılık",), 3, ["MAT.5.6.2"]),
+                           (_mf5_pr_kesir, ("olasılık",), 3, ["MAT.5.6.2"]), (_mf5_tg_kesis, ("paralel ve dik doğrular",), 3, ["MAT.5.3.1"]), (_mf5_tg_dogru_say, ("doğru, ışın, doğru parçası",), 2, ["MAT.5.3.1"]),
+                           (_mf5_tg_ifade, ("doğru, ışın, doğru parçası", "paralel ve dik doğrular"), 2, ["MAT.5.3.1"])):
+    _MF_GENS.append((_vy_wrap(_f), _kw, (5,)))
+    _DIFF_OF[_f.__name__] = _d
+    _MF_ITEMCODE[_f.__name__] = _code
+    _G5_ONLY.add(_f.__name__)
+
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",
@@ -43332,7 +43812,7 @@ def home():
              ("hizli", "violet", "📖 Hızlı Okuma", "Hızını ölç, teknik öğren, 14 günde gelişimini gör", "hizli"),
              ("challenge", "amber", "🏁 Meydan Okuma", "Haftalık hedefler, aylık sezon, madalya ve aile sıralaması", "challenge")]
     theme.cells(tools, 3, lambda x: theme.card(f"tool_{x[0]}", x[1], x[2], x[3], _tool_go, (x[4],)))
-    st.caption("Sürüm: 2026-12-06 · 6. sınıf havuzu güncel (Mat 6.4.1/6.4.4 yeni)")
+    st.caption("Sürüm: 2026-12-07 · 5. sınıf çeşitlilik (Fen/Sosyal/Din/İng/Mat yeni kalıplar)")
 
 
 def _tool_go(page):

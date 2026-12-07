@@ -706,3 +706,12 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Toplam (5. sınıf karşılaştırması): Matematik 23 028 (5.: 19 778), Fen 19 915 (18 320), Türkçe 13 060 (8 784), Sosyal 12 034 (6 549), İngilizce 9 364 (6 723), Din 8 430 (4 480). En küçük ünite 740 soru. pool/6 = 2,4 MB (pool/5 = 4,9 MB).
 - Örneklem denetimi (her dersten 1 500 rastgele soru): "şekil var ama metindeki değer şekilde yok" Matematik %13, Fen %3; kalanı sorunun kendi parametreleri (bölen "3 ile", "5 günlük ortalama", "2 saat çalışırsa"), ders bilgisi hataları değil. Sosyal "görsel diyor ama yok" uyarısı yanlış alarm (I/II/III önermelerinde "fotoğraf" sözcüğü).
 - Uyarı: sayı çok arttı ama çeşitlilik aynı kalıplardan; metin kalıbı çeşidi 5. sınıfla benzer düzeyde yüksek tekrar içerir. Öğretmen kontrolü hâlâ yok.
+
+## 5. sınıf: çeşitlilik artırıldı (yeni soru kalıpları)
+- Ölçüm (ünite başına farklı metin kalıbı sayısı) en zayıf yerler: İngilizce 167–394, Sosyal 323–461, Din 368–570, Fen Hücre Organelleri/Destek ve Hareket/Hücre ve Yapı Düzeyleri, Matematik Veriden Olasılığa.
+- Yeni `_p5_fam` motoru (kavram–açıklama bankası): her aile 4–5 farklı soru biçimi üretir (kavram→açıklama, açıklama→kavram, tabloda "?" doldurma, tabloda harfle eşleştirme, senaryo). Tablolarda "?" ya da harf cevabı olduğu için cevap görselde yazılı değildir.
+- Fen: `_ff5_org_gorev`, `_ff5_dh_gorev`, `_ff5_yd_gorev`. Sosyal: 6 ünite için `_sf5_*_kavram/_kurum`. Din: `_df5_allah_isim/_namaz_terim/_kuran_kavram/_peygamber/_mimari`, tablolu hesaplı `_df5_rekat`, `_df5_sure`.
+- İngilizce (8 ünite): `_en5_def_*` (tanım–sözcük), `_en5_dlg_*` (soru–cevap diyalogu), tablolu `_en5_prof` (kart tablosu, yaş hesapları), `_en5_menu` (fiyat), `_en5_tt` (ders programı sayma), `_en5_order` (cümle sırası).
+- Matematik: olasılık `_mf5_pr_zar_say`, `_mf5_pr_para_tablo`, `_mf5_pr_torba_kars`, `_mf5_pr_kesir`; geometri `_mf5_tg_kesis`, `_mf5_tg_dogru_say`, `_mf5_tg_ifade`.
+- Bu aileler `_G5_ONLY` kümesinde: yalnız 5. sınıf havuzuna girer (`build_local_pool.py` diğer sınıflardan eler). Havuza yaklaşık 2 400 yeni soru eklendi.
+- Not: gizli-cevap kuralı (`leaks_answer`) nedeniyle cevabı tabloda aynen yazan "tablodan oku" soruları elendi; İngilizce tablo soruları sayı/hesap istiyor.
