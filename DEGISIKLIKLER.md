@@ -714,4 +714,5 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - İngilizce (8 ünite): `_en5_def_*` (tanım–sözcük), `_en5_dlg_*` (soru–cevap diyalogu), tablolu `_en5_prof` (kart tablosu, yaş hesapları), `_en5_menu` (fiyat), `_en5_tt` (ders programı sayma), `_en5_order` (cümle sırası).
 - Matematik: olasılık `_mf5_pr_zar_say`, `_mf5_pr_para_tablo`, `_mf5_pr_torba_kars`, `_mf5_pr_kesir`; geometri `_mf5_tg_kesis`, `_mf5_tg_dogru_say`, `_mf5_tg_ifade`.
 - Bu aileler `_G5_ONLY` kümesinde: yalnız 5. sınıf havuzuna girer (`build_local_pool.py` diğer sınıflardan eler). Havuza yaklaşık 2 400 yeni soru eklendi.
+- İngilizce (2. aşama): 10 dilbilgisi boşluk doldurma ailesi `_en5_gap_*` (Simple Present, mustn't/imperatives, there is/are, question tag, Present Progressive, comparatives, possessive, much/many/have got, can/must, be going to) ve 8 okuma parçası ailesi `_en5_rd_*` (kısa metin + 3-4 soru türü; yerine göre isim/saat/gün/yer değişir).
 - Not: gizli-cevap kuralı (`leaks_answer`) nedeniyle cevabı tabloda aynen yazan "tablodan oku" soruları elendi; İngilizce tablo soruları sayı/hesap istiyor.

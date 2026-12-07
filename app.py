@@ -39592,6 +39592,257 @@ for _f, _kw, _d, _code in ((_mf5_pr_zar_say, ("olasılık",), 2, ["MAT.5.6.2"]),
 
 
 
+# ---- 5. SINIF İNGİLİZCE (2): dilbilgisi boşluk doldurma + okuma parçası aileleri
+_B5 = ["Ali", "Mert", "Can", "Emre", "Burak"]
+_G5N = ["Ece", "Zeynep", "Elif", "Selin", "Defne"]
+
+
+def _per5():
+    if random.random() < 0.5:
+        n = random.choice(_B5)
+        return n, "He", "his", "him"
+    n = random.choice(_G5N)
+    return n, "She", "her", "her"
+
+
+def _gap5(name, unit, topic, gen):
+    def fn(subject):
+        r = gen()
+        if not r:
+            return None
+        q, c, w, ex = r
+        return _fact_q(subject, unit + ": " + topic, q, c, w, ex)
+    fn.__name__ = name
+    fn.ITEM = unit
+    return fn
+
+
+def _g_sp():
+    verbs = [("play", "plays", "tennis"), ("watch", "watches", "cartoons"), ("study", "studies", "English"), ("read", "reads", "comic books"), ("drink", "drinks", "milk"), ("do", "does", "homework")]
+    v, v3, o = random.choice(verbs)
+    sing = random.random() < 0.5
+    s = random.choice(["She", "He", "My brother", "Ali", "Our teacher"]) if sing else random.choice(["I", "You", "We", "They", "My friends"])
+    c = v3 if sing else v
+    w = [v if sing else v3, v + "ing" if not v.endswith("e") else v + "ing", "is " + v]
+    if v == "do":
+        w = [v if sing else v3, "doing", "is do"]
+    day = random.choice(["every day", "on Mondays", "every evening", "after school"])
+    return f"{s} ___ {o} {day}.", c, w, f"Simple Present: {'he/she/it' if sing else 'I/you/we/they'} ile {c} kullanılır."
+
+
+def _g_mustnt():
+    it = [("You ___ run in the corridor.", "mustn't", ["must", "can", "are"], "Yasak için mustn't kullanılır."), ("Students ___ shout in the library.", "mustn't", ["must", "can", "do"], "Kütüphanede bağırmak yasaktır: mustn't."),
+          ("We ___ eat in the classroom.", "can't", ["can", "must", "do"], "Yasak/izin verilmeyen durum için can't kullanılır."), ("You ___ be late for school.", "mustn't", ["must", "can", "are"], "Geç kalmak yasak: mustn't."),
+          ("Students ___ wear a uniform in our school.", "must", ["mustn't", "can't", "don't"], "Zorunluluk için must kullanılır."), ("___ quiet in the library, please.", "Be", ["Are", "Is", "Being"], "Emir cümlesinde fiilin yalın hâli kullanılır: Be quiet."),
+          ("___ your hands before lunch.", "Wash", ["Washes", "Washing", "To wash"], "Emir cümlesi yalın fiille kurulur."), ("___ run in the corridor!", "Don't", ["Doesn't", "Not", "Aren't"], "Olumsuz emir: Don't + fiil.")]
+    return random.choice(it)
+
+
+def _g_there():
+    n = random.choice([1, 2, 3, 4, 5])
+    ob = random.choice([("pen", "pens"), ("book", "books"), ("chair", "chairs"), ("ruler", "rulers"), ("eraser", "erasers")])
+    pl = random.choice(["on the desk", "in my bag", "in the classroom", "on the shelf"])
+    if random.random() < 0.5:
+        c = "is" if n == 1 else "are"
+        w = ["are" if n == 1 else "is", "have", "has"]
+        w = [x for x in w if x != c]
+        return f"There ___ {n} {ob[0] if n == 1 else ob[1]} {pl}.", c, w, "Tekil isimle there is, çoğul isimle there are kullanılır."
+    c = "Is" if n == 1 else "Are"
+    return f"___ there {'a ' + ob[0] if n == 1 else 'any ' + ob[1]} {pl}?", c, ["Are" if n == 1 else "Is", "Do", "Does"], "Soruda is/are there başa gelir: " + ("Is there a ..." if n == 1 else "Are there any ...")
+
+
+def _g_tag():
+    it = [("She likes pizza, ___?", "doesn't she", ["does she", "isn't she", "don't she"]), ("You play football, ___?", "don't you", ["do you", "aren't you", "doesn't you"]), ("He gets up early, ___?", "doesn't he", ["does he", "isn't he", "don't he"]),
+          ("They live in Izmir, ___?", "don't they", ["do they", "aren't they", "doesn't they"]), ("We have English on Monday, ___?", "don't we", ["do we", "aren't we", "doesn't we"]), ("Ali doesn't like fish, ___?", "does he", ["doesn't he", "is he", "do he"]),
+          ("You don't eat breakfast, ___?", "do you", ["don't you", "are you", "does you"]), ("Ece walks to school, ___?", "doesn't she", ["does she", "isn't she", "don't she"])]
+    q, c, w = random.choice(it)
+    return q, c, w, "Question tag: olumlu cümleye olumsuz, olumsuz cümleye olumlu tag gelir; fiil Simple Present'e uyar."
+
+
+def _g_pp():
+    n, P, _p, _o = _per5()
+    v = random.choice([("play", "playing", "football"), ("read", "reading", "a book"), ("watch", "watching", "TV"), ("cook", "cooking", "dinner"), ("paint", "painting", "a picture")])
+    s = random.choice([n, "My brother", "My sister", "The children", "My parents", "I", "You", "We"])
+    aux = {"I": "am", "You": "are", "We": "are", "The children": "are", "My parents": "are"}.get(s, "is")
+    c = f"{aux} {v[1]}"
+    w = [f"{v[0]}s", f"{'is' if aux != 'is' else 'are'} {v[1]}", f"{aux} {v[0]}"]
+    return f"{s} ___ {v[2]} now.", c, w, f"Present Progressive: {aux} + fiil-ing."
+
+
+def _g_comp():
+    it = [("A plane is ___ than a car.", "faster", ["more fast", "fastest", "fast"]), ("My bag is ___ than your bag.", "bigger", ["more big", "biggest", "big"]), ("Maths is ___ than Art for me.", "more difficult", ["difficulter", "most difficult", "difficult"]),
+          ("This house is ___ than that house.", "smaller", ["more small", "smallest", "small"]), ("A bike is ___ than a car.", "cheaper", ["more cheap", "cheapest", "cheap"]), ("This film is ___ than that film.", "more interesting", ["interestinger", "most interesting", "interesting"]),
+          ("The park is ___ than the school.", "bigger", ["more big", "biggest", "big"]), ("Winter is ___ than autumn.", "colder", ["more cold", "coldest", "cold"])]
+    q, c, w = random.choice(it)
+    return q, c, w, "Karşılaştırmada kısa sıfatlara -er, uzun sıfatlara more eklenir; arkasından than gelir."
+
+
+def _g_poss():
+    nm = random.choice(_B5 + _G5N)
+    ob = random.choice(["bag", "bike", "book", "pencil case", "house", "dog"])
+    it = random.choice([(f"This is ___ {ob}.", f"{nm}'s", [nm, f"{nm} is", f"of {nm}"], "Sahiplik için 's takısı kullanılır.")])
+    return it
+
+
+def _g_much():
+    it = [("How ___ apples are there?", "many", ["much", "a", "any"]), ("How ___ milk is there in the glass?", "much", ["many", "a", "some"]), ("How ___ eggs do you need?", "many", ["much", "a", "any"]),
+          ("How ___ water is there in the bottle?", "much", ["many", "an", "few"]), ("There isn't ___ sugar in the bowl.", "any", ["a", "an", "many"]), ("I would like ___ orange juice, please.", "some", ["many", "an", "a few"]),
+          ("She has got two ___.", "sisters", ["sister", "a sister", "sistres"]), ("He ___ got a new bike.", "has", ["have", "is", "does"]), ("They ___ got a big garden.", "have", ["has", "are", "does"]), ("___ I open the window, please?", "Can", ["Do", "Am", "Are"])]
+    q, c, w = random.choice(it)
+    return q, c, w, "Sayılabilen isimle many, sayılamayanla much; have got: he/she/it → has got, diğerleri → have got; izin istemek için Can I...?"
+
+
+def _g_cm():
+    it = [("Birds ___ fly.", "can", ["must", "mustn't", "are"]), ("Fish ___ live on land.", "can't", ["can", "must", "are"]), ("We ___ keep the forest clean.", "must", ["can't", "are", "mustn't"]), ("The cheetah is the ___ animal in the world.", "fastest", ["faster", "more fast", "fast"]),
+          ("An elephant is ___ than a horse.", "bigger", ["biggest", "more big", "big"]), ("The giraffe is the ___ animal.", "tallest", ["taller", "more tall", "tall"]), ("A rabbit is ___ than a turtle.", "faster", ["fastest", "more fast", "fast"]), ("We ___ throw rubbish in the forest.", "mustn't", ["must", "can", "are"])]
+    q, c, w = random.choice(it)
+    return q, c, w, "can/can't yetenek, must/mustn't zorunluluk-yasak; sıfatlarda -er (karşılaştırma) ve the -est (üstünlük)."
+
+
+def _g_goingto():
+    n, P, _p, _o = _per5()
+    s = random.choice([("I", "am"), ("We", "are"), ("They", "are"), (n, "is"), ("My family", "is"), ("You", "are")])
+    act = random.choice(["visit my grandparents", "have a picnic", "go to the beach", "play football", "read a book", "watch a film"])
+    fut = random.choice(["next week", "in the summer holiday", "tomorrow", "this weekend"])
+    c = f"{s[1]} going to"
+    w = [f"{'are' if s[1] != 'are' else 'is'} going to", f"{s[1]} going", f"{s[1]} go to"]
+    return f"{s[0]} ___ {act} {fut}.", c, w, "Be going to + fiil: gelecekteki planlar için kullanılır; be fiili özneye uyar."
+
+
+for _n, _u, _t, _g in (("_en5_gap_sp", "School Life", "Simple Present", _g_sp), ("_en5_gap_rule", "School Life", "Mustn't/can't; Imperatives", _g_mustnt), ("_en5_gap_there", "Classroom Life", "There is/are", _g_there),
+                       ("_en5_gap_tag", "Personal Life", "Question tags", _g_tag), ("_en5_gap_pp", "Family Life", "Present Progressive", _g_pp), ("_en5_gap_comp", "Life in the Neighbourhood & City", "Comparatives", _g_comp),
+                       ("_en5_gap_poss", "Life in the Neighbourhood & City", "Possessive 's", _g_poss), ("_en5_gap_much", "Life in the World", "Countable/uncountable nouns; Have got; Can for permission", _g_much),
+                       ("_en5_gap_cm", "Life in Nature", "Can/must; Comparatives and superlatives", _g_cm), ("_en5_gap_goingto", "Life in the Universe & Future", "Be going to", _g_goingto)):
+    _f = _gap5(_n, _u, _t, _g)
+    _reg5(_f, _EF_GENS, (_u,), 2)
+
+
+def _rd5(name, unit, topic, gen):
+    def fn(subject):
+        r = gen()
+        if not r:
+            return None
+        passage, qs = r
+        q, c, w, ex = random.choice(qs)
+        w = [x for x in w if x != c]
+        return _fact_q(subject, unit + ": " + topic, q, c, w, ex, passage=passage)
+    fn.__name__ = name
+    fn.ITEM = unit
+    return fn
+
+
+def _r_school():
+    n, P, pos, _o = _per5()
+    club = random.choice(["chess", "drama", "music", "science", "football", "art"])
+    day = random.choice(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"])
+    t = random.choice(["three", "four", "half past three", "two"])
+    pl = random.choice(["library", "gym", "art room", "music room", "garden"])
+    it = random.choice(["a notebook", "a pencil case", "a ball", "a drink"])
+    p = f"{n} is in the {club} club. The club meets on {day}s at {t} o'clock in the {pl}. {P} always brings {it}."
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+    return p, [(f"When does the {club} club meet?", f"On {day}s", [f"On {d}s" for d in days if d != day][:3], f"Metinde kulüp {day} günleri toplanıyor."),
+               (f"Where does the {club} club meet?", f"In the {pl}", [f"In the {x}" for x in ["library", "gym", "art room", "music room", "garden"] if x != pl][:3], f"Metinde kulüp {pl} içinde toplanıyor."),
+               (f"What does {n} always bring?", it[0].upper() + it[1:], [x[0].upper() + x[1:] for x in ["a notebook", "a pencil case", "a ball", "a drink"] if x != it][:3], f"Metinde {n} her zaman {it} getiriyor.")]
+
+
+def _r_class():
+    n, P, pos, _o = _per5()
+    s1, s2 = random.sample(["Maths", "Science", "English", "Music", "Art", "Turkish"], 2)
+    d = random.choice(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"])
+    lt = random.choice(["twelve o'clock", "half past twelve", "one o'clock"])
+    p = f"{n}'s favourite subject is {s1}. On {d}s {P.lower()} has {s1} and {s2}. {P} has lunch at {lt}."
+    subs = ["Maths", "Science", "English", "Music", "Art", "Turkish"]
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+    return p, [(f"What is {n}'s favourite subject?", s1, [x for x in subs if x != s1][:3], f"Metinde sevilen ders {s1}."),
+               (f"When does {n} have {s1} and {s2}?", f"On {d}s", [f"On {x}s" for x in days if x != d][:3], f"Metne göre bu dersler {d} günü."),
+               (f"What time does {n} have lunch?", lt[0].upper() + lt[1:], [x[0].upper() + x[1:] for x in ["twelve o'clock", "half past twelve", "one o'clock", "half past one"] if x != lt][:3], f"Metinde öğle yemeği saati {lt}.")]
+
+
+def _r_routine():
+    n, P, pos, _o = _per5()
+    t1 = random.choice(["six thirty", "seven o'clock", "seven thirty"])
+    by = random.choice(["by bus", "by bike", "on foot", "by car"])
+    do = random.choice(["brushes her teeth", "has breakfast", "reads a comic book", "feeds the cat"])
+    do = do.replace("her", pos)
+    adv = random.choice(["always", "usually", "sometimes", "never"])
+    p = f"{n} wakes up at {t1}. After that {P.lower()} {do}. {P} {adv} goes to school {by}."
+    bys = ["by bus", "by bike", "on foot", "by car"]
+    ts = ["six thirty", "seven o'clock", "seven thirty", "eight o'clock"]
+    advs = ["always", "usually", "sometimes", "never"]
+    return p, [(f"What time does {n} wake up?", t1[0].upper() + t1[1:], [x[0].upper() + x[1:] for x in ts if x != t1][:3], f"Metinde uyanma saati {t1}."),
+               (f"How does {n} go to school?", by[0].upper() + by[1:], [x[0].upper() + x[1:] for x in bys if x != by][:3], f"Metinde okula {by} gidiyor."),
+               (f"How often does {n} go to school {by}?", adv[0].upper() + adv[1:], [x[0].upper() + x[1:] for x in advs if x != adv][:3], f"Metindeki sıklık zarfı {adv}.")]
+
+
+def _r_family():
+    j = random.sample(["doctor", "teacher", "nurse", "engineer", "baker", "pilot"], 2)
+    n = random.choice(_B5)
+    hb = random.choice(["football", "chess", "swimming", "painting"])
+    p = f"In my family there are four people. My father is a {j[0]}. My mother is a {j[1]}. My brother {n} likes {hb}."
+    alljobs = ["doctor", "teacher", "nurse", "engineer", "baker", "pilot"]
+    hbs = ["football", "chess", "swimming", "painting"]
+    return p, [("What is the writer's father's job?", j[0], [x for x in alljobs if x != j[0]][:3], f"Metinde baba {j[0]}."), ("What is the writer's mother's job?", j[1], [x for x in alljobs if x != j[1]][:3], f"Metinde anne {j[1]}."),
+               (f"What does {n} like?", hb, [x for x in hbs if x != hb][:3], f"Metinde {n} {hb} seviyor."), ("How many people are there in the writer's family?", "Four", ["Two", "Three", "Five"], "Metinde ailede dört kişi var.")]
+
+
+def _r_city():
+    n, P, pos, _o = _per5()
+    hs = random.choice(["flat", "house"])
+    pls = random.sample(["park", "bakery", "cinema", "museum", "library", "market"], 2)
+    day = random.choice(["Saturday", "Sunday", "Friday"])
+    p = f"{n} lives in a {hs}. Near {pos} {hs} there is a {pls[0]} and a {pls[1]}. {P} goes to the {pls[0]} on {day}s."
+    allp = ["park", "bakery", "cinema", "museum", "library", "market"]
+    return p, [(f"Where does {n} go on {day}s?", f"To the {pls[0]}", [f"To the {x}" for x in allp if x != pls[0]][:3], f"Metinde {n} {day} günleri {pls[0]}'e gidiyor."),
+               (f"What kind of home does {n} live in?", "A " + hs, ["A " + ("house" if hs == "flat" else "flat"), "A hotel", "A tent"], f"Metinde {n} bir {hs}'te yaşıyor."),
+               (f"What is near {n}'s home?", f"A {pls[0]} and a {pls[1]}", [f"A {pls[0]} and a {x}" for x in allp if x not in pls][:2] + [f"A {x} and a {y}" for x, y in [(allp[0] if allp[0] not in pls else allp[5], "hospital")]][:1], f"Metne göre evin yakınında {pls[0]} ve {pls[1]} var.")]
+
+
+def _r_food():
+    n, P, pos, _o = _per5()
+    fd = random.choice(["a chicken sandwich", "a pizza", "a salad", "soup"])
+    dr = random.choice(["orange juice", "tea", "milk", "lemonade"])
+    pr = random.choice([30, 40, 45, 50, 60])
+    p = f"{n} is at a restaurant. {P} orders {fd} and {dr}. The waiter says, \"That is {pr} liras, please.\""
+    fds = ["a chicken sandwich", "a pizza", "a salad", "soup"]
+    drs = ["orange juice", "tea", "milk", "lemonade"]
+    return p, [(f"What does {n} drink?", dr[0].upper() + dr[1:], [x[0].upper() + x[1:] for x in drs if x != dr][:3], f"Metinde içecek {dr}."), (f"What does {n} order to eat?", fd[0].upper() + fd[1:], [x[0].upper() + x[1:] for x in fds if x != fd][:3], f"Metinde yemek {fd}."),
+               ("How much is the bill?", f"{pr} liras", [f"{pr + 10} liras", f"{pr - 5} liras", f"{pr + 20} liras"], f"Metinde hesap {pr} lira."), (f"Where is {n}?", "At a restaurant", ["At school", "At a museum", "At a cinema"], "Metnin ilk cümlesinde restoranda olduğu söylenir.")]
+
+
+_A5 = [("camel", "in the desert", "plants", "walk for a long time without water"), ("penguin", "in Antarctica", "fish", "swim very well but it can't fly"), ("giraffe", "in Africa", "leaves", "reach the tall trees with its long neck"),
+       ("polar bear", "in the Arctic", "seals", "swim in cold water"), ("cheetah", "on the grasslands", "small animals", "run very fast"), ("octopus", "in the sea", "crabs", "change its colour")]
+
+
+def _r_animal():
+    a = random.choice(_A5)
+    p = f"The {a[0]} lives {a[1]}. It eats {a[2]}. It can {a[3]}."
+    rest = [x for x in _A5 if x != a]
+    return p, [(f"Where does the {a[0]} live?", a[1][0].upper() + a[1][1:], [x[1][0].upper() + x[1][1:] for x in rest if x[1] != a[1]][:3], f"Metinde {a[0]} {a[1]} yaşıyor."),
+               (f"What does the {a[0]} eat?", a[2][0].upper() + a[2][1:], [x[2][0].upper() + x[2][1:] for x in rest if x[2] != a[2]][:3], f"Metinde {a[0]} {a[2]} yiyor."),
+               (f"What can the {a[0]} do?", a[3][0].upper() + a[3][1:], [x[3][0].upper() + x[3][1:] for x in rest if x[3] != a[3]][:3], f"Metinde yapabildiği şey: {a[3]}.")]
+
+
+def _r_space():
+    n, P, pos, _o = _per5()
+    pl = random.choice(["Antalya", "Ankara", "Izmir", "Trabzon", "Konya"])
+    se = random.choice(["summer", "winter", "spring"])
+    act = random.choice(["swim in the sea", "visit museums", "go skiing", "have a picnic", "ride a bike"])
+    p = f"{n} is going to visit {pl} in the {se} holiday. {P} is going to {act}."
+    pls = ["Antalya", "Ankara", "Izmir", "Trabzon", "Konya"]
+    ses = ["summer", "winter", "spring", "autumn"]
+    acts = ["swim in the sea", "visit museums", "go skiing", "have a picnic", "ride a bike"]
+    return p, [(f"Where is {n} going to go?", pl, [x for x in pls if x != pl][:3], f"Metinde gidilecek yer {pl}."), (f"When is {n} going to travel?", f"In the {se} holiday", [f"In the {x} holiday" for x in ses if x != se][:3], f"Metinde tatil mevsimi {se}."),
+               (f"What is {n} going to do?", act[0].upper() + act[1:], [x[0].upper() + x[1:] for x in acts if x != act][:3], f"Metinde planlanan etkinlik: {act}.")]
+
+
+for _n, _u, _t, _g in (("_en5_rd_school", "School Life", "Clubs", _r_school), ("_en5_rd_class", "Classroom Life", "Timetable", _r_class), ("_en5_rd_routine", "Personal Life", "Daily routines", _r_routine),
+                       ("_en5_rd_family", "Family Life", "Hobbies and activities", _r_family), ("_en5_rd_city", "Life in the Neighbourhood & City", "Places for recreation", _r_city), ("_en5_rd_food", "Life in the World", "Ordering in a restaurant", _r_food),
+                       ("_en5_rd_animal", "Life in Nature", "Types of animals", _r_animal), ("_en5_rd_space", "Life in the Universe & Future", "School holidays", _r_space)):
+    _f = _rd5(_n, _u, _t, _g)
+    _reg5(_f, _EF_GENS, (_u,), 2)
+
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",
