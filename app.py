@@ -39361,7 +39361,9 @@ _P5_EN = [
       ("waiter", "He brings your food to the table in a restaurant."), ("bill", "You ask for it when you want to pay in a restaurant.")]),
     ("_en5_def_nature", "Life in Nature", "Types of animals; wild animals; habitats",
      [("octopus", "It lives in the sea and has eight arms."), ("camel", "It lives in the desert and has humps."), ("giraffe", "It has a very long neck."), ("penguin", "It is a bird that cannot fly and lives in cold places."),
-      ("cheetah", "It is the fastest land animal."), ("bat", "It is a small animal that flies at night and sleeps upside down.")]),
+      ("cheetah", "It is the fastest land animal."), ("bat", "It is a small animal that flies at night and sleeps upside down."),
+      ("elephant", "It has a long trunk and big ears."), ("dolphin", "It is a clever sea animal that jumps out of the water."), ("frog", "It jumps and lives near water."), ("eagle", "It is a big bird that flies very high."),
+      ("kangaroo", "It carries its baby in a pocket."), ("monkey", "It climbs trees and likes bananas."), ("owl", "It is a bird that sleeps in the day and hunts at night."), ("lion", "It is called the king of the jungle.")]),
     ("_en5_def_space", "Life in the Universe & Future", "Planet Earth; continents and climate; seasons",
      [("Sun", "It is the star at the centre of our solar system."), ("Earth", "It is the planet we live on."), ("Mars", "It is called the Red Planet."), ("Saturn", "It is a planet with big rings."), ("Moon", "It goes around the Earth."), ("winter", "It is the coldest season of the year.")]),
 ]
@@ -39383,7 +39385,9 @@ _P5_DLG = [
     ("_en5_dlg_world", "Life in the World", "Food types; ordering in a restaurant; countable/uncountable nouns", [("Would you like some tea?", "Yes, please. I like it with lemon."), ("Can I have a glass of water, please?", "Sure. Here you are."),
       ("How many eggs are there?", "There are six eggs."), ("How much milk is there?", "There is a lot of milk."), ("What would you like to eat?", "I'd like a chicken sandwich, please."), ("Have you got any bananas?", "Yes, I have got five bananas.")]),
     ("_en5_dlg_nature", "Life in Nature", "Types of animals; habitats; Can/must", [("What can a bird do?", "It can fly."), ("Where does a polar bear live?", "It lives in the Arctic."), ("Which animal is faster, a cheetah or a turtle?", "A cheetah is faster than a turtle."),
-      ("What must we do in the forest?", "We must keep it clean."), ("What does a giraffe eat?", "It eats leaves."), ("Which is the tallest animal?", "The giraffe is the tallest animal.")]),
+      ("What must we do in the forest?", "We must keep it clean."), ("What does a giraffe eat?", "It eats leaves."), ("Which is the tallest animal?", "The giraffe is the tallest animal."),
+      ("What does a monkey eat?", "It eats bananas."), ("Can a penguin fly?", "No, it can't. But it can swim."), ("Where does a camel live?", "It lives in the desert."), ("How many legs does a spider have?", "It has eight legs."),
+      ("Is an elephant bigger than a horse?", "Yes, it is."), ("What colour is a polar bear?", "It is white.")]),
     ("_en5_dlg_space", "Life in the Universe & Future", "Continents and climate; seasons; school holidays; Be going to", [("What is the weather like in summer?", "It is hot and sunny."), ("What are you going to do in the holidays?", "I am going to visit my grandparents."),
       ("Which planet is the Red Planet?", "It is Mars."), ("How many continents are there?", "There are seven continents."), ("What season comes after winter?", "Spring comes after winter."), ("Where do we live?", "We live on Planet Earth.")]),
 ]
@@ -39810,7 +39814,11 @@ def _r_food():
 
 
 _A5 = [("camel", "in the desert", "plants", "walk for a long time without water"), ("penguin", "in Antarctica", "fish", "swim very well but it can't fly"), ("giraffe", "in Africa", "leaves", "reach the tall trees with its long neck"),
-       ("polar bear", "in the Arctic", "seals", "swim in cold water"), ("cheetah", "on the grasslands", "small animals", "run very fast"), ("octopus", "in the sea", "crabs", "change its colour")]
+       ("polar bear", "in the Arctic", "seals", "swim in cold water"), ("cheetah", "on the grasslands", "small animals", "run very fast"), ("octopus", "in the sea", "crabs", "change its colour"),
+       ("elephant", "in Africa and Asia", "grass and leaves", "carry water with its long trunk"), ("dolphin", "in the ocean", "fish", "jump high out of the water"), ("frog", "near ponds", "flies", "jump far with its strong legs"),
+       ("bat", "in caves", "insects", "fly at night"), ("eagle", "in the mountains", "small animals", "fly very high"), ("monkey", "in the forest", "bananas and fruit", "swing from tree to tree"),
+       ("kangaroo", "in Australia", "grass", "jump very far"), ("owl", "in old forests", "mice", "see well at night"), ("whale", "in cold seas", "small fish", "sing under the water"),
+       ("rabbit", "in fields", "carrots and grass", "run and jump fast"), ("duck", "near lakes", "water plants", "swim and fly"), ("lion", "in the savanna", "meat", "roar loudly")]
 
 
 def _r_animal():
@@ -39833,6 +39841,31 @@ def _r_space():
     acts = ["swim in the sea", "visit museums", "go skiing", "have a picnic", "ride a bike"]
     return p, [(f"Where is {n} going to go?", pl, [x for x in pls if x != pl][:3], f"Metinde gidilecek yer {pl}."), (f"When is {n} going to travel?", f"In the {se} holiday", [f"In the {x} holiday" for x in ses if x != se][:3], f"Metinde tatil mevsimi {se}."),
                (f"What is {n} going to do?", act[0].upper() + act[1:], [x[0].upper() + x[1:] for x in acts if x != act][:3], f"Metinde planlanan etkinlik: {act}.")]
+
+
+_AT5 = [("eagle", "Yes", "No"), ("bat", "Yes", "No"), ("duck", "Yes", "Yes"), ("penguin", "No", "Yes"), ("dolphin", "No", "Yes"), ("frog", "No", "Yes"), ("whale", "No", "Yes")]
+
+
+def _en5_animal_tbl(subject):
+    an = random.sample(_AT5, random.choice([4, 5, 6]))
+    sh = {"type": "table", "title": "What can they do?", "headers": ["Animal", "Fly", "Swim"], "rows": [[a, f, w] for a, f, w in an]}
+    k = random.choice(["fly", "swim", "both", "swimnofly", "flynoswim"])
+    if k == "fly":
+        ans, q = sum(1 for a in an if a[1] == "Yes"), "How many animals in the table can fly?"
+    elif k == "swim":
+        ans, q = sum(1 for a in an if a[2] == "Yes"), "How many animals in the table can swim?"
+    elif k == "both":
+        ans, q = sum(1 for a in an if a[1] == "Yes" and a[2] == "Yes"), "How many animals in the table can both fly and swim?"
+    elif k == "swimnofly":
+        ans, q = sum(1 for a in an if a[1] == "No" and a[2] == "Yes"), "How many animals in the table can swim but can't fly?"
+    else:
+        ans, q = sum(1 for a in an if a[1] == "Yes" and a[2] == "No"), "How many animals in the table can fly but can't swim?"
+    o = _mf_opts(ans, [ans + 1, ans + 2, ans + 3, ans - 1], str, sort=True)
+    return _mf_raw(subject, "Life in Nature: Types of animals", "Look at the table.\n" + q, o, f"Tabloyu satır satır sayınca cevap {ans} bulunur.", shape=sh) if o else None
+
+
+_en5_animal_tbl.ITEM = "Life in Nature"
+_reg5(_en5_animal_tbl, _EF_GENS, ("Life in Nature",), 2)
 
 
 for _n, _u, _t, _g in (("_en5_rd_school", "School Life", "Clubs", _r_school), ("_en5_rd_class", "Classroom Life", "Timetable", _r_class), ("_en5_rd_routine", "Personal Life", "Daily routines", _r_routine),
