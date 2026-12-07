@@ -39993,6 +39993,345 @@ _reg5(_tf5_essesli, _TF_GENS, ("oyun dünyası",), 2)
 
 
 
+# ---- 7. SINIF: kavram–açıklama ve sınıflandırma bankaları (yalnız 7. sınıf)
+def _reg7(fn, reg, kws, d=2):
+    reg.append((fn, tuple(k.replace("İ", "i").replace("I", "ı").lower() for k in kws)))
+    _DIFF_OF[fn.__name__] = d
+    _G7_ONLY.add(fn.__name__)
+
+
+def _cls7(name, subject_, unit, topic, classes, qa, qb, kws, d=2, en=False):
+    """classes: {sınıf: [örnek,...]}. Biçimler: örnek→sınıf, sınıf→örnek, tabloda harfle eşleştirme."""
+    tp = unit + ": " + topic
+    names = list(classes)
+
+    def fn(subject):
+        form = random.choice(["a", "b", "c"])
+        c = random.choice(names)
+        e = random.choice(classes[c])
+        oth = [n for n in names if n != c]
+        if form == "a":
+            wr = random.sample(oth, min(3, len(oth)))
+            if len(wr) < 3:
+                return None
+            return _fact_q(subject, tp, qa.format(e=e), c, wr, f"“{e}” → {c}.")
+        if form == "b":
+            wr = [random.choice(classes[n]) for n in random.sample(oth, min(3, len(oth)))]
+            if len(wr) < 3 or e in wr:
+                return None
+            return _fact_q(subject, tp, qb.format(c=c), e, wr, f"“{e}” örneği {c} sınıfındadır.")
+        ws = [random.choice(classes[n]) for n in random.sample(oth, min(3, len(oth)))]
+        if len(ws) < 3 or e in ws:
+            return None
+        rows = [e] + ws
+        random.shuffle(rows)
+        lab = _L5[:4]
+        sh = {"type": "table", "title": "Örnekler" if not en else "Examples", "headers": ["Harf", "Örnek" if not en else "Example"], "rows": [[lab[i], rows[i]] for i in range(4)]}
+        q = (f"Look at the table. Which letter shows an example of “{c}”?" if en else f"Tabloda dört örnek harflerle gösterilmiştir.\nBuna göre {c} örneği hangi harfle gösterilmiştir?")
+        return _mf_raw(subject, tp, q, (lab, lab[rows.index(e)]), f"{lab[rows.index(e)]} harfli örnek ({e}) {c} sınıfındadır.", shape=sh)
+    fn.__name__ = name
+    fn.ITEM = unit
+    _reg7(fn, subject_, kws, d)
+    return fn
+
+
+def _p7(name, reg, subject, unit, topic, pairs, qa, qb, hk, hv, kws, scen=(), en=False):
+    f = _p5_fam(name, subject, unit, topic, pairs, qa, qb, hk, hv, scen, en=en)
+    _reg7(f, reg, kws, 2)
+    return f
+
+
+_QK = "{k} için aşağıdakilerden hangisi söylenir?"
+_QV = "“{v}” ifadesi aşağıdakilerden hangisini anlatır?"
+# --- FEN 7
+_P7_FEN = [
+    ("_ff7b_gok1", "Güneş Sistemi ve Ötesi", "Gök cisimleri", ("güneş sistemi ve ötesi",), [("Yıldız", "Kendi ışığını üreten gök cismi"), ("Gezegen", "Güneş etrafında dolanan ve yeterli kütleye sahip gök cismi"), ("Uydu", "Bir gezegenin etrafında dolanan gök cismi"),
+      ("Kuyruklu yıldız", "Buz ve tozlardan oluşan, Güneş'e yaklaşınca kuyruk oluşturan gök cismi"), ("Asteroit", "Mars ile Jüpiter arasındaki kuşakta bulunan kayaç parçası"), ("Meteor", "Dünya atmosferine girip sürtünmeyle yanan gök taşı"),
+      ("Galaksi", "Milyarlarca yıldızın bir arada bulunduğu dev sistem"), ("Samanyolu", "Güneş Sistemi'nin içinde yer aldığı galaksi"), ("Işık yılı", "Işığın bir yılda aldığı yol"), ("Teleskop", "Uzak gök cisimlerini gözlemeye yarayan alet")], "Gök cismi", "Özelliği", []),
+    ("_ff7b_gok2", "Güneş Sistemi ve Ötesi", "Uzay araştırmaları", ("güneş sistemi ve ötesi",), [("Hubble Uzay Teleskobu", "Dünya atmosferinin dışından gök cisimlerini gözleyen teleskop"), ("Sputnik 1", "Uzaya gönderilen ilk yapay uydu"),
+      ("Apollo 11", "İnsanı Ay'a ilk kez götüren görev"), ("Voyager", "Güneş Sistemi'nin dışına çıkan uzay araçları"), ("Yapay uydu", "Dünya etrafında dolanan, iletişim ve hava tahmini için kullanılan araç"),
+      ("Uluslararası Uzay İstasyonu", "Astronotların uzun süre yaşayıp deney yaptığı uzay laboratuvarı"), ("Rover (gezgin araç)", "Mars yüzeyinde inceleme yapan araç"), ("Roket", "Araçları Dünya'nın çekiminden kurtarıp uzaya çıkaran araç"),
+      ("Astronot", "Uzay yolculuğu yapan kişi"), ("Uzay çöpü", "Uzayda dolanan eski uydu ve araç parçaları")], "Uzay araştırması", "Açıklama", []),
+    ("_ff7b_hucre1", "Hücre ve Bölünmeler", "Mitoz ve mayoz", ("hücre ve bölünmeler",), [("Mitoz", "Bir hücreden aynı kromozom sayılı iki hücrenin oluştuğu bölünme"), ("Mayoz", "Eşey hücrelerinin oluşumunda kromozom sayısının yarıya indiği bölünme"),
+      ("Kromozom", "DNA'dan oluşan ve kalıtsal bilgiyi taşıyan yapı"), ("Gen", "Kalıtsal bir özelliği belirleyen DNA parçası"), ("DNA", "Kalıtsal bilgiyi taşıyan molekül"), ("Eşey hücresi", "Sperm ve yumurta gibi üremeyi sağlayan hücre"),
+      ("Zigot", "Döllenmiş yumurta hücresi"), ("Vücut hücresi", "İnsanda 46 kromozom taşıyan hücre"), ("Büyüme ve onarım", "Mitoz bölünmenin canlı için sağladığı yarar"), ("Çeşitlilik", "Mayoz bölünmenin canlılara kazandırdığı özellik")], "Kavram", "Açıklama",
+     []),
+    ("_ff7b_hucre2", "Hücre ve Bölünmeler", "Kalıtım giriş", ("hücre ve bölünmeler",), [("Baskın gen", "Bulunduğunda özelliği dışa yansıtan gen"), ("Çekinik gen", "Baskın gen varsa özelliği görünmeyen gen"), ("Fenotip", "Canlıda gözlenen dış özellik"), ("Genotip", "Canlının sahip olduğu gen çifti"),
+      ("Saf döl", "Aynı cins genleri taşıyan döl"), ("Melez döl", "Farklı cins genleri taşıyan döl"), ("Kalıtım", "Özelliklerin ebeveynlerden yavrulara aktarılması"), ("Mutasyon", "DNA'da meydana gelen kalıcı değişiklik"),
+      ("Mendel", "Bezelyelerle yaptığı çaprazlamalarla kalıtımın temellerini atan bilim insanı"), ("Alel", "Bir genin farklı biçimlerinden her biri")], "Kavram", "Açıklama", []),
+    ("_ff7b_kuvvet1", "Kuvvet ve Enerji", "İş ve enerji", ("kuvvet ve enerji",), [("İş", "Kuvvetin cismi kuvvet doğrultusunda yer değiştirmesi"), ("Joule", "İş ve enerjinin birimi"), ("Güç", "Birim zamanda yapılan iş"), ("Watt", "Gücün birimi"), ("Kinetik enerji", "Hareket hâlindeki cismin enerjisi"),
+      ("Potansiyel enerji", "Cismin konumundan dolayı sahip olduğu enerji"), ("Esneklik potansiyel enerjisi", "Gerilmiş yay ya da lastikte depolanan enerji"), ("Enerjinin korunumu", "Enerjinin yoktan var edilememesi ve yok edilememesi"),
+      ("Mekanik enerji", "Kinetik ve potansiyel enerjinin toplamı"), ("Verim", "Yararlı enerjinin harcanan enerjiye oranı")], "Kavram", "Açıklama",
+     []),
+    ("_ff7b_kuvvet2", "Kuvvet ve Enerji", "Basit makineler", ("kuvvet ve enerji",), [("Kaldıraç", "Bir destek noktası etrafında dönen çubuktan oluşan makine"), ("Sabit makara", "Kuvvetin yönünü değiştiren, kuvvetten kazanç sağlamayan makine"), ("Hareketli makara", "Kuvvetten kazanç sağlayan makine"),
+      ("Eğik düzlem", "Yükü yükseltirken kuvvetten kazanç sağlayan eğimli yüzey"), ("Vida", "Eğik düzlemin silindir etrafına sarılmasıyla oluşan makine"), ("Dişli çark", "Dönme hareketini bir yerden başka yere ileten makine"),
+      ("Palanga", "Sabit ve hareketli makaraların birlikte kullanıldığı sistem"), ("Çıkrık", "Kolun yarıçapı büyük olan, kuyudan su çekmekte kullanılan makine"), ("Takoz", "Cisimleri yarmakta kullanılan, eğik düzlem özellikli makine"), ("Kuvvet kazancı", "Yükün, uygulanan kuvvete oranı")], "Makine", "Özelliği", []),
+    ("_ff7b_madde1", "Saf Madde ve Karışımlar", "Atom ve element", ("saf madde ve karışımlar",), [("Element", "Yalnızca bir tür atomdan oluşan saf madde"), ("Bileşik", "İki veya daha fazla elementin kimyasal olarak birleşmesiyle oluşan saf madde"), ("Atom", "Maddenin en küçük yapı taşı"),
+      ("Molekül", "İki veya daha fazla atomun bir araya gelmesiyle oluşan yapı"), ("Proton", "Çekirdekte bulunan pozitif yüklü tanecik"), ("Nötron", "Çekirdekte bulunan yüksüz tanecik"), ("Elektron", "Çekirdek etrafında dolanan negatif yüklü tanecik"),
+      ("Atom numarası", "Atomdaki proton sayısı"), ("Çekirdek", "Proton ve nötronların bulunduğu atom merkezi"), ("Element sembolü", "Elementin kısaltılmış yazılışı")], "Kavram", "Açıklama", []),
+    ("_ff7b_madde2", "Saf Madde ve Karışımlar", "Karışımların ayrılması", ("saf madde ve karışımlar",), [("Süzme", "Katı–sıvı karışımını ayırmada kullanılan yöntem"), ("Damıtma", "Kaynama noktası farkından yararlanılan ayırma yöntemi"), ("Mıknatısla ayırma", "Demir ve kum gibi karışımı ayırma yöntemi"),
+      ("Eleme", "Tane boyutu farkından yararlanılan yöntem"), ("Ayırma hunisi", "Birbirine karışmayan sıvıları ayırmada kullanılan araç"), ("Buharlaştırma", "Tuzlu sudan tuzu elde etmede kullanılan yöntem"), ("Yüzdürme", "Yoğunluk farkıyla talaş–su karışımını ayırma yöntemi"),
+      ("Homojen karışım", "Her yerinde aynı görünümde olan karışım"), ("Heterojen karışım", "Bileşenlerinin ayrı ayrı görülebildiği karışım")], "Yöntem / kavram", "Açıklama",
+     [("Kum ve demir tozu karışımı ayrılmak isteniyor. Hangi yöntem en uygundur?", "Mıknatısla ayırma", "Demir mıknatıs tarafından çekilir."), ("Zeytinyağı ve su karışımını ayırmak için hangi araç kullanılır?", "Ayırma hunisi", "Karışmayan sıvılar ayırma hunisiyle ayrılır.")]),
+    ("_ff7b_isik1", "Işığın Madde ile Etkileşimi", "Yansıma ve kırılma", ("madde ile etkileşimi",), [("Yansıma", "Işığın bir yüzeye çarpıp geri dönmesi"), ("Kırılma", "Işığın farklı bir ortama geçerken yön değiştirmesi"), ("Düzgün yansıma", "Düzgün yüzeylerde paralel ışınların paralel yansıması"),
+      ("Dağınık yansıma", "Pürüzlü yüzeylerde ışınların farklı yönlere yansıması"), ("Normal", "Yüzeye çizilen dik doğru"), ("Yansıma kanunu", "Gelme açısının yansıma açısına eşit olması"), ("Mercek", "Işığı kırarak toplayan ya da dağıtan saydam cisim"),
+      ("Odak noktası", "Mercekten geçen ışınların toplandığı nokta"), ("Opak madde", "Işığı geçirmeyen madde"), ("Saydam madde", "Işığın büyük bölümünü geçiren madde")], "Kavram", "Açıklama", []),
+    ("_ff7b_isik2", "Işığın Madde ile Etkileşimi", "Renkler", ("madde ile etkileşimi",), [("Kırmızı ve yeşil ışık", "Sarı ışık"), ("Kırmızı ve mavi ışık", "Macenta (mor-pembe) ışık"), ("Yeşil ve mavi ışık", "Camgöbeği ışık"), ("Kırmızı, yeşil ve mavi ışık", "Beyaz ışık"),
+      ("Kırmızı cisim", "Kırmızı ışığı yansıtıp diğerlerini soğuran cisim"), ("Beyaz cisim", "Tüm renkleri yansıtan cisim"), ("Siyah cisim", "Tüm renkleri soğuran cisim"), ("Mavi filtre", "Yalnız mavi ışığı geçiren saydam cisim"),
+      ("Prizma", "Beyaz ışığı renklerine ayıran cisim"), ("Gökkuşağı", "Işığın su damlalarında kırılıp renklerine ayrılmasıyla oluşan olay")], "Durum", "Sonuç", []),
+    ("_ff7b_elek1", "Elektrik Devreleri", "Akım, gerilim ve direnç", ("elektrik devreleri",), [("Akım", "Birim zamanda geçen yük miktarı"), ("Amper", "Elektrik akımının birimi"), ("Gerilim", "Devrede akımı oluşturan potansiyel farkı"), ("Volt", "Gerilimin birimi"), ("Direnç", "Devre elemanının akıma karşı gösterdiği zorluk"),
+      ("Ohm", "Direncin birimi"), ("Üreteç", "Devreye elektrik enerjisi sağlayan eleman"), ("Anahtar", "Devreyi açıp kapatan eleman"), ("İletken", "Elektrik akımını kolay ileten madde"), ("Yalıtkan", "Elektrik akımını iletmeyen madde")], "Kavram", "Açıklama",
+     []),
+    ("_ff7b_elek2", "Elektrik Devreleri", "Bağlantı biçimleri ve ölçü aletleri", ("elektrik devreleri",), [("Ampermetre", "Devreye seri bağlanan akım ölçer"), ("Voltmetre", "Devreye paralel bağlanan gerilim ölçer"), ("Seri bağlama", "Elemanların tek bir yol üzerinde art arda bağlanması"),
+      ("Paralel bağlama", "Elemanların ayrı kollara bağlanması"), ("Seri devrede bir ampul sönerse", "Diğer ampuller de söner"), ("Paralel devrede bir ampul sönerse", "Diğer ampuller yanmaya devam eder"), ("Seri bağlı elemanlar", "Üzerinden aynı akım geçen elemanlar"),
+      ("Paralel bağlı kollar", "Uçları arasındaki gerilim eşit olan kollar"), ("Sigorta", "Aşırı akımda devreyi açan koruyucu eleman"), ("Ohm yasası", "Gerilimin akım ile direncin çarpımına eşit olduğunu söyleyen bağıntı")], "Konu", "Açıklama", []),
+    ("_ff7b_canli1", "Canlılar ve Enerji İlişkileri", "Fotosentez ve solunum", ("canlılar ve enerji",), [("Fotosentez", "Yeşil bitkilerin ışık enerjisiyle besin üretmesi"), ("Klorofil", "Fotosentezde ışığı yakalayan yeşil pigment"), ("Fotosentezin girdileri", "Karbondioksit ve su"),
+      ("Fotosentezin ürünleri", "Glikoz ve oksijen"), ("Solunum", "Besinlerden enerji elde edilmesini sağlayan olay"), ("Kloroplast", "Fotosentezin gerçekleştiği organel"), ("Mitokondri", "Solunumla enerjinin üretildiği organel"), ("Stoma", "Yaprakta gaz alışverişini sağlayan gözenek")], "Kavram", "Açıklama", []),
+    ("_ff7b_canli2", "Canlılar ve Enerji İlişkileri", "Besin zinciri ve madde döngüleri", ("canlılar ve enerji",), [("Üretici", "Kendi besinini üreten canlı"), ("Tüketici", "Hazır besin alan canlı"), ("Ayrıştırıcı", "Ölü canlıları ayrıştırıp doğaya madde kazandıran canlı"),
+      ("Besin zinciri", "Canlılar arasındaki beslenme ilişkisinin sıralanışı"), ("Besin ağı", "Birbirine bağlı birçok besin zincirinin bütünü"), ("Enerji piramidi", "Üst basamaklara çıkıldıkça enerjinin azaldığı gösterim"), ("Otçul", "Yalnız bitkilerle beslenen tüketici"),
+      ("Etçil", "Başka hayvanlarla beslenen tüketici"), ("Hepçil", "Hem bitki hem hayvanla beslenen tüketici"), ("Karbon döngüsü", "Karbonun atmosfer, canlılar ve toprak arasında dolaşması")], "Kavram", "Açıklama", []),
+]
+for _n, _u, _t, _k, _p, _hk, _hv, _sc in _P7_FEN:
+    _p7(_n, _FF_GENS, "Fen Bilimleri", _u, _t, _p, _QK, _QV, _hk, _hv, _k, _sc)
+
+# --- SOSYAL 7
+_P7_SOS = [
+    ("_sf7b_iletisim", "İletişim ve İnsan İlişkileri", "İletişim türleri; etkili iletişim", ("etkili iletişim",), [("Kaynak", "İletişimde mesajı gönderen"), ("Alıcı", "İletişimde mesajı alan"), ("Mesaj", "Kaynaktan alıcıya aktarılan bilgi"), ("Kanal", "Mesajın iletildiği yol ya da araç"),
+      ("Geri bildirim", "Alıcının mesaja verdiği tepki"), ("Sözsüz iletişim", "Jest ve mimiklerle yapılan iletişim"), ("Empati", "Kendini karşısındakinin yerine koyabilme"), ("Etkin dinleme", "Karşıdakini dikkatle ve saygıyla dinleme"),
+      ("Kitle iletişim araçları", "Televizyon, gazete ve radyo gibi geniş kitlelere ulaşan araçlar"), ("Gürültü", "İletişimin sağlıklı gerçekleşmesini engelleyen etken")], "Kavram", "Açıklama",
+     [("Ayşe konuşurken arkadaşı onu bakışlarıyla ve başıyla onaylıyor. Bu davranış hangi iletişim ögesine örnektir?", "Geri bildirim", "Alıcının tepkisi geri bildirimdir.")]),
+    ("_sf7b_turk1", "Türklerin Anadolu'ya Yerleşmesi", "Malazgirt ve Anadolu Selçuklu Devleti", ("türklerin anadolu'ya yerleşmesi",), [("Malazgirt Savaşı (1071)", "Türklerin Anadolu'nun kapılarını açtığı savaş"), ("Alp Arslan", "Malazgirt Savaşı'nda Türk ordusunu yöneten Büyük Selçuklu sultanı"),
+      ("Romen Diyojen", "Malazgirt'te esir düşen Bizans imparatoru"), ("Süleyman Şah", "Anadolu Selçuklu Devleti'nin kurucusu"), ("İznik", "Anadolu Selçuklu Devleti'nin ilk başkenti"), ("Konya", "Anadolu Selçuklu Devleti'nin sonraki başkenti"),
+      ("Miryokefalon Savaşı (1176)", "Anadolu'nun Türk yurdu hâline gelmesini sağlayan savaş"), ("Kösedağ Savaşı (1243)", "Anadolu Selçuklularının Moğollara yenildiği savaş"), ("Kervansaray", "Ticaret yollarında yolcuların konakladığı yapı"), ("Ahilik", "Esnaf ve sanatkârları örgütleyen teşkilat")], "Olay / kişi", "Açıklama",
+     [("Anadolu'nun kapıları Türklere hangi savaşla açılmıştır?", "Malazgirt Savaşı (1071)", "1071'de Bizans yenilmiş, Anadolu Türklere açılmıştır.")]),
+    ("_sf7b_osmanli", "Osmanlı Devleti'nin Kuruluşu", "Beylikten devlete; fetihler", ("osmanlı devleti'nin kuruluşu",), [("Osman Bey", "Osmanlı Devleti'nin kurucusu"), ("Söğüt", "Osmanlıların ilk yurt edindiği yer"), ("Ertuğrul Gazi", "Osman Bey'in babası"), ("Orhan Bey", "Bursa'yı fetheden ve İznik'te ilk Osmanlı medresesini açan padişah"),
+      ("Bursa", "Osmanlıların ilk başkenti"), ("I. Murad", "Edirne'yi fetheden ve Rumeli'de ilerleyen padişah"), ("Ankara Savaşı (1402)", "Yıldırım Bayezid'in Timur'a yenildiği savaş"), ("Fatih Sultan Mehmet", "1453'te İstanbul'u fetheden padişah"),
+      ("Yeniçeri Ocağı", "Osmanlı'nın sürekli ve düzenli ordusunun çekirdeği"), ("İstanbul'un fethi (1453)", "Orta Çağ'ı kapatıp Yeni Çağ'ı başlatan olay")], "Kişi / olay", "Açıklama", []),
+    ("_sf7b_nufus", "Ülkemizin Nüfusu ve Yerleşme", "Nüfus, göç ve yerleşme", ("ülkemizin nüfusu ve yerleşme",), [("Nüfus yoğunluğu", "Bir kilometrekareye düşen ortalama kişi sayısı"), ("Nüfus artış hızı", "Bir yıl içinde nüfustaki artışın yüzdesi"), ("Göç", "İnsanların bir yerden başka bir yere yerleşmek için gitmesi"),
+      ("İç göç", "Aynı ülke sınırları içinde yapılan göç"), ("Dış göç", "Bir ülkeden başka bir ülkeye yapılan göç"), ("Kırsal yerleşme", "Köy ve mezra gibi küçük yerleşim yeri"), ("Kentsel yerleşme", "Şehir ve kasaba gibi büyük yerleşim yeri"),
+      ("Nüfus piramidi", "Nüfusun yaş ve cinsiyete göre dağılımını gösteren grafik"), ("Beyin göçü", "Nitelikli insanların başka ülkelere gitmesi"), ("Mevsimlik göç", "Tarım işi için belirli dönemlerde yapılan göç")], "Kavram", "Açıklama", []),
+    ("_sf7b_ekonomi", "Ekonomi ve Sosyal Hayat", "Meslekler; bütçe; tüketici hakları", ("ekonomi ve sosyal hayat",), [("İhracat", "Yurt içinde üretilen malın yurt dışına satılması"), ("İthalat", "Yurt dışından mal satın alınması"), ("Tüketici", "Mal ve hizmeti kullanan kişi"), ("Garanti belgesi", "Ürün arızalanırsa ücretsiz onarım hakkı veren belge"),
+      ("Fatura", "Satın alınan mal veya hizmetin belgesi"), ("Bütçe", "Gelir ve giderlerin planlanması"), ("Vergi", "Devletin kamu hizmetlerini karşılamak için topladığı para"), ("Tasarruf", "Gelirin bir bölümünü ileride kullanmak üzere ayırma"),
+      ("Rekabet", "Üreticilerin daha iyi ve ucuz ürün için yarışması"), ("Sosyal güvenlik", "Kişilerin hastalık ve yaşlılık gibi risklere karşı korunması")], "Kavram", "Açıklama", []),
+    ("_sf7b_bilim", "Zaman İçinde Bilim", "Bilim insanları ve buluşlar", ("bilim insanları",), [("Harezmî", "Cebir ve algoritma çalışmalarıyla tanınan bilim insanı"), ("İbn-i Sina", "Tıp alanındaki El-Kanun fi't-Tıb adlı eseriyle tanınan bilim insanı"), ("Biruni", "Dünya'nın yarıçapını ölçmeye çalışan bilim insanı"),
+      ("Cezeri", "Otomatik makineler yapan, “robot biliminin öncüsü” sayılan bilim insanı"), ("Ali Kuşçu", "Astronomi alanında çalışan ve İstanbul'a gelen bilim insanı"), ("Uluğ Bey", "Semerkant Rasathanesi'ni kuran hükümdar ve astronom"),
+      ("Takiyüddin", "İstanbul Rasathanesi'ni kuran astronom"), ("Piri Reis", "Kitab-ı Bahriye ve dünya haritasını hazırlayan denizci"), ("İbn-i Heysem", "Optik alanındaki çalışmalarıyla tanınan bilim insanı"), ("Katip Çelebi", "Cihannüma adlı coğrafya eserini yazan bilgin")], "Bilim insanı", "Çalışması", []),
+]
+for _n, _u, _t, _k, _p, _hk, _hv, _sc in _P7_SOS:
+    _p7(_n, _SF_GENS, "Sosyal Bilgiler", _u, _t, _p, _QK, _QV, _hk, _hv, _k, _sc)
+
+
+
+# ---- 7. SINIF TÜRKÇE
+_CL_T7 = [
+    ("_tr7_fiilimsi", "Erdemler", "Fiilimsiler giriş", {"İsim-fiil": ["okumak", "yazmak", "koşmak", "gülmek", "çalışmak", "gezmek", "bakış", "gidiş", "duruş"],
+                                                        "Sıfat-fiil": ["koşan", "gelen", "okuyan", "yazan", "uçan", "okunan", "yazılan", "bakan"], "Zarf-fiil": ["koşarak", "gülerek", "bakınca", "gelince", "okuyup", "yazıp", "giderken", "dönünce", "uyuyarak"],
+                                                        "Çekimli fiil": ["geldi", "okudu", "yazacağım", "gidiyor", "koşar", "gülüyorum", "baktık", "uyudular"]},
+     "“{e}” sözcüğü aşağıdakilerden hangisidir?", "Aşağıdaki sözcüklerden hangisi {c} örneğidir?", ("erdemler",)),
+    ("_tr7_cumle", "Doğa ve Evren", "Cümle çeşitleri", {"Olumlu cümle": ["Kuşlar güneye göç etti.", "Yağmur toprağı ıslattı.", "Deniz bugün çok sakin.", "Ormanda ağaçlar yeşerdi."],
+                                                       "Olumsuz cümle": ["Kuşlar bu yıl göç etmedi.", "Bugün yağmur yağmadı.", "Deniz hiç dalgalanmadı.", "Ormanda hiç ağaç kalmadı."],
+                                                       "Soru cümlesi": ["Kuşlar nereye göç etti?", "Yağmur ne zaman yağacak?", "Deniz neden bu kadar sakin?", "Ormanda hangi ağaçlar yetişir?"],
+                                                       "Ünlem cümlesi": ["Ne güzel bir manzara!", "Vay, deniz ne kadar büyük!", "Aman, yağmur başladı!", "Bu orman ne kadar yeşil!"]},
+     "“{e}” cümlesi anlamına göre hangi türdendir?", "Aşağıdaki cümlelerden hangisi {c}dir?", ("doğa ve evren",)),
+    ("_tr7_zarf", "Birey ve Toplum", "Zarf", {"Zaman zarfı": ["dün", "yarın", "bugün", "şimdi", "hemen", "önce"], "Yer-yön zarfı": ["içeri", "dışarı", "ileri", "geri", "yukarı", "aşağı"],
+                                             "Durum zarfı": ["yavaşça", "sessizce", "hızlıca", "usulca", "çabucak", "aniden"], "Miktar zarfı": ["çok", "az", "fazla", "pek", "oldukça", "epey"]},
+     "“{e}” sözcüğü aşağıdaki zarf türlerinden hangisine örnektir?", "Aşağıdakilerden hangisi {c} örneğidir?", ("birey ve toplum",)),
+    ("_tr7_edat", "Birey ve Toplum", "Edat-bağlaç-ünlem", {"Edat": ["için", "gibi", "kadar", "göre", "karşı", "dolayı"], "Bağlaç": ["ve", "ama", "fakat", "çünkü", "oysa", "ancak", "veya", "hem"],
+                                                       "Ünlem": ["eyvah", "aman", "yaşasın", "bravo", "hey", "vah", "hay"], "Zamir": ["ben", "sen", "biz", "siz", "onlar", "kendisi"]},
+     "“{e}” sözcüğü hangi sözcük türüdür?", "Aşağıdakilerden hangisi {c} örneğidir?", ("birey ve toplum",)),
+    ("_tr7_sozsanat", "Sanat ve Estetik", "Söz sanatları", {"Benzetme": ["Gözleri deniz gibi mavi.", "Ali, aslan gibi güçlüydü.", "Sesi bülbül gibiydi.", "Yüzü ay gibi parlıyordu.", "Elleri buz gibi soğuktu."],
+                                                         "Kişileştirme": ["Ağaçlar rüzgârla fısıldaşıyordu.", "Güneş, dağların ardından gülümsedi.", "Dalgalar kıyıya selam verdi.", "Gece sessizce şehre indi.", "Rüzgâr kapıyı yumrukladı."],
+                                                         "Abartma": ["Bu çantayı taşımaktan kolum koptu.", "Bin yıl bekledim seni.", "Kalbim yerinden fırlayacaktı.", "Sesi dağları yıkacaktı.", "Yüz kere söyledim."],
+                                                         "Konuşturma": ["Ağaç dile gelip dedi ki: “Beni kesme.”", "Kuzu kurda şöyle dedi: “Ben suyu bulandırmadım.”", "Çiçek: “Beni koparma!” diye yalvardı.", "Kedi: “Bana süt ver.” dedi.", "Güneş: “Yarın yine doğacağım.” dedi."]},
+     "Aşağıdaki cümlede hangi söz sanatı kullanılmıştır?\n“{e}”", "Aşağıdaki cümlelerin hangisinde {c} söz sanatı kullanılmıştır?", ("söz sanatları",)),
+]
+for _n, _u, _t, _c, _qa, _qb, _k in _CL_T7:
+    _cls7(_n, _TF_GENS, _u, _t, _c, _qa, _qb, _k)
+
+_P7_TR = [
+    ("_tr7_erdem", "Erdemler", "Okuma anlama", ("erdemler",), [("Dürüstlük", "Her durumda doğru sözlü olma"), ("Adalet", "Herkese hakkını verme"), ("Cesaret", "Korkulacak bir durumda doğru olanı yapabilme"), ("Sabır", "Zorluklar karşısında telaşlanmadan bekleyebilme"),
+      ("Cömertlik", "Sahip olduğunu başkalarıyla paylaşma"), ("Alçakgönüllülük", "Kendini başkalarından üstün görmeme"), ("Vefa", "İyilik yapanı unutmama"), ("Hoşgörü", "Farklılıklara saygı gösterme"), ("Yardımseverlik", "İhtiyacı olana destek olma"), ("Merhamet", "Başkalarının acısını hissedip şefkat gösterme")],
+     "{k} erdemi için aşağıdakilerden hangisi söylenir?", "“{v}” davranışı hangi erdemi anlatır?", "Erdem", "Anlamı"),
+    ("_tr7_milli", "Millî Mücadele ve Atatürk", "Millî Mücadele ve Atatürk", ("millî mücadele ve atatürk",), [("Samsun'a çıkış (19 Mayıs 1919)", "Millî Mücadele'nin başlangıcı sayılan olay"), ("Amasya Genelgesi", "“Milletin istiklalini yine milletin azim ve kararı kurtaracaktır” ilkesini duyuran belge"),
+      ("Erzurum Kongresi", "Doğu illerinin savunulması için toplanan bölgesel kongre"), ("Sivas Kongresi", "Millî Mücadele'nin tüm yurda yayılmasını sağlayan ulusal kongre"), ("TBMM'nin açılışı (23 Nisan 1920)", "Egemenliğin kayıtsız şartsız millete ait olduğunu ilan eden meclisin açılması"),
+      ("Sakarya Meydan Muharebesi", "“Hattı müdafaa yoktur, sathı müdafaa vardır” sözünün söylendiği savaş"), ("Büyük Taarruz (26 Ağustos 1922)", "Yunan ordusuna karşı başlatılan ve zaferle sonuçlanan genel saldırı"), ("Lozan Antlaşması (1923)", "Türkiye'nin bağımsızlığının uluslararası alanda kabul edildiği antlaşma"),
+      ("Cumhuriyet'in ilanı (29 Ekim 1923)", "Türkiye Cumhuriyeti'nin kurulduğu gün"), ("Başkomutanlık Meydan Muharebesi", "30 Ağustos 1922'de kazanılan ve Yunan ordusunun yenilgisini kesinleştiren savaş")],
+     "“{k}” ifadesi için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Olay", "Açıklama"),
+    ("_tr7_deyim", "Millî Kültürümüz", "Deyim-atasözü", ("millî kültürümüz",), [("gözünü budaktan sakınmamak", "Cesaretle davranmak"), ("yüreği ağzına gelmek", "Çok korkmak"), ("kulak asmamak", "Söylenenleri dinlememek"), ("ipe un sermek", "Bahane bulup işi geciktirmek"),
+      ("başı göğe ermek", "Çok sevinmek"), ("ağzı kulaklarına varmak", "Çok sevinip gülümsemek"), ("Damlaya damlaya göl olur.", "Küçük birikimler zamanla büyür."), ("Ak akçe kara gün içindir.", "Paranın bir kısmı ileride gerekeceği için biriktirilmelidir."),
+      ("Bir elin nesi var, iki elin sesi var.", "Birlikte yapılan iş daha verimlidir."), ("Komşu komşunun külüne muhtaçtır.", "İnsanlar birbirine ihtiyaç duyar."), ("Üzüm üzüme baka baka kararır.", "İnsan çevresinden etkilenir."), ("Ayağını yorgana göre uzat.", "Gelirine göre harcama yap.")],
+     "“{k}” ifadesinin anlamı aşağıdakilerden hangisidir?", "“{v}” anlamına gelen deyim ya da atasözü aşağıdakilerden hangisidir?", "Deyim / atasözü", "Anlamı"),
+    ("_tr7_bilim", "Bilim ve Teknoloji", "Bilimsel metin", ("bilim ve teknoloji",), [("Hipotez", "Deneyle sınanacak varsayım"), ("Deney", "Hipotezi sınamak için yapılan kontrollü çalışma"), ("Gözlem", "Olayları dikkatle izleyip not alma"), ("Yapay zekâ", "Makinelerin öğrenme ve karar verme yeteneği"),
+      ("Algoritma", "Bir problemi çözmek için izlenen adım adım yol"), ("Robot", "Programlanarak görev yapan makine"), ("Sensör", "Çevredeki ısı, ışık gibi değişimleri algılayan parça"), ("Veri", "Araştırmada toplanan bilgi ve sayılar"), ("Simülasyon", "Gerçek bir olayın bilgisayarda taklit edilmesi"), ("Mikroskop", "Gözle görülemeyen küçük varlıkları büyüterek gösteren alet")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Kavram", "Açıklama"),
+    ("_tr7_edebi", "Sanat ve Estetik", "Edebî türler", ("edebî türler",), [("Hikâye", "Az sayıda kişi ve kısa bir olay anlatan yazı"), ("Roman", "Uzun olay örgüsü ve çok sayıda kişi içeren geniş anlatı"), ("Anı", "Yaşanmış olayların sonradan anlatıldığı yazı"), ("Gezi yazısı", "Görülen yerlerin izlenimlerle anlatıldığı yazı"),
+      ("Mektup", "Bir kişiye hitaben yazılan yazı"), ("Günlük", "Her günün olaylarının tarih atılarak yazıldığı yazı"), ("Makale", "Bir konuda düşünceyi kanıtlarla savunan yazı"), ("Biyografi", "Bir kişinin hayatının başkası tarafından anlatıldığı yazı"),
+      ("Otobiyografi", "Kişinin kendi hayatını kendisinin anlattığı yazı"), ("Masal", "Olağanüstü olayları anlatan “bir varmış bir yokmuş” diye başlayan halk anlatısı"), ("Şiir", "Duygu ve düşüncelerin ahenkli söyleyişle anlatıldığı tür"), ("Tiyatro", "Sahnede oynanmak üzere yazılan eser")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdaki türlerden hangisini anlatır?", "Tür", "Özelliği"),
+]
+for _n, _u, _t, _k, _p, _qa, _qb, _hk, _hv in _P7_TR:
+    _p7(_n, _TF_GENS, "Türkçe", _u, _t, _p, _qa, _qb, _hk, _hv, _k)
+
+for _n, _u, _t, _p, _q, _e, _kw in (("_tr7_deda", "Millî Kültürümüz", "Yazım-noktalama", _TP_DEDA, "Aşağıdaki cümlelerin hangisinde “de/da” yazım kuralına uygun kullanılmıştır?", "Bağlaç olan de/da ayrı, bulunma hâli eki olan -de/-da bitişik yazılır.", ("yazım-noktalama",)),
+                                    ("_tr7_ki", "Millî Kültürümüz", "Yazım-noktalama", _TP_KI, "Aşağıdaki cümlelerin hangisinde “ki” yazım kuralına uygun kullanılmıştır?", "Bağlaç olan ki ayrı, aitlik bildiren -ki eki bitişik yazılır.", ("yazım-noktalama",)),
+                                    ("_tr7_mi", "Millî Kültürümüz", "Yazım-noktalama", _TP_MI, "Aşağıdaki cümlelerin hangisinde soru eki “mı/mi” doğru yazılmıştır?", "Soru eki mı/mi kendinden önceki sözcükten ayrı yazılır.", ("yazım-noktalama",)),
+                                    ("_tr7_buyuk", "Millî Kültürümüz", "Yazım-noktalama", _TP_BH, "Aşağıdaki cümlelerin hangisinde büyük harflerin kullanımı bakımından yanlışlık yoktur?", "Özel adlar ve cümle başı büyük harfle başlar.", ("yazım-noktalama",))):
+    _f = _tfpair(_n, _u, _t, _p, _q, _e)
+    _reg7(_f, _TF_GENS, _kw, 2)
+
+
+def _tr7_oge(subject):
+    S = random.choice(["Ece", "Mert", "Annem", "Öğretmenimiz", "Kardeşim", "Dedem"])
+    N = random.choice(["kitabı", "topu", "çantayı", "mektubu", "resmi", "bardağı"])
+    Y = random.choice(["masaya", "sepete", "rafa", "kutuya", "çekmeceye", "sandığa"])
+    V = random.choice(["koydu", "attı", "bıraktı", "yerleştirdi", "taşıdı"])
+    sent = f"{S} {N} {Y} {V}."
+    role, ans = random.choice([("özne", S), ("nesne", N), ("dolaylı tümleç", Y), ("yüklem", V)])
+    w = [x for x in (S, N, Y, V) if x != ans]
+    return _fact_q(subject, "Doğa ve Evren: Cümlenin ögeleri", f"“{sent}” cümlesinde {role} aşağıdakilerden hangisidir?", ans, w, f"{sent} cümlesinde {role}: {ans}.")
+
+
+_tr7_oge.ITEM = "Doğa ve Evren"
+_reg7(_tr7_oge, _TF_GENS, ("doğa ve evren",), 2)
+
+
+def _tr7_tablo(subject):
+    nm = random.sample(["Ali", "Ece", "Mert", "Zeynep", "Can", "Elif"], 4)
+    v = [random.randint(8, 40) for _ in nm]
+    sh = {"type": "table", "title": "Bir ayda okunan kitap sayısı", "headers": ["Öğrenci", "Kitap sayısı"], "rows": [[a, str(b)] for a, b in zip(nm, v)]}
+    k = random.choice(["top", "fark", "enaz"])
+    if k == "top":
+        a, b = random.sample(range(4), 2)
+        ans, q, ex = v[a] + v[b], f"Tabloya göre {nm[a]} ve {nm[b]}'in okuduğu kitapların toplamı kaçtır?", f"{v[a]} + {v[b]} = {v[a] + v[b]}."
+    elif k == "fark":
+        a, b = random.sample(range(4), 2)
+        ans, q, ex = abs(v[a] - v[b]), f"Tabloya göre {nm[a]} ile {nm[b]} arasındaki kitap sayısı farkı kaçtır?", f"|{v[a]} − {v[b]}| = {abs(v[a] - v[b])}."
+        if ans == 0:
+            return None
+    else:
+        ans, q, ex = sum(v), "Tabloya göre dört öğrencinin okuduğu toplam kitap sayısı kaçtır?", " + ".join(map(str, v)) + f" = {sum(v)}."
+    o = _mf_opts(ans, [ans + 1, ans + 2, ans - 1, ans - 2, ans + 10], str, sort=True)
+    return _mf_raw(subject, "Bilim ve Teknoloji: Grafik-tablo", q, o, ex, shape=sh) if o else None
+
+
+_tr7_tablo.ITEM = "Bilim ve Teknoloji"
+_reg7(_tr7_tablo, _TF_GENS, ("bilim ve teknoloji",), 2)
+
+# ---- 7. SINIF İNGİLİZCE
+_P7_EN = [
+    ("_en7_def_look", "Appearance and Personality", "Describing people", [("tall", "A person who is higher than most people."), ("slim", "A person who is thin in a pleasant way."), ("generous", "A person who gives things to others happily."), ("shy", "A person who doesn't like talking to new people."),
+      ("friendly", "A person who is kind and likes meeting people."), ("lazy", "A person who doesn't like working."), ("hard-working", "A person who works a lot and never gives up."), ("funny", "A person who makes other people laugh."), ("brave", "A person who isn't afraid of danger."), ("polite", "A person who says please and thank you.")]),
+    ("_en7_def_sport", "Sports", "Sports vocabulary", [("referee", "The person who controls the match."), ("stadium", "A big place where people watch football matches."), ("goalkeeper", "The player who stops the ball at the goal."), ("coach", "A person who trains the team."),
+      ("champion", "The winner of a competition."), ("racket", "You hit the ball with it in tennis."), ("swimming pool", "You swim here."), ("helmet", "You wear it on your head when you ride a bike."), ("score", "The number of goals or points in a game."), ("team", "A group of players who play together.")]),
+    ("_en7_def_bio", "Biographies", "Famous people", [("inventor", "A person who makes something new for the first time."), ("scientist", "A person who works in science."), ("author", "A person who writes books."), ("painter", "A person who paints pictures."),
+      ("born", "You start your life."), ("died", "Your life ended."), ("discovered", "Found something that nobody knew before."), ("biography", "The story of a person's life written by someone else."), ("childhood", "The time when you are a child."), ("moved", "Went to live in a different place.")]),
+    ("_en7_def_wild", "Wild Animals", "Habitats and animals", [("predator", "An animal that hunts other animals."), ("prey", "An animal that other animals hunt."), ("habitat", "The natural home of an animal or plant."), ("endangered", "In danger of disappearing for ever."),
+      ("herbivore", "An animal that eats only plants."), ("carnivore", "An animal that eats meat."), ("extinct", "Not living any more anywhere in the world."), ("nest", "A bird makes it to lay eggs."), ("jungle", "A thick, hot forest."), ("fur", "The soft hair of an animal.")]),
+    ("_en7_def_tv", "Television", "Programmes and opinions", [("remote control", "You use it to change channels."), ("channel", "A TV station."), ("documentary", "A film about real life."), ("cartoon", "A film with drawn characters."), ("news", "A programme about what is happening in the world."),
+      ("quiz show", "A programme where people answer questions to win prizes."), ("series", "A story shown in many parts on TV."), ("commercial", "A short film that tries to sell something."), ("weather forecast", "A programme about tomorrow's weather."), ("host", "The person who presents a TV show.")]),
+    ("_en7_def_cele", "Celebrations", "Festivals and invitations", [("invitation", "A card that asks someone to come to a party."), ("costume", "Special clothes people wear at a party or festival."), ("firework", "A bright light show in the sky."), ("gift", "Something you give to a person on a special day."),
+      ("decorate", "To make a place look beautiful with colourful things."), ("festival", "A special time when people celebrate something."), ("guest", "A person who comes to your party."), ("candle", "You blow it out on a birthday cake."), ("parade", "A line of people walking through the streets to celebrate."), ("greeting card", "A card that you send to say congratulations.")]),
+    ("_en7_def_dream", "Dreams", "Jobs and the future", [("astronaut", "A person who travels into space."), ("pilot", "A person who flies a plane."), ("architect", "A person who designs buildings."), ("journalist", "A person who writes for newspapers."), ("chef", "A person who cooks in a restaurant."),
+      ("vet", "A doctor for animals."), ("fire fighter", "A person who puts out fires."), ("dream job", "The job that you want to do in the future."), ("wish", "Something you hope for strongly."), ("engineer", "A person who designs and builds machines.")]),
+    ("_en7_def_pub", "Public Buildings", "Directions", [("town hall", "The building where the mayor works."), ("post office", "You send letters here."), ("police station", "You ask officers for help here."), ("bank", "You keep your money here."), ("fire station", "Fire fighters work here."),
+      ("bus station", "Buses start and finish their journeys here."), ("airport", "Planes take off and land here."), ("hospital", "Sick people get treatment here."), ("library", "You borrow books here."), ("museum", "You can see old and important things here.")]),
+]
+for _n, _u, _t, _p in _P7_EN:
+    _p7(_n, _EF_GENS, "İngilizce", _u, _t, _p, _E5_Q, _E5_V, "Word", "Sentence", (_u,), en=True)
+
+_P7_DLG = [
+    ("_en7_dlg_look", "Appearance and Personality", "Describing people", [("What does she look like?", "She is tall and has long curly hair."), ("What is he like?", "He is very friendly and funny."), ("Who is taller, Ali or Can?", "Ali is taller than Can."),
+      ("What colour are her eyes?", "They are green."), ("Is your sister shy?", "No, she isn't. She is very outgoing."), ("How tall is your brother?", "He is one metre seventy.")]),
+    ("_en7_dlg_sport", "Sports", "Sports and likes", [("What sport do you do?", "I play basketball twice a week."), ("Did you watch the match yesterday?", "Yes, I did. It was exciting."), ("Who won the game?", "Our team won three to one."),
+      ("How often do you swim?", "I swim every Saturday."), ("Do you like running?", "Yes, I do. It is my favourite sport."), ("Which team do you support?", "I support the blue team.")]),
+    ("_en7_dlg_bio", "Biographies", "Past simple", [("When was Atatürk born?", "He was born in 1881."), ("Where was Mimar Sinan born?", "He was born in Kayseri."), ("What did Marie Curie discover?", "She discovered radium."),
+      ("Who invented the telephone?", "Alexander Graham Bell did."), ("What did Aziz Sancar win?", "He won the Nobel Prize in Chemistry in 2015."), ("What did Cahit Arf study?", "He studied mathematics.")]),
+    ("_en7_dlg_wild", "Wild Animals", "Animals and habitats", [("What does a lion eat?", "It eats meat."), ("Where do penguins live?", "They live in cold places."), ("Which animal is the fastest?", "The cheetah is the fastest."),
+      ("Is a giraffe taller than a zebra?", "Yes, it is."), ("Why are tigers in danger?", "People cut down the forests where they live."), ("What do pandas eat?", "They eat bamboo.")]),
+    ("_en7_dlg_tv", "Television", "Programmes and opinions", [("What is on TV tonight?", "There is a documentary about animals."), ("What kind of programmes do you like?", "I like cartoons and quiz shows."), ("What time does the news start?", "It starts at eight o'clock."),
+      ("Which channel is the film on?", "It is on channel five."), ("Why do you like this series?", "Because it is very funny."), ("Can I change the channel?", "Sure. The remote control is on the table.")]),
+    ("_en7_dlg_cele", "Celebrations", "Festivals and invitations", [("When is your birthday?", "It is on the fifth of May."), ("Would you like to come to my party?", "Yes, I would love to."), ("What did you do on New Year's Eve?", "We watched the fireworks."),
+      ("What do people eat at Ramadan Feast?", "They eat sweets and baklava."), ("Shall we decorate the room?", "Yes, let's do it."), ("What are you wearing to the costume party?", "I am wearing a pirate costume.")]),
+    ("_en7_dlg_dream", "Dreams", "Future: will and going to", [("What do you want to be in the future?", "I want to be an astronaut."), ("Will people live on Mars one day?", "Maybe they will."), ("What are you going to do this weekend?", "I am going to visit my aunt."),
+      ("Do you think robots will help us?", "Yes, they will do many jobs."), ("Where will you live in 2050?", "I will live in a big city."), ("Why do you want to be a vet?", "Because I love animals.")]),
+    ("_en7_dlg_pub", "Public Buildings", "Directions; must and should", [("Excuse me, where is the post office?", "Go straight and turn left."), ("How can I get to the bank?", "Take the second right."), ("Is there a hospital near here?", "Yes, it is opposite the park."),
+      ("Should I go to the doctor?", "Yes, you should."), ("Must I stop at the red light?", "Yes, you must."), ("Where is the museum?", "It is next to the town hall.")]),
+]
+for _n, _u, _t, _p in _P7_DLG:
+    _p7(_n, _EF_GENS, "İngilizce", _u, _t, _p, "Choose the best reply to the question:\n“{k}”", "Which question fits the reply?\n“{v}”", "Question", "Reply", (_u,), en=True)
+
+
+def _g7_past():
+    v = random.choice([("go", "went", "goed", "gone"), ("see", "saw", "seed", "seen"), ("buy", "bought", "buyed", "buy"), ("eat", "ate", "eated", "eaten"), ("write", "wrote", "writed", "written"), ("play", "played", "plaied", "plays"), ("visit", "visited", "visitd", "visits"), ("study", "studied", "studyed", "studies")])
+    t = random.choice(["yesterday", "last week", "two days ago", "last summer", "in 2010"])
+    s = random.choice(["I", "She", "He", "We", "They", "My father"])
+    ob = {"go": "to Izmir", "see": "a famous actor", "buy": "a new bike", "eat": "a big pizza", "write": "a letter", "play": "football", "visit": "the museum", "study": "for the exam"}[v[0]]
+    return f"{s} ___ {ob} {t}.", v[1], [v[2], v[3], v[0]], "Geçmiş zaman ifadesi (yesterday, ago, last…) varsa Past Simple kullanılır."
+
+
+def _g7_comp():
+    it = random.choice([("A cheetah is ___ than a lion.", "faster", ["more fast", "fastest", "fast"]), ("This is the ___ film I have ever seen.", "best", ["better", "good", "most good"]), ("Mount Everest is the ___ mountain in the world.", "highest", ["higher", "more high", "high"]),
+                        ("My sister is ___ than me.", "more careful", ["carefuller", "most careful", "careful"]), ("Today is ___ than yesterday.", "worse", ["worst", "more bad", "bad"]), ("He is the ___ student in our class.", "most hard-working", ["more hard-working", "hard-workinger", "hard-working"]),
+                        ("A bear is ___ than a rabbit.", "heavier", ["more heavy", "heaviest", "heavy"]), ("Ali is the ___ boy in the team.", "tallest", ["taller", "more tall", "tall"])])
+    return it[0], it[1], it[2], "Karşılaştırma: -er/more + than; üstünlük: the -est/the most; düzensiz: good-better-best, bad-worse-worst."
+
+
+def _g7_will():
+    it = random.choice([("Look at the dark clouds! It ___ rain.", "is going to", ["will", "is", "going"]), ("I think robots ___ do many jobs in the future.", "will", ["are going", "is going to", "do"]), ("We ___ visit our grandparents next weekend. We have already planned it.", "are going to", ["will", "is going to", "go"]),
+                        ("A: The phone is ringing. B: I ___ answer it.", "will", ["am going", "am going to", "would"]), ("She ___ be a doctor when she grows up.", "will", ["is", "going", "does"]), ("Be careful! You ___ fall.", "are going to", ["will", "is going to", "going to"]),
+                        ("I promise I ___ help you tomorrow.", "will", ["am going", "am", "do"]), ("They have bought tickets. They ___ travel to Rome.", "are going to", ["will to", "is going to", "going to"])])
+    return it[0], it[1], it[2], "Plan veya belirti için be going to, tahmin/söz/anlık karar için will kullanılır."
+
+
+def _g7_modal():
+    it = random.choice([("You ___ wear a helmet when you ride a bike.", "must", ["mustn't", "can't", "don't"]), ("You ___ drive fast near the school.", "mustn't", ["must", "should", "will"]), ("You look tired. You ___ go to bed early.", "should", ["mustn't", "can't", "are"]),
+                        ("Students ___ shout in the library.", "shouldn't", ["should", "must", "can"]), ("It is cold. You ___ wear a coat.", "should", ["mustn't", "shouldn't", "aren't"]), ("You ___ cross the street when the light is red.", "mustn't", ["must", "should", "can"]),
+                        ("You ___ eat so much chocolate. It is bad for your teeth.", "shouldn't", ["should", "must", "will"]), ("Drivers ___ stop at a red light.", "must", ["mustn't", "shouldn't", "can't"])])
+    return it[0], it[1], it[2], "must = zorunluluk, mustn't = yasak, should/shouldn't = öneri."
+
+
+for _n, _u, _t, _g in (("_en7_gap_past", "Biographies", "Past simple", _g7_past), ("_en7_gap_comp", "Wild Animals", "Comparatives and superlatives", _g7_comp), ("_en7_gap_will", "Dreams", "Will and going to", _g7_will), ("_en7_gap_modal", "Public Buildings", "Must and should", _g7_modal)):
+    _f = _gap5(_n, _u, _t, _g)
+    _reg7(_f, _EF_GENS, (_u,), 2)
+
+
+
+# ---- 7. SINIF DİN KÜLTÜRÜ
+_P7_DIN = [
+    ("_df7_melek", "Melek ve Ahiret İnancı", "Melekler", ("melekler",), [("Cebrail", "Peygamberlere vahiy getiren melek"), ("Mikail", "Yağmur ve rızık işleriyle görevli melek"), ("İsrafil", "Sur'a üfürerek kıyameti başlatacak melek"), ("Azrail", "Canları alan melek"),
+      ("Kiramen Katibin", "İnsanın iyi ve kötü amellerini yazan melekler"), ("Münker ve Nekir", "Kabirde soru soran melekler"), ("Rıdvan", "Cennet'in bekçisi olan melek"), ("Malik", "Cehennem'in bekçisi olan melek"), ("Hafaza melekleri", "İnsanı koruyan melekler"), ("Melek", "Nurdan yaratılmış, Allah'a isyan etmeyen varlık")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Melek", "Görevi / özelliği", [("Peygamberlere Allah'ın mesajını ileten melek hangisidir?", "Cebrail", "Vahiy getirme görevi Cebrail'e aittir.")]),
+    ("_df7_ahiret", "Melek ve Ahiret İnancı", "Ahiret", ("melekler",), [("Kıyamet", "Dünyanın sonunun gelmesi"), ("Ba's", "Ölülerin yeniden diriltilmesi"), ("Mahşer", "İnsanların hesap için toplanacağı yer"), ("Mizan", "Amellerin tartılacağı terazi"),
+      ("Sırat", "Cehennem üzerinden geçilecek köprü"), ("Cennet", "İyi insanların ebedî yaşayacağı mutluluk yurdu"), ("Cehennem", "Kötülük yapanların cezalandırıldığı yer"), ("Ahiret", "Ölümden sonraki sonsuz hayat"),
+      ("Berzah hayatı", "Ölümle kıyamet arasındaki dönem"), ("Hesap", "Yapılan işlerin sorgulanması")], "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Kavram", "Açıklama", []),
+    ("_df7_hac", "Hac ve Kurban", "Hac", ("hac ve kurban",), [("Hac", "Kâbe'yi belirli günlerde ziyaret edip ibadetler yapma"), ("İhram", "Hac ve umrede giyilen özel kıyafet ve niyet hâli"), ("Tavaf", "Kâbe'nin etrafında yedi kez dönme"),
+      ("Sa'y", "Safa ve Merve tepeleri arasında yedi kez gidip gelme"), ("Vakfe", "Arafat'ta belirli bir süre bekleme"), ("Telbiye", "“Lebbeyk Allâhümme lebbeyk” diye başlayan dua"), ("Umre", "Yılın her döneminde yapılabilen küçük hac"),
+      ("Mina", "Şeytan taşlamanın yapıldığı yer"), ("Arafat", "Vakfenin yapıldığı, haccın en önemli yeri"), ("Zemzem", "Mekke'de bulunan kutsal su kaynağı")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Kavram", "Açıklama", []),
+    ("_df7_kurban", "Hac ve Kurban", "Kurban ve zekât", ("hac ve kurban",), [("Kurban", "Allah'a yaklaşmak için belirli hayvanların kesilmesi"), ("Kurban Bayramı", "Hz. İbrahim'in teslimiyetini hatırlatan dinî bayram"), ("Zekât", "Zengin Müslümanın malının bir kısmını ihtiyaç sahiplerine vermesi"),
+      ("Nisap", "Zekât vermek için gereken asgari mal miktarı"), ("Fitre", "Ramazan'da bayramdan önce verilen sadaka"), ("Sadaka", "Karşılık beklemeden ihtiyaç sahibine yardım etme"), ("İnfak", "Allah yolunda mal harcama"),
+      ("Hz. İsmail", "Kurban kıssasında babasına teslimiyet gösteren peygamber"), ("Hz. İbrahim", "Kurban kıssasında Allah'a teslimiyetiyle bilinen peygamber"), ("Kurbanın dağıtımı", "Etin yoksullara, akrabaya ve kişinin kendisine ayrılması")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Kavram", "Açıklama", []),
+    ("_df7_ahlak", "Ahlaki Davranışlar", "Hoşgörü, dürüstlük, çalışkanlık", ("ahlaki davranışlar",), [("Hoşgörü", "Farklı düşünce ve inançlara saygı duyma"), ("Dürüstlük", "Her durumda doğru sözlü olma"), ("Çalışkanlık", "Üstüne düşen işi özenle ve gayretle yapma"),
+      ("Emanete riayet", "Kendisine bırakılan şeyi korumak ve sahibine vermek"), ("Sözünde durma", "Verilen sözü yerine getirme"), ("Merhamet", "Başkalarının acısını hissedip yardım etme"), ("Cimrilik", "Sahip olduğunu başkasıyla paylaşmama (kötü huy)"),
+      ("Kibir", "Kendini başkalarından üstün görme (kötü huy)"), ("Gıybet", "Birini arkasından kötü konuşma"), ("İsraf", "Gereksiz yere harcama yapma")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Davranış", "Açıklama", [("Farklı görüşteki arkadaşına saygılı davranan Ece hangi değeri göstermiştir?", "Hoşgörü", "Farklılıklara saygı hoşgörüdür."),
+                                                                                                                                                                               ("Arkadaşının arkasından onun hakkında kötü konuşan kişi hangi kötü davranışı yapmıştır?", "Gıybet", "Birini arkasından kötü konuşmak gıybettir.")]),
+    ("_df7_hz", "Hz. Muhammed ve Örnek Hayatı", "Mekke ve Medine dönemi", ("hz. muhammed ve örnek hayatı",), [("Mekke", "Hz. Muhammed'in doğduğu şehir"), ("Hira Mağarası", "İlk vahyin geldiği yer"), ("Hicret (622)", "Mekke'den Medine'ye göç"), ("Medine", "Hicretten sonra Hz. Muhammed'in yerleştiği şehir"),
+      ("Mescid-i Nebevi", "Medine'de inşa edilen mescit"), ("Veda Hutbesi", "Hz. Muhammed'in son büyük hutbesi"), ("Hudeybiye Antlaşması", "Mekkelilerle yapılan barış antlaşması"), ("Mekke'nin fethi", "Hz. Muhammed'in şehre kan dökülmeden girişi"),
+      ("El-Emin", "Hz. Muhammed'e verilen “güvenilir” anlamındaki lakap"), ("Ensar", "Hicrette Mekkeli göçmenlere yardım eden Medineliler"), ("Muhacir", "Mekke'den Medine'ye göç eden Müslümanlar"), ("Medine Vesikası", "Medine'deki farklı topluluklar arasında yapılan düzen sözleşmesi")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Kavram / olay", "Açıklama", []),
+    ("_df7_mezhep", "İslam Düşüncesinde Yorumlar", "Mezhepler ve kültürel zenginlik", ("kültürel zenginlik",), [("Hanefi mezhebi", "İmam-ı Azam Ebu Hanife'nin görüşlerine dayanan amelî mezhep"), ("Şafii mezhebi", "İmam Şafii'nin görüşlerine dayanan amelî mezhep"),
+      ("Maliki mezhebi", "İmam Malik'in görüşlerine dayanan amelî mezhep"), ("Hanbeli mezhebi", "İmam Ahmed bin Hanbel'in görüşlerine dayanan amelî mezhep"), ("Maturidilik", "İmam Matüridî'nin temsil ettiği itikadi mezhep"), ("Eş'arilik", "İmam Eş'arî'nin temsil ettiği itikadi mezhep"),
+      ("İctihad", "Kur'an ve sünnetten yeni durumlar için hüküm çıkarma çabası"), ("Mezhep", "Dinî konulardaki yorum farklılıklarından doğan anlayış"), ("Mevlana", "Hoşgörü ve sevgi anlayışıyla tanınan mutasavvıf"),
+      ("Yunus Emre", "“Yaratılanı severiz Yaratandan ötürü” diyen halk şairi"), ("Hacı Bektaş-ı Veli", "“Eline, beline, diline sahip ol” öğüdüyle bilinen Anadolu bilgesi")],
+     "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Kavram / kişi", "Açıklama", []),
+]
+for _n, _u, _t, _k, _p, _qa, _qb, _hk, _hv, _sc in _P7_DIN:
+    _p7(_n, _DF_GENS, "Din Kültürü ve Ahlak Bilgisi", _u, _t, _p, _qa, _qb, _hk, _hv, _k, _sc)
+
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",

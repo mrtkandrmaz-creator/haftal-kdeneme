@@ -720,3 +720,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 
 ## 5. sınıf Türkçe: dil bilgisi / yazım ailesi eklendi
 - Yeni aileler (yalnız 5. sınıf): `_tf5_deda`, `_tf5_ki`, `_tf5_mi` (yazım kuralları; her şıkta tek doğru cümle), `_tf5_buyuk` (büyük harf), `_tf5_noktalama` (soru/nokta/ünlem), `_tf5_alfabe` (alfabetik sıra, hesaplanan), `_tf5_hece` (tablolu hece sayma), `_tf5_kok` (kök bulma), `_tf5_essesli` (eş sesli sözcük).
+
+## "Tüm üniteleri ideal soru sayısına getir" – 7. sınıf 5. sınıf düzeyine çıkarıldı
+- Matematik 7: tüm `_mf7_*` ve 7'ye taşınan aileler CAP=400 ile yeniden üretildi → ünite başı 461–5 522 (toplam 17 646).
+- Yeni 7. sınıf motorları: `_cls7` (sınıflandırma: örnek→sınıf, sınıf→örnek, tabloda harf) ve `_p7` (kavram–açıklama bankası; `_p5_fam` motoruyla). Aileler `_G7_ONLY` içinde; `build_local_pool.py` 7. sınıfta Fen/Sosyal/Türkçe/İngilizce/Din için yalnız `_G7_ONLY` ailelerini kullanır.
+- Fen 7: 14 banka (7 ünite × 2) → 11 034 soru. Sosyal 7: 6 ünite bankası (+ eski olgu aileleri) → 8 363. Türkçe 7: fiilimsi, cümle türü, zarf, edat-bağlaç-ünlem, söz sanatı, erdem, Millî Mücadele, deyim/atasözü, bilimsel terim, edebî tür, yazım (de/da, ki, mı/mi, büyük harf), cümle ögeleri, tablo → 13 236. İngilizce 7: 8 tanım + 8 diyalog bankası + 4 boşluk doldurma → 8 234. Din 7: 7 banka → 7 700.
+- 7. sınıf toplam: 2 407 → 66 213 soru (ünite başı en az 461 Mat 5. Tema, diğerlerinde ≥1 000).
