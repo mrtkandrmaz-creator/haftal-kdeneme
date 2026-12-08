@@ -51026,6 +51026,14 @@ from .state import nav
 
 _HEARTS = 5
 
+_MATCH_CSS = """<style>
+.st-key-dl_match div[data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;gap:.6rem !important}
+.st-key-dl_match div[data-testid="stColumn"],.st-key-dl_match div[data-testid="column"]{min-width:0 !important;flex:1 1 0 !important;width:auto !important}
+.st-key-dl_match button{min-height:3.2rem;white-space:normal;line-height:1.15}
+.st-key-dl_match button p{font-size:.95rem;word-break:break-word}
+</style>"""
+
+
 _PATH_CSS = """<style>
 .dl-ban{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#58cc02,#3fa300);color:#fff;border-radius:18px;padding:14px 18px;margin:10px 0 14px;box-shadow:0 5px 0 #2f7d00}
 .dl-ban small{display:block;opacity:.85;font-weight:700;letter-spacing:.06em}
@@ -51392,13 +51400,16 @@ def play():
             st.button(mark + o, key=f"dl_o{rk}_{k}", use_container_width=True, disabled=fb is not None, on_click=_answer, args=(o,))
     elif t == "match":
         m = r.get("m") if (r.get("m") or {}).get("i") == r["i"] else {"left": None, "done": [], "i": r["i"]}
-        cl, cr_ = st.columns(2)
-        for j, (a, b) in enumerate(q["pairs"]):
-            with cl:
-                st.button(("✅ " if j in m["done"] else ("👉 " if m["left"] == j else "")) + a, key=f"dl_ml{rk}_{j}", use_container_width=True, disabled=fb is not None or j in m["done"], on_click=_match_tap, args=("L", j))
-        for k_, pj in enumerate(q["right"]):
-            with cr_:
-                st.button(("✅ " if pj in m["done"] else "") + q["pairs"][pj][1], key=f"dl_mr{rk}_{k_}", use_container_width=True, disabled=fb is not None or pj in m["done"], on_click=_match_tap, args=("R", k_))
+        st.markdown(_MATCH_CSS, unsafe_allow_html=True)
+        with st.container(key="dl_match"):
+            for j in range(len(q["pairs"])):
+                cl, cr_ = st.columns(2)
+                a = q["pairs"][j][0]
+                pj = q["right"][j]
+                with cl:
+                    st.button(("✅ " if j in m["done"] else ("👉 " if m["left"] == j else "")) + a, key=f"dl_ml{rk}_{j}", use_container_width=True, disabled=fb is not None or j in m["done"], on_click=_match_tap, args=("L", j))
+                with cr_:
+                    st.button(("✅ " if pj in m["done"] else "") + q["pairs"][pj][1], key=f"dl_mr{rk}_{j}", use_container_width=True, disabled=fb is not None or pj in m["done"], on_click=_match_tap, args=("R", j))
     elif t == "build":
         sel = r["sel"]
         st.markdown("<div style='min-height:44px;border-bottom:2px solid #9bb;padding:6px;font-size:1.2rem'>" + html.escape(" ".join(q["bank"][i] for i in sel)) + "</div>", unsafe_allow_html=True)
