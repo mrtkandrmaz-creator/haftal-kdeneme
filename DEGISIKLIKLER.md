@@ -738,3 +738,6 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 
 ## Fen: zayıf ünitelere ek banka
 - 5. sınıf "Hücre Organelleri (Ek)" 819 → ≈1 700; 8. sınıf "Basit Makineler", "Enerji Dönüşümleri ve Çevre Bilimi", "Elektrik Yükleri ve Elektrik Enerjisi" 900 → ≈1 800 (yeni `_ff5_org_b`, `_ff8_makine2/enerji2/elek2`). Fen'de 1000'in altında ünite kalmadı.
+
+## Telefona yüklenince uygulama adı
+- Ana ekrana eklenince ad "Streamlit" görünüyordu. `_pwa_ad_ayarla()` sayfaya "Denemematik" adlı manifest (ad, kısa ad, simge, tam ekran) ve `apple-mobile-web-app-title` ekliyor. Mevcut kurulu uygulamayı silip yeniden eklemek gerekir.
