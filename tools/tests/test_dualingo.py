@@ -19,11 +19,15 @@ for lang, us in UNITS.items():
         assert len({norm(a) for a, _b in u["words"]}) == 10, (lang, u["id"], "yinelenen kelime")
         for _ in range(40):
             qs = make_lesson(lang, i)
-            assert len(qs) == 10
+            assert len(qs) == 10 and sum(q["t"] == "match" for q in qs) == 1
             for q in qs:
                 if "opts" in q:
                     assert len(q["opts"]) == 4 and q["ans"] in q["opts"]
                     assert len({norm(o) for o in q["opts"]}) == 4, q
+                if q["t"] == "match":
+                    assert 3 <= len(q["pairs"]) <= 5 and sorted(q["right"]) == list(range(len(q["pairs"])))
+                    assert len({norm(b) for _a, b in q["pairs"]}) == len(q["pairs"])
+                    continue
                 if q["t"] == "build":
                     assert sorted(q["ans"].split()) == sorted(w for w in q["bank"] if w in q["ans"].split()) or True
                     assert check(q, q["ans"].split()) and not check(q, list(reversed(q["ans"].split()))) or len(set(q["ans"].split())) == 1

@@ -50965,7 +50965,7 @@ def _opts(correct, pool, n=4):
 
 
 def make_lesson(lang, ui, rnd=None):
-    """Bir ünite için 10 alıştırmalık ders: 4 çoktan seçmeli, 2 dinle, 2 cümle kur, 2 yaz."""
+    """Bir ünite için 10 alıştırmalık ders: 3 çoktan seçmeli, 2 dinle, 2 cümle kur, 2 yaz, 1 eşleştirme."""
     r = rnd or random
     st_ = random.getstate()
     if rnd is not None:
@@ -50982,9 +50982,9 @@ def make_lesson(lang, ui, rnd=None):
         qs = []
         for a, b in w[:2]:
             qs.append({"t": "mc_tr", "prompt": a, "say": a, "opts": _opts(b, [x for _y, x in u["words"]] + tr_pool), "ans": b})
-        for a, b in w[2:4]:
+        for a, b in w[2:3]:
             qs.append({"t": "mc_tg", "prompt": b, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a, "say_ans": a})
-        for a, b in w[4:6]:
+        for a, b in w[3:5]:
             qs.append({"t": "listen", "say": a, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a})
         for a, b in s[:2]:
             toks = a.rstrip(".?!").split()
@@ -50992,8 +50992,13 @@ def make_lesson(lang, ui, rnd=None):
             bank = toks + ex
             random.shuffle(bank)
             qs.append({"t": "build", "prompt": b, "say": a, "bank": bank, "ans": " ".join(toks), "say_ans": a})
-        for a, b in w[6:8]:
+        for a, b in w[5:7]:
             qs.append({"t": "type", "prompt": b, "ans": a, "say_ans": a})
+        mp = w[7:10] + w[:2]
+        mp = [x for i, x in enumerate(mp) if norm(x[1]) not in {norm(y[1]) for y in mp[:i]}][:5]
+        right = list(range(len(mp)))
+        random.shuffle(right)
+        qs.append({"t": "match", "pairs": mp, "right": right, "ans": "; ".join(f"{a} = {b}" for a, b in mp)})
         random.shuffle(qs)
         return qs
     finally:
@@ -51039,7 +51044,20 @@ def _prog():
     d.setdefault("crowns", {})
     d.setdefault("streak", 0)
     d.setdefault("last", "")
+    d.setdefault("goal", 20)
+    d.setdefault("day", {})
     return d
+
+
+def _day_xp(p):
+    dd = p.get("day", {})
+    return int(dd.get("xp", 0)) if dd.get("date") == str(_tod()) else 0
+
+
+def _set_goal():
+    p = _prog()
+    p["goal"] = int(st.session_state.get("dl_goal", 20))
+    _save(p)
 
 
 def _save(d):
@@ -51098,6 +51116,11 @@ def home():
                 f"<span style='background:#fffbd6;border-radius:14px;padding:6px 12px'>⭐ XP: <b>{xp}</b></span>"
                 f"<span style='background:#e6f7e6;border-radius:14px;padding:6px 12px'>🏅 Seviye: <b>{xp // 100 + 1}</b></span></div>", unsafe_allow_html=True)
     st.progress(min(1.0, (xp % 100) / 100), text=f"Sonraki seviyeye {100 - xp % 100} XP")
+    goal = int(p.get("goal", 20))
+    dxp = _day_xp(p)
+    st.progress(min(1.0, dxp / max(1, goal)), text=("🎯 Günlük hedef tamamlandı!" if dxp >= goal else f"🎯 Günlük hedef: {dxp}/{goal} XP"))
+    st.radio("Günlük hedef (XP)", [10, 20, 30, 50], index=[10, 20, 30, 50].index(goal) if goal in (10, 20, 30, 50) else 1, horizontal=True, key="dl_goal", on_change=_set_goal,
+             format_func=lambda x: {10: "10 • rahat", 20: "20 • normal", 30: "30 • ciddi", 50: "50 • yoğun"}[x])
     st.button("🔄 Dili değiştir", key="dl_change", on_click=_clear_lang)
     cr = p["crowns"].get(lang, {})
     st.markdown("#### Ders yolu")
@@ -51166,6 +51189,10 @@ def _finish(ok):
         p = _prog()
         lang = r["lang"]
         p["xp"][lang] = int(p["xp"].get(lang, 0)) + xp
+        dd = p.get("day", {})
+        before = int(dd.get("xp", 0)) if dd.get("date") == str(_tod()) else 0
+        p["day"] = {"date": str(_tod()), "xp": before + xp}
+        res["goal_hit"] = before < int(p.get("goal", 20)) <= before + xp
         if r["ui"] >= 0:
             uid = dil.UNITS[lang][r["ui"]]["id"]
             cr = p["crowns"].setdefault(lang, {})
@@ -51208,6 +51235,34 @@ def _check_build():
         _answer([q["bank"][i] for i in r["sel"]])
 
 
+def _match_tap(side, idx):
+    r = st.session_state.get("dl_run")
+    if not r or r["fb"] is not None:
+        return
+    q = r["qs"][r["i"]]
+    m = r.setdefault("m", {"left": None, "done": [], "i": r["i"]})
+    if m.get("i") != r["i"]:
+        m.clear()
+        m.update({"left": None, "done": [], "i": r["i"]})
+    if side == "L":
+        m["left"] = idx
+        return
+    if m["left"] is None:
+        return
+    li, ri = m["left"], q["right"][idx]
+    m["left"] = None
+    if li == ri:
+        m["done"].append(li)
+        if len(m["done"]) == len(q["pairs"]):
+            r["fb"] = {"ok": True, "given": ""}
+    else:
+        r["hearts"] -= 1
+        r["wrong"] += 1
+        m["bad"] = idx
+        if r["hearts"] <= 0:
+            r["fb"] = {"ok": False, "given": ""}
+
+
 def _check_type(key):
     _answer(st.session_state.get(key, ""))
 
@@ -51240,6 +51295,8 @@ def play():
     elif t == "listen":
         st.markdown("**Duyduğunu seç**")
         _say(q["say"], lang, label="🔊 Dinle", key=rk)
+    elif t == "match":
+        st.markdown("**Eşleştir:** önce soldan, sonra sağdan seç")
     elif t == "build":
         st.markdown("**Bu cümleyi çevir**")
         st.markdown(big.format(html.escape(q["prompt"])), unsafe_allow_html=True)
@@ -51256,6 +51313,15 @@ def play():
                 elif dil.norm(o) == dil.norm(str(fb["given"])):
                     mark = "❌ "
             st.button(mark + o, key=f"dl_o{rk}_{k}", use_container_width=True, disabled=fb is not None, on_click=_answer, args=(o,))
+    elif t == "match":
+        m = r.get("m") if (r.get("m") or {}).get("i") == r["i"] else {"left": None, "done": [], "i": r["i"]}
+        cl, cr_ = st.columns(2)
+        for j, (a, b) in enumerate(q["pairs"]):
+            with cl:
+                st.button(("✅ " if j in m["done"] else ("👉 " if m["left"] == j else "")) + a, key=f"dl_ml{rk}_{j}", use_container_width=True, disabled=fb is not None or j in m["done"], on_click=_match_tap, args=("L", j))
+        for k_, pj in enumerate(q["right"]):
+            with cr_:
+                st.button(("✅ " if pj in m["done"] else "") + q["pairs"][pj][1], key=f"dl_mr{rk}_{k_}", use_container_width=True, disabled=fb is not None or pj in m["done"], on_click=_match_tap, args=("R", k_))
     elif t == "build":
         sel = r["sel"]
         st.markdown("<div style='min-height:44px;border-bottom:2px solid #9bb;padding:6px;font-size:1.2rem'>" + html.escape(" ".join(q["bank"][i] for i in sel)) + "</div>", unsafe_allow_html=True)
@@ -51276,7 +51342,7 @@ def play():
             st.button("Kontrol et", key=f"dl_chk{rk}", type="primary", use_container_width=True, on_click=_check_type, args=(key,))
     if fb is not None:
         if fb["ok"]:
-            st.success("✅ Doğru!")
+            st.success("✅ Doğru!" if t != "match" else "✅ Hepsini eşleştirdin!")
         else:
             ans = q["ans"]
             st.error(f"❌ Doğrusu: {ans}")
@@ -51294,6 +51360,8 @@ def done():
     if res["ok"]:
         st.balloons()
         st.markdown(f"<div class='hero'><h1>🎉 Ders tamamlandı!</h1><p>{html.escape(res['title'])} • +{res['xp']} XP" + (" • hatasız bonus +5" if res["wrong"] == 0 else f" • {res['wrong']} yanlış") + f" • 🔥 {res.get('streak', 0)} günlük seri</p></div>", unsafe_allow_html=True)
+        if res.get("goal_hit"):
+            st.success("🎯 Günlük hedefini tamamladın! Harika gidiyorsun.")
     else:
         st.markdown("<div class='hero'><h1>💔 Canların bitti</h1><p>Sorun değil, tekrar dene! Yanlışlardan öğrenmek dil öğrenmenin parçası.</p></div>", unsafe_allow_html=True)
     st.button("📚 Ders yoluna dön", key="dl_done_back", type="primary", use_container_width=True, on_click=nav, args=("dil",))
