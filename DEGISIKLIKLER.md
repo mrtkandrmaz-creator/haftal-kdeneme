@@ -742,3 +742,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## Telefona yüklenince uygulama adı
 - Ana ekrana eklenince ad "Streamlit" görünüyordu. `_pwa_ad_ayarla()` sayfaya "Denemematik" adlı manifest (ad, kısa ad, simge, tam ekran) ve `apple-mobile-web-app-title` ekliyor. Mevcut kurulu uygulamayı silip yeniden eklemek gerekir.
 - (2. düzeltme) Blob manifest/SVG simge telefonda işe yaramadı: gerçek `static/manifest.json`, PNG simgeler (192/512/180) ve `.streamlit/config.toml` (`enableStaticServing = true`) eklendi; `/app/static/...` adresinden sunulur.
+
+## Din, Fen, Almanca
+- Haftalık otomatik havuz yenilemesi (`yerel_havuz.yml`) kapatıldı (yalnız elle çalışır): her çalışışında 5. sınıf havuzunu aile başına 60 soruya indirip elle büyütülen üniteleri küçültüyordu.
+- 5. sınıf Din: Allah İnancı, Kur'an-ı Kerim, Peygamber Kıssaları, Mimarimizde Dinî Motifler için ek bankalar (≈900'er soru); 5. sınıf Fen "Hücre Organelleri (Ek)" yeniden 1 700+.
+- Almanca (A1) 5–8. sınıf: `_AF_GENS` ile 18 ünite için kelime (Almanca↔Türkçe) ve diyalog (soru↔cevap) aileleri; ünite başına ≈1 800 soru (5. sınıf 10 950, 6–8. sınıf 7 200'er).

@@ -41304,6 +41304,69 @@ for _n, _u, _t, _k, _p in _P5_DIN2:
     _reg5(_f, _DF_GENS, _k, 2)
 
 
+# ---- ALMANCA (5-8. sınıf, A1): kelime ve diyalog bankaları
+_AF_GENS = []
+_G_DE = set()
+_DE_V = {
+ "5": {
+  "Ich und Du": ("Hallo=Merhaba;Guten Tag=İyi günler;Guten Morgen=Günaydın;Guten Abend=İyi akşamlar;Tschüss=Hoşça kal;Auf Wiedersehen=Güle güle;Danke=Teşekkürler;Bitte=Lütfen / Rica ederim;Ja=Evet;Nein=Hayır;Wie heißt du?=Adın ne?;Ich heiße=Benim adım",
+                 "Wie heißt du?|Ich heiße Ali.;;Wie geht es dir?|Danke, gut.;;Woher kommst du?|Ich komme aus der Türkei.;;Wie alt bist du?|Ich bin zehn Jahre alt.;;Guten Morgen!|Guten Morgen!;;Tschüss!|Auf Wiedersehen!"),
+  "Das bin ich": ("der Name=isim;das Alter=yaş;die Stadt=şehir;das Land=ülke;die Türkei=Türkiye;Deutschland=Almanya;sprechen=konuşmak;wohnen=oturmak;kommen=gelmek;das Hobby=hobi;der Freund=erkek arkadaş;die Freundin=kız arkadaş",
+                  "Wo wohnst du?|Ich wohne in Ankara.;;Was sprichst du?|Ich spreche Türkisch und Deutsch.;;Was ist dein Hobby?|Mein Hobby ist Fußball.;;Bist du zehn?|Ja, ich bin zehn.;;Wie ist deine Telefonnummer?|Meine Nummer ist null fünf drei.;;Wer ist das?|Das ist mein Freund."),
+  "Meine Familie": ("die Mutter=anne;der Vater=baba;die Schwester=kız kardeş;der Bruder=erkek kardeş;die Großmutter=büyükanne;der Großvater=büyükbaba;die Eltern=ebeveynler;das Kind=çocuk;die Tante=teyze / hala;der Onkel=amca / dayı;die Familie=aile;die Geschwister=kardeşler",
+                    "Hast du Geschwister?|Ja, ich habe einen Bruder.;;Wer ist das?|Das ist meine Mutter.;;Wie heißt dein Vater?|Mein Vater heißt Ahmet.;;Wie viele Personen sind in deiner Familie?|Wir sind vier Personen.;;Wie alt ist deine Schwester?|Sie ist sieben Jahre alt.;;Hast du eine Großmutter?|Ja, sie wohnt in Izmir."),
+  "Meine Schule": ("die Schule=okul;der Lehrer=öğretmen (erkek);die Lehrerin=öğretmen (kadın);der Schüler=öğrenci;das Klassenzimmer=sınıf;das Buch=kitap;das Heft=defter;der Stift=kalem;die Tafel=tahta;die Tasche=çanta;der Tisch=masa;der Stuhl=sandalye",
+                   "Was ist das?|Das ist ein Buch.;;Hast du einen Stift?|Ja, ich habe einen Stift.;;Wo ist mein Heft?|Es ist in der Tasche.;;Wer ist das?|Das ist unsere Lehrerin.;;Was brauchst du?|Ich brauche ein Heft.;;Ist das dein Radiergummi?|Nein, das ist mein Lineal."),
+  "Schulalltag": ("Montag=Pazartesi;Dienstag=Salı;Mittwoch=Çarşamba;Donnerstag=Perşembe;Freitag=Cuma;Samstag=Cumartesi;Sonntag=Pazar;der Stundenplan=ders programı;Mathe=matematik;Deutsch=Almanca;die Pause=teneffüs;die Hausaufgabe=ev ödevi",
+                  "Welcher Tag ist heute?|Heute ist Montag.;;Was hast du am Dienstag?|Ich habe Mathe.;;Wann ist die Pause?|Die Pause ist um zehn Uhr.;;Hast du heute Deutsch?|Ja, in der dritten Stunde.;;Machst du die Hausaufgaben?|Ja, jeden Tag.;;Wie spät ist es?|Es ist acht Uhr."),
+  "Sport": ("der Fußball=futbol;das Basketball=basketbol;schwimmen=yüzmek;laufen=koşmak;springen=zıplamak;der Ball=top;spielen=oynamak;das Spiel=oyun / maç;die Mannschaft=takım;gewinnen=kazanmak;trainieren=antrenman yapmak;die Sporthalle=spor salonu",
+            "Spielst du Fußball?|Ja, sehr gern.;;Was ist dein Lieblingssport?|Mein Lieblingssport ist Schwimmen.;;Wann trainierst du?|Ich trainiere am Mittwoch.;;Kannst du gut laufen?|Ja, ich kann schnell laufen.;;Wer gewinnt das Spiel?|Unsere Mannschaft gewinnt.;;Wo spielt ihr?|In der Sporthalle."),
+ },
+ "6": {
+  "Hobbys": ("lesen=okumak;malen=resim yapmak;singen=şarkı söylemek;tanzen=dans etmek;kochen=yemek pişirmek;Musik hören=müzik dinlemek;Rad fahren=bisiklete binmek;Gitarre spielen=gitar çalmak;fotografieren=fotoğraf çekmek;die Freizeit=boş zaman;gern=severek;das Lieblingshobby=en sevilen hobi",
+             "Was machst du in deiner Freizeit?|Ich lese gern Bücher.;;Spielst du ein Instrument?|Ja, ich spiele Gitarre.;;Was ist dein Hobby?|Ich male gern.;;Kannst du tanzen?|Ja, ich tanze seit zwei Jahren.;;Fährst du Rad?|Ja, am Wochenende.;;Hörst du gern Musik?|Ja, jeden Tag."),
+  "Mein Tag": ("aufstehen=kalkmak;frühstücken=kahvaltı yapmak;zur Schule gehen=okula gitmek;zu Mittag essen=öğle yemeği yemek;nach Hause kommen=eve gelmek;Hausaufgaben machen=ödev yapmak;fernsehen=televizyon izlemek;ins Bett gehen=yatmaya gitmek;der Morgen=sabah;der Abend=akşam;die Uhr=saat;halb=buçuk",
+               "Wann stehst du auf?|Ich stehe um sieben Uhr auf.;;Wann frühstückst du?|Um halb acht.;;Wann kommst du nach Hause?|Um drei Uhr.;;Was machst du am Abend?|Ich sehe fern.;;Wann gehst du ins Bett?|Um neun Uhr.;;Wie spät ist es?|Es ist Viertel nach drei."),
+  "Meine Stadt": ("die Stadt=şehir;das Haus=ev;die Straße=sokak / cadde;der Park=park;das Krankenhaus=hastane;die Bibliothek=kütüphane;der Bahnhof=gar;die Post=postane;das Kino=sinema;die Bäckerei=fırın;links=sol;rechts=sağ",
+                  "Wo ist der Bahnhof?|Er ist links.;;Wo ist die Bibliothek?|Sie ist neben dem Park.;;Gibt es hier ein Kino?|Ja, geradeaus.;;Wie komme ich zur Post?|Gehen Sie rechts.;;Wo wohnst du?|In der Nähe vom Park.;;Ist das Krankenhaus weit?|Nein, es ist nah."),
+  "Einkaufen": ("der Supermarkt=market;das Brot=ekmek;die Milch=süt;der Apfel=elma;das Wasser=su;der Käse=peynir;das Ei=yumurta;kaufen=satın almak;kosten=(fiyat) olmak;der Euro=avro;die Tasche=çanta;teuer=pahalı",
+                "Was kostet das Brot?|Es kostet zwei Euro.;;Was möchten Sie?|Ich möchte einen Liter Milch.;;Haben Sie Äpfel?|Ja, ein Kilo kostet drei Euro.;;Ist das teuer?|Nein, das ist billig.;;Wie viel macht das?|Das macht fünf Euro.;;Brauchen Sie eine Tasche?|Nein, danke."),
+ },
+ "7": {
+  "Meine Schule": ("das Schulfach=ders;Geschichte=tarih;Erdkunde=coğrafya;Biologie=biyoloji;Kunst=resim;Sport=beden eğitimi;die Klasse=sınıf;die Note=not;die Prüfung=sınav;lernen=öğrenmek;der Direktor=müdür;die Schulordnung=okul kuralları",
+                   "Was ist dein Lieblingsfach?|Mein Lieblingsfach ist Biologie.;;Wann schreibt ihr die Prüfung?|Nächsten Montag.;;Welche Note hast du?|Ich habe eine Eins.;;Wie viele Schüler sind in deiner Klasse?|Wir sind dreißig Schüler.;;Wann beginnt die Schule?|Um acht Uhr.;;Musst du viel lernen?|Ja, vor der Prüfung."),
+  "Mein Zuhause": ("das Zimmer=oda;die Küche=mutfak;das Badezimmer=banyo;das Schlafzimmer=yatak odası;das Wohnzimmer=oturma odası;der Garten=bahçe;das Sofa=kanepe;der Schrank=dolap;das Bett=yatak;die Lampe=lamba;das Fenster=pencere;die Tür=kapı",
+                   "Wo wohnst du?|Ich wohne in einer Wohnung.;;Wie viele Zimmer hat dein Haus?|Es hat fünf Zimmer.;;Wo ist die Lampe?|Sie ist über dem Tisch.;;Was gibt es in deinem Zimmer?|Ein Bett und einen Schrank.;;Hast du einen Garten?|Ja, einen kleinen Garten.;;Wo ist die Küche?|Neben dem Wohnzimmer."),
+  "Gesundheit": ("der Arzt=doktor;die Apotheke=eczane;der Kopf=baş;der Bauch=karın;der Arm=kol;das Bein=bacak;die Zahnschmerzen=diş ağrısı;das Fieber=ateş;die Tablette=hap;gesund=sağlıklı;krank=hasta;die Erkältung=soğuk algınlığı",
+                 "Was hast du?|Ich habe Kopfschmerzen.;;Hast du Fieber?|Ja, ich habe Fieber.;;Was soll ich tun?|Du sollst zum Arzt gehen.;;Wie fühlst du dich?|Ich fühle mich schlecht.;;Brauchst du Tabletten?|Ja, aus der Apotheke.;;Bist du krank?|Nein, ich bin gesund."),
+  "Reisen": ("der Zug=tren;das Flugzeug=uçak;das Schiff=gemi;der Bus=otobüs;die Fahrkarte=bilet;der Koffer=bavul;das Hotel=otel;der Urlaub=tatil;das Meer=deniz;die Reise=yolculuk;fahren=gitmek (araçla);fliegen=uçmak",
+             "Wohin fährst du im Urlaub?|Ich fahre ans Meer.;;Wie reist du?|Mit dem Flugzeug.;;Wo übernachtest du?|Im Hotel.;;Was kostet die Fahrkarte?|Sie kostet zwanzig Euro.;;Wann fährt der Zug?|Um zehn Uhr.;;Hast du deinen Koffer?|Ja, er ist hier."),
+ },
+ "8": {
+  "Meine Freizeit": ("das Wochenende=hafta sonu;die Verabredung=randevu;treffen=buluşmak;einladen=davet etmek;das Konzert=konser;das Museum=müze;der Ausflug=gezi;das Picknick=piknik;das Schwimmbad=yüzme havuzu;wandern=doğa yürüyüşü yapmak;campen=kamp yapmak;die Einladung=davetiye",
+                    "Was machst du am Wochenende?|Ich gehe ins Schwimmbad.;;Hast du Lust auf Kino?|Ja, gern. Wann treffen wir uns?;;Möchtest du zu meiner Party kommen?|Ja, danke für die Einladung.;;Wohin gehen wir?|Wir gehen ins Museum.;;Wann treffen wir uns?|Um drei Uhr vor dem Kino.;;Gehst du gern wandern?|Ja, jedes Wochenende."),
+  "Reisen und Urlaub": ("die Reiseplanung=seyahat planı;buchen=rezervasyon yapmak;das Zelt=çadır;der Strand=plaj;die Sehenswürdigkeit=görülecek yer;der Reiseführer=seyahat rehberi;der Pass=pasaport;die Ferien=tatil;übernachten=konaklamak;besichtigen=gezmek;das Souvenir=hatıra eşya;das Ticket=bilet",
+                         "Wohin möchtest du im Sommer fahren?|Ich möchte nach Berlin fahren.;;Wie lange bleibst du?|Eine Woche.;;Hast du ein Hotel gebucht?|Ja, für sieben Nächte.;;Was möchtest du besichtigen?|Das Brandenburger Tor.;;Brauchst du einen Pass?|Ja, für die Reise.;;Was kaufst du als Souvenir?|Eine Postkarte."),
+  "Gesund leben": ("gesund essen=sağlıklı beslenmek;das Gemüse=sebze;das Obst=meyve;viel trinken=çok içmek;der Schlaf=uyku;die Bewegung=hareket;der Zucker=şeker;das Fast Food=fast food;die Vitamine=vitaminler;rauchen=sigara içmek;die Gesundheit=sağlık;fit=formda",
+                  "Isst du gern Gemüse?|Ja, jeden Tag.;;Wie viel schläfst du?|Acht Stunden.;;Treibst du Sport?|Ja, dreimal pro Woche.;;Ist Fast Food gesund?|Nein, es ist nicht gesund.;;Was trinkst du am meisten?|Wasser.;;Warum ist Bewegung wichtig?|Sie hält uns fit."),
+  "Medien": ("das Fernsehen=televizyon;das Internet=internet;die Zeitung=gazete;das Handy=cep telefonu;der Computer=bilgisayar;die Nachricht=haber / mesaj;die Sendung=program;das Radio=radyo;chatten=sohbet etmek;das Passwort=şifre;surfen=internette gezinmek;die Werbung=reklam",
+             "Wie oft siehst du fern?|Jeden Abend eine Stunde.;;Hast du ein Handy?|Ja, ich habe ein Smartphone.;;Was machst du im Internet?|Ich suche Informationen.;;Liest du Zeitung?|Nein, ich lese Nachrichten online.;;Chattest du oft?|Ja, mit meinen Freunden.;;Welche Sendung magst du?|Ich mag Tiersendungen."),
+ },
+}
+for _g, _us in _DE_V.items():
+    for _i, (_u, (_voc, _dlg)) in enumerate(_us.items()):
+        _pv = [tuple(x.split("=", 1)) for x in _voc.split(";")]
+        _pd = [tuple(x.split("|", 1)) for x in _dlg.split(";;")]
+        _kk = _u.lower()
+        _nm = f"_de{_g}_{_i}"
+        _f1 = _p5_fam(_nm + "v", "Almanca", _u, "Wortschatz", _pv, "Was bedeutet „{k}“?", "Wie sagt man „{v}“ auf Deutsch?", "Wort", "Bedeutung")
+        _f2 = _p5_fam(_nm + "d", "Almanca", _u, "Dialog", _pd, "Wählen Sie die passende Antwort:\n„{k}“", "Welche Frage passt zur Antwort?\n„{v}“", "Frage", "Antwort")
+        for _f in (_f1, _f2):
+            _AF_GENS.append((_f, (_kk,)))
+            _DIFF_OF[_f.__name__] = 2
+            _G_DE.add(_f.__name__)
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",
