@@ -731,3 +731,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - 8. sınıf havuzu sıfırdan üretildi: Fen (11 ünite-konu bankası), İnkılap (8), Din (5), Türkçe (14), İngilizce (20 banka), Matematik (23 yeni `_mf8_*` ailesi; tablo/şekil destekli).
 - `_G8_ONLY` ailelerı yalnız 8. sınıf havuzuna girer (`tools/build_local_pool.py`).
 - Yaklaşık sayılar: Fen ≈9 900, İnkılap ≈7 200, Din ≈4 500, Türkçe ≈12 600, İngilizce ≈18 000, Matematik ≈10 000 (ünite başına 420–1 900).
+
+## 6. sınıf Matematik: Oran ve Tam Sayılar üniteleri dolduruldu
+- Havuzda 0 olan iki ünite için `_mf6b_oran`, `_mf6b_oranti`, `_mf6b_tam` aileleri (tablo/sayı doğrusu destekli) yazıldı; ünite başına 1000 soru.
+- 5. sınıfta en az ünite ≈810; 6. sınıf Türkçe/Din/İngilizce'de en küçük üniteler 740–850 civarında.

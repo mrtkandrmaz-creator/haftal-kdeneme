@@ -41155,6 +41155,93 @@ for _f, _d, _kw in ((_mf8_ebok, 2, ("çarpanlar",)), (_mf8_zil, 3, ("çarpanlar"
 
 
 
+# ---- 6. SINIF Matematik: Oran ve Tam Sayılar üniteleri (tablo/şekil destekli)
+def _mf6b_oran(subject):
+    a, b = random.sample(range(2, 13), 2)
+    k0 = random.choice([2, 3, 4, 5, 6])
+    nm = random.choice([("Kız", "Erkek", "öğrenci"), ("Elma", "Armut", "meyve"), ("Mavi", "Kırmızı", "kalem"), ("Kedi", "Köpek", "hayvan")])
+    sh = _gx_tbl("Sınıftaki sayılar", ["Grup", "Sayı"], [[nm[0], str(a * k0)], [nm[1], str(b * k0)]])
+    g = _gcd8(a, b)
+    if g != 1:
+        return None
+    k = random.choice(["oran", "toplam", "ters"])
+    if k == "oran":
+        c = f"{a}/{b}"
+        q_, ex = f"Tabloya göre {nm[0].lower()} sayısının {nm[1].lower()} sayısına oranı en sade biçimde aşağıdakilerden hangisidir?", f"{a * k0}/{b * k0} = {a}/{b}."
+        ws = [f"{b}/{a}", f"{a * k0}/{b}", f"{a}/{a + b}", f"{b}/{a + b}", f"{a + 1}/{b}"]
+    elif k == "toplam":
+        c = f"{a}/{a + b}"
+        q_, ex = f"Tabloya göre {nm[0].lower()} sayısının toplam {nm[2]} sayısına oranı en sade biçimde aşağıdakilerden hangisidir?", f"{a * k0}/{(a + b) * k0} = {a}/{a + b}."
+        ws = [f"{a}/{b}", f"{b}/{a + b}", f"{b}/{a}", f"{a + b}/{a}", f"{a}/{a + b + 1}"]
+    else:
+        c = k0 * (a + b)
+        q_, ex = f"Tabloya göre {nm[0].lower()} ve {nm[1].lower()} toplam kaç {nm[2]} vardır?", f"{a * k0} + {b * k0} = {c}."
+        ws = [c + k0, c - k0, a * k0, b * k0, c + a]
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Oran: oran kavramı", q_, o, ex, shape=sh) if o else None
+
+
+def _mf6b_oranti(subject):
+    a, b = random.sample(range(2, 10), 2)
+    k0 = random.choice([2, 3, 4, 5, 6, 7])
+    nm, un = random.choice([("Kalem", "TL"), ("Defter", "TL"), ("Simit", "TL"), ("Kitap", "TL")])
+    t = random.choice([x for x in range(2, 14) if x not in (a, b)])
+    kind = random.choice(["son", "birim", "ters"])
+    if kind == "son":
+        rows = [[str(a), str(a * k0)], [str(b), str(b * k0)], [str(t), "?"]]
+        c, q_, ex = t * k0, "Tabloda sayı ile ödenen ücret doğru orantılıdır. ? yerine hangi sayı gelmelidir?", f"Birinin fiyatı {k0} TL; {t}·{k0} = {t * k0}."
+        ws = [c + k0, c - k0, t + k0, a * k0 + t, c * 2]
+    elif kind == "birim":
+        rows = [[str(a), str(a * k0)], [str(b), str(b * k0)], [str(t), str(t * k0)]]
+        c, q_, ex = k0, "Tabloda sayı ile ödenen ücret doğru orantılıdır. Bir tanesi kaç TL’dir?", f"{a * k0} ÷ {a} = {k0}."
+        ws = [k0 + 1, k0 + 2, a, a * k0, k0 * 2]
+    else:
+        rows = [[str(a), str(a * k0)], [str(b), str(b * k0)], ["?", str(t * k0)]]
+        c, q_, ex = t, "Tabloda sayı ile ödenen ücret doğru orantılıdır. Soru işareti yerine hangi sayı gelmelidir?", f"{t * k0} ÷ {k0} = {t}."
+        ws = [t + 1, t + 2, t * 2, k0, t - 1 if t > 1 else t + 3]
+    sh = _gx_tbl(f"{nm} sayısı ve ücret", [f"{nm} sayısı", f"Ücret ({un})"], rows)
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Oran: orantı giriş", q_, o, ex, shape=sh) if o else None
+
+
+def _mf6b_tam(subject):
+    a, b = random.randint(-15, 15), random.randint(-15, 15)
+    k = random.choice(["top", "cik", "mutlak", "sira"])
+    if a == 0 or b == 0:
+        return None
+    if k == "top":
+        sh = {"type": "number_line", "min": min(a, b, 0) - 2, "max": max(a, b, 0) + 2, "step": 1, "marks": [{"label": "A", "value": a}, {"label": "B", "value": b}]} if abs(a) <= 8 and abs(b) <= 8 else None
+        if not sh:
+            return None
+        c, q_, ex = a + b, "Sayı doğrusunda gösterilen A ve B noktalarının değerleri toplamı kaçtır?", f"{a} + ({b}) = {a + b}."
+        ws = [a - b, b - a, -(a + b), abs(a) + abs(b), a * b if abs(a * b) < 40 else a + b + 2]
+    elif k == "cik":
+        sh = _gx_tbl("Sıcaklıklar", ["Şehir", "Sıcaklık (°C)"], [["Ankara", str(a)], ["Kars", str(b)]])
+        c, q_, ex = abs(a - b), "Tabloya göre iki şehrin sıcaklıkları arasındaki fark kaç °C’dir?", f"|{a} − ({b})| = {abs(a - b)}."
+        ws = [abs(a + b), abs(a - b) + 1, abs(a - b) - 1 if abs(a - b) > 1 else 3, abs(a) + abs(b) + 2]
+    elif k == "mutlak":
+        sh = {"type": "number_line", "min": min(a, b, 0) - 2, "max": max(a, b, 0) + 2, "step": 1, "marks": [{"label": "A", "value": a}, {"label": "B", "value": b}]} if abs(a) <= 8 and abs(b) <= 8 else None
+        if not sh:
+            return None
+        c, q_, ex = abs(a) + abs(b), "Sayı doğrusunda gösterilen A ve B noktalarının mutlak değerleri toplamı kaçtır?", f"|{a}| + |{b}| = {abs(a) + abs(b)}."
+        ws = [a + b, abs(a + b) + 1, abs(a - b) + 2, abs(a) + abs(b) + 1, abs(a) + abs(b) - 1]
+    else:
+        vs = random.sample(range(-9, 10), 4)
+        sh = _gx_tbl("Tam sayılar", ["Seçenek", "Sayı"], [[L, str(v)] for L, v in zip("ABCD", vs)])
+        sm = sorted(vs)
+        c, q_, ex = str(sm[0]), "Tabloda verilen sayılardan en küçük olanı hangisidir?", f"Sıralama: {', '.join(map(str, sm))}."
+        ws = [str(x) for x in vs if x != sm[0]]
+        o = _o8(c, ws)
+        return _mf_raw(subject, "Tam Sayılar: sıralama", q_, ([str(v) for v in vs], c), ex, shape=sh) if len(set(vs)) == 4 else None
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Tam Sayılar: tam sayılarla toplama-çıkarma", q_, o, ex, shape=sh) if o else None
+
+
+for _f, _d, _kw in ((_mf6b_oran, 2, ("oran kavramı",)), (_mf6b_oranti, 2, ("orantı",)), (_mf6b_tam, 2, ("tam sayı",))):
+    _MF_GENS.append((_vy_wrap(_f), _kw, (6,)))
+    _DIFF_OF[_f.__name__] = _d
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",
