@@ -41242,6 +41242,29 @@ for _f, _d, _kw in ((_mf6b_oran, 2, ("oran kavramı",)), (_mf6b_oranti, 2, ("ora
     _DIFF_OF[_f.__name__] = _d
 
 
+# ---- Fen ek bankalar: 5. sınıf organeller, 8. sınıf zayıf üniteler
+_fo = _p5_fam("_ff5_org_b", "Fen Bilimleri", "Hücre Organelleri (Ek)", "Hücre organelleri: mitokondri, endoplazmik retikulum, Golgi aygıtı, lizozom, ribozom",
+              [("Çekirdek", "Hücrenin yönetim merkezi olan, kalıtsal maddeyi taşıyan yapı"), ("Hücre zarı", "Hücreye giren çıkan maddeleri denetleyen yapı"), ("Sitoplazma", "Organellerin içinde yer aldığı jelimsi sıvı"),
+               ("Kloroplast", "Bitki hücrelerinde fotosentezin yapıldığı organel"), ("Koful", "Su, besin ve atık maddelerin depolandığı kesecik"), ("Hücre duvarı", "Bitki hücresine şekil veren ve koruyan dış yapı"),
+               ("Mitokondri", "Hücrenin enerji santrali olarak bilinen organel"), ("Ribozom", "Protein sentezinin yapıldığı küçük organel"), ("Golgi aygıtı", "Salgı maddelerini paketleyen organel"), ("Lizozom", "Sindirim enzimleri taşıyan organel"),
+               ("Endoplazmik retikulum", "Madde taşıyan zar sistemi"), ("Sentrozom", "Hayvan hücresinde bölünmede görev alan organel")],
+              _QK, _QV, "Organel", "Görevi")
+_reg5(_fo, _FF_GENS, ("Hücre Organelleri (Ek)",), 2)
+_P8_FEN2 = [
+    ("_ff8_makine2", "Basit Makineler", "Makine uygulamaları", [("Eğik düzlemde yol uzadıkça", "gereken kuvvetin azalması"), ("Makara sistemi", "ağır yüklerin daha az kuvvetle kaldırılmasını sağlar"), ("Kaldıraçta kuvvet kolu uzarsa", "gereken kuvvet azalır"),
+      ("Pense", "iki kaldıraçtan oluşan basit makine"), ("Makas", "iki kaldıraç birleşimi basit makine"), ("El arabası", "yük kolu kısa olan, kuvvetten kazanç sağlayan kaldıraç"), ("Vida", "eğik düzlemin silindir etrafına sarılmasıyla oluşan makine"), ("Kama", "iki eğik düzlemin birleşiminden oluşan makine"),
+      ("Çıkrık", "kuvvet kolu yarıçapı büyük olan dönel makine"), ("Bisiklet dişlileri", "dişli çark sistemine örnek")]),
+    ("_ff8_enerji2", "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji dönüşümü ve çevre", [("Fotosentez", "Işık enerjisinin kimyasal enerjiye dönüşmesi"), ("Besinlerin sindirimi", "kimyasal enerjinin canlıda kullanılabilir enerjiye dönüşmesi"), ("Hidroelektrik santralde", "potansiyel enerjinin elektrik enerjisine dönüşmesi"),
+      ("Ampulde", "elektrik enerjisinin ışık ve ısı enerjisine dönüşmesi"), ("Besin zinciri", "enerjinin üreticiden tüketicilere aktarıldığı akış"), ("Ekolojik denge", "canlı ve cansız faktörlerin dengede olması"), ("Atık yağ", "geri dönüşümle sabuna dönüştürülebilen atık"),
+      ("Ozon tabakası", "Güneş'in zararlı ışınlarını tutan atmosfer katmanı"), ("Asit yağmuru", "hava kirliliği sonucu oluşan zararlı yağış"), ("Rüzgâr türbini", "kinetik enerjiyi elektrik enerjisine çeviren düzenek")]),
+    ("_ff8_elek2", "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik enerjisi", [("Elektrik akımı", "Yüklerin iletken içinde düzenli hareketi"), ("Volt", "Potansiyel farkı birimi"), ("Amper", "Akım şiddeti birimi"), ("Ohm", "Direnç birimi"),
+      ("Seri bağlı lambalar", "aynı akımın geçtiği devre elemanları"), ("Paralel bağlı lambalar", "her koldan ayrı akım geçen devre elemanları"), ("Ampermetre", "devreye seri bağlanan ölçü aleti"), ("Voltmetre", "devre elemanına paralel bağlanan ölçü aleti"),
+      ("Elektrik enerjisi", "güç ile zamanın çarpımına eşit olan nicelik"), ("Sigorta", "aşırı akımda devreyi açan güvenlik elemanı")]),
+]
+for _n, _u, _t, _p in _P8_FEN2:
+    _p8(_n, _FF_GENS, "Fen Bilimleri", _u, _t, _p, _QK, _QV, "Kavram", "Açıklama", ({"Basit Makineler": "makineler", "Enerji Dönüşümleri ve Çevre Bilimi": "çevre bilimi", "Elektrik Yükleri ve Elektrik Enerjisi": "elektrik yükleri"}[_u],))
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",

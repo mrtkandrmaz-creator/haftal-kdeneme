@@ -735,3 +735,6 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## 6. sınıf Matematik: Oran ve Tam Sayılar üniteleri dolduruldu
 - Havuzda 0 olan iki ünite için `_mf6b_oran`, `_mf6b_oranti`, `_mf6b_tam` aileleri (tablo/sayı doğrusu destekli) yazıldı; ünite başına 1000 soru.
 - 5. sınıfta en az ünite ≈810; 6. sınıf Türkçe/Din/İngilizce'de en küçük üniteler 740–850 civarında.
+
+## Fen: zayıf ünitelere ek banka
+- 5. sınıf "Hücre Organelleri (Ek)" 819 → ≈1 700; 8. sınıf "Basit Makineler", "Enerji Dönüşümleri ve Çevre Bilimi", "Elektrik Yükleri ve Elektrik Enerjisi" 900 → ≈1 800 (yeni `_ff5_org_b`, `_ff8_makine2/enerji2/elek2`). Fen'de 1000'in altında ünite kalmadı.
