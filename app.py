@@ -17,18 +17,17 @@ st.set_page_config(page_title="Denemematik • MEB Deneme Platformu", page_icon=
 
 
 def _pwa_ad_ayarla():
-    """Ana ekrana eklenince uygulama adı 'Streamlit' yerine 'Denemematik' olsun."""
+    """Ana ekrana eklenince uygulama adı/simgesi 'Streamlit' yerine 'Denemematik' olsun (static/ içindeki manifest ve PNG simgeler)."""
     try:
         import streamlit.components.v1 as _cmp
         _cmp.html("""<script>
-(function(){try{var d=window.parent.document;
-var m={name:"Denemematik",short_name:"Denemematik",start_url:"/",display:"standalone",background_color:"#ffffff",theme_color:"#1f4e79",
-icons:[{src:"data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='#1f4e79'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='#fff' font-family='Arial' font-weight='bold'>D</text></svg>"),sizes:"512x512",type:"image/svg+xml",purpose:"any"}]};
-var url=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));
-d.querySelectorAll('link[rel="manifest"]').forEach(function(l){l.remove();});
-var l=d.createElement("link");l.rel="manifest";l.href=url;d.head.appendChild(l);
+(function(){try{var d=window.parent.document,o=window.parent.location.origin,b=o+"/app/static/";
+d.querySelectorAll('link[rel="manifest"],link[rel="apple-touch-icon"],link[rel="icon"],link[rel="shortcut icon"]').forEach(function(l){l.remove();});
+function lk(r,h,x){var e=d.createElement("link");e.rel=r;e.href=h;if(x)e.sizes=x;d.head.appendChild(e);}
+lk("manifest",b+"manifest.json");lk("apple-touch-icon",b+"apple-touch-icon.png","180x180");lk("icon",b+"icon-192.png","192x192");
 function meta(n,c){var e=d.querySelector('meta[name="'+n+'"]');if(!e){e=d.createElement("meta");e.name=n;d.head.appendChild(e);}e.content=c;}
-meta("apple-mobile-web-app-title","Denemematik");meta("application-name","Denemematik");meta("apple-mobile-web-app-capable","yes");meta("mobile-web-app-capable","yes");
+meta("apple-mobile-web-app-title","Denemematik");meta("application-name","Denemematik");meta("apple-mobile-web-app-capable","yes");meta("mobile-web-app-capable","yes");meta("theme-color","#1f4e79");
+d.title="Denemematik";
 }catch(e){}})();
 </script>""", height=0)
     except Exception:

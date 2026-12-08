@@ -741,3 +741,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 
 ## Telefona yüklenince uygulama adı
 - Ana ekrana eklenince ad "Streamlit" görünüyordu. `_pwa_ad_ayarla()` sayfaya "Denemematik" adlı manifest (ad, kısa ad, simge, tam ekran) ve `apple-mobile-web-app-title` ekliyor. Mevcut kurulu uygulamayı silip yeniden eklemek gerekir.
+- (2. düzeltme) Blob manifest/SVG simge telefonda işe yaramadı: gerçek `static/manifest.json`, PNG simgeler (192/512/180) ve `.streamlit/config.toml` (`enableStaticServing = true`) eklendi; `/app/static/...` adresinden sunulur.
