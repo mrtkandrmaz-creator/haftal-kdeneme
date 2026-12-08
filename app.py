@@ -51026,6 +51026,37 @@ from .state import nav
 
 _HEARTS = 5
 
+_PATH_CSS = """<style>
+.dl-ban{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#58cc02,#3fa300);color:#fff;border-radius:18px;padding:14px 18px;margin:10px 0 14px;box-shadow:0 5px 0 #2f7d00}
+.dl-ban small{display:block;opacity:.85;font-weight:700;letter-spacing:.06em}
+.dl-ban b{font-size:1.25rem}
+.dl-ban span{background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:.85rem;white-space:nowrap}
+.st-key-dl_path div[data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;gap:0 !important;margin-bottom:.3rem}
+.st-key-dl_path div[data-testid="stColumn"],.st-key-dl_path div[data-testid="column"]{min-width:0 !important;flex:1 1 0 !important;width:auto !important}
+.st-key-dl_path div[data-testid="stColumn"] > div,.st-key-dl_path div[data-testid="column"] > div{align-items:center}
+.st-key-dl_path .stButton{display:flex;justify-content:center;width:100%}
+.st-key-dl_path button{width:4.4rem !important;height:4.4rem !important;min-height:4.4rem !important;border-radius:50% !important;border:0 !important;padding:0 !important;
+  transition:transform .12s ease, box-shadow .12s ease}
+.st-key-dl_path button p{font-size:1.9rem !important;margin:0 !important;line-height:1;color:#fff !important}
+.st-key-dl_path button:active:not(:disabled){transform:translateY(5px)}
+[class*="st-key-dl_ucur_"] button{background:#58cc02 !important;box-shadow:0 7px 0 #3d9100 !important;animation:dlpulse 1.8s infinite}
+[class*="st-key-dl_ucur_"] button:active{box-shadow:0 2px 0 #3d9100 !important}
+[class*="st-key-dl_udone_"] button{background:#ffc800 !important;box-shadow:0 7px 0 #c99700 !important}
+[class*="st-key-dl_udone_"] button:active{box-shadow:0 2px 0 #c99700 !important}
+[class*="st-key-dl_ugold_"] button{background:linear-gradient(145deg,#ffd84d,#ff9f1a) !important;box-shadow:0 7px 0 #c26a00 !important}
+[class*="st-key-dl_ugold_"] button:active{box-shadow:0 2px 0 #c26a00 !important}
+[class*="st-key-dl_ulock_"] button{background:#e5e5e5 !important;box-shadow:0 7px 0 #b7b7b7 !important;opacity:1 !important}
+[class*="st-key-dl_ulock_"] button p{color:#9a9a9a !important}
+@keyframes dlpulse{0%{outline:0 solid rgba(88,204,2,.55);outline-offset:0}70%{outline:12px solid rgba(88,204,2,0);outline-offset:4px}100%{outline:0 solid rgba(88,204,2,0)}}
+.dl-bub{position:relative;background:#fff;border:2px solid #d9d9d9;color:#58cc02;font-weight:800;font-size:.8rem;border-radius:12px;padding:3px 10px;margin:0 auto 10px;width:max-content;box-shadow:0 3px 0 #d9d9d9;animation:dlbob 1.4s ease-in-out infinite}
+.dl-bub:after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fff;border-right:2px solid #d9d9d9;border-bottom:2px solid #d9d9d9;transform:translateX(-50%) rotate(45deg)}
+.dl-bubsp{height:34px}
+@keyframes dlbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.dl-nl{text-align:center;font-size:.76rem;font-weight:700;line-height:1.25;margin-top:10px;color:#475569;max-width:5.6rem}
+.dl-nl span{font-size:.7rem}
+</style>"""
+
+
 _PICK_CSS = """<style>
 .dl-pick-h{text-align:center;margin:4px 0 18px}
 .dl-pick-h .dl-greet{display:inline-block;font-weight:700;font-size:.95rem;letter-spacing:.04em;color:#475569;background:#eef2ff;border-radius:999px;padding:5px 16px}
@@ -51155,14 +51186,28 @@ def home():
              format_func=lambda x: {10: "10 • rahat", 20: "20 • normal", 30: "30 • ciddi", 50: "50 • yoğun"}[x])
     st.button("🔄 Dili değiştir", key="dl_change", on_click=_clear_lang)
     cr = p["crowns"].get(lang, {})
-    st.markdown("#### Ders yolu")
     units = dil.UNITS[lang]
-    for i, u in enumerate(units):
-        n = int(cr.get(u["id"], 0))
-        open_ = i == 0 or int(cr.get(units[i - 1]["id"], 0)) >= 1
-        stars = "⭐" * n + "☆" * (3 - n)
-        sub = f"{stars} • {len(u['words'])} kelime, {len(u['sents'])} cümle" if open_ else "🔒 Önceki üniteyi tamamla"
-        st.button(f"{u['ico']} {i + 1}. {u['ad']}\n\n{sub}", key=f"dl_u{i}", use_container_width=True, disabled=not open_, on_click=_start, args=(lang, i))
+    st.markdown(_PATH_CSS, unsafe_allow_html=True)
+    opens = [k == 0 or int(cr.get(units[k - 1]["id"], 0)) >= 1 for k in range(len(units))]
+    cur_i = next((k for k, u in enumerate(units) if opens[k] and int(cr.get(u["id"], 0)) < 1), None)
+    ban = cur_i if cur_i is not None else len(units) - 1
+    st.markdown(f"<div class='dl-ban'><div><small>ÜNİTE {ban + 1} / {len(units)}</small><b>{units[ban]['ico']} {html.escape(units[ban]['ad'])}</b></div>"
+                f"<span>{len(units[ban]['words'])} kelime • {len(units[ban]['sents'])} cümle</span></div>", unsafe_allow_html=True)
+    pos_pat = [2, 3, 4, 3, 2, 1, 0, 1]
+    with st.container(key="dl_path"):
+        for k, u in enumerate(units):
+            n = int(cr.get(u["id"], 0))
+            state = "lock" if not opens[k] else ("gold" if n >= 3 else ("done" if n >= 1 else "cur"))
+            cols = st.columns(5)
+            with cols[pos_pat[k % len(pos_pat)]]:
+                if state == "cur":
+                    st.markdown("<div class='dl-bub'>BAŞLA</div>", unsafe_allow_html=True)
+                else:
+                    st.markdown("<div class='dl-bubsp'></div>", unsafe_allow_html=True)
+                ico = "🔒" if state == "lock" else ("👑" if state == "gold" else ("⭐" if state == "done" else u["ico"]))
+                st.button(ico, key=f"dl_u{state}_{k}", disabled=state == "lock", on_click=_start, args=(lang, k), help=f"{u['ad']}" + ("" if state != "lock" else " — önceki üniteyi tamamla"))
+                stars = "⭐" * n + "☆" * (3 - n) if state != "lock" else ""
+                st.markdown(f"<div class='dl-nl'>{k + 1}. {html.escape(u['ad'])}<br><span>{stars}</span></div>", unsafe_allow_html=True)
     done = [i for i, u in enumerate(units) if int(cr.get(u["id"], 0)) >= 1]
     if len(done) >= 2:
         st.button("🎲 Karışık tekrar (öğrendiğin ünitelerden)", key="dl_mix", use_container_width=True, on_click=_start, args=(lang, -1))
