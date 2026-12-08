@@ -41286,6 +41286,24 @@ for _n, _u, _t, _p in _P8_FEN2:
     _p8(_n, _FF_GENS, "Fen Bilimleri", _u, _t, _p, _QK, _QV, "Kavram", "Açıklama", ({"Basit Makineler": "makineler", "Enerji Dönüşümleri ve Çevre Bilimi": "çevre bilimi", "Elektrik Yükleri ve Elektrik Enerjisi": "elektrik yükleri"}[_u],))
 
 
+# ---- 5. sınıf Din: zayıf üniteler için ek bankalar
+_P5_DIN2 = [
+    ("_df5_allah_b", "Allah İnancı", "Allah'ın varlığı ve birliği", ("allah",), [("Tevhid", "Allah'ın bir olduğuna inanma"), ("İhlas suresi", "Allah'ın birliğini bildiren sure"), ("el-Hâlık", "Her şeyi yoktan var eden"), ("el-Bâsit", "Rızkı genişleten"), ("el-Vedûd", "Kullarını çok seven"),
+      ("el-Latîf", "Lütuf ve incelik sahibi olan"), ("es-Semî", "Her şeyi işiten"), ("el-Hakîm", "Her işi hikmetle yapan"), ("el-Ğafûr", "Çok bağışlayan"), ("Kâinattaki düzen", "Allah'ın varlığına işaret eden delil"), ("Şükür", "Allah'ın nimetlerine karşı teşekkür etme"), ("Dua", "Allah'a yalvarıp istekte bulunma")]),
+    ("_df5_kuran_b", "Kur'an-ı Kerim", "Kur'an'ın özellikleri", ("kur'an",), [("Sure", "Kur'an'ın bağımsız bölümlerinden her biri"), ("Ayet", "Surelerin cümlelerinden her biri"), ("Fatiha suresi", "Kur'an'ın ilk suresi"), ("Nâs suresi", "Kur'an'ın son suresi"), ("Cüz", "Kur'an'ın otuzda bir bölümü"),
+      ("Mushaf", "Kur'an'ın kitap hâline getirilmiş nüshası"), ("Hafız", "Kur'an'ı ezbere bilen kişi"), ("Vahiy", "Allah'ın peygamberine bildirdiği mesaj"), ("Cebrail", "Vahyi getiren melek"), ("Ramazan ayı", "Kur'an'ın indirilmeye başlandığı ay"), ("Hz. Muhammed", "Kur'an'ın kendisine indirildiği peygamber"), ("Tilavet", "Kur'an'ı güzel okuma")]),
+    ("_df5_kissa_b", "Peygamber Kıssaları", "Peygamberler ve öğütleri", ("kıssa",), [("Hz. Nuh", "Tufan olayında gemi yapan peygamber"), ("Hz. İbrahim", "Putları kıran ve Kâbe'yi inşa eden peygamber"), ("Hz. Musa", "Firavun'a karşı gönderilen, Tevrat'ın indirildiği peygamber"), ("Hz. İsa", "İncil'in indirildiği peygamber"),
+      ("Hz. Yusuf", "Kuyuya atılan, sabrı ve güzel ahlakıyla bilinen peygamber"), ("Hz. Eyyub", "Sabrıyla tanınan peygamber"), ("Hz. Yunus", "Balığın karnında dua eden peygamber"), ("Hz. Süleyman", "Hayvanların dilini anlayan peygamber"), ("Hz. Muhammed", "Son peygamber"),
+      ("Kureyş suresi", "Mekkelilere verilen nimetleri hatırlatan sure"), ("Peygamberlik", "Allah'ın insanlara doğruyu göstermek için seçtiği görev"), ("Sabır", "Zorluklara dayanma")]),
+    ("_df5_mimari_b", "Mimarimizde Dinî Motifler", "Camiler ve bölümleri", ("mimarimizde",), [("Mihrap", "Cami içinde kıble yönünü gösteren oyuk"), ("Minber", "İmamın hutbe okuduğu basamaklı yer"), ("Kubbe", "Caminin üstünü örten yarım küre biçimli çatı"), ("Minare", "Ezanın okunduğu yüksek kule"),
+      ("Şadırvan", "Cami avlusunda abdest alınan çeşme"), ("Sultanahmet Camii", "Altı minareli İstanbul'daki cami"), ("Selimiye Camii", "Mimar Sinan'ın Edirne'deki ustalık eseri"), ("Mimar Sinan", "Süleymaniye ve Selimiye'yi yapan mimar"), ("Kıble", "Müslümanların namazda yöneldiği Kâbe yönü"),
+      ("Kâbe", "Mekke'deki kutsal yapı"), ("Hat sanatı", "Güzel yazı sanatı"), ("Çini", "Camileri süsleyen renkli pişmiş toprak levha")]),
+]
+for _n, _u, _t, _k, _p in _P5_DIN2:
+    _f = _p5_fam(_n, "Din Kültürü ve Ahlak Bilgisi", _u, _t, _p, _QK, _QV, "Kavram", "Açıklama")
+    _reg5(_f, _DF_GENS, _k, 2)
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",

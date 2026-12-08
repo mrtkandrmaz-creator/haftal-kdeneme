@@ -1,11 +1,8 @@
 name: Yerel soru havuzunu yenile
 
 on:
-  schedule:
-    - cron: "30 0 * * 0"   # haftada bir, pazar 03:30 (TR) — API anahtarı gerekmez (rastgele içerik git geçmişini şişirdiği için günlük değil)
-  push:
-    branches: [main, master]
-    paths: ["app.py", "tools/build_local_pool.py"]
+  # Otomatik yenileme kapatıldı: bu iş 5. sınıf havuzunu her çalışışında aile başına 60 soruya indirip elle büyütülmüş üniteleri küçültüyordu.
+  # Gerekirse Actions sekmesinden elle çalıştırılır.
   workflow_dispatch:
 
 permissions:
