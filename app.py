@@ -45583,6 +45583,7 @@ def home():
              ("archive", "amber", "🗂️ Yanlış Arşivim", "Yanlış yaptığın sorulardan kişisel test", "archive"),
              ("badges", "slate", "🏅 Rozet & Sertifika", "Başarılarını topla, sertifika al", "badges"),
              ("olimp", "orange", "🏆 TÜBİTAK ve Olimpiyat", "Sınıfına uygun bilim olimpiyatları ve proje yarışmaları", "olimp"),
+             ("dil", "violet", "🦉 Dualingo", "Duolingo tarzı Almanca ve İngilizce dersleri: can, XP, seri, taç", "dil"),
              ("zihin", "teal", "🧮 Zihinden Matematik", "Hız antrenmanı: kısa yollar, süreli turlar, rekorlar", "zihin"),
              ("hizli", "violet", "📖 Hızlı Okuma", "Hızını ölç, teknik öğren, 14 günde gelişimini gör", "hizli"),
              ("challenge", "amber", "🏁 Meydan Okuma", "Haftalık hedefler, aylık sezon, madalya ve aile sıralaması", "challenge")]
@@ -50887,7 +50888,420 @@ def home():
         st.button("🎮 Oyun Köşesi", key="motiv_oyun", use_container_width=True, on_click=nav, args=("oyun",))
 '''
 
-ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli', 'core/challenge', 'ui/challenge', 'ui/oyun', 'ui/motivasyon']
+MODULES['core/dil'] = r'''# -*- coding: utf-8 -*-
+"""Dualingo: Almanca / İngilizce kısa dersler (Duolingo tarzı). Saf Python: içerik + ders üretici + cevap denetimi."""
+import random
+import re
+
+LANGS = {
+    "de": {"ad": "Almanca", "bayrak": "🇩🇪", "tts": "de-DE", "alt": "Hallo! A1 düzeyi: günlük konuşma"},
+    "en": {"ad": "İngilizce", "bayrak": "🇬🇧", "tts": "en-US", "alt": "Hello! Başlangıç düzeyi: günlük konuşma"},
+}
+
+# (id, simge, Türkçe başlık, "kelime=anlam;...", "cümle|Türkçesi;;...")
+_DE = [
+    ("selam", "👋", "Selamlaşma", "Hallo=Merhaba;Guten Morgen=Günaydın;Guten Tag=İyi günler;Guten Abend=İyi akşamlar;Gute Nacht=İyi geceler;Tschüss=Hoşça kal;Danke=Teşekkürler;Bitte=Lütfen;Ja=Evet;Nein=Hayır",
+     "Wie heißt du?|Adın ne?;;Ich heiße Ali.|Benim adım Ali.;;Wie geht es dir?|Nasılsın?;;Mir geht es gut.|İyiyim."),
+    ("aile", "👨‍👩‍👧", "Aile", "die Mutter=anne;der Vater=baba;der Bruder=erkek kardeş;die Schwester=kız kardeş;die Oma=nine;der Opa=dede;das Kind=çocuk;die Eltern=ebeveynler;die Familie=aile;der Freund=arkadaş",
+     "Das ist meine Mutter.|Bu benim annem.;;Ich habe einen Bruder.|Bir erkek kardeşim var.;;Mein Vater ist Lehrer.|Babam öğretmen.;;Meine Familie ist groß.|Ailem büyük."),
+    ("yemek", "🍎", "Yiyecek ve İçecek", "das Brot=ekmek;das Wasser=su;die Milch=süt;der Apfel=elma;der Käse=peynir;das Ei=yumurta;der Tee=çay;das Fleisch=et;der Reis=pirinç;die Suppe=çorba",
+     "Ich esse einen Apfel.|Bir elma yiyorum.;;Ich trinke Wasser.|Su içiyorum.;;Das Brot ist frisch.|Ekmek taze.;;Ich möchte Tee.|Çay istiyorum."),
+    ("renk", "🎨", "Renkler ve Sayılar", "rot=kırmızı;blau=mavi;gelb=sarı;grün=yeşil;schwarz=siyah;weiß=beyaz;eins=bir;zwei=iki;drei=üç;zehn=on",
+     "Der Ball ist rot.|Top kırmızı.;;Ich habe zwei Bücher.|İki kitabım var.;;Der Himmel ist blau.|Gökyüzü mavi.;;Ich bin zehn Jahre alt.|On yaşındayım."),
+    ("hayvan", "🐶", "Hayvanlar", "der Hund=köpek;die Katze=kedi;der Vogel=kuş;das Pferd=at;der Fisch=balık;die Kuh=inek;das Schaf=koyun;der Löwe=aslan;der Hase=tavşan;die Maus=fare",
+     "Der Hund ist groß.|Köpek büyük.;;Die Katze schläft.|Kedi uyuyor.;;Ich habe einen Fisch.|Bir balığım var.;;Der Vogel singt.|Kuş şarkı söylüyor."),
+    ("okul", "🏫", "Okul", "die Schule=okul;der Lehrer=öğretmen;das Buch=kitap;das Heft=defter;der Stift=kalem;die Tasche=çanta;die Tafel=tahta;der Tisch=masa;lernen=öğrenmek;die Pause=teneffüs",
+     "Ich gehe zur Schule.|Okula gidiyorum.;;Das ist mein Buch.|Bu benim kitabım.;;Ich lerne Deutsch.|Almanca öğreniyorum.;;Die Lehrerin ist nett.|Öğretmen hoş biri."),
+    ("gun", "⏰", "Günlük Hayat", "essen=yemek yemek;trinken=içmek;schlafen=uyumak;spielen=oynamak;lesen=okumak;gehen=gitmek;kommen=gelmek;sprechen=konuşmak;heute=bugün;morgen=yarın",
+     "Ich spiele Fußball.|Futbol oynuyorum.;;Wir gehen nach Hause.|Eve gidiyoruz.;;Er liest ein Buch.|O bir kitap okuyor.;;Heute ist es warm.|Bugün hava sıcak."),
+    ("yer", "🏙️", "Şehir ve Yerler", "die Stadt=şehir;das Haus=ev;der Park=park;die Straße=cadde;der Bahnhof=gar;das Kino=sinema;der Markt=pazar;das Krankenhaus=hastane;links=sol;rechts=sağ",
+     "Wo ist der Bahnhof?|Gar nerede?;;Der Park ist neben der Schule.|Park okulun yanında.;;Ich wohne in der Stadt.|Şehirde oturuyorum.;;Gehen Sie rechts.|Sağa gidin."),
+]
+_EN = [
+    ("selam", "👋", "Selamlaşma", "Hello=Merhaba;Good morning=Günaydın;Good afternoon=İyi günler;Good evening=İyi akşamlar;Good night=İyi geceler;Goodbye=Hoşça kal;Thank you=Teşekkürler;Please=Lütfen;Yes=Evet;No=Hayır",
+     "What is your name?|Adın ne?;;My name is Ali.|Benim adım Ali.;;How are you?|Nasılsın?;;I am fine, thank you.|İyiyim, teşekkürler."),
+    ("aile", "👨‍👩‍👧", "Aile", "mother=anne;father=baba;brother=erkek kardeş;sister=kız kardeş;grandmother=büyükanne;grandfather=büyükbaba;child=çocuk;parents=ebeveynler;family=aile;friend=arkadaş",
+     "This is my mother.|Bu benim annem.;;I have a brother.|Bir erkek kardeşim var.;;My father is a teacher.|Babam öğretmen.;;My family is big.|Ailem büyük."),
+    ("yemek", "🍎", "Yiyecek ve İçecek", "bread=ekmek;water=su;milk=süt;apple=elma;cheese=peynir;egg=yumurta;tea=çay;meat=et;rice=pirinç;soup=çorba",
+     "I eat an apple.|Bir elma yiyorum.;;I drink water.|Su içiyorum.;;The bread is fresh.|Ekmek taze.;;I would like some tea.|Biraz çay istiyorum."),
+    ("renk", "🎨", "Renkler ve Sayılar", "red=kırmızı;blue=mavi;yellow=sarı;green=yeşil;black=siyah;white=beyaz;one=bir;two=iki;three=üç;ten=on",
+     "The ball is red.|Top kırmızı.;;I have two books.|İki kitabım var.;;The sky is blue.|Gökyüzü mavi.;;I am ten years old.|On yaşındayım."),
+    ("hayvan", "🐶", "Hayvanlar", "dog=köpek;cat=kedi;bird=kuş;horse=at;fish=balık;cow=inek;sheep=koyun;lion=aslan;rabbit=tavşan;mouse=fare",
+     "The dog is big.|Köpek büyük.;;The cat is sleeping.|Kedi uyuyor.;;I have a fish.|Bir balığım var.;;The bird sings.|Kuş şarkı söylüyor."),
+    ("okul", "🏫", "Okul", "school=okul;teacher=öğretmen;book=kitap;notebook=defter;pencil=kalem;bag=çanta;board=tahta;desk=sıra;learn=öğrenmek;break=teneffüs",
+     "I go to school.|Okula gidiyorum.;;This is my book.|Bu benim kitabım.;;I learn English.|İngilizce öğreniyorum.;;The teacher is kind.|Öğretmen nazik."),
+    ("gun", "⏰", "Günlük Hayat", "eat=yemek yemek;drink=içmek;sleep=uyumak;play=oynamak;read=okumak;go=gitmek;come=gelmek;speak=konuşmak;today=bugün;tomorrow=yarın",
+     "I play football.|Futbol oynuyorum.;;We go home.|Eve gidiyoruz.;;He reads a book.|O bir kitap okuyor.;;Today is warm.|Bugün hava sıcak."),
+    ("yer", "🏙️", "Şehir ve Yerler", "city=şehir;house=ev;park=park;street=cadde;station=gar;cinema=sinema;market=pazar;hospital=hastane;left=sol;right=sağ",
+     "Where is the station?|Gar nerede?;;The park is next to the school.|Park okulun yanında.;;I live in the city.|Şehirde oturuyorum.;;Turn right.|Sağa dön."),
+]
+RAW = {"de": _DE, "en": _EN}
+
+
+def _parse(lang):
+    out = []
+    for uid, ico, ad, w, s in RAW[lang]:
+        words = [tuple(x.split("=", 1)) for x in w.split(";")]
+        sents = [tuple(x.split("|", 1)) for x in s.split(";;")]
+        out.append({"id": uid, "ico": ico, "ad": ad, "words": words, "sents": sents})
+    return out
+
+
+UNITS = {k: _parse(k) for k in RAW}
+
+
+def norm(s):
+    s = str(s).casefold().replace("ß", "ss")
+    s = re.sub(r"[^\w\s]", "", s, flags=re.U)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _opts(correct, pool, n=4):
+    wr = [x for x in dict.fromkeys(pool) if norm(x) != norm(correct)]
+    random.shuffle(wr)
+    o = [correct] + wr[: n - 1]
+    random.shuffle(o)
+    return o
+
+
+def make_lesson(lang, ui, rnd=None):
+    """Bir ünite için 10 alıştırmalık ders: 4 çoktan seçmeli, 2 dinle, 2 cümle kur, 2 yaz."""
+    r = rnd or random
+    st_ = random.getstate()
+    if rnd is not None:
+        random.setstate(rnd.getstate())
+    try:
+        u = UNITS[lang][ui]
+        allw = [w for un in UNITS[lang] for w in un["words"]]
+        w = list(u["words"])
+        random.shuffle(w)
+        s = list(u["sents"])
+        random.shuffle(s)
+        tr_pool = [b for _a, b in allw]
+        tg_pool = [a for a, _b in allw]
+        qs = []
+        for a, b in w[:2]:
+            qs.append({"t": "mc_tr", "prompt": a, "say": a, "opts": _opts(b, [x for _y, x in u["words"]] + tr_pool), "ans": b})
+        for a, b in w[2:4]:
+            qs.append({"t": "mc_tg", "prompt": b, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a, "say_ans": a})
+        for a, b in w[4:6]:
+            qs.append({"t": "listen", "say": a, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a})
+        for a, b in s[:2]:
+            toks = a.rstrip(".?!").split()
+            ex = random.sample([t for sa, _sb in [p for un in UNITS[lang] for p in un["sents"]] for t in sa.rstrip(".?!").split() if t not in toks], 2)
+            bank = toks + ex
+            random.shuffle(bank)
+            qs.append({"t": "build", "prompt": b, "say": a, "bank": bank, "ans": " ".join(toks), "say_ans": a})
+        for a, b in w[6:8]:
+            qs.append({"t": "type", "prompt": b, "ans": a, "say_ans": a})
+        random.shuffle(qs)
+        return qs
+    finally:
+        if rnd is not None:
+            random.setstate(st_)
+
+
+def check(q, given):
+    if q["t"] == "build":
+        return norm(" ".join(given)) == norm(q["ans"])
+    return norm(given) == norm(q["ans"])
+'''
+
+
+MODULES['ui/dil'] = r'''# -*- coding: utf-8 -*-
+"""Dualingo: Duolingo tarzı Almanca / İngilizce dersleri (seçilen dile göre içerik, can, XP, seri, taç)."""
+import html
+import json
+import random
+import datetime as dt
+import streamlit as st
+import streamlit.components.v1 as components
+from core import dil, store
+from .state import nav
+
+_HEARTS = 5
+
+
+def _tod():
+    try:
+        return store._today()
+    except Exception:
+        return dt.date.today()
+
+
+def _prog():
+    try:
+        d = store.settings().get("dl", {}) or {}
+    except Exception:
+        d = {}
+    d.setdefault("lang", None)
+    d.setdefault("xp", {})
+    d.setdefault("crowns", {})
+    d.setdefault("streak", 0)
+    d.setdefault("last", "")
+    return d
+
+
+def _save(d):
+    try:
+        store.save_settings(dl=d)
+    except Exception:
+        pass
+
+
+def _set_lang(lang):
+    d = _prog()
+    d["lang"] = lang
+    _save(d)
+
+
+def _clear_lang():
+    d = _prog()
+    d["lang"] = None
+    _save(d)
+
+
+def _say(text, lang, label="🔊 Dinle", key=""):
+    """Tarayıcının konuşma sentezi (internet gerekmez); cihazda ilgili dil sesi yoksa sessiz kalır."""
+    tts = dil.LANGS[lang]["tts"]
+    h = ("<div style='font-family:system-ui,sans-serif'><button id='b' style='font-size:1.05rem;padding:8px 16px;border-radius:12px;border:1px solid #9bb;background:#eef6ff;cursor:pointer'>"
+         + html.escape(label) + "</button></div><script>var t=" + json.dumps(text) + ",l=" + json.dumps(tts) + ";"
+         "function go(){try{var u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}"
+         "document.getElementById('b').onclick=go;</script><!--" + str(key) + "-->")
+    components.html(h, height=52)
+
+
+# ------------------------------------------------------------------ ana ekran
+def home():
+    st.button("⬅ Ana sayfa", key="dl_back", on_click=nav, args=("home",))
+    st.markdown("<div class='hero'><h1>🦉 Dualingo</h1><p>Duolingo tarzı kısa dersler • Almanca ve İngilizce • can, XP, seri ve taçlar</p></div>", unsafe_allow_html=True)
+    p = _prog()
+    lang = p.get("lang")
+    if lang not in dil.LANGS:
+        st.markdown("### Hangi dili öğrenmek istiyorsun?")
+        c1, c2 = st.columns(2)
+        for c, k in zip((c1, c2), ("de", "en")):
+            with c:
+                L = dil.LANGS[k]
+                st.button(f"{L['bayrak']} {L['ad']}\n\n{L['alt']}", key=f"dl_pick_{k}", use_container_width=True, on_click=_set_lang, args=(k,))
+        st.caption("Seçimin kaydedilir; istediğin zaman değiştirebilirsin. Her dil için XP ve ilerleme ayrı tutulur.")
+        return
+    L = dil.LANGS[lang]
+    xp = int(p["xp"].get(lang, 0))
+    streak = int(p.get("streak", 0))
+    last = p.get("last", "")
+    if last and last != str(_tod()) and last != str(_tod() - dt.timedelta(days=1)):
+        streak = 0
+    st.markdown(f"<div style='display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px'>"
+                f"<span style='background:#fff4e0;border-radius:14px;padding:6px 12px'>{L['bayrak']} <b>{L['ad']}</b></span>"
+                f"<span style='background:#ffe9e0;border-radius:14px;padding:6px 12px'>🔥 Seri: <b>{streak}</b> gün</span>"
+                f"<span style='background:#fffbd6;border-radius:14px;padding:6px 12px'>⭐ XP: <b>{xp}</b></span>"
+                f"<span style='background:#e6f7e6;border-radius:14px;padding:6px 12px'>🏅 Seviye: <b>{xp // 100 + 1}</b></span></div>", unsafe_allow_html=True)
+    st.progress(min(1.0, (xp % 100) / 100), text=f"Sonraki seviyeye {100 - xp % 100} XP")
+    st.button("🔄 Dili değiştir", key="dl_change", on_click=_clear_lang)
+    cr = p["crowns"].get(lang, {})
+    st.markdown("#### Ders yolu")
+    units = dil.UNITS[lang]
+    for i, u in enumerate(units):
+        n = int(cr.get(u["id"], 0))
+        open_ = i == 0 or int(cr.get(units[i - 1]["id"], 0)) >= 1
+        stars = "⭐" * n + "☆" * (3 - n)
+        sub = f"{stars} • {len(u['words'])} kelime, {len(u['sents'])} cümle" if open_ else "🔒 Önceki üniteyi tamamla"
+        st.button(f"{u['ico']} {i + 1}. {u['ad']}\n\n{sub}", key=f"dl_u{i}", use_container_width=True, disabled=not open_, on_click=_start, args=(lang, i))
+    done = [i for i, u in enumerate(units) if int(cr.get(u["id"], 0)) >= 1]
+    if len(done) >= 2:
+        st.button("🎲 Karışık tekrar (öğrendiğin ünitelerden)", key="dl_mix", use_container_width=True, on_click=_start, args=(lang, -1))
+    st.caption("Her dersin 10 alıştırması var. Yanlışta bir can gider (5 can); yanlış yaptığın alıştırma sona eklenir. 🔊 düğmesi cihazının sesiyle okur.")
+
+
+# ------------------------------------------------------------------ ders akışı
+def _start(lang, ui):
+    if ui == -1:
+        p = _prog()
+        cr = p["crowns"].get(lang, {})
+        pool = [i for i, u in enumerate(dil.UNITS[lang]) if int(cr.get(u["id"], 0)) >= 1]
+        qs = []
+        for i in random.sample(pool, min(3, len(pool))):
+            qs += dil.make_lesson(lang, i)[:4]
+        random.shuffle(qs)
+        title = "Karışık tekrar"
+    else:
+        qs = dil.make_lesson(lang, ui)
+        title = dil.UNITS[lang][ui]["ad"]
+    st.session_state.dl_run = {"lang": lang, "ui": ui, "title": title, "qs": qs, "n": len(qs), "i": 0, "hearts": _HEARTS, "wrong": 0, "fb": None, "sel": [], "rid": random.randrange(10 ** 6)}
+    st.session_state.page = "dil_play"
+
+
+def _answer(val):
+    r = st.session_state.get("dl_run")
+    if not r or r["fb"] is not None:
+        return
+    q = r["qs"][r["i"]]
+    ok = dil.check(q, val)
+    r["fb"] = {"ok": ok, "given": val}
+    if not ok:
+        r["hearts"] -= 1
+        r["wrong"] += 1
+        r["qs"].append(dict(q))
+
+
+def _next():
+    r = st.session_state.get("dl_run")
+    if not r:
+        return
+    r["fb"] = None
+    r["sel"] = []
+    r["i"] += 1
+    if r["hearts"] <= 0:
+        _finish(False)
+    elif r["i"] >= len(r["qs"]):
+        _finish(True)
+
+
+def _finish(ok):
+    r = st.session_state.dl_run
+    res = {"ok": ok, "title": r["title"], "wrong": r["wrong"], "xp": 0, "lang": r["lang"]}
+    if ok:
+        xp = 10 + (5 if r["wrong"] == 0 else 0)
+        p = _prog()
+        lang = r["lang"]
+        p["xp"][lang] = int(p["xp"].get(lang, 0)) + xp
+        if r["ui"] >= 0:
+            uid = dil.UNITS[lang][r["ui"]]["id"]
+            cr = p["crowns"].setdefault(lang, {})
+            cr[uid] = min(3, int(cr.get(uid, 0)) + 1)
+        today = str(_tod())
+        if p.get("last") != today:
+            p["streak"] = int(p.get("streak", 0)) + 1 if p.get("last") == str(_tod() - dt.timedelta(days=1)) else 1
+            p["last"] = today
+        _save(p)
+        res["xp"] = xp
+        res["streak"] = p["streak"]
+    st.session_state.dl_res = res
+    st.session_state.page = "dil_done"
+
+
+def _quit():
+    st.session_state.pop("dl_run", None)
+    st.session_state.page = "dil"
+
+
+def _toggle_tile(idx):
+    r = st.session_state.get("dl_run")
+    if r and r["fb"] is None:
+        if idx in r["sel"]:
+            r["sel"].remove(idx)
+        else:
+            r["sel"].append(idx)
+
+
+def _undo():
+    r = st.session_state.get("dl_run")
+    if r and r["fb"] is None and r["sel"]:
+        r["sel"].pop()
+
+
+def _check_build():
+    r = st.session_state.get("dl_run")
+    if r and r["fb"] is None:
+        q = r["qs"][r["i"]]
+        _answer([q["bank"][i] for i in r["sel"]])
+
+
+def _check_type(key):
+    _answer(st.session_state.get(key, ""))
+
+
+def play():
+    r = st.session_state.get("dl_run")
+    if not r or r["i"] >= len(r["qs"]):
+        nav("dil")
+        st.rerun()
+        return
+    lang = r["lang"]
+    q = r["qs"][r["i"]]
+    c1, c2 = st.columns([1, 4])
+    with c1:
+        st.button("✖ Çık", key="dl_quit", on_click=_quit)
+    with c2:
+        st.markdown(f"<div style='text-align:right;font-size:1.3rem'>{'❤️' * r['hearts']}{'🤍' * (_HEARTS - r['hearts'])}</div>", unsafe_allow_html=True)
+    st.progress(min(1.0, r["i"] / max(1, len(r["qs"]))), text=f"{r['title']} • {min(r['i'] + 1, len(r['qs']))}/{len(r['qs'])}")
+    fb = r["fb"]
+    t = q["t"]
+    rk = f"{r['rid']}_{r['i']}"
+    big = "<div style='font-size:1.9rem;font-weight:700;margin:10px 0;text-align:center'>{}</div>"
+    if t == "mc_tr":
+        st.markdown("**Bu ne demek?**")
+        st.markdown(big.format(html.escape(q["prompt"])), unsafe_allow_html=True)
+        _say(q["say"], lang, key=rk)
+    elif t == "mc_tg":
+        st.markdown("**Hangisi bunun karşılığı?**")
+        st.markdown(big.format(html.escape(q["prompt"])), unsafe_allow_html=True)
+    elif t == "listen":
+        st.markdown("**Duyduğunu seç**")
+        _say(q["say"], lang, label="🔊 Dinle", key=rk)
+    elif t == "build":
+        st.markdown("**Bu cümleyi çevir**")
+        st.markdown(big.format(html.escape(q["prompt"])), unsafe_allow_html=True)
+    else:
+        st.markdown("**Bunu yaz**")
+        st.markdown(big.format(html.escape(q["prompt"])), unsafe_allow_html=True)
+        st.caption("Örnek yazım: küçük/büyük harf ve noktalama fark etmez; Almanca isimlerde artikeli de yaz (der, die, das).")
+    if t in ("mc_tr", "mc_tg", "listen"):
+        for k, o in enumerate(q["opts"]):
+            mark = ""
+            if fb is not None:
+                if dil.norm(o) == dil.norm(q["ans"]):
+                    mark = "✅ "
+                elif dil.norm(o) == dil.norm(str(fb["given"])):
+                    mark = "❌ "
+            st.button(mark + o, key=f"dl_o{rk}_{k}", use_container_width=True, disabled=fb is not None, on_click=_answer, args=(o,))
+    elif t == "build":
+        sel = r["sel"]
+        st.markdown("<div style='min-height:44px;border-bottom:2px solid #9bb;padding:6px;font-size:1.2rem'>" + html.escape(" ".join(q["bank"][i] for i in sel)) + "</div>", unsafe_allow_html=True)
+        cols = st.columns(min(4, len(q["bank"])))
+        for i, w in enumerate(q["bank"]):
+            with cols[i % len(cols)]:
+                st.button(("✔ " if i in sel else "") + w, key=f"dl_t{rk}_{i}", use_container_width=True, disabled=fb is not None, on_click=_toggle_tile, args=(i,))
+        if fb is None:
+            b1, b2 = st.columns(2)
+            with b1:
+                st.button("↩ Geri al", key=f"dl_undo{rk}", use_container_width=True, on_click=_undo)
+            with b2:
+                st.button("Kontrol et", key=f"dl_chk{rk}", type="primary", use_container_width=True, disabled=not sel, on_click=_check_build)
+    else:
+        key = f"dl_in{rk}"
+        st.text_input("Cevabın", key=key, disabled=fb is not None, label_visibility="collapsed", placeholder="Buraya yaz")
+        if fb is None:
+            st.button("Kontrol et", key=f"dl_chk{rk}", type="primary", use_container_width=True, on_click=_check_type, args=(key,))
+    if fb is not None:
+        if fb["ok"]:
+            st.success("✅ Doğru!")
+        else:
+            ans = q["ans"]
+            st.error(f"❌ Doğrusu: {ans}")
+        if "say_ans" in q:
+            _say(q["say_ans"], lang, label="🔊 Doğru cevabı dinle", key="a" + rk)
+        st.button("Devam ➜", key=f"dl_next{rk}", type="primary", use_container_width=True, on_click=_next)
+
+
+def done():
+    res = st.session_state.get("dl_res")
+    if not res:
+        nav("dil")
+        st.rerun()
+        return
+    if res["ok"]:
+        st.balloons()
+        st.markdown(f"<div class='hero'><h1>🎉 Ders tamamlandı!</h1><p>{html.escape(res['title'])} • +{res['xp']} XP" + (" • hatasız bonus +5" if res["wrong"] == 0 else f" • {res['wrong']} yanlış") + f" • 🔥 {res.get('streak', 0)} günlük seri</p></div>", unsafe_allow_html=True)
+    else:
+        st.markdown("<div class='hero'><h1>💔 Canların bitti</h1><p>Sorun değil, tekrar dene! Yanlışlardan öğrenmek dil öğrenmenin parçası.</p></div>", unsafe_allow_html=True)
+    st.button("📚 Ders yoluna dön", key="dl_done_back", type="primary", use_container_width=True, on_click=nav, args=("dil",))
+'''
+
+
+
+ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli', 'core/challenge', 'ui/challenge', 'ui/oyun', 'ui/motivasyon', 'core/dil', 'ui/dil']
 
 
 def _onbellek_temizle():
@@ -50934,7 +51348,7 @@ try:  # veri klasörü boşsa (Streamlit Cloud yeniden başlatması) GitHub yede
 except Exception:
     pass
 from core import ai_engine, curriculum as cur, meb_live
-from ui import theme, state, setup, wizard, exam, reports, extras, study, videos, hizli as hizli_ui, challenge as challenge_ui, oyun as oyun_ui, motivasyon as motiv_ui
+from ui import theme, state, setup, wizard, exam, reports, extras, study, videos, hizli as hizli_ui, challenge as challenge_ui, oyun as oyun_ui, motivasyon as motiv_ui, dil as dil_ui
 
 theme.inject()
 
@@ -51300,7 +51714,7 @@ if PAGE in ("exam", "ready", "sess_break"):  # soru çözerken dikkat dağıtan 
 ROUTES = {
     "home": setup.home, "modes": setup.modes, "setup": wizard.run, "ready": setup.ready, "pre": setup.pre,
     "exam": exam.exam, "sess_break": exam.sess_break, "selfscore": exam.selfscore, "result": exam.result,
-    "today": study.today, "hizli": hizli_ui.home, "challenge": challenge_ui.home, "oyun": oyun_ui.home, "motiv": motiv_ui.home, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
+    "today": study.today, "hizli": hizli_ui.home, "challenge": challenge_ui.home, "oyun": oyun_ui.home, "motiv": motiv_ui.home, "dil": dil_ui.home, "dil_play": dil_ui.play, "dil_done": dil_ui.done, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
 }
 _t_page = time.time()
 try:
@@ -51319,7 +51733,7 @@ except Exception as e:  # sayfa çökmesin: nazik hata + ana sayfaya dön
     with st.expander("Teknik ayrıntı"):
         st.code(f"{type(e).__name__}: {e}")
     st.button("🏠 Ana sayfaya dön", key="err_home", type="primary", on_click=lambda: (state.reset_exam(), state.nav("home")))
-if PAGE not in ("exam", "ready", "sess_break", "zihin_play", "olimp_play", "selfscore"):
+if PAGE not in ("exam", "ready", "sess_break", "zihin_play", "dil_play", "olimp_play", "selfscore"):
     try:
         extras.celebrate()
     except Exception:

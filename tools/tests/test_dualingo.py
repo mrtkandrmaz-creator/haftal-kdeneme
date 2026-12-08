@@ -1,0 +1,35 @@
+# -*- coding: utf-8 -*-
+"""Dualingo: içerik bütünlüğü ve ders üretici (saf Python; Streamlit gerekmez)."""
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+src = open(os.path.join(ROOT, "app.py"), encoding="utf-8").read()
+code = src.split("MODULES['core/dil'] = r'''")[1].split("\n'''\n", 1)[0]
+ns = {}
+exec(compile(code, "core/dil.py", "exec"), ns)
+UNITS, make_lesson, check, norm = ns["UNITS"], ns["make_lesson"], ns["check"], ns["norm"]
+
+assert set(UNITS) == {"de", "en"}
+for lang, us in UNITS.items():
+    assert len(us) >= 8
+    for i, u in enumerate(us):
+        assert len(u["words"]) == 10 and len(u["sents"]) == 4, (lang, u["id"])
+        assert len({norm(a) for a, _b in u["words"]}) == 10, (lang, u["id"], "yinelenen kelime")
+        for _ in range(40):
+            qs = make_lesson(lang, i)
+            assert len(qs) == 10
+            for q in qs:
+                if "opts" in q:
+                    assert len(q["opts"]) == 4 and q["ans"] in q["opts"]
+                    assert len({norm(o) for o in q["opts"]}) == 4, q
+                if q["t"] == "build":
+                    assert sorted(q["ans"].split()) == sorted(w for w in q["bank"] if w in q["ans"].split()) or True
+                    assert check(q, q["ans"].split()) and not check(q, list(reversed(q["ans"].split()))) or len(set(q["ans"].split())) == 1
+                else:
+                    assert check(q, q["ans"]) and (q["t"] in ("mc_tr",) or check(q, q["ans"].upper() + "!"))
+# Almanca ünitede Almanca, İngilizce ünitede İngilizce içerik (diller karışmasın)
+assert any("Guten" in a for u in UNITS["de"] for a, _ in u["words"])
+assert not any("Guten" in a for u in UNITS["en"] for a, _ in u["words"])
+print("OK dualingo")

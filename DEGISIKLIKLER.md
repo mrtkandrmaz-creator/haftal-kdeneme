@@ -747,3 +747,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Haftalık otomatik havuz yenilemesi (`yerel_havuz.yml`) kapatıldı (yalnız elle çalışır): her çalışışında 5. sınıf havuzunu aile başına 60 soruya indirip elle büyütülen üniteleri küçültüyordu.
 - 5. sınıf Din: Allah İnancı, Kur'an-ı Kerim, Peygamber Kıssaları, Mimarimizde Dinî Motifler için ek bankalar (≈900'er soru); 5. sınıf Fen "Hücre Organelleri (Ek)" yeniden 1 700+.
 - Almanca (A1) 5–8. sınıf: `_AF_GENS` ile 18 ünite için kelime (Almanca↔Türkçe) ve diyalog (soru↔cevap) aileleri; ünite başına ≈1 800 soru (5. sınıf 10 950, 6–8. sınıf 7 200'er).
+
+## Dualingo (Araçlar → 🦉 Dualingo)
+- Duolingo tarzı Almanca / İngilizce ders ekranı: açılışta dil kartı seçilir (kaydedilir, değiştirilebilir); seçilen dile göre 8 ünite (selamlaşma, aile, yiyecek, renk-sayı, hayvan, okul, günlük hayat, şehir), ünite başına 10 kelime + 4 cümle.
+- Ders = 10 alıştırma: çoktan seçmeli (iki yön), dinle ve seç (tarayıcı konuşma sentezi 🔊), cümle kur (kelime kutucukları), yazarak cevapla. 5 can; yanlış alıştırma sona eklenir; ders sonu XP (+5 hatasız bonus), günlük seri, ünite başına en çok 3 yıldız; 2+ ünite bitince karışık tekrar.
+- Modüller: `core/dil` (içerik + ders üretici), `ui/dil` (sayfalar `dil`, `dil_play`, `dil_done`); test: `tools/tests/test_dualingo.py`.
