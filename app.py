@@ -40332,6 +40332,829 @@ for _n, _u, _t, _k, _p, _qa, _qb, _hk, _hv, _sc in _P7_DIN:
 
 
 
+# ---- 8. SINIF (LGS): kavram bankaları ve sınıflandırma aileleri (yalnız 8. sınıf)
+_G8_ONLY = set()
+
+
+def _reg8(fn, reg, kws, d=3):
+    reg.append((fn, tuple((k.lower() if fn.__name__.startswith("_en") else k.replace("İ", "i").replace("I", "ı").lower()) for k in kws)))
+    _DIFF_OF[fn.__name__] = d
+    _G8_ONLY.add(fn.__name__)
+
+
+def _p8(name, reg, subject, unit, topic, pairs, qa, qb, hk, hv, kws, scen=(), en=False):
+    f = _p5_fam(name, subject, unit, topic, pairs, qa, qb, hk, hv, scen, en=en)
+    _reg8(f, reg, kws, 3)
+    return f
+
+
+_INK = "T.C. İnkılap Tarihi ve Atatürkçülük"
+_P8_FEN = [
+    ("_ff8_mevsim", "Mevsimler ve İklim", "Mevsim oluşumu", [("Dünya'nın eksen eğikliği", "Mevsimlerin oluşmasının temel nedeni"), ("Dünya'nın Güneş etrafında dolanması", "Bir yıl süren hareket"), ("Dünya'nın kendi ekseni etrafında dönmesi", "Gece ve gündüzü oluşturan hareket"),
+      ("Yaz gündönümü", "Kuzey Yarım Küre'de en uzun gündüzün yaşandığı gün (21 Haziran)"), ("Kış gündönümü", "Kuzey Yarım Küre'de en kısa gündüzün yaşandığı gün (21 Aralık)"), ("Ekinoks", "Gece ile gündüzün eşit olduğu gün"),
+      ("Güneş ışınlarının geliş açısı", "Isınmayı belirleyen, dike yaklaştıkça artan etken"), ("Ekvator", "Yıl boyunca gece ve gündüz sürelerinin yaklaşık eşit olduğu enlem"), ("Dönenceler", "Güneş ışınlarının yılda bir kez dik geldiği enlemler"), ("Eksen eğikliği olmasaydı", "Mevsimlerin oluşmayacağı durum")]),
+    ("_ff8_iklim", "Mevsimler ve İklim", "İklim ve hava durumu", [("İklim", "Bir yerde uzun yıllar boyunca gözlenen ortalama hava olayları"), ("Hava durumu", "Kısa süreli atmosfer olayları"), ("Akdeniz iklimi", "Yazları sıcak ve kurak, kışları ılık ve yağışlı iklim"),
+      ("Karasal iklim", "Yazları sıcak, kışları soğuk ve kar yağışlı iklim"), ("Karadeniz iklimi", "Her mevsim yağışlı olan iklim"), ("Yükselti", "Yükseldikçe sıcaklığın azalmasına neden olan etken"), ("Enlem", "Güneş ışınlarının geliş açısını belirleyerek iklimi etkileyen etken"),
+      ("Küresel ısınma", "Sera gazlarındaki artışla ortalama sıcaklığın yükselmesi"), ("Sera gazı", "Atmosferde ısıyı tutan karbondioksit gibi gazlar"), ("Barometre", "Açık hava basıncını ölçen alet")]),
+    ("_ff8_dna", "DNA ve Genetik Kod", "DNA ve genetik kod", [("DNA", "Kalıtsal bilgiyi taşıyan çift sarmal molekül"), ("Nükleotit", "Fosfat, şeker ve organik bazdan oluşan DNA'nın yapı taşı"), ("Gen", "Bir özelliğe ait bilgiyi taşıyan DNA parçası"), ("Kromozom", "DNA ve proteinlerden oluşan, kalıtsal bilgiyi taşıyan yapı"),
+      ("Genetik kod", "DNA'daki baz dizilimine ait protein bilgisi"), ("Adenin", "DNA'da timin ile eşleşen organik baz"), ("Guanin", "DNA'da sitozin ile eşleşen organik baz"), ("Protein sentezi", "Genetik koda göre proteinlerin üretilmesi"), ("Watson ve Crick", "DNA'nın çift sarmal modelini ortaya koyan bilim insanları"), ("Çift sarmal", "DNA'nın burgu biçimindeki yapısı")]),
+    ("_ff8_kalitim", "DNA ve Genetik Kod", "Mutasyon ve modifikasyon", [("Mutasyon", "DNA'da ani ve kalıcı değişiklik"), ("Modifikasyon", "Çevre etkisiyle oluşan, kalıtsal olmayan değişiklik"), ("Doğal seçilim", "Çevreye uygun bireylerin yaşama ve üreme şansının artması"), ("Adaptasyon", "Canlının yaşadığı ortama uyum sağlaması"),
+      ("Islah", "İstenen özelliklere sahip canlıların elde edilmesi"), ("Biyoteknoloji", "Canlılardan yararlanarak ürün geliştiren teknoloji"), ("Gen mühendisliği", "Canlıların genlerinin değiştirilmesi çalışması"), ("GDO", "Genleriyle oynanmış organizma"), ("Mutajen", "Mutasyon olasılığını artıran etken"), ("Varyasyon", "Aynı türün bireyleri arasındaki farklılık")]),
+    ("_ff8_basinc1", "Basınç", "Katı ve sıvı basıncı", [("Basınç", "Birim yüzeye dik etki eden kuvvet"), ("Pascal", "Basınç birimi"), ("Yüzey alanı", "Büyüdükçe katı basıncını azaltan nicelik"), ("Sıvı basıncı", "Derinlik ve yoğunlukla artan basınç"), ("Pascal ilkesi", "Kapalı kaptaki sıvıya uygulanan basıncın her yöne aynen iletilmesi"),
+      ("Hidrolik kriko", "Pascal ilkesiyle küçük kuvvetle büyük yük kaldıran araç"), ("Bileşik kap", "Aynı sıvının her kolda aynı seviyede durduğu kap sistemi"), ("Derinlik", "Arttıkça sıvı basıncını artıran nicelik"), ("Kap şekli", "Sıvı basıncını etkilemeyen özellik"), ("Kaldırma kuvveti", "Sıvıların batan cisme uyguladığı yukarı yönlü kuvvet")]),
+    ("_ff8_basinc2", "Basınç", "Gaz ve atmosfer basıncı", [("Gaz basıncı", "Gaz moleküllerinin kap çeperine çarpmasıyla oluşan basınç"), ("Açık hava basıncı", "Atmosferin ağırlığından kaynaklanan basınç"), ("Torricelli", "Açık hava basıncını cıva ile ölçen bilim insanı"), ("Barometre", "Açık hava basıncını ölçen alet"),
+      ("Manometre", "Kapalı kaptaki gaz basıncını ölçen alet"), ("Yükselti arttıkça", "Açık hava basıncının azalması"), ("Sıcaklık arttıkça", "Sabit hacimli gazın basıncının artması"), ("Hacim küçüldükçe", "Sabit sıcaklıkta gaz basıncının artması"), ("Vakum", "Havası boşaltılmış ortam"), ("Atmosfer", "Dünya'yı saran gaz tabakası")]),
+    ("_ff8_madde1", "Madde ve Endüstri", "Periyodik sistem ve kimyasal tepkimeler", [("Periyot", "Periyodik tabloda yatay sıra"), ("Grup", "Periyodik tabloda düşey sütun"), ("Mendeleyev", "Elementleri atom ağırlıklarına göre dizen bilim insanı"), ("Metal", "Isı ve elektriği iyi ileten, parlak element"),
+      ("Ametal", "Isı ve elektriği genellikle iletmeyen element"), ("Soygaz", "Kararlı yapıda olan, tepkime vermeye isteksiz 8A grubu elementleri"), ("Kimyasal tepkime", "Maddelerin yeni maddelere dönüştüğü olay"), ("Kütlenin korunumu", "Tepkimede girenlerin kütlesinin ürünlerin kütlesine eşit olması"),
+      ("Lavoisier", "Kütlenin korunumu yasasını bulan bilim insanı"), ("Katalizör", "Tepkimeyi hızlandırıp tepkime sonunda değişmeden kalan madde")]),
+    ("_ff8_madde2", "Madde ve Endüstri", "Asit, baz ve tuz", [("Asit", "pH değeri 7'den küçük olan madde"), ("Baz", "pH değeri 7'den büyük olan madde"), ("Nötr", "pH değeri 7 olan madde"), ("Turnusol kâğıdı", "Asitte kırmızı, bazda mavi renk veren gösterge"), ("Nötrleşme", "Asit ile bazın tepkimeye girip tuz ve su oluşturması"),
+      ("Tuz", "Nötrleşme tepkimesinde su ile birlikte oluşan madde"), ("Limon suyu", "Asidik özellik gösteren günlük hayat maddesi"), ("Sabun", "Bazik özellik gösteren günlük hayat maddesi"), ("pH ölçeği", "Maddelerin asitlik ve bazlık derecesini gösteren ölçek"), ("İndikatör", "Maddenin asit ya da baz olduğunu renk değişimiyle gösteren madde")]),
+    ("_ff8_makine", "Basit Makineler", "Kaldıraç, makara, eğik düzlem", [("Kaldıraç", "Bir destek noktası etrafında dönen çubuktan oluşan makine"), ("Kuvvet kolu", "Destek noktası ile kuvvetin uygulandığı nokta arasındaki uzaklık"), ("Yük kolu", "Destek noktası ile yükün bulunduğu nokta arasındaki uzaklık"),
+      ("Kaldıraç dengesi", "Kuvvet × kuvvet kolu = yük × yük kolu"), ("Hareketli makara", "Kuvvetten yarı yarıya kazanç sağlayan makara"), ("Sabit makara", "Yalnızca kuvvetin yönünü değiştiren makara"), ("Eğik düzlem", "Yolu uzatarak kuvvetten kazanç sağlayan yüzey"),
+      ("Dişli çark", "Dönme yönünü ters çevirerek hareketi ileten makine"), ("Çıkrık", "Kolu yarıçapı büyük olan, kuvvetten kazanç sağlayan makine"), ("İş kazancı", "Basit makinelerde sağlanamayan kazanç türü")]),
+    ("_ff8_enerji", "Enerji Dönüşümleri ve Çevre Bilimi", "Yenilenebilir enerji ve geri dönüşüm", [("Fosil yakıt", "Kömür, petrol ve doğalgaz gibi yenilenemeyen enerji kaynağı"), ("Rüzgâr enerjisi", "Hareketli havanın kinetik enerjisinden elektrik elde edilen yenilenebilir kaynak"), ("Güneş paneli", "Işık enerjisini elektrik enerjisine dönüştüren düzenek"),
+      ("Hidroelektrik santral", "Suyun potansiyel enerjisinden elektrik üreten tesis"), ("Jeotermal enerji", "Yerin derinliklerindeki ısıdan yararlanılan enerji"), ("Biyokütle", "Bitkisel ve hayvansal atıklardan elde edilen enerji kaynağı"), ("Geri dönüşüm", "Atıkların yeniden kullanıma kazandırılması"),
+      ("Sürdürülebilirlik", "Kaynakların gelecek nesillerin ihtiyacını karşılayacak biçimde kullanılması"), ("Karbon ayak izi", "Bir kişinin atmosfere saldığı sera gazı miktarı"), ("Enerji verimliliği", "Aynı işi daha az enerjiyle yapabilme")]),
+    ("_ff8_elek", "Elektrik Yükleri ve Elektrik Enerjisi", "Elektriklenme", [("Sürtünme ile elektriklenme", "İki yalıtkan cismin birbirine sürtülmesiyle yük aktarımı"), ("Dokunma ile elektriklenme", "Yüklü cismin nötr cisme dokundurulmasıyla yük paylaşımı"), ("Etki ile elektriklenme", "Yüklü cismin dokunmadan yaklaştırılmasıyla nötr cismin yüklenmesi"),
+      ("Elektroskop", "Cismin yüklü olup olmadığını gösteren alet"), ("Topraklama", "Yükün toprağa aktarılarak cismin nötrlenmesi"), ("Paratoner", "Yıldırımın zararını azaltmak için binalara konan düzenek"), ("Aynı cins yükler", "Birbirini iten yükler"), ("Zıt cins yükler", "Birbirini çeken yükler"),
+      ("Yük korunumu", "Toplam yükün tepkimede değişmemesi"), ("Kilovatsaat", "Elektrik enerjisi tüketiminin ölçüldüğü birim")]),
+]
+for _n, _u, _t, _p in _P8_FEN:
+    _p8(_n, _FF_GENS, "Fen Bilimleri", _u, _t, _p, _QK, _QV, "Kavram", "Açıklama", ({"Mevsimler ve İklim":"mevsimler","DNA ve Genetik Kod":"dna","Basınç":"basınç","Madde ve Endüstri":"endüstri","Basit Makineler":"makineler","Enerji Dönüşümleri ve Çevre Bilimi":"çevre bilimi","Elektrik Yükleri ve Elektrik Enerjisi":"elektrik yükleri"}[_u],))
+
+_KW8 = {"Bir Kahraman Doğuyor": "kahraman", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar": "uyanış", "Millî Bir Destan: Ya İstiklal Ya Ölüm": "destan", "Atatürkçülük ve Çağdaşlaşan Türkiye": "çağdaşlaşan", "Demokratikleşme Çabaları": "demokratikleşme", "Atatürk Dönemi Türk Dış Politikası": "dış politika", "Atatürk'ün Ölümü ve Sonrası": "ölümü ve sonrası",
+        "Kader İnancı": "kader", "Zekât ve Sadaka": "zekât", "Din ve Hayat": "din ve hayat", "Hz. Muhammed'in Örnekliği": "örnekliği", "Kur'an-ı Kerim ve Yorumu": "yorumu"}
+_P8_INK = [
+    ("_if8_genclik", "Bir Kahraman Doğuyor", "Atatürk'ün gençliği ve kişiliği", [("Selanik", "Mustafa Kemal'in doğduğu şehir"), ("Ali Rıza Efendi", "Mustafa Kemal'in babası"), ("Zübeyde Hanım", "Mustafa Kemal'in annesi"), ("Mustafa Kemal'e “Kemal” adı", "Matematik öğretmeni tarafından başarısı nedeniyle verildi"),
+      ("Manastır Askerî İdadisi", "Mustafa Kemal'in öğrenim gördüğü askerî lise"), ("Harp Okulu", "Mustafa Kemal'in 1899'da girdiği okul"), ("Vatan ve Hürriyet Cemiyeti", "Mustafa Kemal'in Şam'da kurduğu gizli örgüt"), ("Trablusgarp Savaşı (1911)", "Mustafa Kemal'in ilk kez görev aldığı savaş"),
+      ("Anafartalar Grup Komutanlığı", "Mustafa Kemal'in Çanakkale'de üstlendiği görev"), ("Conkbayırı", "Çanakkale Savaşları'nda Mustafa Kemal'in başarı gösterdiği tepe")]),
+    ("_if8_milli", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Mondros, cemiyetler ve kongreler", [("Mondros Ateşkes Antlaşması (30 Ekim 1918)", "Osmanlı Devleti'nin I. Dünya Savaşı'ndan çekilmesini sağlayan antlaşma"), ("İzmir'in işgali (15 Mayıs 1919)", "Yurdun işgaline karşı millî direnişi hızlandıran olay"),
+      ("Samsun'a çıkış (19 Mayıs 1919)", "Millî Mücadele'nin başlangıcı sayılan olay"), ("Amasya Genelgesi", "Millî Mücadele'nin gerekçesini ve amacını duyuran ilk belge"), ("Erzurum Kongresi", "Doğu illerinin savunulması için toplanan bölgesel kongre"),
+      ("Sivas Kongresi", "Millî cemiyetlerin birleştirilip ulusal bir bütün oluşturulduğu kongre"), ("Heyet-i Temsiliye", "Kongrelerde seçilen ve Millî Mücadele'yi yöneten kurul"), ("Misak-ı Millî", "Son Osmanlı Mebusan Meclisi'nin kabul ettiği millî sınırlar belgesi"),
+      ("Müdafaa-i Hukuk Cemiyetleri", "İşgallere karşı hakları savunmak için kurulan cemiyetler"), ("Redd-i İlhak Cemiyeti", "Bölgelerin işgal altına girip ilhak edilmesine karşı kurulan cemiyet")]),
+    ("_if8_destan", "Millî Bir Destan: Ya İstiklal Ya Ölüm", "Sakarya, Kurtuluş Savaşı ve Lozan", [("TBMM'nin açılışı (23 Nisan 1920)", "Millî egemenliğin esas alındığı meclisin açılması"), ("I. İnönü Savaşı", "Düzenli ordunun ilk başarısı"), ("Sakarya Meydan Muharebesi", "“Hattı müdafaa yoktur, sathı müdafaa vardır” sözünün söylendiği savaş"),
+      ("Büyük Taarruz (26 Ağustos 1922)", "Yunan ordusuna karşı başlatılan genel saldırı"), ("Başkomutanlık Meydan Muharebesi", "30 Ağustos 1922'de kazanılan kesin zafer"), ("Mudanya Ateşkes Antlaşması", "Büyük Taarruz sonrası imzalanan ateşkes antlaşması"),
+      ("Lozan Antlaşması (1923)", "Türkiye'nin bağımsızlığının uluslararası alanda tanındığı antlaşma"), ("Sevr Antlaşması", "TBMM'nin kabul etmediği, Osmanlı'yı paylaşmayı öngören antlaşma"), ("Saltanatın kaldırılması", "1 Kasım 1922'de gerçekleşen, hanedan yönetimini sona erdiren karar"), ("Kars Antlaşması", "Doğu sınırını belirleyen 1921 antlaşması")]),
+    ("_if8_inkilap", "Atatürkçülük ve Çağdaşlaşan Türkiye", "İnkılaplar", [("Halifeliğin kaldırılması (1924)", "Din ve devlet işlerinin ayrılmasında önemli adım"), ("Tevhid-i Tedrisat Kanunu (1924)", "Bütün okulların Millî Eğitim Bakanlığı'na bağlanması"), ("Şapka Kanunu (1925)", "Kıyafette çağdaşlaşmayı sağlayan kanun"),
+      ("Tekke ve zaviyelerin kapatılması (1925)", "Yönetimde ve eğitimde tek otorite sağlayan karar"), ("Medeni Kanun (1926)", "Kadın-erkek eşitliği getiren hukuk düzenlemesi"), ("Harf İnkılabı (1928)", "Arap harfleri yerine Latin esaslı Türk alfabesinin kabulü"),
+      ("Kadınlara milletvekili seçme ve seçilme hakkı (1934)", "Siyasal eşitliği sağlayan düzenleme"), ("Soyadı Kanunu (1934)", "Herkesin soyadı almasını zorunlu kılan kanun"), ("Ölçü birimleri (1931)", "Metre ve kilogram gibi uluslararası ölçülerin kabulü"), ("Cumhuriyet'in ilanı (1923)", "Yönetim biçiminin cumhuriyet olması")]),
+    ("_if8_ilke", "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürk ilkeleri", [("Cumhuriyetçilik", "Yönetimin millet adına seçilmiş kişilerce yürütülmesi"), ("Milliyetçilik", "Türk milletinin bağımsızlığını ve birliğini esas alan ilke"), ("Halkçılık", "Kanun önünde eşitliği ve sınıf ayrımı gözetmemeyi savunan ilke"),
+      ("Devletçilik", "Ekonomik kalkınmada devletin düzenleyici ve yatırımcı olması"), ("Laiklik", "Din ve devlet işlerinin birbirinden ayrılması"), ("İnkılapçılık", "Yeniliklerin sürekli korunup geliştirilmesi"), ("Sümerbank (1933)", "Devletçilik ilkesiyle kurulan sanayi kuruluşu"),
+      ("I. Beş Yıllık Sanayi Planı (1934)", "Devletçilik anlayışıyla hazırlanan kalkınma planı"), ("Millî egemenlik", "Gücün millete ait olması"), ("Barışçılık", "“Yurtta sulh, cihanda sulh” sözüyle özetlenen dış politika anlayışı")]),
+    ("_if8_demokrasi", "Demokratikleşme Çabaları", "Çok partili hayata geçiş denemeleri", [("Terakkiperver Cumhuriyet Fırkası (1924)", "Cumhuriyet döneminin ilk muhalefet partisi"), ("Serbest Cumhuriyet Fırkası (1930)", "Fethi Okyar'ın kurduğu muhalefet partisi"), ("Şeyh Said İsyanı (1925)", "Cumhuriyet yönetimine karşı çıkan ilk büyük ayaklanma"),
+      ("Menemen Olayı (1930)", "Laik cumhuriyete karşı çıkan irticai olay"), ("Demokrat Parti (1946)", "Çok partili hayata kalıcı geçişte kurulan parti"), ("Cumhuriyet Halk Fırkası", "Atatürk'ün kurduğu ilk siyasi parti"), ("Kadınlara seçme hakkı", "1930'da belediye, 1934'te milletvekili seçimlerinde tanınan hak"),
+      ("1924 Anayasası", "Cumhuriyet rejimini güvence altına alan anayasa"), ("Millî irade", "Yönetimin halkın oyuyla belirlenmesi esası"), ("Muhalefet", "Yönetimi eleştiren ve denetleyen siyasi görüş")]),
+    ("_if8_dis", "Atatürk Dönemi Türk Dış Politikası", "Dış politika ve Hatay", [("Musul sorunu", "1926 Ankara Antlaşması ile çözülen sınır sorunu"), ("Milletler Cemiyeti'ne üyelik (1932)", "Türkiye'nin uluslararası kuruluşa girmesi"), ("Balkan Antantı (1934)", "Balkan ülkeleriyle barışı korumak için yapılan ittifak"),
+      ("Montrö Boğazlar Sözleşmesi (1936)", "Türkiye'nin Boğazlar üzerindeki egemenlik hakkını sağlayan sözleşme"), ("Sadabat Paktı (1937)", "Türkiye, İran, Irak ve Afganistan arasında yapılan saldırmazlık antlaşması"), ("Hatay'ın anavatana katılması (1939)", "Atatürk'ün son dış politika hedefi"),
+      ("Yurtta sulh, cihanda sulh", "Atatürk'ün barışçı dış politika ilkesi"), ("Lozan'dan sonra Boğazlar", "Silahsızlandırılmış statüde bırakılan bölge"), ("Hatay Devleti (1938)", "Fransız mandasından çıkıp kurulan geçici devlet"), ("Ankara Antlaşması (1921)", "Fransa ile yapılan, Güney cephesini kapatan antlaşma")]),
+    ("_if8_olum", "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün mirası", [("10 Kasım 1938", "Atatürk'ün vefat ettiği tarih"), ("Dolmabahçe Sarayı", "Atatürk'ün vefat ettiği yer"), ("Anıtkabir", "Atatürk'ün 1953'te naaşının nakledildiği anıt mezar"), ("İsmet İnönü", "Atatürk'ten sonra seçilen ikinci Cumhurbaşkanı"),
+      ("II. Dünya Savaşı (1939-1945)", "Türkiye'nin tarafsız kalmaya çalıştığı savaş"), ("Nutuk", "Atatürk'ün Millî Mücadele'yi anlattığı 1927 tarihli söylevi"), ("Gençliğe Hitabe", "Atatürk'ün gençlere vatan sorumluluğunu hatırlattığı bölüm"), ("Türk Tarih Kurumu (1931)", "Atatürk'ün kurduğu tarih araştırma kurumu"),
+      ("Türk Dil Kurumu (1932)", "Atatürk'ün kurduğu dil araştırma kurumu"), ("İş Bankası (1924)", "Atatürk'ün direktifiyle kurulan ilk millî banka")]),
+]
+for _n, _u, _t, _p in _P8_INK:
+    _p8(_n, _SF_GENS, _INK, _u, _t, _p, "{k} için aşağıdakilerden hangisi söylenir?", "“{v}” ifadesi aşağıdakilerden hangisini anlatır?", "Olay / kavram", "Açıklama", (_KW8[_u],))
+
+_P8_DIN = [
+    ("_df8_kader", "Kader İnancı", "Kader ve kaza", [("Kader", "Allah'ın her şeyi ezelî ilmiyle bilmesi ve takdir etmesi"), ("Kaza", "Takdir edilen şeyin zamanı gelince gerçekleşmesi"), ("İrade", "İnsanın iyilik ya da kötülük arasında seçim yapabilme gücü"), ("Tevekkül", "Çalışıp gerekeni yaptıktan sonra sonucu Allah'a bırakma"),
+      ("Tedbir", "Olası zararı önlemek için önceden önlem alma"), ("Dua", "Allah'a yalvarıp isteklerini sunma"), ("Ecel", "Her canlının ölüm vakti"), ("Rızık", "Allah'ın insana verdiği her türlü nimet"), ("Sorumluluk", "Seçimlerinden dolayı insanın hesap vereceği gerçeği"), ("Sabır", "Karşılaşılan zorluklara dayanma")]),
+    ("_df8_zekat", "Zekât ve Sadaka", "Zekât, sadaka ve dayanışma", [("Zekât", "Belirli miktardaki malın bir bölümünün ihtiyaç sahiplerine verilmesi"), ("Nisap", "Zekât verme sorumluluğu için gereken en az mal miktarı"), ("Zekât oranı", "Nisabı aşan paranın kırkta biri"), ("Sadaka", "Karşılık beklemeden ihtiyaç sahibine yapılan yardım"),
+      ("Sadaka-i cariye", "Çeşme, okul gibi yararı sürekli olan hayır"), ("Fitre", "Ramazan bayramından önce verilen sadaka"), ("Öşür", "Tarım ürünlerinden verilen zekât"), ("İnfak", "Allah yolunda mal harcama"), ("Karz-ı hasen", "Karşılık beklemeden borç verme"), ("İmece", "Toplumsal dayanışma amacıyla birlikte iş yapma geleneği")]),
+    ("_df8_din", "Din ve Hayat", "Din, bilim ve ahlak", [("Din", "İnsanı iyiye ve doğruya yönelten ilahi kurallar bütünü"), ("Bilim", "Gözlem ve deneyle evreni inceleyen düzenli bilgi"), ("Akıl", "Doğruyu yanlıştan ayırmaya yarayan düşünme yeteneği"), ("Vahiy", "Allah'ın peygamberlerine bildirdiği mesaj"),
+      ("Ahlak", "İyi ve kötü davranışları belirleyen değerler bütünü"), ("Vicdan", "İnsanın iyiyi kötüden ayırmasını sağlayan iç ses"), ("Helal", "Dinen yapılması ya da kullanılması serbest olan"), ("Haram", "Dinen yasaklanan"), ("İbadet", "Allah'a kulluk bilinciyle yapılan davranış"), ("Tevhid", "Allah'ın bir olduğuna inanma")]),
+    ("_df8_hz", "Hz. Muhammed'in Örnekliği", "Ahlakı ve hitabeleri", [("El-Emin", "Hz. Muhammed'in güvenilirliği nedeniyle aldığı lakap"), ("Veda Hutbesi", "Can ve mal dokunulmazlığı, kadın hakları ve kardeşlik ilkelerinin duyurulduğu hutbe"), ("Arafat", "Veda Hutbesi'nin okunduğu yer"), ("Hz. Muhammed'in ahlakı", "“Ben ahlakı tamamlamak için gönderildim” hadisiyle anlatılan örnek"),
+      ("Hilful Fudul", "Haksızlığa uğrayanları korumak için kurulan cemiyet"), ("Medine Vesikası", "Farklı toplulukların barış içinde yaşamasını sağlayan sözleşme"), ("Hudeybiye", "Mekkelilerle yapılan ve barışı sağlayan antlaşma"), ("Hz. Hatice", "Hz. Muhammed'in ilk eşi"), ("Suffa", "Medine'de öğrencilerin eğitim aldığı yer"), ("Merhamet", "Hz. Muhammed'in çocuklara, hayvanlara ve düşmana gösterdiği yumuşak davranış")]),
+    ("_df8_kuran", "Kur'an-ı Kerim ve Yorumu", "Kur'an'ın anlaşılması ve yorumlar", [("Tefsir", "Kur'an ayetlerini açıklayan ilim"), ("Meal", "Kur'an'ın anlamını başka bir dile aktarma"), ("Mushaf", "Kur'an'ın kitap hâline getirilmiş yazılı nüshası"), ("Sebeb-i nüzul", "Bir ayetin hangi olay nedeniyle indiğini anlatan bilgi"),
+      ("Mekki sure", "Hicretten önce Mekke'de inen sure"), ("Medeni sure", "Hicretten sonra Medine'de inen sure"), ("Tilavet", "Kur'an'ı usulüne uygun okuma"), ("Tecvid", "Kur'an harflerini doğru telaffuz etme kuralları"), ("Hafız", "Kur'an'ı baştan sona ezberleyen kişi"), ("Hz. Osman", "Kur'an'ı mushaf hâlinde çoğaltan halife")]),
+]
+for _n, _u, _t, _p in _P8_DIN:
+    _p8(_n, _DF_GENS, "Din Kültürü ve Ahlak Bilgisi", _u, _t, _p, _QK, _QV, "Kavram", "Açıklama", (_KW8[_u],))
+
+
+# ---- 8. SINIF TÜRKÇE
+_P8_TR = [
+    ("_tr8_fiilimsi1", "Fiilimsiler", "İsim-fiil, sıfat-fiil", [("İsim-fiil", "-ma, -mak, -ış ekleriyle fiilden türeyen, isim görevi gören sözcük"), ("Sıfat-fiil", "-an, -ası, -mez, -dik ekleriyle sıfat görevi gören fiilimsi"), ("Zarf-fiil", "-ıp, -arak, -ınca ekleriyle zarf görevi gören fiilimsi"),
+      ("“Okumak güzeldir.” cümlesindeki okumak", "isim-fiildir"), ("“Gelen misafirler oturdu.” cümlesindeki gelen", "sıfat-fiildir"), ("“Koşarak geldi.” cümlesindeki koşarak", "zarf-fiildir"), ("-mak eki", "fiile gelip isim-fiil yapan ek"), ("-an eki", "fiile gelip sıfat-fiil yapan ek"),
+      ("-ken eki", "eş zamanlılık bildiren zarf-fiil eki"), ("Fiilimsi", "Fiilden türeyip fiil gibi çekimlenmeyen sözcük")]),
+    ("_tr8_fiilimsi2", "Fiilimsiler", "Fiilimsi grupları", [("Kitap okumak", "nesne alan isim-fiil grubudur"), ("Koşan çocuk", "sıfat-fiil grubudur"), ("Gülerek konuşmak", "zarf-fiil içeren fiilimsi grubudur"), ("Fiilimsi eki aldığı hâlde çekimlenmeyen sözcük", "fiilimsidir"),
+      ("Kişi eki alan yargı bildiren sözcük", "çekimli fiildir"), ("-dığı için", "neden bildiren zarf-fiil yapısıdır"), ("-madan", "olumsuzluk anlamlı zarf-fiil ekidir"), ("-ınca", "zaman bildiren zarf-fiil ekidir"), ("-ası", "gereklilik bildiren sıfat-fiil ekidir")]),
+    ("_tr8_oge1", "Cümlenin Ögeleri", "Özne, yüklem, nesne", [("Yüklem", "Cümlede yargı bildiren, genellikle sonda yer alan öge"), ("Özne", "Yüklemin bildirdiği işi yapan ya da durumu yaşayan öge"), ("Belirtili nesne", "-i hâli ekini alan ve “neyi/kimi?” sorusuna cevap veren öge"), ("Belirtisiz nesne", "Ek almadan “ne?” sorusuna cevap veren öge"),
+      ("Dolaylı tümleç", "-e, -de, -den hâl eklerini alıp yüklemi yer-yön bakımından tamamlayan öge"), ("Zarf tümleci", "Yüklemin zamanını, durumunu, miktarını bildiren öge"), ("Edat tümleci", "Edatla kurulan öge"), ("Gizli özne", "Cümlede yazılmayan ama yüklemden anlaşılan özne"),
+      ("Sözde özne", "Edilgen cümlede nesne iken özne gibi görünen öge"), ("Cümle ögelerinin temel sırası", "Özne, tümleç, nesne, yüklem")]),
+    ("_tr8_oge2", "Cümlenin Ögeleri", "Cümle yapısı", [("Basit cümle", "Tek yargılı cümle"), ("Birleşik cümle", "Birden fazla yargısı olan cümle"), ("Sıralı cümle", "Virgül veya noktalı virgülle birbirine bağlanan bağımsız cümlelerden oluşan cümle"), ("Bağlı cümle", "Bağlaçla birbirine bağlanan cümle"),
+      ("Devrik cümle", "Yüklemi sonda olmayan cümle"), ("Kurallı cümle", "Yüklemi sonda olan cümle"), ("Olumlu cümle", "Yargısı gerçekleşen cümle"), ("Olumsuz cümle", "Yargısı gerçekleşmeyen cümle"), ("Ters cümle", "Yapısı olumlu fakat anlamı olumsuz olan cümle"), ("Eksiltili cümle", "Yüklemi söylenmeyen cümle")]),
+    ("_tr8_anlam1", "Cümle Türleri ve Anlam", "Cümlede anlam", [("Neden-sonuç cümlesi", "Bir olayın sebebini ve sonucunu birlikte anlatan cümle"), ("Amaç-sonuç cümlesi", "Bir işin hangi amaçla yapıldığını anlatan cümle"), ("Koşul cümlesi", "Bir işin gerçekleşmesini şarta bağlayan cümle"), ("Karşılaştırma cümlesi", "İki varlığı benzerlik veya fark bakımından ele alan cümle"),
+      ("Öznel yargı", "Kişiden kişiye değişen, kanıtlanamayan yargı"), ("Nesnel yargı", "Herkes için doğru olan, kanıtlanabilen yargı"), ("Örtülü anlam", "Doğrudan söylenmeyip cümleden çıkarılan anlam"), ("Tanımlama cümlesi", "Bir kavramı açıklayan cümle"), ("Örneklendirme cümlesi", "Bir düşünceyi örnekle destekleyen cümle"), ("Duygu cümlesi", "Sevinç, üzüntü gibi duyguları dile getiren cümle")]),
+    ("_tr8_anlam2", "Cümle Türleri ve Anlam", "Anlatım bozukluğu", [("Gereksiz sözcük kullanımı", "“Geriye dönüp tekrar baktı.” cümlesindeki anlatım bozukluğu"), ("Mantık hatası", "“Bu soruyu yalnızca tek kişi bile çözemedi.” cümlesindeki hata"),
+      ("Sözcüğün yanlış anlamda kullanılması", "“Çok az yardımcı oldu.” cümlesinde anlam kayması"), ("Ek eylem hatası", "Yüklemin yanlış çekimlenmesi"), ("Anlatım bozukluğu", "Cümlenin dil bilgisi ya da anlam bakımından bozuk olması"), ("Tamlama hatası", "Tamlayan ve tamlananın eksik ya da yanlış olması"), ("Ögeler arası uyumsuzluk", "Tümleç ile yüklemin birbirine uymaması"), ("Olumsuzluk hatası", "Olumsuz yüklemde yanlış bağlaç kullanımı"), ("Dolaylı anlatım", "Bir sözü aktarma yoluyla anlatma")]),
+    ("_tr8_par1", "Paragraf ve Yeni Nesil Sorular", "Ana fikir ve yardımcı düşünce", [("Ana düşünce", "Paragrafın bütününden çıkan temel mesaj"), ("Yardımcı düşünce", "Ana düşünceyi destekleyen ayrıntı"), ("Konu", "Paragrafın hakkında söz ettiği şey"), ("Başlık", "Paragrafın içeriğini en iyi özetleyen ifade"),
+      ("Giriş cümlesi", "Paragrafta konuyu tanıtan ilk cümle"), ("Sonuç cümlesi", "Paragrafta düşünceyi toparlayan son cümle"), ("Paragraf tamamlama", "Boş bırakılan yere anlam bütünlüğüne uygun cümle getirme"), ("Anlatım biçimi", "Açıklama, öyküleme, betimleme gibi yazış yolu"), ("Kanıtlama", "Düşünceyi örnek ve verilerle destekleme"), ("Çıkarım", "Verilen bilgiden yeni bir sonuca ulaşma")]),
+    ("_tr8_par2", "Paragraf ve Yeni Nesil Sorular", "Görsel okuma", [("Grafik", "Verilerin çizimle gösterildiği görsel"), ("Tablo", "Verilerin satır ve sütunlarda sunulduğu görsel"), ("Afiş", "Bilgilendirmek için hazırlanan resimli duyuru"), ("Karikatür", "Mizahla eleştiri yapan çizim"), ("İnfografik", "Bilgiyi görsel ve metinle birlikte sunan düzen"),
+      ("Betimleme", "Bir varlığın özelliklerini okuyucunun gözünde canlandıracak biçimde anlatma"), ("Öyküleme", "Olayları zaman sırasıyla anlatma"), ("Açıklama", "Bilgi vermek için yapılan anlatım"), ("Tartışma", "Bir düşünceyi çürütmek ya da savunmak için yazılan anlatım"), ("Başlık-görsel uyumu", "Görselin metinle ilişkisinin kurulması")]),
+    ("_tr8_sanat1", "Söz Sanatları ve Edebî Türler", "Söz sanatları", [("Benzetme", "Bir varlığın başka bir varlığa gibi, kadar gibi sözcüklerle benzetilmesi"), ("Kişileştirme", "İnsan dışı varlıklara insan özelliği verme"), ("İntak", "Konuşturma sanatı"), ("Abartma (mübalağa)", "Bir durumu olduğundan fazla gösterme"),
+      ("Karşıtlık (tezat)", "Zıt kavramları bir arada kullanma"), ("Kinaye", "Sözün asıl anlamının dışında, kastedilen anlamın önemli olduğu söz sanatı"), ("Telmih", "Bilinen bir olaya veya kişiye kısaca değinme"), ("Tariz", "Eleştiriyi iyi gibi görünen sözlerle yapma"), ("Aliterasyon", "Aynı ünsüzlerin tekrarıyla yapılan ses sanatı"), ("Asonans", "Aynı ünlülerin tekrarıyla yapılan ses sanatı")]),
+    ("_tr8_sanat2", "Söz Sanatları ve Edebî Türler", "Edebî türler", [("Roman", "Uzun, kurmaca ve olay örgüsü kapsamlı anlatı türü"), ("Hikâye", "Tek olayı ele alan kısa anlatı türü"), ("Şiir", "Duygu ve düşüncelerin ölçü, uyak, ahenkle anlatıldığı tür"), ("Tiyatro", "Sahnede oynanmak için yazılan tür"),
+      ("Anı", "Yaşanmış olayların yazarın gözüyle anlatılması"), ("Gezi yazısı", "Gezilen yerlerin gözlemlerle anlatıldığı tür"), ("Makale", "Bir konuyu kanıtlayarak açıklayan yazı"), ("Deneme", "Yazarın kişisel görüşlerini serbestçe anlattığı tür"), ("Fıkra", "Güncel konuları sohbet havasında işleyen gazete yazısı"), ("Biyografi", "Bir kişinin hayat öyküsü")]),
+    ("_tr8_soz1", "Sözcükte Anlam", "Deyimler", [("Gözden düşmek", "Değerini ve itibarını kaybetmek"), ("Ağzı kulaklarına varmak", "Çok sevinmek"), ("Burnu havada olmak", "Kibirli olmak"), ("Kulak vermek", "Dikkatle dinlemek"), ("Gözü kara", "Korkusuz, atılgan"),
+      ("Etekleri zil çalmak", "Çok sevinmek"), ("El üstünde tutmak", "Çok değer vermek"), ("Dili tutulmak", "Heyecandan konuşamamak"), ("Işık tutmak", "Yol göstermek"), ("Taş çatlasa", "Ne olursa olsun, en fazla")]),
+    ("_tr8_soz2", "Sözcükte Anlam", "Atasözleri ve söz grupları", [("Damlaya damlaya göl olur.", "Küçük birikimlerin zamanla büyük olması"), ("Sakla samanı, gelir zamanı.", "Bugün değersiz görünen şeylerin ileride işe yaraması"), ("Ağaç yaşken eğilir.", "Eğitimin küçük yaşta verilmesi"), ("Bir elin nesi var, iki elin sesi var.", "İş birliğinin önemi"),
+      ("Her işte bir hayır vardır.", "Olumsuz görünen durumlarda iyilik aramak"), ("Ayağını yorganına göre uzat.", "Gelire göre harcama yapmak"), ("Üzüm üzüme baka baka kararır.", "Çevrenin insan davranışını etkilemesi"), ("Komşu komşunun külüne muhtaçtır.", "Komşuluk ilişkilerinin önemi"), ("Aç ayı oynamaz.", "Karnı doymayan kişinin iş yapmaması")]),
+    ("_tr8_yazim1", "Yazım ve Noktalama", "Yazım kuralları", [("Bir şey", "ayrı yazılır"), ("Hiçbir", "bitişik yazılır"), ("Herkes", "bitişik yazılır"), ("Her gün", "ayrı yazılır"), ("Birçok", "bitişik yazılan sözcük"), ("Hanımeli", "bitişik yazılan bitki adı"), ("Kırmızı Şapkalı Kız", "eser adı olduğu için her sözcüğün ilk harfi büyük yazılır"), ("TDK", "kısaltması tamamı büyük harfle yazılan kurum adı")]),
+    ("_tr8_yazim2", "Yazım ve Noktalama", "Noktalama işaretleri", [("Nokta (.)", "Cümlenin sonuna konan, kısaltmalarda kullanılan işaret"), ("Virgül (,)", "Sıralı sözcükleri ayıran işaret"), ("Noktalı virgül (;)", "Sıralı cümleleri birbirinden ayıran işaret"), ("İki nokta (:)", "Açıklama yapılacağını bildiren işaret"),
+      ("Üç nokta (...)", "Cümlenin yarım bırakıldığını gösteren işaret"), ("Ünlem işareti (!)", "Duygu ve seslenme bildiren işaret"), ("Soru işareti (?)", "Soru bildiren cümlenin sonuna konan işaret"), ("Tırnak işareti (“ ”)", "Başkasından aktarılan sözü gösteren işaret"), ("Kesme işareti (')", "Özel adlara getirilen ekleri ayıran işaret"), ("Parantez ( )", "Ek açıklamayı gösteren işaret")]),
+]
+for _n, _u, _t, _p in _P8_TR:
+    _p8(_n, _TF_GENS, "Türkçe", _u, _t, _p, _QK, _QV, "Kavram", "Açıklama", ({"Fiilimsiler": "fiilimsiler", "Cümlenin Ögeleri": "ögeleri", "Cümle Türleri ve Anlam": "cümle türleri", "Paragraf ve Yeni Nesil Sorular": "paragraf", "Söz Sanatları ve Edebî Türler": "söz sanatları", "Sözcükte Anlam": "sözcükte anlam", "Yazım ve Noktalama": "yazım ve noktalama"}[_u],))
+
+# ---- 8. SINIF İNGİLİZCE
+_P8_EN = [
+    ("_en8_def_friend", "Friendship", "Friends and invitations", [("invite", "To ask someone to come to your party."), ("accept", "To say yes to an invitation."), ("decline", "To say no politely to an invitation."), ("loyal", "A friend who always supports you."),
+      ("sincere", "A person who says what he or she really thinks."), ("trust", "To believe that someone is honest."), ("argue", "To speak angrily with someone about a problem."), ("apologise", "To say sorry for a mistake."), ("share", "To give a part of something to another person."), ("neighbour", "A person who lives next door.")]),
+    ("_en8_def_teen", "Teen Life", "Hobbies and daily life", [("hobby", "An activity you do in your free time."), ("collect", "To keep things such as stamps or coins."), ("homework", "Work that a teacher gives you to do at home."), ("exam", "A test at school."),
+      ("fashion", "The style of clothes that is popular."), ("social media", "Websites where people share photos and messages."), ("allowance", "Money that parents give to children every week."), ("curfew", "The time you must be at home."), ("schedule", "A list of times for activities."), ("peer", "A person of the same age.")]),
+    ("_en8_def_kitchen", "In the Kitchen", "Recipes and quantities", [("recipe", "Instructions to cook a meal."), ("ingredient", "One of the foods used in a dish."), ("chop", "To cut food into small pieces."), ("boil", "To heat water until it bubbles."),
+      ("fry", "To cook food in hot oil."), ("slice", "A thin piece cut from bread or cheese."), ("pinch", "A very small amount of salt or pepper."), ("mix", "To put things together and stir them."), ("bake", "To cook in an oven."), ("pour", "To make a liquid flow out of a bottle.")]),
+    ("_en8_def_phone", "On the Phone", "Phone talk", [("hang up", "To end a phone call."), ("call back", "To phone someone again later."), ("leave a message", "To tell someone's voicemail what you want."), ("hold on", "To wait for a short time on the phone."),
+      ("voicemail", "A recorded message on a phone."), ("ring", "The sound a phone makes when someone calls."), ("wrong number", "A call to the person you did not want to phone."), ("signal", "What your phone needs to make a call."), ("text message", "A written message sent from a phone."), ("battery", "It gives power to a phone.")]),
+    ("_en8_def_net", "The Internet", "Online life", [("website", "A place on the internet with information."), ("password", "A secret word that protects your account."), ("download", "To copy a file from the internet to your computer."), ("search engine", "A website that helps you find information."),
+      ("online", "Connected to the internet."), ("blog", "A website where someone writes regularly about a topic."), ("cyberbullying", "Hurting people with messages on the internet."), ("virus", "A harmful program in a computer."), ("email", "A message sent by computer."), ("privacy", "Your right to keep personal information secret.")]),
+    ("_en8_def_adv", "Adventures", "Travel", [("luggage", "The bags you take on a trip."), ("passport", "A document you need to travel abroad."), ("tent", "A shelter made of cloth for camping."), ("compass", "A tool that shows directions."),
+      ("explore", "To travel around a place to learn about it."), ("climb", "To go up a mountain."), ("journey", "A long trip from one place to another."), ("souvenir", "A thing you buy to remember a place."), ("backpack", "A bag you carry on your back."), ("map", "A drawing of a place that helps you find the way.")]),
+    ("_en8_def_tour", "Tourism", "Places and recommendations", [("tourist", "A person who visits a place for holiday."), ("guide", "A person who shows tourists around."), ("hotel", "A place where tourists sleep and pay."), ("sightseeing", "Visiting famous places in a city."),
+      ("ruins", "The old broken buildings of ancient times."), ("castle", "A big strong building of kings in the past."), ("beach", "A sandy place next to the sea."), ("ticket", "A paper you need to enter a museum."), ("brochure", "A small booklet with information about a place."), ("reservation", "A booking for a room or table.")]),
+    ("_en8_def_chore", "Chores", "Household chores", [("vacuum", "To clean the floor with a machine."), ("dust", "To clean the furniture with a cloth."), ("iron", "To make clothes flat with a hot tool."), ("wash the dishes", "To clean plates and cups after a meal."),
+      ("take out the rubbish", "To carry the bin outside."), ("make the bed", "To put the sheets and the blanket in order."), ("water the plants", "To give water to flowers."), ("sweep", "To clean the floor with a broom."), ("tidy up", "To put things in the right place."), ("laundry", "Clothes that you wash.")]),
+    ("_en8_def_sci", "Science", "Inventions", [("invention", "A new thing that someone makes for the first time."), ("inventor", "A person who makes a new thing."), ("experiment", "A test to learn something new in science."), ("laboratory", "A room where scientists work."),
+      ("discover", "To find something for the first time."), ("telescope", "A tool to see far stars."), ("microscope", "A tool to see very small things."), ("electricity", "Energy that gives power to lights."), ("robot", "A machine that can do jobs like a person."), ("scientist", "A person who studies science.")]),
+    ("_en8_def_nat", "Natural Forces", "Disasters", [("earthquake", "A sudden shaking of the ground."), ("flood", "Too much water covers the land."), ("volcano", "A mountain that throws out hot melted rock."), ("tsunami", "A very big wave caused by an earthquake under the sea."),
+      ("storm", "Very bad weather with strong wind and rain."), ("drought", "A long time without rain."), ("avalanche", "A lot of snow that slides down a mountain."), ("hurricane", "A very strong wind that moves in a circle."), ("rescue", "To save someone from danger."), ("shelter", "A safe place that protects you from danger.")]),
+]
+for _n, _u, _t, _p in _P8_EN:
+    _p8(_n, _EF_GENS, "İngilizce", _u, _t, _p, _E5_Q, _E5_V, "Word", "Sentence", (_u,), en=True)
+
+_P8_DLG = [
+    ("_en8_dlg_friend", "Friendship", "Invitations", [("Would you like to come to my birthday party?", "Yes, I would love to."), ("Can you come to the cinema with us?", "I'm sorry, I can't. I have a test tomorrow."), ("What is your best friend like?", "She is loyal and very funny."), ("Why are you angry with Ali?", "Because he told my secret."),
+      ("Do you want to join our football team?", "Yes, that sounds great."), ("Thanks for the invitation.", "You're welcome. See you on Saturday.")]),
+    ("_en8_dlg_teen", "Teen Life", "Hobbies and likes", [("What do you do in your free time?", "I play the guitar and read novels."), ("Do you like collecting stamps?", "Yes, I do. I have more than two hundred."), ("What time do you finish school?", "We finish at half past three."), ("How often do you use social media?", "I use it every evening."),
+      ("What is your favourite subject?", "It is science because experiments are exciting."), ("Do you have to be home early?", "Yes, I must be home by nine.")]),
+    ("_en8_dlg_kitchen", "In the Kitchen", "Recipes", [("How much sugar do I need?", "You need two spoons of sugar."), ("How many eggs do we need for the cake?", "We need three eggs."), ("What should I do first?", "First, chop the onions."), ("Is there any milk in the fridge?", "Yes, there is a little."),
+      ("How long should I bake it?", "Bake it for thirty minutes."), ("Can I help you?", "Yes, please. Pour the water into the pot.")]),
+    ("_en8_dlg_phone", "On the Phone", "Phone talk", [("Hello, can I speak to Ayşe, please?", "Sorry, she isn't at home. Can I take a message?"), ("Who is calling, please?", "It is Mert from Ayşe's class."), ("Can you call me back later?", "Sure. I will call you at six."), ("Why didn't you answer my call?", "My phone was on silent."),
+      ("Shall we meet after school?", "Good idea. Let's meet at the café."), ("Hold on a moment, please.", "OK, I'll wait.")]),
+    ("_en8_dlg_net", "The Internet", "Opinions", [("Do you think the internet is useful?", "Yes, I do. We can learn a lot of things."), ("What is the danger of social media?", "People can share your private information."), ("How much time do you spend online?", "About two hours a day."), ("What do you use the internet for?", "I use it for homework and games."),
+      ("Should children use the internet alone?", "No, they shouldn't. Their parents should help them."), ("Is online shopping safe?", "It is safe if you use a secure website.")]),
+    ("_en8_dlg_adv", "Adventures", "Travel and past events", [("Where did you go last summer?", "We went to Cappadocia."), ("How did you travel there?", "We travelled by bus."), ("What did you see in Cappadocia?", "We saw fairy chimneys and flew in a balloon."), ("Did you enjoy the trip?", "Yes, it was fantastic."),
+      ("How long did you stay there?", "We stayed for five days."), ("Did you take many photos?", "Yes, I took hundreds of them.")]),
+    ("_en8_dlg_tour", "Tourism", "Places and recommendations", [("What would you recommend in Istanbul?", "You should visit Topkapı Palace."), ("Where can I buy souvenirs?", "You can buy them at the Grand Bazaar."), ("How can I get to the museum?", "Take the tram and get off at the third stop."), ("Is it a good idea to go in winter?", "Yes, it is less crowded."),
+      ("How much is the ticket?", "It is fifty liras."), ("What time does the museum close?", "It closes at six o'clock.")]),
+    ("_en8_dlg_chore", "Chores", "Obligations", [("What chores do you do at home?", "I wash the dishes and take out the rubbish."), ("Do you have to make your bed?", "Yes, I have to make it every morning."), ("Who vacuums the living room?", "My brother does it on Saturdays."), ("Can I go out?", "Not yet. You must tidy up your room first."),
+      ("Do you have to cook dinner?", "No, I don't. My mother cooks."), ("Why are you so tired?", "I cleaned the whole house today.")]),
+    ("_en8_dlg_sci", "Science", "Inventions and passive voice", [("Who invented the light bulb?", "Thomas Edison did. It was invented in 1879."), ("What is the telephone used for?", "It is used for talking to people far away."), ("When was the first computer made?", "It was made in the 1940s."), ("Why is science important?", "Because it makes our lives easier."),
+      ("What does a microscope do?", "It makes small things look bigger."), ("Which invention is the most useful?", "I think the internet is the most useful.")]),
+    ("_en8_dlg_nat", "Natural Forces", "Disasters and cause/effect", [("What should we do during an earthquake?", "We should drop, cover and hold on."), ("What happened after the heavy rain?", "The river flooded the village."), ("Why do volcanoes erupt?", "Because hot melted rock rises from under the ground."), ("Is there a storm warning today?", "Yes, there is. Stay at home."),
+      ("How did people escape the flood?", "They went to the shelter on the hill."), ("What causes a drought?", "A long time without rain causes it.")]),
+]
+for _n, _u, _t, _p in _P8_DLG:
+    _p8(_n, _EF_GENS, "İngilizce", _u, _t, _p, "Choose the best reply to the question:\n“{k}”", "Which question fits the reply?\n“{v}”", "Question", "Reply", (_u,), en=True)
+
+
+# ---- 8. SINIF MATEMATİK (LGS): şekil/tablo destekli aileler; yalnız 8. sınıfa kayıtlı
+from math import gcd as _gcd8
+
+
+def _o8(c, ws, fmt=str):
+    ws = list(dict.fromkeys(w for w in ws if w != c and w is not None))
+    random.shuffle(ws)
+    return _mf_opts(c, ws, fmt, sort=False)
+
+
+def _lcm8(a, b):
+    return a * b // _gcd8(a, b)
+
+
+def _mf8_ebok(subject):
+    g = random.choice([2, 3, 4, 5, 6, 7, 8, 9, 12])
+    p, q = random.sample([2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 2)
+    a, b = g * p, g * q
+    if _gcd8(a, b) != g:
+        return None
+    k = random.choice(["ebob", "ekok", "ebobok"])
+    sh = _gx_tbl("Sayılar", ["Sayı", "Değer"], [["A", str(a)], ["B", str(b)]])
+    if k == "ebob":
+        c, q_, ex = g, "Tabloda verilen A ve B sayılarının en büyük ortak böleni (EBOB) kaçtır?", f"EBOB({a}, {b}) = {g}."
+        ws = [g * 2, _lcm8(a, b), g + 1, abs(a - b), g - 1 if g > 1 else g + 3]
+    elif k == "ekok":
+        c, q_, ex = _lcm8(a, b), "Tabloda verilen A ve B sayılarının en küçük ortak katı (EKOK) kaçtır?", f"EKOK({a}, {b}) = {a}·{b}/{g} = {_lcm8(a, b)}."
+        ws = [a * b, g, a + b, _lcm8(a, b) + g, _lcm8(a, b) * 2]
+    else:
+        c, q_, ex = g * _lcm8(a, b), "Tabloda verilen A ve B sayılarının EBOB ile EKOK değerlerinin çarpımı kaçtır?", f"EBOB·EKOK = A·B = {a}·{b} = {a * b}."
+        c = a * b
+        ws = [a + b, g + _lcm8(a, b), a * b + g, a * b // 2, _lcm8(a, b)]
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Çarpanlar ve Katlar: EBOB ve EKOK", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_zil(subject):
+    a, b = random.sample([6, 8, 9, 10, 12, 15, 18, 20, 24, 30], 2)
+    if _lcm8(a, b) > 180:
+        return None
+    sh = _gx_tbl("Zil dakikaları", ["Zil", "Kaç dakikada bir çalar?"], [["Birinci", str(a)], ["İkinci", str(b)]])
+    k = random.choice(["ayni", "kez"])
+    L = _lcm8(a, b)
+    if k == "ayni":
+        q_ = "Tabloya göre iki zil aynı anda çaldıktan en az kaç dakika sonra yeniden aynı anda çalar?"
+        o = _o8(L, [a * b, a + b, L // 2 if L % 2 == 0 else L + 3, L * 2, _gcd8(a, b)])
+        ex = f"EKOK({a}, {b}) = {L} dakika."
+    else:
+        n = random.choice([2, 3, 4])
+        T = L * n
+        q_ = f"Tabloya göre iki zil aynı anda çaldıktan sonra {T} dakika içinde (başlangıç hariç) kaç kez aynı anda çalar?"
+        o = _o8(n, [n + 1, n - 1 if n > 1 else n + 2, n * 2, n + 2, T // a])
+        ex = f"EKOK = {L} dk; {T} ÷ {L} = {n} kez."
+    return _mf_raw(subject, "Çarpanlar ve Katlar: Problemler", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_bolen(subject):
+    ps = random.sample([2, 3, 5, 7], random.choice([2, 2, 3]))
+    es = [random.randint(1, 4) for _ in ps]
+    n = 1
+    d = 1
+    for p, e in zip(ps, es):
+        n *= p ** e
+        d *= e + 1
+    if n > 5000:
+        return None
+    sh = _gx_tbl("Asal çarpanlara ayrılmış sayı", ["Asal çarpan", "Üssü"], [[str(p), str(e)] for p, e in zip(ps, es)])
+    if random.random() < .5:
+        q_, c, ex = "Asal çarpanlarına ayrılışı tabloda verilen doğal sayının pozitif bölen sayısı kaçtır?", d, "Bölen sayısı = " + "·".join(f"({e}+1)" for e in es) + f" = {d}."
+        o = _o8(c, [d + 1, d - 1, d * 2, sum(es), sum(es) + len(es) + 1, d + 2])
+    else:
+        q_, c, ex = "Asal çarpanlarına ayrılışı tabloda verilen doğal sayı (her asal çarpan, karşısındaki üs kadar çarpılır) kaçtır?", n, "Sayı = " + "·".join(f"{p}^{e}" for p, e in zip(ps, es)) + f" = {n}."
+        o = _o8(c, [n + ps[0], n - ps[0], n * 2, sum(p * e for p, e in zip(ps, es)), n + 10])
+    return _mf_raw(subject, "Çarpanlar ve Katlar: Asal çarpanlar", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_karo(subject):
+    g = random.choice([3, 4, 5, 6, 7, 8, 9, 12, 15])
+    p, q = random.sample(range(2, 9), 2)
+    a, b = g * p, g * q
+    if _gcd8(p, q) != 1:
+        return None
+    sh = _gx_rect(a, b, "cm")
+    k = random.choice(["kenar", "adet"])
+    if k == "kenar":
+        q_, c, ex = "Şekildeki dikdörtgen biçimindeki zemin, hiç boşluk kalmadan eş kare fayanslarla kaplanacaktır. Kullanılabilecek en büyük karenin bir kenarı kaç cm’dir?", g, f"EBOB({a}, {b}) = {g} cm."
+        o = _o8(c, [g * 2, _lcm8(a, b), g + 1, abs(a - b), g - 1 if g > 1 else g + 4])
+    else:
+        c = p * q
+        q_, ex = "Şekildeki dikdörtgen biçimindeki zemin, hiç boşluk kalmadan eş karelerle kaplanacaktır. En az kaç kare gerekir?", f"Kenar EBOB = {g} cm; ({a}÷{g})·({b}÷{g}) = {p}·{q} = {c} kare."
+        o = _o8(c, [p + q, c + p, c * 2, a * b // g, c - q])
+    return _mf_raw(subject, "Çarpanlar ve Katlar: EBOB EKOK problemleri", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_uslu(subject):
+    k = random.choice(["carp", "bol", "us", "neg", "denk", "say", "taban", "topla", "kesir", "sirala"])
+    b = random.choice([2, 3, 5, 7, 10, 4, 6])
+    m, n = random.randint(2, 12), random.randint(2, 12)
+    if k == "taban":
+        e1, e2 = random.randint(2, 6), random.randint(1, 5)
+        q_, c, ex = f"{b ** 2}^{e1} · {b}^{e2} = {b}^x eşitliğinde x kaçtır?", 2 * e1 + e2, f"{b ** 2} = {b}²; ({b}²)^{e1} = {b}^{2 * e1}; üsler toplanır: {2 * e1 + e2}."
+        o = _o8(c, [e1 + e2, e1 * 2 * e2, 2 * e1 * e2, 2 * e1 + e2 + 1, 2 * e1 + e2 - 1])
+        return _mf_raw(subject, "Üslü İfadeler: üslü ifadeler", q_, o, ex) if o else None
+    if k == "topla":
+        t = random.randint(1, 6)
+        q_, c, ex = f"{b}^{m} + {b}^{m} ifadesinin eşiti aşağıdakilerden hangisidir?", f"2·{b}^{m}", f"Aynı iki terimin toplamı 2·{b}^{m} olur."
+        o = _o8(c, [f"{b}^{2 * m}", f"{b * 2}^{m}", f"2·{b}^{2 * m}", f"{b}^{m + 2}", f"{2 * b}^{2 * m}"])
+        return _mf_raw(subject, "Üslü İfadeler: üslü ifadeler", q_, o, ex) if o else None
+    if k == "kesir":
+        p_, q0 = random.sample([1, 2, 3, 4, 5], 2)
+        e = random.randint(2, 3)
+        c = f"{q0 ** e}/{p_ ** e}"
+        q_, ex = f"({p_}/{q0})^(−{e}) ifadesinin değeri aşağıdakilerden hangisidir?", f"(a/b)^(−n) = (b/a)^n; ({q0}/{p_})^{e} = {q0 ** e}/{p_ ** e}."
+        o = _o8(c, [f"{p_ ** e}/{q0 ** e}", f"−{p_ ** e}/{q0 ** e}", f"{q0 * e}/{p_ * e}", f"−{q0 ** e}/{p_ ** e}", f"{p_ * e}/{q0 * e}"])
+        return _mf_raw(subject, "Üslü İfadeler: üslü ifadeler", q_, o, ex) if o else None
+    if k == "sirala":
+        v = sorted(random.sample([2 ** 6, 3 ** 4, 5 ** 3, 7 ** 2, 4 ** 3, 10 ** 2, 6 ** 2, 2 ** 7, 9 ** 2, 3 ** 5], 4))
+        tx = {2 ** 6: "2^6", 3 ** 4: "3^4", 5 ** 3: "5^3", 7 ** 2: "7^2", 4 ** 3: "4^3", 10 ** 2: "10^2", 6 ** 2: "6^2", 2 ** 7: "2^7", 9 ** 2: "9^2", 3 ** 5: "3^5"}
+        if len(set(v)) < 4:
+            return None
+        items = [tx[x] for x in v]
+        sh_ = items[:]
+        random.shuffle(sh_)
+        k2 = random.choice(["en", "kucuk"])
+        c = tx[v[-1]] if k2 == "en" else tx[v[0]]
+        q_ = "Tabloda verilen üslü ifadelerden değeri en " + ("büyük" if k2 == "en" else "küçük") + " olan hangisidir?"
+        sh = _gx_tbl("Üslü ifadeler", ["Seçenek", "İfade"], [[L, t_] for L, t_ in zip("ABCD", sh_)])
+        ex = "Değerler: " + ", ".join(f"{tx[x]} = {x}" for x in v) + "."
+        return _mf_raw(subject, "Üslü İfadeler: üslü ifadeler", q_, (sh_, c), ex, shape=sh)
+    if k == "carp":
+        q_, c, ex = f"{b}^{m} · {b}^{n} = {b}^x eşitliğinde x kaçtır?", m + n, "Tabanlar aynıysa üsler toplanır."
+        ws = [m * n, m - n if m != n else m + 1, m + n + 1, m + n - 1, abs(m - n) + 2]
+    elif k == "bol":
+        m = max(m, n + 1)
+        q_, c, ex = f"{b}^{m} ÷ {b}^{n} = {b}^x eşitliğinde x kaçtır?", m - n, "Tabanlar aynıysa üsler çıkarılır."
+        ws = [m + n, m * n, m - n + 1, m - n - 1 if m - n > 1 else m + 2, n]
+    elif k == "us":
+        q_, c, ex = f"({b}^{m})^{n} = {b}^x eşitliğinde x kaçtır?", m * n, "Üssün üssünde üsler çarpılır."
+        ws = [m + n, m ** n, m * n + 1, n ** m, m * n - 1]
+    elif k == "neg":
+        e = random.randint(1, 3)
+        q_, c, ex = f"{b}^(−{e}) ifadesinin değeri aşağıdakilerden hangisidir?", f"1/{b ** e}", f"a^(−n) = 1/a^n; {b}^(−{e}) = 1/{b ** e}."
+        ws = [f"−{b ** e}", f"{b ** e}", f"−1/{b ** e}", f"1/{b * e}", f"{b * e}"]
+        o = _o8(c, ws)
+        return _mf_raw(subject, "Üslü İfadeler: negatif üs", q_, o, ex) if o else None
+    elif k == "denk":
+        x = random.randint(2, 6)
+        v = b ** x
+        q_, c, ex = f"{b}^x = {v} olduğuna göre x kaçtır?", x, f"{v} = {b}^{x}."
+        ws = [x + 1, x - 1, v // b, x * 2, b]
+    else:
+        x = random.randint(2, 5)
+        q_, c, ex = f"(−{b})^{x} ifadesinin değeri aşağıdakilerden hangisidir?", (-b) ** x, f"Üs {'çift' if x % 2 == 0 else 'tek'} olduğundan sonuç {'pozitif' if x % 2 == 0 else 'negatif'}tir."
+        ws = [-((-b) ** x), b * x, -b * x, b ** (x - 1), -(b ** (x - 1))]
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Üslü İfadeler: üslü ifadeler", q_, o, ex) if o else None
+
+
+_BS_8 = [("Dünya'nın Güneş'e uzaklığı", "km", 1.5, 8), ("Bir hücrenin uzunluğu", "m", 2.4, -5), ("Işığın bir yılda aldığı yol", "km", 9.46, 12), ("Bir bakterinin boyu", "m", 3.5, -6),
+         ("Ay'ın Dünya'ya uzaklığı", "km", 3.84, 5), ("Bir virüsün çapı", "m", 1.2, -7), ("Dünya'nın kütlesi", "kg", 5.97, 24), ("Bir saç telinin kalınlığı", "m", 8.0, -5)]
+
+
+def _mf8_bilim(subject):
+    nm, un, c0, e0 = random.choice(_BS_8)
+    c0 = max(1.1, round(c0 + random.choice([0, .1, .2, .3, -.1, .4]), 1))
+    k = random.choice(["yaz", "oku"])
+    if k == "yaz":
+        d = random.choice([1, 2, 3])
+        big = round(c0 * 10 ** d, 1)
+        txt = f"{big:g} × 10^{e0 - d}"
+        sh = _gx_tbl("Ölçüm", ["Nicelik", "Değer"], [[nm, f"{txt} {un}"], ["Birim", un]])
+        c = f"{c0:g} × 10^{e0}"
+        q_ = "Tabloda verilen değerin bilimsel gösterimi aşağıdakilerden hangisidir?"
+        ws = [f"{big:g} × 10^{e0}", f"{c0:g} × 10^{e0 - d}", f"{c0:g} × 10^{e0 + d}", f"{c0 * 10:g} × 10^{e0 - 1}"]
+        ex = f"{txt} = {c0:g} × 10^{e0}."
+    else:
+        if e0 < 1 or e0 > 7 and False:
+            return None
+        sh = _gx_tbl("Ölçüm", ["Nicelik", "Bilimsel gösterim"], [[nm, f"{c0:g} × 10^{e0} {un}"], ["Birim", un]])
+        val = round(c0 * 10 ** e0)
+        c = f"{val:,}".replace(",", ".")
+        q_ = "Tabloda bilimsel gösterimle verilen ölçü, sayı olarak yazıldığında aşağıdakilerden hangisi elde edilir?"
+        ws = [f"{round(c0 * 10 ** (e0 + 1)):,}".replace(",", "."), f"{round(c0 * 10 ** (e0 - 1)):,}".replace(",", "."), f"{round(c0 * 10 ** (e0 + 2)):,}".replace(",", "."), f"{round(c0 * 10 ** max(e0 - 2, 0)):,}".replace(",", ".")]
+        ex = f"{c0:g} × 10^{e0} ifadesinde ondalık virgül {e0} basamak sağa kaydırılır: {c}."
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Üslü İfadeler: bilimsel gösterim", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_kok(subject):
+    k = random.choice(["a_b", "ic", "arasi", "carp", "topla", "bol"])
+    if k == "a_b":
+        a, b = random.randint(2, 7), random.choice([2, 3, 5, 6, 7])
+        v = a * a * b
+        q_, c, ex = f"√{v} sayısı a√b biçiminde yazıldığında (b en küçük) a + b kaçtır?", a + b, f"√{v} = {a}√{b}; {a} + {b} = {a + b}."
+        ws = [a * b, a + v, a + b + 1, a * a + b, a + b - 1]
+        o = _o8(c, ws)
+    elif k == "ic":
+        a, b = random.randint(2, 6), random.choice([2, 3, 5, 6, 7])
+        q_, c, ex = f"{a}√{b} sayısı tek bir karekök içine alınırsa aşağıdakilerden hangisi elde edilir?", f"√{a * a * b}", f"{a}√{b} = √({a}²·{b}) = √{a * a * b}."
+        o = _o8(c, [f"√{a * b}", f"√{a + b}", f"√{a * (a + b)}", f"√{a * a + b}", f"√{a * b * 2}"])
+    elif k == "arasi":
+        n = random.choice([x for x in range(5, 150) if int(x ** .5) ** 2 != x])
+        lo = int(n ** .5)
+        q_, c, ex = f"√{n} sayısı aşağıdaki ardışık tam sayılardan hangisinin arasındadır?", f"{lo} ile {lo + 1}", f"{lo}² = {lo * lo} < {n} < {(lo + 1) ** 2} = {(lo + 1) ** 2}."
+        o = _o8(c, [f"{lo - 1} ile {lo}", f"{lo + 1} ile {lo + 2}", f"{lo + 2} ile {lo + 3}", f"{max(1, lo - 2)} ile {max(2, lo - 1)}"])
+    elif k == "carp":
+        a, b = random.sample([2, 3, 5, 6, 7, 8, 10, 12, 18, 20, 27, 45, 50], 2)
+        r = a * b
+        s = int(r ** .5 + .5)
+        if s * s != r:
+            return None
+        q_, c, ex = f"√{a} · √{b} işleminin sonucu kaçtır?", s, f"√{a}·√{b} = √{r} = {s}."
+        o = _o8(c, [a + b, s + 1, s - 1, r, a * b - 1])
+    elif k == "topla":
+        a, b, d = random.randint(2, 9), random.randint(2, 9), random.choice([2, 3, 5, 6, 7])
+        q_, c, ex = f"{a}√{d} + {b}√{d} işleminin sonucu aşağıdakilerden hangisidir?", f"{a + b}√{d}", f"Kök içleri aynı olduğundan katsayılar toplanır: {a + b}√{d}."
+        o = _o8(c, [f"{a * b}√{d}", f"{a + b}√{d * 2}", f"{a + b}√{d * d}", f"√{(a + b) * d}", f"{a * b}√{d * 2}"])
+    else:
+        a, b = random.sample([2, 3, 5, 6, 7], 2)
+        v = a * b * b
+        q_, c, ex = f"√{v * a} ÷ √{a} işleminin sonucu kaçtır?", b * a if False else int((v) ** .5 + .5) if int((v) ** .5 + .5) ** 2 == v else None, ""
+        if c is None:
+            return None
+        ex = f"√({v * a}÷{a}) = √{v} = {c}."
+        o = _o8(c, [c + 1, c - 1, v, c * a, a + b])
+    return _mf_raw(subject, "Kareköklü İfadeler: kareköklü sayılar", q_, o, ex) if o else None
+
+
+def _mf8_irr(subject):
+    pool = [(n, f"√{n}") for n in (2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 17, 18, 19, 20, 24)] + [(None, s) for s in ("√4", "√9", "√16", "√25", "√36", "√49", "√64", "√81", "√100", "√144")]
+    irr = [s for n, s in pool if n]
+    rat = [s for n, s in pool if not n]
+    k = random.choice(["irr", "rat"])
+    if k == "irr":
+        c, ws = random.choice(irr), random.sample(rat, 3)
+        q_ = "Tabloda verilen sayılardan hangisi irrasyonel sayıdır?"
+        ex = f"{c} tam kare olmayan sayının karekökü olduğundan irrasyoneldir."
+    else:
+        c, ws = random.choice(rat), random.sample(irr, 3)
+        q_ = "Tabloda verilen sayılardan hangisi rasyonel sayıdır?"
+        ex = f"{c} bir tam sayıya eşit olduğundan rasyoneldir."
+    opts = ws + [c]
+    random.shuffle(opts)
+    sh = _gx_tbl("Sayılar", ["Seçenek", "Sayı"], [[L, s] for L, s in zip("ABCD", opts)])
+    o = _o8(c, ws)
+    # seçenekleri tablodaki sırayla verelim (A-B-C-D) ki tabloyla birebir uyumlu olsun
+    ol = list(opts)
+    return _mf_raw(subject, "Kareköklü İfadeler: rasyonel-irrasyonel sayılar", q_.replace("Tabloda verilen sayılardan", "Tablodaki sayılardan"), (ol, c), ex, shape=sh) if len(set(ol)) == 4 else None
+
+
+def _mf8_veri(subject):
+    n = random.choice([5, 6, 7])
+    xs = sorted(random.sample(range(4, 40), n))
+    xs = [random.choice(xs) if random.random() < .25 else x for x in xs]
+    random.shuffle(xs)
+    nm = [f"{i + 1}. gün" for i in range(n)]
+    sh = _gx_tbl("Günlük kitap okuma sayfası", ["Gün", "Sayfa sayısı"], [[a, str(b)] for a, b in zip(nm, xs)])
+    k = random.choice(["ort", "orta", "acik", "tepe"])
+    s = sorted(xs)
+    if k == "ort":
+        tot = sum(xs)
+        if tot % n:
+            xs[-1] += n - tot % n
+            sh = _gx_tbl("Günlük kitap okuma sayfası", ["Gün", "Sayfa sayısı"], [[a, str(b)] for a, b in zip(nm, xs)])
+            tot = sum(xs)
+        c, q_, ex = tot // n, "Tabloya göre günlük okunan sayfa sayısının aritmetik ortalaması kaçtır?", f"Toplam {tot}; {tot} ÷ {n} = {tot // n}."
+        ws = [tot // n + 1, tot // n - 1, tot, max(xs), tot // n + 3]
+    elif k == "orta":
+        if n % 2 == 0:
+            return None
+        c, q_, ex = s[n // 2], "Tabloya göre okunan sayfa sayılarının ortancası (medyanı) kaçtır?", f"Sıralı veride ortadaki değer {s[n // 2]}."
+        ws = [s[n // 2 - 1], s[n // 2 + 1], sum(xs) // n, s[0], s[-1]]
+    elif k == "acik":
+        c, q_, ex = s[-1] - s[0], "Tabloya göre okunan sayfa sayılarının açıklığı (en büyük − en küçük) kaçtır?", f"{s[-1]} − {s[0]} = {s[-1] - s[0]}."
+        ws = [s[-1], s[0], s[-1] + s[0], s[-1] - s[1], s[-2] - s[0]]
+    else:
+        from collections import Counter
+        cn = Counter(xs).most_common()
+        if len(cn) > 1 and cn[0][1] == cn[1][1]:
+            return None
+        if cn[0][1] < 2:
+            return None
+        c, q_, ex = cn[0][0], "Tabloya göre okunan sayfa sayılarının tepe değeri (modu) kaçtır?", f"En çok tekrar eden değer {cn[0][0]}."
+        ws = [s[0], s[-1], s[n // 2], sum(xs) // n, s[1]]
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Veri Analizi: merkezî eğilim ölçüleri", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_grafik(subject):
+    items = random.choice([["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma"], ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs"], ["Mavi", "Kırmızı", "Yeşil", "Sarı", "Mor"], ["Futbol", "Voleybol", "Basketbol", "Yüzme", "Tenis"]])
+    vs = random.sample(range(6, 60, 2), 5)
+    ttl = {"Pazartesi": "Günlere göre satılan kitap sayısı", "Ocak": "Aylara göre okunan kitap sayısı", "Mavi": "Sınıfın sevdiği renkler (öğrenci sayısı)", "Futbol": "Spor dallarını seçen öğrenci sayısı"}[items[0]]
+    sh = {"type": "bar_chart", "title": ttl, "labels": items, "values": vs}
+    i, j = random.sample(range(5), 2)
+    k = random.choice(["fark", "top", "enaz", "ort"])
+    if k == "fark":
+        c, q_, ex = abs(vs[i] - vs[j]), f"Grafiğe göre {items[i]} ile {items[j]} değerleri arasındaki fark kaçtır?", f"|{vs[i]} − {vs[j]}| = {abs(vs[i] - vs[j])}."
+        ws = [vs[i] + vs[j], abs(vs[i] - vs[j]) + 2, abs(vs[i] - vs[j]) - 2, max(vs) - min(vs)]
+    elif k == "top":
+        c, q_, ex = sum(vs), "Grafikte gösterilen bütün değerlerin toplamı kaçtır?", " + ".join(map(str, vs)) + f" = {sum(vs)}."
+        ws = [sum(vs) + 2, sum(vs) - 2, sum(vs) + 10, max(vs) * 5]
+    elif k == "enaz":
+        c, q_, ex = min(vs), "Grafikte en küçük değer kaçtır?", f"En kısa sütun {min(vs)}."
+        ws = [max(vs), min(vs) + 2, sorted(vs)[1], min(vs) - 2]
+    else:
+        if sum(vs) % 5:
+            return None
+        c, q_, ex = sum(vs) // 5, "Grafikteki beş değerin aritmetik ortalaması kaçtır?", f"{sum(vs)} ÷ 5 = {sum(vs) // 5}."
+        ws = [sum(vs) // 5 + 1, sum(vs) // 5 - 1, max(vs), sum(vs)]
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Veri Analizi: grafik yorumlama", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_olasi(subject):
+    cols = random.sample(["Kırmızı", "Mavi", "Yeşil", "Sarı"], random.choice([2, 3]))
+    cnt = {c: random.randint(1, 6) for c in cols}
+    tot = sum(cnt.values())
+    if tot > 18 or tot < 4:
+        return None
+    pick = random.choice(cols)
+    k = random.choice(["p", "degil"])
+    num = cnt[pick] if k == "p" else tot - cnt[pick]
+    g = _gcd8(num, tot)
+    c = f"{num // g}/{tot // g}" if tot // g != 1 else "1"
+    if tot // g == 1:
+        return None
+    q_ = f"Şekildeki torbadan rastgele bir top çekiliyor. Çekilen topun {pick.lower()} " + ("olma" if k == "p" else "olmama") + " olasılığı kaçtır?"
+    ex = f"{'İstenen' if k == 'p' else 'Kırmızı olmayan'} durum sayısı {num}, tüm durum {tot}; olasılık {num}/{tot} = {c}."
+    ws = []
+    for nn, dd in ((tot - num, tot), (num, tot + 1), (num, tot - 1 if tot > 2 else tot + 2), (num + 1, tot)):
+        gg = _gcd8(nn, dd)
+        ws.append(f"{nn // gg}/{dd // gg}")
+    ws.append(f"{cnt[pick]}/{tot - cnt[pick]}" if k == "p" else f"{tot - num}/{num}")
+    sh = {"type": "prob", "sub_type": "torba", "balls": dict(cnt)}
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Basit Olayların Olma Olasılığı: olasılık", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_kart(subject):
+    n = random.choice([10, 12, 15, 20])
+    nums = list(range(1, n + 1))
+    k = random.choice(["asal", "cift", "kat", "buy"])
+    if k == "asal":
+        cn = len([x for x in nums if x > 1 and all(x % d for d in range(2, int(x ** .5) + 1))])
+        lab = "asal sayı olma"
+    elif k == "cift":
+        cn, lab = n // 2, "çift sayı olma"
+    elif k == "kat":
+        m = random.choice([3, 4, 5])
+        cn, lab = n // m, f"{m}’ün katı olma"
+    else:
+        t = random.randint(3, n - 2)
+        cn, lab = len([x for x in nums if x > t]), f"{t}’den büyük olma"
+    g = _gcd8(cn, n)
+    if cn == 0 or cn == n or n // g == 1:
+        return None
+    c = f"{cn // g}/{n // g}"
+    sh = _gx_tbl("Torbadaki kartlar", ["Kart sayısı", "Kartların üzerindeki sayılar"], [[str(n), f"1’den {n}’e kadar birer kart"], ["Çekilen kart", "Rastgele bir kart"]])
+    q_ = f"Tabloda bilgileri verilen torbadan rastgele bir kart çekiliyor. Kartın üzerindeki sayının {lab} olasılığı kaçtır?"
+    ex = f"İstenen durum sayısı {cn}, tüm durum {n}; olasılık {cn}/{n} = {c}."
+    ws = []
+    for nn, dd in ((n - cn, n), (cn, n + 1), (cn + 1, n), (cn, n - 1)):
+        gg = _gcd8(nn, dd)
+        ws.append(f"{nn // gg}/{dd // gg}")
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Basit Olayların Olma Olasılığı: örnek uzay", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_ozdes(subject):
+    a, b = random.randint(1, 9), random.randint(2, 9)
+    k = random.choice(["kare", "fark", "x2"])
+    if k == "kare":
+        c = 2 * a * b
+        sh = _gx_tbl("Verilen ifade", ["Bilgi", "Değer"], [["İfade", "(x + a)²"], ["a", str(b)]])
+        q_, ex = "Tabloda verilen ifadenin açılımında x’li terimin katsayısı kaçtır?", f"(x+{b})² = x² + {2 * b}x + {b * b}."
+        c = 2 * b
+        ws = [b, b * b, 2 * b + 1, b + 2, 2 * b * b]
+    elif k == "fark":
+        sh = _gx_tbl("Çarpma işlemi", ["Bilgi", "Değer"], [["İfade", "(x − a)(x + a)"], ["a", str(b)]])
+        c = b * b
+        q_, ex = "Tabloda verilen çarpımın açılımında x² − ? ifadesindeki ? yerine hangi sayı gelmelidir?", f"(x−{b})(x+{b}) = x² − {b * b}."
+        ws = [b, 2 * b, b * b + 1, b + 2, b * b - 1]
+    else:
+        v = random.randint(11, 99)
+        u = random.choice([1, 2, 3, 4, 5])
+        sh = _gx_tbl("Sayı", ["Sayı", "Değer"], [["n", str(v)], ["Alınacak ifade", "n² − (n − 1)(n + 1)"]])
+        c = 1
+        q_, ex = "Tabloda verilen n sayısı için n² − (n − 1)(n + 1) işleminin sonucu kaçtır?", "(n−1)(n+1) = n² − 1; fark = 1."
+        ws = [v, 2 * v, 0, -1, v * v]
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Cebirsel İfadeler ve Özdeşlikler: özdeşlikler", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_carpan(subject):
+    k = random.choice(["trinom", "ortak", "fark"])
+    if k == "trinom":
+        m, n = random.sample(range(1, 10), 2)
+        c = f"(x + {m})(x + {n})"
+        sh = _gx_tbl("Çarpanlarına ayrılacak ifade", ["Bilgi", "Değer"], [["İfade", f"x² + {m + n}x + {m * n}"], ["x’in katsayısı", str(m + n)], ["Sabit terim", str(m * n)]])
+        q_ = "Tabloda verilen ifade çarpanlarına ayrıldığında aşağıdakilerden hangisi elde edilir?"
+        ws = [f"(x + {m + n})(x + {m * n})", f"(x − {m})(x − {n})", f"(x + {m})(x − {n})", f"(x + {m + 1})(x + {n})", f"(x + {m})(x + {n + 1})"]
+        ex = f"Toplamı {m + n}, çarpımı {m * n} olan sayılar {m} ve {n}."
+    elif k == "ortak":
+        a, b, d = random.randint(2, 9), random.randint(2, 9), random.randint(2, 9)
+        if b == d:
+            return None
+        c = f"{a}(x + {b * 1})" if False else f"{a}({b}x + {d})"
+        sh = _gx_tbl("Ortak çarpan", ["İfade"], [[f"{a * b}x + {a * d}"], ["Ortak çarpan parantezine alınacak"]])
+        q_ = "Tabloda verilen ifade ortak çarpan parantezine alındığında aşağıdakilerden hangisi elde edilir?"
+        ws = [f"{a * b}({a}x + {d})", f"{b}({a}x + {d})", f"{a}({b}x + {a * d})", f"{a}({b}x − {d})", f"{a}({a * b}x + {d})"]
+        ex = f"{a * b}x + {a * d} = {a}({b}x + {d})."
+    else:
+        a = random.randint(2, 12)
+        c = f"(x − {a})(x + {a})"
+        sh = _gx_tbl("Çarpanlarına ayrılacak ifade", ["İfade"], [[f"x² − {a * a}"], ["İki kare farkı"]])
+        q_ = "Tabloda verilen ifade çarpanlarına ayrıldığında aşağıdakilerden hangisi elde edilir?"
+        ws = [f"(x − {a * a})(x + 1)", f"(x − {a})²", f"(x + {a})²", f"(x − {a})(x − {a})", f"(x − {a * a})(x + {a * a})"]
+        ex = f"x² − {a * a} = (x−{a})(x+{a})."
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Cebirsel İfadeler ve Özdeşlikler: çarpanlara ayırma", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_egim(subject):
+    x1, y1 = random.randint(-4, 4), random.randint(-4, 4)
+    dx = random.choice([1, 2, 3, 4])
+    m = random.choice([-3, -2, -1, 1, 2, 3, 4])
+    x2, y2 = x1 + dx, y1 + m * dx
+    sh = _gx_tbl("Bir doğru üzerindeki noktalar", ["Nokta", "x", "y"], [["A", str(x1), str(y1)], ["B", str(x2), str(y2)]])
+    k = random.choice(["egim", "kesen", "y2"])
+    if k == "egim":
+        c, q_, ex = m, "Tabloda koordinatları verilen A ve B noktalarından geçen doğrunun eğimi kaçtır?", f"m = ({y2} − ({y1})) ÷ ({x2} − ({x1})) = {m}."
+        ws = [-m, m + 1, m - 1, dx, 1 / m if False else m * 2]
+    elif k == "kesen":
+        n = y1 - m * x1
+        c, q_, ex = n, "Tabloda koordinatları verilen A ve B noktalarından geçen doğrunun y eksenini kestiği noktanın ordinatı kaçtır?", f"Eğim {m}; y = {m}x + n, A noktasından n = {y1} − {m}·({x1}) = {n}."
+        ws = [-n, n + 1, n - 1, y1, n + m]
+    else:
+        t = random.randint(5, 9)
+        c, q_, ex = y1 + m * (t - x1), f"Tabloda koordinatları verilen A ve B noktalarından geçen doğru üzerinde apsisi {t} olan noktanın ordinatı kaçtır?", f"Eğim {m}; y = {y1} + {m}·({t} − ({x1})) = {y1 + m * (t - x1)}."
+        ws = [c + m, c - m, c + 1, c - 1, y1 + t]
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Doğrusal Denklemler: eğim", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_dogru(subject):
+    m = random.choice([2, 3, 4, 5, -2, -3])
+    n = random.randint(-5, 8)
+    xs = [0, 1, 2, 3]
+    rows = [[str(x), str(m * x + n)] for x in xs[:3]] + [["5", "?"]]
+    sh = _gx_tbl("Doğrusal ilişki", ["x", "y"], rows)
+    k = random.choice(["denk", "y5"])
+    if k == "denk":
+        def _t(a, b):
+            s = ("" if abs(a) == 1 else str(abs(a))) + "x"
+            if a < 0:
+                s = "−" + s
+            return s + (f" + {b}" if b > 0 else (f" − {abs(b)}" if b < 0 else ""))
+        c = "y = " + _t(m, n)
+        q_ = "Tablodaki değerler doğrusal bir ilişki gösterdiğine göre bu doğrunun denklemi aşağıdakilerden hangisidir?"
+        ws = ["y = " + _t(-m, n), "y = " + _t(m, -n), "y = " + _t(n, m) if n and abs(n) != abs(m) else "y = " + _t(m + 1, n), "y = " + _t(m + 1, n), "y = " + _t(m, n + 1)]
+        ex = f"x=0 iken y={n}, x her 1 artınca y {m} değişiyor: y = {m}x + {n}."
+    else:
+        c = m * 5 + n
+        q_ = "Tablodaki değerler doğrusal bir ilişki gösterdiğine göre soru işareti yerine hangi sayı gelmelidir?"
+        ws = [c + m, c - m, c + 1, c - 1, m * 4 + n]
+        ex = f"Her x artışında y {m} değişir; y = {m}x + {n}, x=5 için {m * 5 + n}."
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Doğrusal Denklemler: doğru grafikleri", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_esit(subject):
+    a = random.choice([2, 3, 4, 5])
+    b = random.randint(-9, 9)
+    c0 = random.randint(10, 40)
+    k = random.choice(["en", "say"])
+    sol = (c0 - b) // a if (c0 - b) % a == 0 else (c0 - b) // a
+    top = (c0 - b) / a
+    if top == int(top):
+        hi = int(top) - 1  # a x + b < c0, kesin
+    else:
+        hi = int(top // 1)
+    lo = random.randint(-3, 2)
+    sh = _gx_tbl("Eşitsizlik", ["Bilgi", "Değer"], [["Eşitsizlik", f"{a}x + {b if b >= 0 else '(' + str(b) + ')'} < {c0}"], ["Kısıt", f"x ≥ {lo} tam sayı"]])
+    if k == "en":
+        c, q_, ex = hi, "Tabloda verilen eşitsizliği sağlayan en büyük x tam sayısı kaçtır?", f"{a}x < {c0 - b}; x < {top:g}; en büyük tam sayı {hi}."
+        ws = [hi + 1, hi - 1, hi + 2, int(top) if top == int(top) else hi - 2]
+        sh = _gx_tbl("Eşitsizlik", ["Bilgi", "Değer"], [["Eşitsizlik", f"{a}x + {b if b >= 0 else '(' + str(b) + ')'} < {c0}"], ["Kısıt", "x tam sayı"]])
+    else:
+        c, q_, ex = hi - lo + 1, "Tabloda verilen eşitsizliği ve kısıtı sağlayan kaç tane x tam sayısı vardır?", f"{lo} ≤ x ≤ {hi}; {hi} − ({lo}) + 1 = {hi - lo + 1} tam sayı."
+        ws = [hi - lo, hi - lo + 2, hi - lo - 1, hi + lo + 1]
+    if c <= 0 if k == "say" else False:
+        return None
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Eşitsizlikler: eşitsizlikler", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_sayidog(subject):
+    lo = random.randint(-6, 2)
+    hi = lo + random.randint(4, 9)
+    cl = random.choice(["lo", "hi", "both"])
+    k = random.choice(["a", "b"])
+    sh = {"type": "number_line", "min": lo - 2, "max": hi + 2, "step": 1, "marks": [{"label": "A", "value": lo}, {"label": "B", "value": hi}]}
+    c = hi - lo - 1
+    q_ = "Sayı doğrusunda işaretlenen A ve B noktaları arasında (A ve B hariç) kaç tane tam sayı vardır?"
+    ex = f"{lo} ile {hi} arasında {hi - lo - 1} tam sayı vardır."
+    ws = [w for w in (hi - lo, hi - lo + 1, hi - lo - 2, hi - lo + 2, hi - lo - 3) if w > 0]
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Eşitsizlikler: sayı doğrusu", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_ucgen(subject):
+    a, b = random.sample(range(2, 16), 2)
+    lo, hi = abs(a - b), a + b
+    sh = {"type": "geo", "sub_type": "triangle", "kind": "scalene", "labels": ["A", "B", "C"], "sides": {"AB": f"{a} cm", "BC": f"{b} cm", "AC": "x"}}
+    k = random.choice(["say", "en", "kucuk"])
+    if k == "say":
+        c, q_, ex = hi - lo - 1, "Şekildeki ABC üçgeninde x bir tam sayı olduğuna göre x’in alabileceği kaç farklı değer vardır?", f"{lo} < x < {hi}; {hi - lo - 1} tam sayı."
+        ws = [hi - lo, hi - lo + 1, hi - lo - 2, hi + lo]
+    elif k == "en":
+        c, q_, ex = hi - 1, "Şekildeki ABC üçgeninde x bir tam sayı olduğuna göre x’in alabileceği en büyük değer kaçtır?", f"x < {hi} olduğundan en büyük tam sayı {hi - 1}."
+        ws = [hi, hi + 1, hi - 2, lo + 1]
+    else:
+        c, q_, ex = lo + 1, "Şekildeki ABC üçgeninde x bir tam sayı olduğuna göre x’in alabileceği en küçük değer kaçtır?", f"x > {lo} olduğundan en küçük tam sayı {lo + 1}."
+        ws = [lo, lo + 2, hi - 1, lo - 1 if lo > 1 else lo + 3]
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Üçgenler: üçgen eşitsizliği", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_pisag(subject):
+    a, b, h = random.choice([(3, 4, 5), (6, 8, 10), (5, 12, 13), (9, 12, 15), (8, 15, 17), (12, 16, 20), (7, 24, 25), (20, 21, 29), (15, 20, 25)])
+    miss = random.choice(["AC", "AB", "BC"])
+    sides = {"AB": f"{a} cm", "BC": f"{b} cm", "AC": f"{h} cm"}
+    ans = {"AB": a, "BC": b, "AC": h}[miss]
+    sides[miss] = "x"
+    sh = {"type": "geo", "sub_type": "triangle", "kind": "right", "right_at": "B", "labels": ["A", "B", "C"], "sides": sides}
+    q_ = "Şekildeki ABC dik üçgeninde [AB] ⊥ [BC] ve verilen uzunluklara göre x kaç cm’dir?"
+    ex = f"Pisagor: AB² + BC² = AC²; x = {ans}."
+    o = _o8(ans, [ans + 1, ans - 1, a + b, h + 2, abs(a - b) + 1], lambda v: f"{v} cm")
+    return _mf_raw(subject, "Üçgenler: Pisagor bağıntısı", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_benzer(subject):
+    k = random.choice([2, 3, 4, 5])
+    a, b = random.sample(range(2, 9), 2)
+    sh = _gx_tbl("Benzer iki üçgenin kenarları", ["Kenar", "Küçük üçgen (cm)", "Büyük üçgen (cm)"], [["I", str(a), str(a * k)], ["II", str(b), str(b * k)], ["III", str(a + b), "?"]])
+    c = (a + b) * k
+    q_ = "Tabloda kenar uzunlukları verilen iki üçgen benzerdir. Büyük üçgendeki ? yerine gelecek uzunluk kaç cm’dir?"
+    ex = f"Benzerlik oranı {k}; {a + b}·{k} = {c} cm."
+    o = _o8(c, [c + k, c - k, a * k + b, c + 2, (a + b) + k], lambda v: f"{v} cm")
+    return _mf_raw(subject, "Üçgenler: benzerlik", q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_cisim(subject):
+    k = random.choice(["silv", "sill", "pri", "pria", "koni"])
+    if k in ("silv", "sill"):
+        r, h = random.randint(2, 9), random.randint(3, 15)
+        sh = _gx_tbl("Dik silindir", ["Taban yarıçapı (cm)", "Yükseklik (cm)"], [[str(r), str(h)], ["π", "3"]])
+        if k == "silv":
+            c = 3 * r * r * h
+            q_, ex = "Tabloda ölçüleri verilen dik silindirin hacmi kaç cm³’tür?", f"V = π·r²·h = 3·{r}²·{h} = {c}."
+            ws = [3 * r * h, 2 * 3 * r * h, 3 * r * r, c * 2, 3 * r * (r + h)]
+        else:
+            c = 2 * 3 * r * h
+            q_, ex = "Tabloda ölçüleri verilen dik silindirin yanal alanı kaç cm²’dir?", f"A = 2·π·r·h = 2·3·{r}·{h} = {c}."
+            ws = [3 * r * r * h, 3 * r * h, 2 * 3 * r * (r + h), c * 2, 2 * 3 * r * r]
+        topic = "Silindir"
+        fmt = (lambda v: f"{v} cm³") if k == "silv" else (lambda v: f"{v} cm²")
+    elif k in ("pri", "pria"):
+        a, b, h = random.randint(2, 9), random.randint(2, 9), random.randint(3, 12)
+        sh = _gx_tbl("Dikdörtgenler prizması", ["Ölçü", "Uzunluk (cm)"], [["Taban kısa kenarı", str(a)], ["Taban uzun kenarı", str(b)], ["Yükseklik", str(h)]])
+        if k == "pri":
+            c = a * b * h
+            q_, ex = "Tabloda ölçüleri verilen dik dikdörtgenler prizmasının hacmi kaç cm³’tür?", f"V = {a}·{b}·{h} = {c}."
+            ws = [a * b + h, 2 * (a * b + b * h + a * h), (a + b) * h, c + a, c - b]
+            fmt = lambda v: f"{v} cm³"
+        else:
+            c = 2 * (a * b + b * h + a * h)
+            q_, ex = "Tabloda ölçüleri verilen dik dikdörtgenler prizmasının yüzey alanı kaç cm²’dir?", f"A = 2(ab+bh+ah) = {c}."
+            ws = [a * b * h, a * b + b * h + a * h, 2 * (a * b + h), c + 2, c - 2]
+            fmt = lambda v: f"{v} cm²"
+        topic = "Dik prizma"
+    else:
+        r, h = random.choice([(3, 4), (6, 8), (3, 9), (6, 5), (9, 6), (3, 7), (6, 2)])
+        sh = _gx_tbl("Dik koni", ["Taban yarıçapı (cm)", "Yükseklik (cm)"], [[str(r), str(h)], ["π", "3"]])
+        c = r * r * h
+        q_, ex = "Tabloda ölçüleri verilen dik koninin hacmi kaç cm³’tür? (V = πr²h/3)", f"V = 3·{r}²·{h}/3 = {c}."
+        ws = [3 * r * r * h, r * h, 3 * r * h, c * 2, c + r]
+        fmt = lambda v: f"{v} cm³"
+        topic = "Koni"
+    o = _o8(c, ws, fmt)
+    return _mf_raw(subject, "Dönüşüm Geometrisi ve Geometrik Cisimler: " + topic, q_, o, ex, shape=sh) if o else None
+
+
+def _mf8_donus(subject):
+    x, y = random.randint(-6, 6), random.randint(-6, 6)
+    a, b = random.randint(-5, 5), random.randint(-5, 5)
+    k = random.choice(["ot", "yx", "yy", "orig"])
+    if k == "ot":
+        c = f"({x + a}, {y + b})"
+        sh = _gx_tbl("Öteleme", ["Bilgi", "Değer"], [["A noktası", f"({x}, {y})"], ["Öteleme vektörü", f"({a}, {b})"]])
+        q_, ex = "Tabloda verilen A noktası, verilen vektör kadar ötelenirse yeni koordinatları aşağıdakilerden hangisi olur?", f"({x}+{a}, {y}+{b}) = {c}."
+        ws = [f"({x - a}, {y - b})", f"({x + b}, {y + a})", f"({x + a}, {y - b})", f"({x - a}, {y + b})", f"({x + a + 1}, {y + b})"]
+    elif k == "yx":
+        c = f"({x}, {-y})"
+        sh = _gx_tbl("Yansıma", ["Bilgi", "Değer"], [["A noktası", f"({x}, {y})"], ["Yansıma doğrusu", "x ekseni"]])
+        q_, ex = "Tabloda verilen A noktasının x eksenine göre yansıması aşağıdakilerden hangisidir?", f"x eksenine göre yansımada y işaret değiştirir: {c}."
+        ws = [f"({-x}, {y})", f"({-x}, {-y})", f"({y}, {x})", f"({x}, {y + 1})", f"({-y}, {x})"]
+    elif k == "yy":
+        c = f"({-x}, {y})"
+        sh = _gx_tbl("Yansıma", ["Bilgi", "Değer"], [["A noktası", f"({x}, {y})"], ["Yansıma doğrusu", "y ekseni"]])
+        q_, ex = "Tabloda verilen A noktasının y eksenine göre yansıması aşağıdakilerden hangisidir?", f"y eksenine göre yansımada x işaret değiştirir: {c}."
+        ws = [f"({x}, {-y})", f"({-x}, {-y})", f"({y}, {x})", f"({x + 1}, {y})", f"({y}, {-x})"]
+    else:
+        c = f"({-x}, {-y})"
+        sh = _gx_tbl("Dönme", ["Bilgi", "Değer"], [["A noktası", f"({x}, {y})"], ["Dönme", "Orijin etrafında 180°"]])
+        q_, ex = "Tabloda verilen A noktası orijin etrafında 180° döndürülürse yeni koordinatları aşağıdakilerden hangisi olur?", f"180° dönmede iki koordinat da işaret değiştirir: {c}."
+        ws = [f"({x}, {-y})", f"({-x}, {y})", f"({y}, {x})", f"({-y}, {-x})", f"({-y}, {x})"]
+    if x == 0 or y == 0 or (a == 0 and b == 0):
+        return None
+    o = _o8(c, ws)
+    return _mf_raw(subject, "Dönüşüm Geometrisi ve Geometrik Cisimler: yansıma ve öteleme", q_, o, ex, shape=sh) if o else None
+
+
+for _f, _d, _kw in ((_mf8_ebok, 2, ("çarpanlar",)), (_mf8_zil, 3, ("çarpanlar",)), (_mf8_bolen, 3, ("çarpanlar",)), (_mf8_karo, 3, ("çarpanlar",)),
+                    (_mf8_uslu, 2, ("üslü ifadeler",)), (_mf8_bilim, 3, ("üslü ifadeler",)),
+                    (_mf8_kok, 3, ("kareköklü",)), (_mf8_irr, 2, ("kareköklü",)),
+                    (_mf8_veri, 2, ("veri analizi",)), (_mf8_grafik, 2, ("veri analizi",)),
+                    (_mf8_olasi, 2, ("olasılığı",)), (_mf8_kart, 2, ("olasılığı",)),
+                    (_mf8_ozdes, 3, ("cebirsel ifadeler",)), (_mf8_carpan, 3, ("cebirsel ifadeler",)),
+                    (_mf8_egim, 3, ("doğrusal denklemler",)), (_mf8_dogru, 3, ("doğrusal denklemler",)),
+                    (_mf8_esit, 3, ("eşitsizlikler",)), (_mf8_sayidog, 2, ("eşitsizlikler",)),
+                    (_mf8_ucgen, 3, ("üçgenler",)), (_mf8_pisag, 3, ("üçgenler",)), (_mf8_benzer, 3, ("üçgenler",)),
+                    (_mf8_cisim, 3, ("geometrik cisimler",)), (_mf8_donus, 3, ("geometrik cisimler",))):
+    _MF_GENS.append((_vy_wrap(_f), _kw, (8,)))
+    _DIFF_OF[_f.__name__] = _d
+
+
+
 _MF_ITEMCODE.update({"_mf_eqlty2": ["MAT.5.2.1"], "_mf_order2": ["MAT.5.2.2"], "_mf_dik_problem": ["MAT.5.4.4"], "_mf_frac_kars": ["MAT.5.1.4"]})
 _MF_ITEMCODE.update(_M5_CODES)
 _MF_ITEMCODE.update({k: ["MAT.5.1.1"] for k in ("_mf_say_kac_tane", "_mf_say_komsu", "_mf_say_sirala", "_mf_say_basdeg3", "_mf_say_basamak_sayisi", "_mf_say_oku", "_mf_say_rakam", "_mf_say_ardisik", "_mf_say_karsi",

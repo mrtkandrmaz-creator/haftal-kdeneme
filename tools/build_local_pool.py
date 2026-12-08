@@ -167,14 +167,19 @@ def main():
         _g6 = getattr(ai, "_G6_ONLY", set())
         _g7 = getattr(ai, "_G7_ONLY", set())
         _g5 = getattr(ai, "_G5_ONLY", set())
+        _g8 = getattr(ai, "_G8_ONLY", set())
         # yalnız 5., 6. ya da 7. sınıfa ait aileler başka sınıfın havuzuna girmez
-        reg = {k: (v if k == "Matematik" else [(f, kw) for f, kw in v if not (f.__name__ in _g6 and str(g) != "6") and not (f.__name__ in _g7 and str(g) != "7") and not (f.__name__ in _g5 and str(g) != "5")]) for k, v in reg.items()}
+        reg = {k: (v if k == "Matematik" else [(f, kw) for f, kw in v if not (f.__name__ in _g6 and str(g) != "6") and not (f.__name__ in _g7 and str(g) != "7") and not (f.__name__ in _g5 and str(g) != "5") and not (f.__name__ in _g8 and str(g) != "8")]) for k, v in reg.items()}
         if str(g) == "7":  # 7. sınıf Fen: başka sınıfların kalıpları (düzey uyumsuzluğu) kullanılmaz, yalnız 7. sınıfa özgü aileler
             reg["Fen Bilimleri"] = [(f, kw) for f, kw in reg["Fen Bilimleri"] if f.__name__ in _g7]
             reg["Sosyal Bilgiler"] = [(f, kw) for f, kw in reg["Sosyal Bilgiler"] if f.__name__ in _g7]
             for _sj in ("Türkçe", "İngilizce", "Din Kültürü ve Ahlak Bilgisi"):
                 if _sj in reg:
                     reg[_sj] = [(f, kw) for f, kw in reg[_sj] if f.__name__ in _g7]
+        if str(g) == "8":
+            for _sj in list(reg):
+                if _sj != "Matematik":
+                    reg[_sj] = [(f, kw) for f, kw in reg[_sj] if f.__name__ in _g8]
         for sj, fams in reg.items():
             if want and sj not in want:
                 continue

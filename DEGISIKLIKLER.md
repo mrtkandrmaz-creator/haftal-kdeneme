@@ -726,3 +726,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Yeni 7. sınıf motorları: `_cls7` (sınıflandırma: örnek→sınıf, sınıf→örnek, tabloda harf) ve `_p7` (kavram–açıklama bankası; `_p5_fam` motoruyla). Aileler `_G7_ONLY` içinde; `build_local_pool.py` 7. sınıfta Fen/Sosyal/Türkçe/İngilizce/Din için yalnız `_G7_ONLY` ailelerini kullanır.
 - Fen 7: 14 banka (7 ünite × 2) → 11 034 soru. Sosyal 7: 6 ünite bankası (+ eski olgu aileleri) → 8 363. Türkçe 7: fiilimsi, cümle türü, zarf, edat-bağlaç-ünlem, söz sanatı, erdem, Millî Mücadele, deyim/atasözü, bilimsel terim, edebî tür, yazım (de/da, ki, mı/mi, büyük harf), cümle ögeleri, tablo → 13 236. İngilizce 7: 8 tanım + 8 diyalog bankası + 4 boşluk doldurma → 8 234. Din 7: 7 banka → 7 700.
 - 7. sınıf toplam: 2 407 → 66 213 soru (ünite başı en az 461 Mat 5. Tema, diğerlerinde ≥1 000).
+
+## 8. sınıf: tüm dersler ideal soru sayısına getirildi
+- 8. sınıf havuzu sıfırdan üretildi: Fen (11 ünite-konu bankası), İnkılap (8), Din (5), Türkçe (14), İngilizce (20 banka), Matematik (23 yeni `_mf8_*` ailesi; tablo/şekil destekli).
+- `_G8_ONLY` ailelerı yalnız 8. sınıf havuzuna girer (`tools/build_local_pool.py`).
+- Yaklaşık sayılar: Fen ≈9 900, İnkılap ≈7 200, Din ≈4 500, Türkçe ≈12 600, İngilizce ≈18 000, Matematik ≈10 000 (ünite başına 420–1 900).
