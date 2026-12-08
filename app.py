@@ -51026,6 +51026,33 @@ from .state import nav
 
 _HEARTS = 5
 
+_PICK_CSS = """<style>
+.dl-pick-h{text-align:center;margin:4px 0 18px}
+.dl-pick-h .dl-greet{display:inline-block;font-weight:700;font-size:.95rem;letter-spacing:.04em;color:#475569;background:#eef2ff;border-radius:999px;padding:5px 16px}
+.dl-pick-h h2{margin:12px 0 4px;font-size:1.7rem;font-weight:800}
+.dl-pick-h p{margin:0;color:#64748b}
+[class*="st-key-dl_pick_"] button{min-height:17rem !important;height:auto !important;border:0 !important;border-radius:26px !important;padding:22px 20px !important;
+  box-shadow:0 14px 30px rgba(15,23,42,.22) !important;transition:transform .18s ease, box-shadow .18s ease, filter .18s ease !important;
+  position:relative;overflow:hidden;white-space:normal !important}
+[class*="st-key-dl_pick_"] button:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 22px 40px rgba(15,23,42,.3) !important;filter:brightness(1.06)}
+[class*="st-key-dl_pick_"] button:active{transform:translateY(-1px) scale(.99)}
+[class*="st-key-dl_pick_"] button > div{width:100%;justify-content:center;text-align:center}
+[class*="st-key-dl_pick_"] button [data-testid="stMarkdownContainer"]{width:100%}
+[class*="st-key-dl_pick_"] button p{color:#fff !important;margin:.25rem 0 !important;text-align:center;line-height:1.35}
+[class*="st-key-dl_pick_"] button p:nth-of-type(1){font-size:4.2rem;line-height:1.1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+[class*="st-key-dl_pick_"] button p:nth-of-type(2){font-size:1.9rem;font-weight:800;letter-spacing:.01em}
+[class*="st-key-dl_pick_"] button p:nth-of-type(3){font-size:.95rem;opacity:.92}
+[class*="st-key-dl_pick_"] button p:nth-of-type(4){font-size:.82rem;opacity:.85;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;display:inline-block}
+[class*="st-key-dl_pick_"] button p:nth-of-type(5){font-size:1.05rem;font-weight:800;margin-top:.7rem !important;background:#fff;color:#111 !important;border-radius:999px;padding:7px 22px;display:inline-block}
+.st-key-dl_pick_de button{background:linear-gradient(145deg,#111827 0%,#7f1d1d 42%,#dc2626 70%,#facc15 130%) !important}
+.st-key-dl_pick_en button{background:linear-gradient(145deg,#0f172a 0%,#1e3a8a 40%,#2563eb 72%,#ef4444 135%) !important}
+[class*="st-key-dl_pick_"] button p:nth-of-type(5){color:#111827 !important}
+.dl-feat{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+.dl-feat span{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:5px 12px;font-size:.88rem;color:#334155}
+@media (max-width:640px){[class*="st-key-dl_pick_"] button{min-height:14rem !important}.dl-pick-h h2{font-size:1.35rem}}
+</style>"""
+
+
 
 def _tod():
     try:
@@ -51096,13 +51123,18 @@ def home():
     p = _prog()
     lang = p.get("lang")
     if lang not in dil.LANGS:
-        st.markdown("### Hangi dili öğrenmek istiyorsun?")
+        st.markdown(_PICK_CSS, unsafe_allow_html=True)
+        st.markdown("<div class='dl-pick-h'><div class='dl-greet'>Hallo! &nbsp;•&nbsp; Hello! &nbsp;•&nbsp; Merhaba!</div>"
+                    "<h2>Hangi dili öğrenmek istiyorsun?</h2><p>Bir dil seç, sana özel kısa derslerle başla. İstediğin zaman değiştirebilirsin.</p></div>", unsafe_allow_html=True)
         c1, c2 = st.columns(2)
         for c, k in zip((c1, c2), ("de", "en")):
             with c:
                 L = dil.LANGS[k]
-                st.button(f"{L['bayrak']} {L['ad']}\n\n{L['alt']}", key=f"dl_pick_{k}", use_container_width=True, on_click=_set_lang, args=(k,))
-        st.caption("Seçimin kaydedilir; istediğin zaman değiştirebilirsin. Her dil için XP ve ilerleme ayrı tutulur.")
+                nu = len(dil.UNITS[k])
+                nw = sum(len(u["words"]) for u in dil.UNITS[k])
+                ns_ = sum(len(u["sents"]) for u in dil.UNITS[k])
+                st.button(f"{L['bayrak']}\n\n**{L['ad']}**\n\n{L['alt']}\n\n▸ {nu} ünite • {nw} kelime • {ns_} cümle\n\nBaşla ➜", key=f"dl_pick_{k}", use_container_width=True, on_click=_set_lang, args=(k,))
+        st.markdown("<div class='dl-feat'><span>❤️ 5 can</span><span>⭐ XP ve seviye</span><span>🔥 Günlük seri</span><span>🔊 Sesli dinleme</span><span>🧩 Cümle kurma</span><span>🎯 Günlük hedef</span></div>", unsafe_allow_html=True)
         return
     L = dil.LANGS[lang]
     xp = int(p["xp"].get(lang, 0))
