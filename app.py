@@ -51268,7 +51268,7 @@ def _next():
 
 def _finish(ok):
     r = st.session_state.dl_run
-    res = {"ok": ok, "title": r["title"], "wrong": r["wrong"], "xp": 0, "lang": r["lang"]}
+    res = {"ok": ok, "title": r["title"], "wrong": r["wrong"], "xp": 0, "lang": r["lang"], "acc": int(round(100 * r["n"] / max(1, r["n"] + r["wrong"])))}
     if ok:
         xp = 10 + (5 if r["wrong"] == 0 else 0)
         p = _prog()
@@ -51352,6 +51352,51 @@ def _check_type(key):
     _answer(st.session_state.get(key, ""))
 
 
+_LESSON_CSS = """<style>
+.dl-top{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.dl-pbar{flex:1;height:16px;background:#e5e5e5;border-radius:999px;overflow:hidden}
+.dl-pbar i{display:block;height:100%;background:#58cc02;border-radius:999px;box-shadow:inset 0 5px 0 rgba(255,255,255,.25);transition:width .4s ease}
+.dl-hrt{font-weight:800;color:#ff4b4b;font-size:1.15rem;white-space:nowrap}
+.st-key-dl_quit button{border:0 !important;background:transparent !important;color:#afafaf !important;font-size:1.5rem !important;min-height:2.2rem;padding:0 !important;box-shadow:none !important}
+.st-key-dl_quit button:hover{color:#777 !important}
+.dl-q{font-size:1.55rem;font-weight:800;color:#3c3c3c;margin:6px 0 12px}
+.dl-w{display:inline-block;font-size:1.7rem;font-weight:800;border:2px solid #e5e5e5;border-radius:16px;padding:10px 18px;margin:4px 0 14px;box-shadow:0 4px 0 #e5e5e5;background:#fff;color:#3c3c3c}
+.dl-line{min-height:3.2rem;border-top:2px solid #e5e5e5;border-bottom:2px solid #e5e5e5;padding:10px 4px;font-size:1.25rem;font-weight:700;margin:8px 0 14px;color:#3c3c3c}
+.st-key-dl_opts div[data-testid="stHorizontalBlock"],.st-key-dl_tiles div[data-testid="stHorizontalBlock"],.st-key-dl_match div[data-testid="stHorizontalBlock"],.st-key-dl_act div[data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;gap:.6rem !important}
+.st-key-dl_opts div[data-testid="stColumn"],.st-key-dl_opts div[data-testid="column"],.st-key-dl_tiles div[data-testid="stColumn"],.st-key-dl_tiles div[data-testid="column"],.st-key-dl_match div[data-testid="stColumn"],.st-key-dl_match div[data-testid="column"],.st-key-dl_act div[data-testid="stColumn"],.st-key-dl_act div[data-testid="column"]{min-width:0 !important;flex:1 1 0 !important;width:auto !important}
+.st-key-dl_opts button,.st-key-dl_tiles button,.st-key-dl_match button{background:#fff !important;color:#3c3c3c !important;border:2px solid #e5e5e5 !important;border-radius:16px !important;box-shadow:0 4px 0 #e5e5e5 !important;min-height:3.6rem;white-space:normal;line-height:1.15;transition:transform .08s ease,background .12s ease}
+.st-key-dl_opts button p,.st-key-dl_tiles button p,.st-key-dl_match button p{font-size:1.02rem;font-weight:700;word-break:break-word;color:inherit !important}
+.st-key-dl_opts button:hover:not(:disabled),.st-key-dl_tiles button:hover:not(:disabled),.st-key-dl_match button:hover:not(:disabled){background:#f7f7f7 !important;border-color:#cfcfcf !important}
+.st-key-dl_opts button:active:not(:disabled),.st-key-dl_tiles button:active:not(:disabled),.st-key-dl_match button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #e5e5e5 !important}
+[class*="st-key-dl_oy"] button,[class*="st-key-dl_md"] button{background:#d7ffb8 !important;border-color:#58cc02 !important;box-shadow:0 4px 0 #58cc02 !important;color:#46a302 !important;opacity:1 !important}
+[class*="st-key-dl_ox"] button{background:#ffdfe0 !important;border-color:#ff4b4b !important;box-shadow:0 4px 0 #ff4b4b !important;color:#ea2b2b !important;opacity:1 !important}
+[class*="st-key-dl_ts"] button,[class*="st-key-dl_ms"] button{background:#ddf4ff !important;border-color:#84d8ff !important;box-shadow:0 4px 0 #84d8ff !important;color:#1899d6 !important}
+[class*="st-key-dl_on"] button:disabled,[class*="st-key-dl_tn"] button:disabled{opacity:.55 !important}
+[class*="st-key-dl_chk"] button,[class*="st-key-dl_nextok"] button,[class*="st-key-dl_nextbad"] button{border:0 !important;border-radius:16px !important;min-height:3.4rem;text-transform:uppercase;letter-spacing:.06em}
+[class*="st-key-dl_chk"] button p,[class*="st-key-dl_nextok"] button p,[class*="st-key-dl_nextbad"] button p{font-weight:800;font-size:1.05rem;color:#fff !important}
+[class*="st-key-dl_chk"] button,[class*="st-key-dl_nextok"] button{background:#58cc02 !important;box-shadow:0 5px 0 #3d9100 !important}
+[class*="st-key-dl_nextbad"] button{background:#ff4b4b !important;box-shadow:0 5px 0 #ea2b2b !important}
+[class*="st-key-dl_chk"] button:disabled{background:#e5e5e5 !important;box-shadow:0 5px 0 #b7b7b7 !important;opacity:1 !important}
+[class*="st-key-dl_chk"] button:disabled p{color:#afafaf !important}
+[class*="st-key-dl_chk"] button:active:not(:disabled),[class*="st-key-dl_nextok"] button:active,[class*="st-key-dl_nextbad"] button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.2) !important}
+[class*="st-key-dl_undo"] button{background:#fff !important;border:2px solid #e5e5e5 !important;color:#777 !important;border-radius:16px !important;box-shadow:0 4px 0 #e5e5e5 !important;min-height:3.4rem}
+.dl-fb{border-radius:18px;padding:14px 18px;margin:16px 0 10px;font-weight:700}
+.dl-fb b{display:block;font-size:1.3rem}
+.dl-fb.ok{background:#d7ffb8;color:#58a700}
+.dl-fb.bad{background:#ffdfe0;color:#ea2b2b}
+.dl-fb small{display:block;font-weight:600;color:#3c3c3c;margin-top:4px;font-size:.98rem}
+.stTextInput input{border:2px solid #e5e5e5 !important;border-radius:16px !important;padding:14px !important;font-size:1.15rem;background:#f7f7f7}
+.dl-stat{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.dl-stat div{flex:1;max-width:150px;border-radius:16px;border:2px solid;overflow:hidden;text-align:center;background:#fff}
+.dl-stat small{display:block;color:#fff;font-weight:800;letter-spacing:.06em;font-size:.72rem;padding:4px 0}
+.dl-stat b{display:block;font-size:1.5rem;padding:12px 0}
+.dl-fin{text-align:center;margin:18px 0 6px}
+.dl-fin .em{font-size:4rem}
+.dl-fin h2{color:#ffc800;font-weight:800;margin:6px 0}
+@media (max-width:640px){.dl-w{font-size:1.45rem}.dl-q{font-size:1.3rem}}
+</style>"""
+
+
 def play():
     r = st.session_state.get("dl_run")
     if not r or r["i"] >= len(r["qs"]):
@@ -51360,93 +51405,93 @@ def play():
         return
     lang = r["lang"]
     q = r["qs"][r["i"]]
-    c1, c2 = st.columns([1, 4])
-    with c1:
-        st.button("✖ Çık", key="dl_quit", on_click=_quit)
-    with c2:
-        st.markdown(f"<div style='text-align:right;font-size:1.3rem'>{'❤️' * r['hearts']}{'🤍' * (_HEARTS - r['hearts'])}</div>", unsafe_allow_html=True)
-    st.progress(min(1.0, r["i"] / max(1, len(r["qs"]))), text=f"{r['title']} • {min(r['i'] + 1, len(r['qs']))}/{len(r['qs'])}")
     fb = r["fb"]
     t = q["t"]
     rk = f"{r['rid']}_{r['i']}"
-    big = "<div style='font-size:1.9rem;font-weight:700;margin:10px 0;text-align:center'>{}</div>"
+    st.markdown(_LESSON_CSS, unsafe_allow_html=True)
+    top = st.columns([1, 7, 2])
+    with top[0]:
+        st.button("✕", key="dl_quit", on_click=_quit, help="Dersten çık")
+    with top[1]:
+        pct = int(100 * r["i"] / max(1, len(r["qs"])))
+        st.markdown(f"<div class='dl-top'><div class='dl-pbar'><i style='width:{max(pct, 4)}%'></i></div></div>", unsafe_allow_html=True)
+    with top[2]:
+        st.markdown(f"<div class='dl-top'><span class='dl-hrt'>❤️ {r['hearts']}</span></div>", unsafe_allow_html=True)
+    wb = "<div class='dl-w'>{}</div>"
     if t == "mc_tr":
-        st.markdown("**Bu ne demek?**")
-        st.markdown(big.format(html.escape(q["prompt"])), unsafe_allow_html=True)
+        st.markdown("<div class='dl-q'>Bu kelime ne demek?</div>", unsafe_allow_html=True)
+        st.markdown(wb.format(html.escape(q["prompt"])), unsafe_allow_html=True)
         _say(q["say"], lang, key=rk)
     elif t == "mc_tg":
-        st.markdown("**Hangisi bunun karşılığı?**")
-        st.markdown(big.format(html.escape(q["prompt"])), unsafe_allow_html=True)
+        st.markdown("<div class='dl-q'>Doğru çeviriyi seç</div>", unsafe_allow_html=True)
+        st.markdown(wb.format(html.escape(q["prompt"])), unsafe_allow_html=True)
     elif t == "listen":
-        st.markdown("**Duyduğunu seç**")
+        st.markdown("<div class='dl-q'>Duyduğunu seç</div>", unsafe_allow_html=True)
         _say(q["say"], lang, label="🔊 Dinle", key=rk)
     elif t == "match":
-        st.markdown("**Eşleştir:** önce soldan, sonra sağdan seç")
+        st.markdown("<div class='dl-q'>Eşleşen çiftleri bul</div>", unsafe_allow_html=True)
     elif t == "build":
-        st.markdown("**Bu cümleyi çevir**")
-        st.markdown(big.format(html.escape(q["prompt"])), unsafe_allow_html=True)
+        st.markdown("<div class='dl-q'>Bu cümleyi çevir</div>", unsafe_allow_html=True)
+        st.markdown(wb.format(html.escape(q["prompt"])), unsafe_allow_html=True)
     else:
-        st.markdown("**Bunu yaz**")
-        st.markdown(big.format(html.escape(q["prompt"])), unsafe_allow_html=True)
-        st.caption("Örnek yazım: küçük/büyük harf ve noktalama fark etmez; Almanca isimlerde artikeli de yaz (der, die, das).")
+        st.markdown("<div class='dl-q'>Bunu " + dil.LANGS[lang]["ad"] + "ya çevir</div>".replace("Almanca" + "ya", "Almancaya").replace("İngilizce" + "ya", "İngilizceye"), unsafe_allow_html=True)
+        st.markdown(wb.format(html.escape(q["prompt"])), unsafe_allow_html=True)
     if t in ("mc_tr", "mc_tg", "listen"):
-        st.markdown(_MATCH_CSS, unsafe_allow_html=True)
         with st.container(key="dl_opts"):
-            per = 2
-            for r0 in range(0, len(q["opts"]), per):
-                cols = st.columns(per)
-                for c_, k in zip(cols, range(r0, min(r0 + per, len(q["opts"])))):
+            for r0 in range(0, len(q["opts"]), 2):
+                cols = st.columns(2)
+                for c_, k in zip(cols, range(r0, min(r0 + 2, len(q["opts"])))):
                     o = q["opts"][k]
-                    mark = ""
+                    stt = "n"
                     if fb is not None:
                         if dil.norm(o) == dil.norm(q["ans"]):
-                            mark = "✅ "
+                            stt = "y"
                         elif dil.norm(o) == dil.norm(str(fb["given"])):
-                            mark = "❌ "
+                            stt = "x"
                     with c_:
-                        st.button(mark + o, key=f"dl_o{rk}_{k}", use_container_width=True, disabled=fb is not None, on_click=_answer, args=(o,))
+                        st.button(o, key=f"dl_o{stt}{rk}_{k}", use_container_width=True, disabled=fb is not None, on_click=_answer, args=(o,))
     elif t == "match":
         m = r.get("m") if (r.get("m") or {}).get("i") == r["i"] else {"left": None, "done": [], "i": r["i"]}
-        st.markdown(_MATCH_CSS, unsafe_allow_html=True)
         with st.container(key="dl_match"):
             for j in range(len(q["pairs"])):
                 cl, cr_ = st.columns(2)
                 a = q["pairs"][j][0]
                 pj = q["right"][j]
                 with cl:
-                    st.button(("✅ " if j in m["done"] else ("👉 " if m["left"] == j else "")) + a, key=f"dl_ml{rk}_{j}", use_container_width=True, disabled=fb is not None or j in m["done"], on_click=_match_tap, args=("L", j))
+                    sl = "d" if j in m["done"] else ("s" if m["left"] == j else "n")
+                    st.button(a, key=f"dl_m{'d' if sl == 'd' else ('s' if sl == 's' else 'n')}l{rk}_{j}", use_container_width=True, disabled=fb is not None or j in m["done"], on_click=_match_tap, args=("L", j))
                 with cr_:
-                    st.button(("✅ " if pj in m["done"] else "") + q["pairs"][pj][1], key=f"dl_mr{rk}_{j}", use_container_width=True, disabled=fb is not None or pj in m["done"], on_click=_match_tap, args=("R", j))
+                    st.button(q["pairs"][pj][1], key=f"dl_m{'d' if pj in m['done'] else 'n'}r{rk}_{j}", use_container_width=True, disabled=fb is not None or pj in m["done"], on_click=_match_tap, args=("R", j))
     elif t == "build":
         sel = r["sel"]
-        st.markdown("<div style='min-height:44px;border-bottom:2px solid #9bb;padding:6px;font-size:1.2rem'>" + html.escape(" ".join(q["bank"][i] for i in sel)) + "</div>", unsafe_allow_html=True)
-        st.markdown(_MATCH_CSS, unsafe_allow_html=True)
+        st.markdown("<div class='dl-line'>" + (html.escape(" ".join(q["bank"][i] for i in sel)) or "&nbsp;") + "</div>", unsafe_allow_html=True)
         with st.container(key="dl_tiles"):
             for r0 in range(0, len(q["bank"]), 3):
                 cols = st.columns(3)
                 for c_, i in zip(cols, range(r0, min(r0 + 3, len(q["bank"])))):
                     with c_:
-                        st.button(("✔ " if i in sel else "") + q["bank"][i], key=f"dl_t{rk}_{i}", use_container_width=True, disabled=fb is not None, on_click=_toggle_tile, args=(i,))
+                        st.button(q["bank"][i], key=f"dl_t{'s' if i in sel else 'n'}{rk}_{i}", use_container_width=True, disabled=fb is not None, on_click=_toggle_tile, args=(i,))
         if fb is None:
-            b1, b2 = st.columns(2)
-            with b1:
-                st.button("↩ Geri al", key=f"dl_undo{rk}", use_container_width=True, on_click=_undo)
-            with b2:
-                st.button("Kontrol et", key=f"dl_chk{rk}", type="primary", use_container_width=True, disabled=not sel, on_click=_check_build)
-    else:
+            with st.container(key="dl_act"):
+                b1, b2 = st.columns([1, 2])
+                with b1:
+                    st.button("↩", key=f"dl_undo{rk}", use_container_width=True, on_click=_undo, help="Geri al")
+                with b2:
+                    st.button("Kontrol et", key=f"dl_chk{rk}", use_container_width=True, disabled=not sel, on_click=_check_build)
+    elif t == "type":
         key = f"dl_in{rk}"
         st.text_input("Cevabın", key=key, disabled=fb is not None, label_visibility="collapsed", placeholder="Buraya yaz")
+        st.caption("Büyük/küçük harf ve noktalama fark etmez. Almanca isimlerde artikeli de yaz (der, die, das).")
         if fb is None:
-            st.button("Kontrol et", key=f"dl_chk{rk}", type="primary", use_container_width=True, on_click=_check_type, args=(key,))
+            st.button("Kontrol et", key=f"dl_chk{rk}", use_container_width=True, on_click=_check_type, args=(key,))
     if fb is not None:
         if fb["ok"]:
-            st.success("✅ Doğru!" if t != "match" else "✅ Hepsini eşleştirdin!")
+            st.markdown(f"<div class='dl-fb ok'><b>{'Harika!' if t != 'match' else 'Hepsini eşleştirdin!'}</b></div>", unsafe_allow_html=True)
         else:
-            ans = q["ans"]
-            st.error(f"❌ Doğrusu: {ans}")
+            st.markdown(f"<div class='dl-fb bad'><b>Doğru cevap:</b><small>{html.escape(str(q['ans']))}</small></div>", unsafe_allow_html=True)
         if "say_ans" in q:
             _say(q["say_ans"], lang, label="🔊 Doğru cevabı dinle", key="a" + rk)
-        st.button("Devam ➜", key=f"dl_next{rk}", type="primary", use_container_width=True, on_click=_next)
+        st.button("Devam", key=f"dl_next{'ok' if fb['ok'] else 'bad'}{rk}", use_container_width=True, on_click=_next)
 
 
 def done():
@@ -51455,14 +51500,23 @@ def done():
         nav("dil")
         st.rerun()
         return
+    st.markdown(_LESSON_CSS, unsafe_allow_html=True)
     if res["ok"]:
         st.balloons()
-        st.markdown(f"<div class='hero'><h1>🎉 Ders tamamlandı!</h1><p>{html.escape(res['title'])} • +{res['xp']} XP" + (" • hatasız bonus +5" if res["wrong"] == 0 else f" • {res['wrong']} yanlış") + f" • 🔥 {res.get('streak', 0)} günlük seri</p></div>", unsafe_allow_html=True)
+        acc = res.get("acc", 100)
+        st.markdown("<div class='dl-fin'><div class='em'>🏆</div><h2>Ders tamamlandı!</h2></div>"
+                    "<div class='dl-stat'>"
+                    f"<div style='border-color:#ffc800'><small style='background:#ffc800'>TOPLAM XP</small><b style='color:#ffc800'>⚡ {res['xp']}</b></div>"
+                    f"<div style='border-color:#58cc02'><small style='background:#58cc02'>DOĞRULUK</small><b style='color:#58cc02'>🎯 %{acc}</b></div>"
+                    f"<div style='border-color:#ff9600'><small style='background:#ff9600'>SERİ</small><b style='color:#ff9600'>🔥 {res.get('streak', 0)}</b></div></div>", unsafe_allow_html=True)
+        if res["wrong"] == 0:
+            st.success("Hatasız bitirdin: +5 XP bonus!")
         if res.get("goal_hit"):
             st.success("🎯 Günlük hedefini tamamladın! Harika gidiyorsun.")
+        st.caption(html.escape(res["title"]))
     else:
-        st.markdown("<div class='hero'><h1>💔 Canların bitti</h1><p>Sorun değil, tekrar dene! Yanlışlardan öğrenmek dil öğrenmenin parçası.</p></div>", unsafe_allow_html=True)
-    st.button("📚 Ders yoluna dön", key="dl_done_back", type="primary", use_container_width=True, on_click=nav, args=("dil",))
+        st.markdown("<div class='dl-fin'><div class='em'>💔</div><h2 style='color:#ff4b4b'>Canların bitti</h2><p>Sorun değil, tekrar dene! Yanlışlardan öğrenmek dil öğrenmenin parçasıdır.</p></div>", unsafe_allow_html=True)
+    st.button("Devam", key="dl_nextok_done", use_container_width=True, on_click=nav, args=("dil",))
 '''
 
 
