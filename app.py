@@ -51110,20 +51110,7 @@ def _prog():
     d.setdefault("crowns", {})
     d.setdefault("streak", 0)
     d.setdefault("last", "")
-    d.setdefault("goal", 20)
-    d.setdefault("day", {})
     return d
-
-
-def _day_xp(p):
-    dd = p.get("day", {})
-    return int(dd.get("xp", 0)) if dd.get("date") == str(_tod()) else 0
-
-
-def _set_goal():
-    p = _prog()
-    p["goal"] = int(st.session_state.get("dl_goal", 20))
-    _save(p)
 
 
 def _save(d):
@@ -51173,7 +51160,7 @@ def home():
                 nw = sum(len(u["words"]) for u in dil.UNITS[k])
                 ns_ = sum(len(u["sents"]) for u in dil.UNITS[k])
                 st.button(f"{L['bayrak']}\n\n**{L['ad']}**\n\n{L['alt']}\n\n▸ {nu} ünite • {nw} kelime • {ns_} cümle\n\nBaşla ➜", key=f"dl_pick_{k}", use_container_width=True, on_click=_set_lang, args=(k,))
-        st.markdown("<div class='dl-feat'><span>❤️ 5 can</span><span>⭐ XP ve seviye</span><span>🔥 Günlük seri</span><span>🔊 Sesli dinleme</span><span>🧩 Cümle kurma</span><span>🎯 Günlük hedef</span></div>", unsafe_allow_html=True)
+        st.markdown("<div class='dl-feat'><span>❤️ 5 can</span><span>⭐ XP ve seviye</span><span>🔥 Günlük seri</span><span>🔊 Sesli dinleme</span><span>🧩 Cümle kurma</span></div>", unsafe_allow_html=True)
         return
     L = dil.LANGS[lang]
     xp = int(p["xp"].get(lang, 0))
@@ -51187,12 +51174,6 @@ def home():
                 f"<span style='background:#fffbd6;border-radius:14px;padding:6px 12px'>⭐ XP: <b>{xp}</b></span>"
                 f"<span style='background:#e6f7e6;border-radius:14px;padding:6px 12px'>🏅 Seviye: <b>{xp // 100 + 1}</b></span></div>", unsafe_allow_html=True)
     st.progress(min(1.0, (xp % 100) / 100), text=f"Sonraki seviyeye {100 - xp % 100} XP")
-    goal = int(p.get("goal", 20))
-    dxp = _day_xp(p)
-    st.progress(min(1.0, dxp / max(1, goal)), text=("🎯 Günlük hedef tamamlandı!" if dxp >= goal else f"🎯 Günlük hedef: {dxp}/{goal} XP"))
-    st.radio("Günlük hedef (XP)", [10, 20, 30, 50], index=[10, 20, 30, 50].index(goal) if goal in (10, 20, 30, 50) else 1, horizontal=True, key="dl_goal", on_change=_set_goal,
-             format_func=lambda x: {10: "10 • rahat", 20: "20 • normal", 30: "30 • ciddi", 50: "50 • yoğun"}[x])
-    st.button("🔄 Dili değiştir", key="dl_change", on_click=_clear_lang)
     cr = p["crowns"].get(lang, {})
     units = dil.UNITS[lang]
     st.markdown(_PATH_CSS, unsafe_allow_html=True)
@@ -51274,10 +51255,6 @@ def _finish(ok):
         p = _prog()
         lang = r["lang"]
         p["xp"][lang] = int(p["xp"].get(lang, 0)) + xp
-        dd = p.get("day", {})
-        before = int(dd.get("xp", 0)) if dd.get("date") == str(_tod()) else 0
-        p["day"] = {"date": str(_tod()), "xp": before + xp}
-        res["goal_hit"] = before < int(p.get("goal", 20)) <= before + xp
         if r["ui"] >= 0:
             uid = dil.UNITS[lang][r["ui"]]["id"]
             cr = p["crowns"].setdefault(lang, {})
@@ -51514,8 +51491,6 @@ def done():
                     f"<div style='border-color:#ff9600'><small style='background:#ff9600'>SERİ</small><b style='color:#ff9600'>🔥 {res.get('streak', 0)}</b></div></div>", unsafe_allow_html=True)
         if res["wrong"] == 0:
             st.success("Hatasız bitirdin: +5 XP bonus!")
-        if res.get("goal_hit"):
-            st.success("🎯 Günlük hedefini tamamladın! Harika gidiyorsun.")
         st.caption(html.escape(res["title"]))
     else:
         st.markdown("<div class='dl-fin'><div class='em'>💔</div><h2 style='color:#ff4b4b'>Canların bitti</h2><p>Sorun değil, tekrar dene! Yanlışlardan öğrenmek dil öğrenmenin parçasıdır.</p></div>", unsafe_allow_html=True)

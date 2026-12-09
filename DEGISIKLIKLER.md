@@ -758,3 +758,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Dualingo eşleştirme: telefonda sütunlar alt alta düşüyordu; kelime (sol) ve anlam (sağ) artık her satırda yan yana, ekran dar olsa da bozulmaz.
 - Dualingo: çoktan seçmeli/dinle şıkları 2'li (2×2), cümle kutucukları 3'lü sıralarla yan yana; telefonda alt alta düşmez.
 - Dualingo ders ekranı Duolingo görünümüne yaklaştırıldı: ✕ + yeşil ilerleme çubuğu + ❤️ sayacı, beyaz 3B şık kartları (doğru yeşil, yanlış kırmızı, seçili mavi), büyük yeşil 'Kontrol et/Devam' düğmesi (yanlışta kırmızı), yeşil/kırmızı geri bildirim paneli, ders sonu XP-doğruluk-seri kartları.
+- Dualingo: günlük XP hedefi kaldırıldı (kullanıcı isteği).
