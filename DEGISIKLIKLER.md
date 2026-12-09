@@ -769,3 +769,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Yeni alıştırma "Bunu sesli söyle": tarayıcı mikrofonu (SpeechRecognition) ile söylenen kelime hedefle karşılaştırılır; "Şimdi konuşamam" ile geçilebilir; desteklenmeyen tarayıcıda uyarı verir.
 - Yeni alıştırma "Bu kelime nasıl okunur?" (Almanca; kural tabanlı yaklaşık Türkçe okunuş, ör. Schule → şule). Her derste 1 sesli söyleme, Almancada 1 okunuş sorusu.
 - Test: tools/tests/test_dualingo.py (speak/pron kontrolleri) geçiyor.
+- Dualingo her açılışta dil seçimini sorar (Almanca/İngilizce); seçilen dille devam edilir; ana ekranda 'Dili değiştir' düğmesi.

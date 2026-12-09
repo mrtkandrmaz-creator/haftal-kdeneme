@@ -51464,6 +51464,7 @@ def _save(d):
 
 
 def _set_lang(lang):
+    st.session_state.dl_sess = True
     d = _prog()
     d["lang"] = lang
     _save(d)
@@ -51490,7 +51491,7 @@ def home():
     st.button("⬅ Ana sayfa", key="dl_back", on_click=nav, args=("home",))
     st.markdown("<div class='hero'><h1>🦉 Dualingo</h1><p>Duolingo tarzı kısa dersler • Almanca ve İngilizce • can, XP, seri ve taçlar</p></div>", unsafe_allow_html=True)
     p = _prog()
-    lang = p.get("lang")
+    lang = p.get("lang") if st.session_state.get("dl_sess") else None
     if lang not in dil.LANGS:
         st.markdown(_PICK_CSS, unsafe_allow_html=True)
         st.markdown("<div class='dl-pick-h'><div class='dl-greet'>Hallo! &nbsp;•&nbsp; Hello! &nbsp;•&nbsp; Merhaba!</div>"
@@ -51517,6 +51518,7 @@ def home():
                 f"<span style='background:#fffbd6;border-radius:14px;padding:6px 12px'>⭐ XP: <b>{xp}</b></span>"
                 f"<span style='background:#e6f7e6;border-radius:14px;padding:6px 12px'>🏅 Seviye: <b>{xp // 100 + 1}</b></span></div>", unsafe_allow_html=True)
     st.progress(min(1.0, (xp % 100) / 100), text=f"Sonraki seviyeye {100 - xp % 100} XP")
+    st.button("🌐 Dili değiştir", key="dl_chlang", on_click=lambda: st.session_state.pop("dl_sess", None))
     cr = p["crowns"].get(lang, {})
     units = dil.UNITS[lang]
     st.markdown(_PATH_CSS + _theme_css(), unsafe_allow_html=True)
@@ -52334,6 +52336,8 @@ with st.sidebar:
 
 # ------------------------------------------------------------------ yönlendirme
 PAGE = st.session_state.page
+if PAGE not in ("dil", "dil_play", "dil_done"):
+    st.session_state.pop("dl_sess", None)  # Dualingo'dan çıkılınca bir sonraki açılışta dil yeniden sorulur
 if PAGE in ("exam", "ready", "sess_break"):  # soru çözerken dikkat dağıtan hiçbir şey olmasın
     st.markdown("<style>[data-testid='stSidebar'],[data-testid='stSidebarCollapsedControl'],[data-testid='collapsedControl']{display:none !important}</style>", unsafe_allow_html=True)
 ROUTES = {
