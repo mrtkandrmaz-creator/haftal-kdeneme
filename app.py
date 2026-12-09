@@ -50914,7 +50914,7 @@ _DE = [
      "Ich gehe zur Schule.|Okula gidiyorum.;;Das ist mein Buch.|Bu benim kitabım.;;Ich lerne Deutsch.|Almanca öğreniyorum.;;Die Lehrerin ist nett.|Öğretmen hoş biri."),
     ("gun", "⏰", "Günlük Hayat", "essen=yemek yemek;trinken=içmek;schlafen=uyumak;spielen=oynamak;lesen=okumak;gehen=gitmek;kommen=gelmek;sprechen=konuşmak;heute=bugün;morgen=yarın",
      "Ich spiele Fußball.|Futbol oynuyorum.;;Wir gehen nach Hause.|Eve gidiyoruz.;;Er liest ein Buch.|O bir kitap okuyor.;;Heute ist es warm.|Bugün hava sıcak."),
-    ("yer", "🏙️", "Şehir ve Yerler", "die Stadt=şehir;das Haus=ev;der Park=park;die Straße=cadde;der Bahnhof=gar;das Kino=sinema;der Markt=pazar;das Krankenhaus=hastane;links=sol;rechts=sağ",
+    ("yer", "🏙️", "Şehir ve Yerler", "die Stadt=şehir;das Haus=ev;der Park=park;die Straße=cadde;der Bahnhof=gar;das Kino=sinema;der Markt=pazar yeri;das Krankenhaus=hastane;links=sol;rechts=sağ",
      "Wo ist der Bahnhof?|Gar nerede?;;Der Park ist neben der Schule.|Park okulun yanında.;;Ich wohne in der Stadt.|Şehirde oturuyorum.;;Gehen Sie rechts.|Sağa gidin."),
 ]
 _EN = [
@@ -50932,7 +50932,7 @@ _EN = [
      "I go to school.|Okula gidiyorum.;;This is my book.|Bu benim kitabım.;;I learn English.|İngilizce öğreniyorum.;;The teacher is kind.|Öğretmen nazik."),
     ("gun", "⏰", "Günlük Hayat", "eat=yemek yemek;drink=içmek;sleep=uyumak;play=oynamak;read=okumak;go=gitmek;come=gelmek;speak=konuşmak;today=bugün;tomorrow=yarın",
      "I play football.|Futbol oynuyorum.;;We go home.|Eve gidiyoruz.;;He reads a book.|O bir kitap okuyor.;;Today is warm.|Bugün hava sıcak."),
-    ("yer", "🏙️", "Şehir ve Yerler", "city=şehir;house=ev;park=park;street=cadde;station=gar;cinema=sinema;market=pazar;hospital=hastane;left=sol;right=sağ",
+    ("yer", "🏙️", "Şehir ve Yerler", "city=şehir;house=ev;park=park;street=cadde;station=gar;cinema=sinema;market=pazar yeri;hospital=hastane;left=sol;right=sağ",
      "Where is the station?|Gar nerede?;;The park is next to the school.|Park okulun yanında.;;I live in the city.|Şehirde oturuyorum.;;Turn right.|Sağa dön."),
 ]
 # ---- ek kelime/cümleler (eski ünitelere) ve yeni üniteler
@@ -51000,6 +51000,75 @@ _EN += [
     ("ev", "🏠", "Ev ve Eşyalar", "kitchen=mutfak;room=oda;bed=yatak;chair=sandalye;carpet=halı;window=pencere;door=kapı;lamp=lamba;wardrobe=dolap;sofa=kanepe;garden=bahçe;stairs=merdiven",
      "The bed is soft.|Yatak yumuşak.;;The lamp is on.|Lamba açık.;;Please close the window.|Lütfen pencereyi kapat.;;We eat in the kitchen.|Mutfakta yemek yiyoruz.;;The cat is on the sofa.|Kedi kanepede.;;I have a room.|Bir odam var."),
 ]
+_DE += [
+    ("sayi2", "🔢", "Sayılar", "sechs=altı;sieben=yedi;acht=sekiz;neun=dokuz;elf=on bir;zwölf=on iki;zwanzig=yirmi;dreißig=otuz;fünfzig=elli;hundert=yüz;tausend=bin;null=sıfır;die Zahl=sayı;erste=birinci",
+     "Ich bin zwölf Jahre alt.|On iki yaşındayım.;;Das kostet zwanzig Euro.|Bu yirmi avro tutuyor.;;Ich zähle bis hundert.|Yüze kadar sayıyorum.;;Wir sind sieben Personen.|Yedi kişiyiz."),
+    ("sifat", "📏", "Sıfatlar", "groß=büyük;klein=küçük;neu=yeni;alt=eski / yaşlı;schön=güzel;hässlich=çirkin;schnell=hızlı;langsam=yavaş;laut=gürültülü;leise=sessiz;leicht=kolay / hafif;schwer=zor / ağır;gut=iyi;schlecht=kötü",
+     "Das Haus ist groß.|Ev büyük.;;Der Film ist gut.|Film iyi.;;Die Aufgabe ist leicht.|Ödev kolay.;;Das Auto ist schnell.|Araba hızlı."),
+    ("duygu", "😊", "Duygular", "glücklich=mutlu;traurig=üzgün;müde=yorgun;wütend=kızgın;hungrig=aç;durstig=susamış;krank=hasta;gesund=sağlıklı;nervös=gergin;ängstlich=korkmuş;lustig=komik;langweilig=sıkıcı;froh=sevinçli;stolz=gururlu",
+     "Ich bin müde.|Yorgunum.;;Er ist traurig.|O üzgün.;;Sie ist sehr glücklich.|O çok mutlu.;;Der Film ist langweilig.|Film sıkıcı."),
+    ("ulasim", "🚌", "Ulaşım", "das Auto=araba;der Bus=otobüs;das Fahrrad=bisiklet;die U-Bahn=metro;das Taxi=taksi;die Straßenbahn=tramvay;der Zug=tren;das Flugzeug=uçak;das Schiff=gemi;das Motorrad=motosiklet;die Haltestelle=durak;die Ampel=trafik ışığı;die Fahrkarte=bilet;der Weg=yol",
+     "Ich fahre mit dem Bus.|Otobüsle gidiyorum.;;Das Taxi ist schnell.|Taksi hızlı.;;Wo ist die Haltestelle?|Durak nerede?;;Ich fahre gern Fahrrad.|Bisiklete binmeyi severim."),
+    ("meyve", "🍓", "Meyve ve Sebze", "die Birne=armut;die Orange=portakal;die Erdbeere=çilek;die Traube=üzüm;die Kirsche=kiraz;die Zitrone=limon;die Karotte=havuç;die Kartoffel=patates;die Gurke=salatalık;die Zwiebel=soğan;der Salat=marul;die Paprika=biber;der Pilz=mantar;die Melone=kavun",
+     "Ich mag Erdbeeren.|Çilek severim.;;Die Zitrone ist sauer.|Limon ekşi.;;Wir essen Kartoffeln.|Patates yiyoruz.;;Die Birne ist süß.|Armut tatlı."),
+    ("esya", "📱", "Eşyalar ve Teknoloji", "das Handy=telefon;der Computer=bilgisayar;der Fernseher=televizyon;die Uhr=kol saati;die Brille=gözlük;der Schlüssel=anahtar;der Regenschirm=şemsiye;das Foto=fotoğraf;die Kamera=kamera;das Spiel=oyun;die Musik=müzik;das Geld=para;die Flasche=şişe;der Rucksack=sırt çantası",
+     "Mein Handy ist neu.|Telefonum yeni.;;Wo ist mein Schlüssel?|Anahtarım nerede?;;Ich habe einen Rucksack.|Bir sırt çantam var.;;Die Uhr ist kaputt.|Saat bozuk."),
+    ("doga", "🌳", "Doğa", "der Baum=ağaç;die Blume=çiçek;der Berg=dağ;der Fluss=nehir;der See=göl;das Meer=deniz;der Wald=orman;der Strand=plaj;der Himmel=gökyüzü;der Mond=ay;der Stern=yıldız;das Gras=çimen;die Insel=ada;der Stein=taş",
+     "Der Baum ist hoch.|Ağaç yüksek.;;Ich gehe in den Wald.|Ormana gidiyorum.;;Der Mond scheint.|Ay parlıyor.;;Das Meer ist blau.|Deniz mavi."),
+    ("hobi", "⚽", "Spor ve Hobiler", "schwimmen=yüzmek;tanzen=dans etmek;singen=şarkı söylemek;malen=resim yapmak;kochen=yemek pişirmek;Rad fahren=bisiklete binmek;der Fußball=futbol;das Tennis=tenis;die Gitarre=gitar;das Klavier=piyano;angeln=balık tutmak;wandern=yürüyüş yapmak;das Hobby=hobi;das Schach=satranç",
+     "Ich schwimme gern.|Yüzmeyi severim.;;Sie spielt Klavier.|O piyano çalıyor.;;Mein Hobby ist Malen.|Hobim resim yapmak.;;Wir wandern im Wald.|Ormanda yürüyüş yapıyoruz."),
+    ("alis", "🛒", "Alışveriş", "der Laden=dükkân;der Preis=fiyat;billig=ucuz;teuer=pahalı;die Kasse=kasa;der Kunde=müşteri;das Geschenk=hediye;die Tüte=poşet;das Kilo=kilo;der Liter=litre;bezahlen=ödemek;das Angebot=indirim;offen=açık;geschlossen=kapalı",
+     "Das ist zu teuer.|Bu çok pahalı.;;Ich möchte bezahlen.|Ödemek istiyorum.;;Der Laden ist offen.|Dükkân açık.;;Ich kaufe ein Geschenk.|Bir hediye alıyorum."),
+    ("yon", "🧭", "Yerler ve Yönler", "oben=yukarı;unten=aşağı;hier=burada;dort=orada;vor=önünde;hinter=arkasında;neben=yanında;in=içinde;auf=üstünde;unter=altında;zwischen=arasında;nah=yakın;weit=uzak;geradeaus=dosdoğru",
+     "Das Buch liegt auf dem Tisch.|Kitap masanın üstünde.;;Die Katze ist unter dem Bett.|Kedi yatağın altında.;;Der Park ist nah.|Park yakın.;;Gehen Sie geradeaus.|Dosdoğru gidin."),
+]
+_EN += [
+    ("sayi2", "🔢", "Sayılar", "six=altı;seven=yedi;eight=sekiz;nine=dokuz;eleven=on bir;twelve=on iki;twenty=yirmi;thirty=otuz;fifty=elli;hundred=yüz;thousand=bin;zero=sıfır;number=sayı;first=birinci",
+     "I am twelve years old.|On iki yaşındayım.;;It costs twenty euros.|Bu yirmi avro tutuyor.;;I count to a hundred.|Yüze kadar sayıyorum.;;We are seven people.|Yedi kişiyiz."),
+    ("sifat", "📏", "Sıfatlar", "big=büyük;small=küçük;new=yeni;old=eski / yaşlı;beautiful=güzel;ugly=çirkin;fast=hızlı;slow=yavaş;loud=gürültülü;quiet=sessiz;easy=kolay;difficult=zor;good=iyi;bad=kötü",
+     "The house is big.|Ev büyük.;;The film is good.|Film iyi.;;The homework is easy.|Ödev kolay.;;The car is fast.|Araba hızlı."),
+    ("duygu", "😊", "Duygular", "happy=mutlu;sad=üzgün;tired=yorgun;angry=kızgın;hungry=aç;thirsty=susamış;sick=hasta;healthy=sağlıklı;nervous=gergin;scared=korkmuş;funny=komik;boring=sıkıcı;glad=sevinçli;proud=gururlu",
+     "I am tired.|Yorgunum.;;He is sad.|O üzgün.;;She is very happy.|O çok mutlu.;;The film is boring.|Film sıkıcı."),
+    ("ulasim", "🚌", "Ulaşım", "car=araba;bus=otobüs;bicycle=bisiklet;metro=metro;taxi=taksi;tram=tramvay;train=tren;plane=uçak;ship=gemi;motorbike=motosiklet;bus stop=durak;traffic light=trafik ışığı;ticket=bilet;road=yol",
+     "I go by bus.|Otobüsle gidiyorum.;;The taxi is fast.|Taksi hızlı.;;Where is the bus stop?|Durak nerede?;;I like riding a bicycle.|Bisiklete binmeyi severim."),
+    ("meyve", "🍓", "Meyve ve Sebze", "pear=armut;tangerine=mandalina;strawberry=çilek;grape=üzüm;cherry=kiraz;lemon=limon;carrot=havuç;potato=patates;cucumber=salatalık;onion=soğan;lettuce=marul;pepper=biber;mushroom=mantar;melon=kavun",
+     "I like strawberries.|Çilek severim.;;The lemon is sour.|Limon ekşi.;;We eat potatoes.|Patates yiyoruz.;;The pear is sweet.|Armut tatlı."),
+    ("esya", "📱", "Eşyalar ve Teknoloji", "phone=telefon;computer=bilgisayar;television=televizyon;watch=kol saati;glasses=gözlük;key=anahtar;umbrella=şemsiye;photo=fotoğraf;camera=kamera;game=oyun;music=müzik;money=para;bottle=şişe;backpack=sırt çantası",
+     "My phone is new.|Telefonum yeni.;;Where is my key?|Anahtarım nerede?;;I have a backpack.|Bir sırt çantam var.;;The watch is broken.|Saat bozuk."),
+    ("doga", "🌳", "Doğa", "tree=ağaç;flower=çiçek;mountain=dağ;river=nehir;lake=göl;sea=deniz;forest=orman;beach=plaj;sky=gökyüzü;moon=ay;star=yıldız;grass=çimen;island=ada;stone=taş",
+     "The tree is tall.|Ağaç yüksek.;;I go to the forest.|Ormana gidiyorum.;;The moon is shining.|Ay parlıyor.;;The sea is blue.|Deniz mavi."),
+    ("hobi", "⚽", "Spor ve Hobiler", "swim=yüzmek;dance=dans etmek;sing=şarkı söylemek;paint=resim yapmak;cooking=yemek pişirme;cycling=bisiklet sürme;football=futbol;tennis=tenis;guitar=gitar;piano=piyano;fishing=balık tutma;hiking=yürüyüş yapma;hobby=hobi;chess=satranç",
+     "I like swimming.|Yüzmeyi severim.;;She plays the piano.|O piyano çalıyor.;;My hobby is painting.|Hobim resim yapmak.;;We go hiking in the forest.|Ormanda yürüyüşe çıkıyoruz."),
+    ("alis", "🛒", "Alışveriş", "shop=dükkân;price=fiyat;cheap=ucuz;expensive=pahalı;cashier=kasiyer;customer=müşteri;gift=hediye;plastic bag=poşet;kilo=kilo;litre=litre;pay=ödemek;sale=indirim;open=açık;closed=kapalı",
+     "This is too expensive.|Bu çok pahalı.;;I want to pay.|Ödemek istiyorum.;;The shop is open.|Dükkân açık.;;I buy a gift.|Bir hediye alıyorum."),
+    ("yon", "🧭", "Yerler ve Yönler", "up=yukarı;down=aşağı;here=burada;there=orada;in front of=önünde;behind=arkasında;next to=yanında;in=içinde;on=üstünde;under=altında;between=arasında;near=yakın;far=uzak;straight on=dosdoğru",
+     "The book is on the table.|Kitap masanın üstünde.;;The cat is under the bed.|Kedi yatağın altında.;;The park is near.|Park yakın.;;Go straight on.|Dosdoğru git."),
+]
+_EMO = {
+    "anne": "👩", "baba": "👨", "erkek kardeş": "👦", "kız kardeş": "👧", "nine": "👵", "dede": "👴", "çocuk": "🧒", "aile": "👨‍👩‍👧", "ekmek": "🍞", "su": "💧", "süt": "🥛", "elma": "🍎", "peynir": "🧀",
+    "yumurta": "🥚", "çay": "🍵", "et": "🥩", "pirinç": "🍚", "çorba": "🍲", "köpek": "🐶", "kedi": "🐱", "kuş": "🐦", "at": "🐴", "balık": "🐟", "inek": "🐄", "koyun": "🐑", "aslan": "🦁", "tavşan": "🐰", "fare": "🐭",
+    "domuz": "🐷", "ördek": "🦆", "ayı": "🐻", "maymun": "🐵", "fil": "🐘", "yılan": "🐍", "okul": "🏫", "kitap": "📖", "defter": "📓", "kalem": "✏️", "çanta": "🎒", "masa": "🪑", "sandalye": "🪑", "cetvel": "📏", "silgi": "🧽",
+    "şehir": "🏙️", "ev": "🏠", "park": "🏞️", "cadde": "🛣️", "gar": "🚉", "sinema": "🎬", "hastane": "🏥", "eczane": "💊", "banka": "🏦", "köprü": "🌉", "kafe": "☕", "müze": "🏛️", "havalimanı": "🛫",
+    "kırmızı": "🔴", "mavi": "🔵", "sarı": "🟡", "yeşil": "🟢", "siyah": "⚫", "beyaz": "⚪", "turuncu": "🟠", "kahverengi": "🟤", "pembe": "🌸", "gri": "🩶",
+    "el": "✋", "ayak": "🦶", "göz": "👁️", "burun": "👃", "ağız": "👄", "kulak": "👂", "saç": "💇", "kol": "💪", "bacak": "🦵", "parmak": "☝️",
+    "tişört": "👕", "pantolon": "👖", "elbise": "👗", "ayakkabı": "👟", "ceket": "🧥", "şapka": "🧢", "bere / şapka": "🧢", "kazak": "🧶", "çorap": "🧦", "palto": "🧥", "atkı": "🧣", "eldiven": "🧤",
+    "güneş": "☀️", "yağmur": "🌧️", "kar": "❄️", "rüzgâr": "💨", "bulut": "☁️", "ilkbahar": "🌷", "yaz": "🏖️", "sonbahar": "🍂", "kış": "⛄",
+    "aşçı": "👨‍🍳", "polis": "👮", "pilot": "🧑‍✈️", "çiftçi": "🧑‍🌾", "hemşire": "👩‍⚕️", "ressam": "🧑‍🎨", "doktor": "🩺", "diş hekimi": "🦷", "öğretmen": "🧑‍🏫",
+    "mutfak": "🍳", "yatak": "🛏️", "pencere": "🪟", "kapı": "🚪", "lamba": "💡", "kanepe": "🛋️", "bahçe": "🌷", "halı": "🟫",
+    "araba": "🚗", "otobüs": "🚌", "bisiklet": "🚲", "metro": "🚇", "taksi": "🚕", "tramvay": "🚋", "tren": "🚆", "uçak": "✈️", "gemi": "🚢", "motosiklet": "🏍️", "trafik ışığı": "🚦", "durak": "🚏",
+    "armut": "🍐", "portakal": "🍊", "çilek": "🍓", "üzüm": "🍇", "kiraz": "🍒", "limon": "🍋", "havuç": "🥕", "patates": "🥔", "mandalina": "🍊", "salatalık": "🥒", "soğan": "🧅", "marul": "🥬", "biber": "🌶️", "mantar": "🍄", "kavun": "🍈",
+    "muz": "🍌", "domates": "🍅", "tereyağı": "🧈", "tuz": "🧂", "şeker": "🍬", "meyve suyu": "🧃",
+    "telefon": "📱", "bilgisayar": "💻", "televizyon": "📺", "kol saati": "⌚", "gözlük": "👓", "anahtar": "🔑", "şemsiye": "☂️", "fotoğraf": "🖼️", "kamera": "📷", "oyun": "🎮", "müzik": "🎵", "para": "💰", "şişe": "🍾", "sırt çantası": "🎒",
+    "ağaç": "🌳", "çiçek": "🌸", "dağ": "⛰️", "nehir": "🏞️", "göl": "🛶", "deniz": "🌊", "orman": "🌲", "plaj": "🏖️", "gökyüzü": "🌌", "ay": "🌙", "yıldız": "⭐", "çimen": "🌱", "ada": "🏝️", "taş": "🪨",
+    "yüzmek": "🏊", "dans etmek": "💃", "şarkı söylemek": "🎤", "resim yapmak": "🎨", "futbol": "⚽", "tenis": "🎾", "gitar": "🎸", "piyano": "🎹", "balık tutmak": "🎣", "balık tutma": "🎣", "satranç": "♟️", "bisiklet sürme": "🚴",
+    "dükkân": "🏪", "hediye": "🎁", "poşet": "🛍️", "mutlu": "😊", "üzgün": "😢", "yorgun": "😴", "kızgın": "😠", "hasta": "🤒", "korkmuş": "😨", "komik": "😂", "sıkıcı": "🥱", "gururlu": "😎", "sevinçli": "😄", "gergin": "😬",
+    "teşekkürler": "🙏", "evet": "✅", "hayır": "❌", "merhaba": "👋", "uyumak": "😴", "içmek": "🥤", "okumak": "📖", "yemek yemek": "🍽️", "oynamak": "🎲",
+}
+
+
+def emo(tr):
+    return _EMO.get(str(tr).casefold().strip(), "")
+
 RAW = {"de": _DE, "en": _EN}
 _EX = {"de": _EX_DE, "en": _EX_EN}
 _ART = {"der", "die", "das", "a", "an", "the", "to"}
@@ -51057,10 +51126,10 @@ def _fill_q(u, lang, sent):
 
 
 _TEMPLATES = [
-    ["mc_tr", "mc_tr", "mc_tg", "listen", "fill", "fill", "tf", "build", "type", "match"],
-    ["mc_tg", "mc_tg", "mc_tr", "listen", "listen", "fill", "tf", "build", "type", "match"],
-    ["mc_tr", "mc_tg", "listen", "fill", "tf", "tf", "build", "build", "type", "match"],
-    ["mc_tr", "mc_tg", "mc_tg", "listen", "fill", "tf", "build", "type", "type", "match"],
+    ["pic", "pic", "mc_tr", "listen", "fill", "fill", "tf", "build", "type", "match"],
+    ["mc_tg", "pic", "mc_tr", "listen", "listen", "fill", "tf", "build", "type", "match"],
+    ["pic", "mc_tg", "listen", "fill", "tf", "tf", "build", "build", "type", "match"],
+    ["mc_tr", "pic", "pic", "listen", "fill", "tf", "build", "type", "type", "match"],
 ]
 
 
@@ -51098,6 +51167,17 @@ def make_lesson(lang, ui, rnd=None):
             elif t == "mc_tg":
                 a, b = nw()
                 qs.append({"t": "mc_tg", "prompt": b, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a, "say_ans": a})
+            elif t == "pic":
+                cand = [x for x in w if emo(x[1])]
+                if cand:
+                    a, b = cand[wi[0] % len(cand)]
+                    wi[0] += 1
+                    e_ = emo(b)
+                    tgd = {x: y for x, y in allw}
+                    qs.append({"t": "pic", "emoji": e_, "info": f"{a} = {b}", "opts": _opts(a, [x for x in [p for p, _q in u["words"]] + tg_pool if emo(tgd.get(x, "")) != e_]), "ans": a, "say_ans": a})
+                else:
+                    a, b = nw()
+                    qs.append({"t": "mc_tg", "prompt": b, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a, "say_ans": a})
             elif t == "listen":
                 a, b = nw()
                 qs.append({"t": "listen", "say": a, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a})
@@ -51147,6 +51227,19 @@ def make_lesson(lang, ui, rnd=None):
     finally:
         if rnd is not None:
             random.setstate(st_)
+
+
+def intro_words(lang, ui, qs):
+    """Dersteki alıştırmalarda geçen ilk (en çok 6) kelime: ders başında 'Yeni kelimeler' kartı için."""
+    u = UNITS[lang][ui]
+    d = dict(u["words"])
+    out = []
+    for q in qs:
+        for key in ("say", "say_ans", "ans"):
+            x = q.get(key)
+            if isinstance(x, str) and x in d and x not in [o[0] for o in out]:
+                out.append((x, d[x]))
+    return [(a, b, emo(b)) for a, b in out[:6]]
 
 
 def check(q, given):
@@ -51360,7 +51453,9 @@ def _start(lang, ui):
     else:
         qs = dil.make_lesson(lang, ui)
         title = dil.UNITS[lang][ui]["ad"]
-    st.session_state.dl_run = {"lang": lang, "ui": ui, "title": title, "qs": qs, "n": len(qs), "i": 0, "hearts": _HEARTS, "wrong": 0, "fb": None, "sel": [], "rid": random.randrange(10 ** 6)}
+    intro = dil.intro_words(lang, ui, qs) if ui >= 0 else None
+    st.session_state.dl_run = {"lang": lang, "ui": ui, "title": title, "qs": qs, "n": len(qs), "i": 0, "hearts": _HEARTS, "wrong": 0, "fb": None, "sel": [], "rid": random.randrange(10 ** 6),
+                               "intro": intro, "seen": not intro}
     st.session_state.page = "dil_play"
 
 
@@ -51411,6 +51506,20 @@ def _finish(ok):
         res["streak"] = p["streak"]
     st.session_state.dl_res = res
     st.session_state.page = "dil_done"
+
+
+def _seen():
+    r = st.session_state.get("dl_run")
+    if r:
+        r["seen"] = True
+
+
+def _say_many(items, lang, key=""):
+    tts = dil.LANGS[lang]["tts"]
+    btn = "".join(f"<button data-i='{i}' style='font-size:1rem;padding:6px 12px;margin:3px;border-radius:12px;border:1px solid #9bb;background:#eef6ff;cursor:pointer'>🔊 {html.escape(a)}</button>" for i, (a, _b, _e) in enumerate(items))
+    h = ("<div style='font-family:system-ui,sans-serif'>" + btn + "</div><script>var T=" + json.dumps([a for a, _b, _e in items]) + ",l=" + json.dumps(tts) + ";"
+         "document.querySelectorAll('button').forEach(function(b){b.onclick=function(){try{var u=new SpeechSynthesisUtterance(T[+b.dataset.i]);u.lang=l;u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}};});</script><!--" + str(key) + "-->")
+    components.html(h, height=60 + 44 * ((len(items) - 1) // 2))
 
 
 def _quit():
@@ -51483,6 +51592,11 @@ _LESSON_CSS = """<style>
 .st-key-dl_head div[data-testid="stColumn"],.st-key-dl_head div[data-testid="column"]{min-width:0 !important}
 .dl-q{font-size:1.55rem;font-weight:800;color:#3c3c3c;margin:6px 0 12px}
 .dl-w{display:inline-block;font-size:1.7rem;font-weight:800;border:2px solid #e5e5e5;border-radius:16px;padding:10px 18px;margin:4px 0 14px;box-shadow:0 4px 0 #e5e5e5;background:#fff;color:#3c3c3c}
+.dl-nwg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.dl-nw{border:2px solid #e5e5e5;border-radius:16px;box-shadow:0 4px 0 #e5e5e5;padding:10px 12px;text-align:center;background:#fff}
+.dl-nw .e{display:block;font-size:2.2rem}
+.dl-nw b{display:block;font-size:1.1rem;color:#3c3c3c}
+.dl-nw small{display:block;color:#777;font-size:.9rem}
 .dl-line{min-height:3.2rem;border-top:2px solid #e5e5e5;border-bottom:2px solid #e5e5e5;padding:10px 4px;font-size:1.25rem;font-weight:700;margin:8px 0 14px;color:#3c3c3c}
 .st-key-dl_opts div[data-testid="stHorizontalBlock"],.st-key-dl_tiles div[data-testid="stHorizontalBlock"],.st-key-dl_match div[data-testid="stHorizontalBlock"],.st-key-dl_act div[data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;gap:.6rem !important}
 .st-key-dl_opts div[data-testid="stColumn"],.st-key-dl_opts div[data-testid="column"],.st-key-dl_tiles div[data-testid="stColumn"],.st-key-dl_tiles div[data-testid="column"],.st-key-dl_match div[data-testid="stColumn"],.st-key-dl_match div[data-testid="column"],.st-key-dl_act div[data-testid="stColumn"],.st-key-dl_act div[data-testid="column"]{min-width:0 !important;flex:1 1 0 !important;width:auto !important}
@@ -51531,6 +51645,14 @@ def play():
     t = q["t"]
     rk = f"{r['rid']}_{r['i']}"
     st.markdown(_LESSON_CSS, unsafe_allow_html=True)
+    if r.get("intro") and not r.get("seen"):
+        st.button("✕", key="dl_quit", on_click=_quit, help="Dersten çık")
+        st.markdown("<div class='dl-q'>🆕 Yeni kelimeler</div><div style='color:#777;margin-bottom:8px'>Önce bu kelimelere bak; sonra derste kullanacaksın.</div>", unsafe_allow_html=True)
+        cards = "".join(f"<div class='dl-nw'><span class='e'>{e or '🔤'}</span><b>{html.escape(a)}</b><small>{html.escape(b)}</small></div>" for a, b, e in r["intro"])
+        st.markdown(f"<div class='dl-nwg'>{cards}</div>", unsafe_allow_html=True)
+        _say_many(r["intro"], lang, key=r["rid"])
+        st.button("Başla", key="dl_nextok_intro", use_container_width=True, on_click=_seen)
+        return
     with st.container(key="dl_head"):
         top = st.columns([1, 6, 2])
         with top[0]:
@@ -51551,6 +51673,9 @@ def play():
     elif t == "listen":
         st.markdown("<div class='dl-q'>Duyduğunu seç</div>", unsafe_allow_html=True)
         _say(q["say"], lang, label="🔊 Dinle", key=rk)
+    elif t == "pic":
+        st.markdown("<div class='dl-q'>Hangisi bu?</div>", unsafe_allow_html=True)
+        st.markdown("<div class='dl-w' style='font-size:4.2rem;line-height:1.1;padding:12px 28px'>" + q["emoji"] + "</div>", unsafe_allow_html=True)
     elif t == "fill":
         st.markdown("<div class='dl-q'>Boşluğu doldur</div>", unsafe_allow_html=True)
         st.markdown(wb.format(html.escape(q["cloze"])), unsafe_allow_html=True)
@@ -51567,7 +51692,7 @@ def play():
     else:
         st.markdown("<div class='dl-q'>Bunu " + ("Almancaya" if lang == "de" else "İngilizceye") + " çevir</div>", unsafe_allow_html=True)
         st.markdown(wb.format(html.escape(q["prompt"])), unsafe_allow_html=True)
-    if t in ("mc_tr", "mc_tg", "listen", "fill", "tf"):
+    if t in ("mc_tr", "mc_tg", "listen", "fill", "tf", "pic"):
         with st.container(key="dl_opts"):
             for r0 in range(0, len(q["opts"]), 2):
                 cols = st.columns(2)
