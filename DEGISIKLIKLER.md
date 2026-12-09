@@ -770,3 +770,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Yeni alıştırma "Bu kelime nasıl okunur?" (Almanca; kural tabanlı yaklaşık Türkçe okunuş, ör. Schule → şule). Her derste 1 sesli söyleme, Almancada 1 okunuş sorusu.
 - Test: tools/tests/test_dualingo.py (speak/pron kontrolleri) geçiyor.
 - Dualingo her açılışta dil seçimini sorar (Almanca/İngilizce); seçilen dille devam edilir; ana ekranda 'Dili değiştir' düğmesi.
+- Dualingo seviyeler: A1'den sonra A2 (16), B1 (16), B2 (12) ünite; her dilde 76 ünite, ~1000 kelime. Yolda seviye başlıkları, yanlış şıklar aynı seviyeden.
