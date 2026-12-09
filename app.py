@@ -50935,12 +50935,82 @@ _EN = [
     ("yer", "🏙️", "Şehir ve Yerler", "city=şehir;house=ev;park=park;street=cadde;station=gar;cinema=sinema;market=pazar;hospital=hastane;left=sol;right=sağ",
      "Where is the station?|Gar nerede?;;The park is next to the school.|Park okulun yanında.;;I live in the city.|Şehirde oturuyorum.;;Turn right.|Sağa dön."),
 ]
+# ---- ek kelime/cümleler (eski ünitelere) ve yeni üniteler
+_EX_DE = {
+    "selam": ("Willkommen=Hoş geldin;Entschuldigung=Affedersiniz;Gern geschehen=Rica ederim;Bis morgen=Yarın görüşürüz;Viel Glück=Bol şans;Herzlichen Glückwunsch=Tebrikler",
+              "Freut mich!|Memnun oldum!;;Bis bald!|Yakında görüşürüz!;;Entschuldigung, wie bitte?|Pardon, efendim?"),
+    "aile": ("der Sohn=oğul;die Tochter=kız evlat;der Cousin=amca/dayı oğlu;die Cousine=amca/dayı kızı;der Enkel=torun;die Großeltern=büyükanne ve büyükbaba",
+             "Mein Opa ist alt.|Dedem yaşlı.;;Wir sind eine Familie.|Biz bir aileyiz.;;Meine Schwester ist klein.|Kız kardeşim küçük."),
+    "yemek": ("die Butter=tereyağı;der Zucker=şeker;das Salz=tuz;die Banane=muz;die Tomate=domates;der Saft=meyve suyu",
+              "Ich habe Hunger.|Acıktım.;;Ich habe Durst.|Susadım.;;Das schmeckt gut.|Bu lezzetli."),
+    "renk": ("orange=turuncu;braun=kahverengi;grau=gri;rosa=pembe;vier=dört;fünf=beş",
+             "Die Blume ist gelb.|Çiçek sarı.;;Ich habe fünf Finger.|Beş parmağım var.;;Die Katze ist schwarz.|Kedi siyah."),
+    "hayvan": ("das Schwein=domuz;die Ente=ördek;der Bär=ayı;der Affe=maymun;der Elefant=fil;die Schlange=yılan",
+               "Der Elefant ist groß.|Fil büyük.;;Die Kuh gibt Milch.|İnek süt verir.;;Ich mag Tiere.|Hayvanları severim."),
+    "okul": ("die Klasse=sınıf;die Hausaufgabe=ev ödevi;die Prüfung=sınav;das Lineal=cetvel;der Radiergummi=silgi;die Note=not",
+             "Ich habe viele Hausaufgaben.|Çok ödevim var.;;Die Prüfung ist morgen.|Sınav yarın.;;Wir sind in der Klasse.|Sınıftayız."),
+    "gun": ("arbeiten=çalışmak;laufen=koşmak;kaufen=satın almak;wohnen=oturmak;schreiben=yazmak;sehen=görmek",
+            "Ich schreibe einen Brief.|Bir mektup yazıyorum.;;Sie wohnt in Berlin.|O Berlin'de oturuyor.;;Wir kaufen Brot.|Ekmek alıyoruz."),
+    "yer": ("die Apotheke=eczane;die Bank=banka;die Brücke=köprü;das Café=kafe;das Museum=müze;der Flughafen=havalimanı",
+            "Das Museum ist groß.|Müze büyük.;;Wo ist die Apotheke?|Eczane nerede?;;Das Café ist neben der Bank.|Kafe bankanın yanında."),
+}
+_EX_EN = {
+    "selam": ("Welcome=Hoş geldin;Excuse me=Affedersiniz;You're welcome=Rica ederim;See you tomorrow=Yarın görüşürüz;Good luck=Bol şans;Congratulations=Tebrikler",
+              "Nice to meet you.|Memnun oldum.;;See you soon.|Yakında görüşürüz.;;Excuse me, please.|Affedersiniz, lütfen."),
+    "aile": ("son=oğul;daughter=kız evlat;cousin=kuzen;uncle=amca / dayı;aunt=hala / teyze;grandparents=büyükanne ve büyükbaba",
+             "My grandfather is old.|Dedem yaşlı.;;We are a family.|Biz bir aileyiz.;;My sister is small.|Kız kardeşim küçük."),
+    "yemek": ("butter=tereyağı;sugar=şeker;salt=tuz;banana=muz;tomato=domates;juice=meyve suyu",
+              "I am hungry.|Acıktım.;;I am thirsty.|Susadım.;;This tastes good.|Bu lezzetli."),
+    "renk": ("orange=turuncu;brown=kahverengi;grey=gri;pink=pembe;four=dört;five=beş",
+             "The flower is yellow.|Çiçek sarı.;;I have five fingers.|Beş parmağım var.;;The cat is black.|Kedi siyah."),
+    "hayvan": ("pig=domuz;duck=ördek;bear=ayı;monkey=maymun;elephant=fil;snake=yılan",
+               "The elephant is big.|Fil büyük.;;The cow gives milk.|İnek süt verir.;;I like animals.|Hayvanları severim."),
+    "okul": ("class=sınıf;homework=ev ödevi;exam=sınav;ruler=cetvel;eraser=silgi;student=öğrenci",
+             "I have a lot of homework.|Çok ödevim var.;;The exam is tomorrow.|Sınav yarın.;;We are in the class.|Sınıftayız."),
+    "gun": ("work=çalışmak;run=koşmak;buy=satın almak;live=yaşamak;write=yazmak;see=görmek",
+            "I write a letter.|Bir mektup yazıyorum.;;She lives in London.|O Londra'da yaşıyor.;;We buy bread.|Ekmek alıyoruz."),
+    "yer": ("pharmacy=eczane;bank=banka;bridge=köprü;cafe=kafe;museum=müze;airport=havalimanı",
+            "The museum is big.|Müze büyük.;;Where is the pharmacy?|Eczane nerede?;;The cafe is next to the bank.|Kafe bankanın yanında."),
+}
+_DE += [
+    ("vucut", "🧍", "Vücut", "der Kopf=baş;die Hand=el;der Fuß=ayak;das Auge=göz;die Nase=burun;der Mund=ağız;das Ohr=kulak;das Haar=saç;der Arm=kol;das Bein=bacak;der Finger=parmak;der Rücken=sırt",
+     "Ich habe zwei Augen.|İki gözüm var.;;Mein Kopf tut weh.|Başım ağrıyor.;;Er hat große Hände.|Onun büyük elleri var.;;Wasch dir die Hände.|Ellerini yıka.;;Sie hat lange Haare.|Onun uzun saçları var.;;Ich putze mir die Zähne.|Dişlerimi fırçalıyorum."),
+    ("giysi", "👕", "Giysiler", "das T-Shirt=tişört;die Hose=pantolon;das Kleid=elbise;der Schuh=ayakkabı;die Jacke=ceket;die Mütze=bere / şapka;der Pullover=kazak;der Rock=etek;die Socke=çorap;der Mantel=palto;der Schal=atkı;der Handschuh=eldiven",
+     "Ich trage eine Jacke.|Ceket giyiyorum.;;Die Hose ist neu.|Pantolon yeni.;;Mir ist kalt.|Üşüyorum.;;Das Kleid ist schön.|Elbise güzel.;;Wo sind meine Schuhe?|Ayakkabılarım nerede?;;Der Pullover ist warm.|Kazak sıcak."),
+    ("hava", "☀️", "Hava ve Mevsimler", "die Sonne=güneş;der Regen=yağmur;der Schnee=kar;der Wind=rüzgâr;die Wolke=bulut;warm=ılık;kalt=soğuk;heiß=çok sıcak;der Frühling=ilkbahar;der Sommer=yaz;der Herbst=sonbahar;der Winter=kış",
+     "Die Sonne scheint.|Güneş parlıyor.;;Es regnet heute.|Bugün yağmur yağıyor.;;Im Winter ist es kalt.|Kışın hava soğuk.;;Im Sommer gehe ich schwimmen.|Yazın yüzmeye giderim.;;Es schneit.|Kar yağıyor.;;Wie ist das Wetter?|Hava nasıl?"),
+    ("meslek", "👩‍⚕️", "Meslekler", "der Koch=aşçı;der Polizist=polis;der Pilot=pilot;der Bäcker=fırıncı;der Fahrer=şoför;der Bauer=çiftçi;die Krankenschwester=hemşire;der Verkäufer=satıcı;der Ingenieur=mühendis;der Maler=ressam;der Arzt=doktor;der Zahnarzt=diş hekimi",
+     "Mein Vater ist Arzt.|Babam doktor.;;Er arbeitet als Koch.|Aşçı olarak çalışıyor.;;Was bist du von Beruf?|Mesleğin nedir?;;Ich möchte Pilot werden.|Pilot olmak istiyorum.;;Die Polizistin hilft uns.|Polis bize yardım ediyor.;;Der Bäcker backt Brot.|Fırıncı ekmek pişiriyor."),
+    ("zaman", "📅", "Gün ve Aylar", "Montag=Pazartesi;Dienstag=Salı;Mittwoch=Çarşamba;Donnerstag=Perşembe;Freitag=Cuma;Samstag=Cumartesi;Sonntag=Pazar;der Januar=Ocak;der Mai=Mayıs;der Juli=Temmuz;der Oktober=Ekim;der Dezember=Aralık",
+     "Heute ist Montag.|Bugün pazartesi.;;Am Sonntag schlafe ich lange.|Pazar günü uzun uyurum.;;Mein Geburtstag ist im Mai.|Doğum günüm mayısta.;;Der Dezember ist kalt.|Aralık soğuk.;;Wann hast du Geburtstag?|Doğum günün ne zaman?;;Freitag gehe ich ins Kino.|Cuma sinemaya giderim."),
+    ("ev", "🏠", "Ev ve Eşyalar", "die Küche=mutfak;das Zimmer=oda;das Bett=yatak;der Stuhl=sandalye;der Teppich=halı;das Fenster=pencere;die Tür=kapı;die Lampe=lamba;der Schrank=dolap;das Sofa=kanepe;der Garten=bahçe;die Treppe=merdiven",
+     "Das Bett ist weich.|Yatak yumuşak.;;Die Lampe ist an.|Lamba açık.;;Mach bitte das Fenster zu.|Lütfen pencereyi kapat.;;Wir essen in der Küche.|Mutfakta yemek yiyoruz.;;Die Katze sitzt auf dem Sofa.|Kedi kanepede oturuyor.;;Ich habe ein Zimmer.|Bir odam var."),
+]
+_EN += [
+    ("vucut", "🧍", "Vücut", "head=baş;hand=el;foot=ayak;eye=göz;nose=burun;mouth=ağız;ear=kulak;hair=saç;arm=kol;leg=bacak;finger=parmak;back=sırt",
+     "I have two eyes.|İki gözüm var.;;My head hurts.|Başım ağrıyor.;;He has big hands.|Onun büyük elleri var.;;Wash your hands.|Ellerini yıka.;;She has long hair.|Onun uzun saçları var.;;I brush my teeth.|Dişlerimi fırçalıyorum."),
+    ("giysi", "👕", "Giysiler", "T-shirt=tişört;trousers=pantolon;dress=elbise;shoe=ayakkabı;jacket=ceket;hat=şapka;sweater=kazak;skirt=etek;sock=çorap;coat=palto;scarf=atkı;glove=eldiven",
+     "I wear a jacket.|Ceket giyiyorum.;;The trousers are new.|Pantolon yeni.;;I am cold.|Üşüyorum.;;The dress is beautiful.|Elbise güzel.;;Where are my shoes?|Ayakkabılarım nerede?;;The sweater is warm.|Kazak sıcak."),
+    ("hava", "☀️", "Hava ve Mevsimler", "sun=güneş;rain=yağmur;snow=kar;wind=rüzgâr;cloud=bulut;warm=ılık;cold=soğuk;hot=çok sıcak;spring=ilkbahar;summer=yaz;autumn=sonbahar;winter=kış",
+     "The sun is shining.|Güneş parlıyor.;;It rains today.|Bugün yağmur yağıyor.;;It is cold in winter.|Kışın hava soğuk.;;I swim in summer.|Yazın yüzerim.;;It is snowing.|Kar yağıyor.;;How is the weather?|Hava nasıl?"),
+    ("meslek", "👩‍⚕️", "Meslekler", "cook=aşçı;police officer=polis;pilot=pilot;baker=fırıncı;driver=şoför;farmer=çiftçi;nurse=hemşire;shop assistant=tezgâhtar;engineer=mühendis;painter=ressam;doctor=doktor;dentist=diş hekimi",
+     "My father is a doctor.|Babam doktor.;;He works as a cook.|Aşçı olarak çalışıyor.;;What do you do?|Mesleğin nedir?;;I want to be a pilot.|Pilot olmak istiyorum.;;The police officer helps us.|Polis bize yardım ediyor.;;The baker makes bread.|Fırıncı ekmek yapar."),
+    ("zaman", "📅", "Gün ve Aylar", "Monday=Pazartesi;Tuesday=Salı;Wednesday=Çarşamba;Thursday=Perşembe;Friday=Cuma;Saturday=Cumartesi;Sunday=Pazar;January=Ocak;May=Mayıs;July=Temmuz;October=Ekim;December=Aralık",
+     "Today is Monday.|Bugün pazartesi.;;I sleep late on Sunday.|Pazar günü geç uyurum.;;My birthday is in May.|Doğum günüm mayısta.;;December is cold.|Aralık soğuk.;;When is your birthday?|Doğum günün ne zaman?;;I go to the cinema on Friday.|Cuma günü sinemaya giderim."),
+    ("ev", "🏠", "Ev ve Eşyalar", "kitchen=mutfak;room=oda;bed=yatak;chair=sandalye;carpet=halı;window=pencere;door=kapı;lamp=lamba;wardrobe=dolap;sofa=kanepe;garden=bahçe;stairs=merdiven",
+     "The bed is soft.|Yatak yumuşak.;;The lamp is on.|Lamba açık.;;Please close the window.|Lütfen pencereyi kapat.;;We eat in the kitchen.|Mutfakta yemek yiyoruz.;;The cat is on the sofa.|Kedi kanepede.;;I have a room.|Bir odam var."),
+]
 RAW = {"de": _DE, "en": _EN}
+_EX = {"de": _EX_DE, "en": _EX_EN}
+_ART = {"der", "die", "das", "a", "an", "the", "to"}
 
 
 def _parse(lang):
     out = []
     for uid, ico, ad, w, s in RAW[lang]:
+        if uid in _EX[lang]:
+            w = w + ";" + _EX[lang][uid][0]
+            s = s + ";;" + _EX[lang][uid][1]
         words = [tuple(x.split("=", 1)) for x in w.split(";")]
         sents = [tuple(x.split("|", 1)) for x in s.split(";;")]
         out.append({"id": uid, "ico": ico, "ad": ad, "words": words, "sents": sents})
@@ -50964,41 +51034,114 @@ def _opts(correct, pool, n=4):
     return o
 
 
+def _core(word):
+    """Artikelsiz çekirdek: 'der Hund' -> 'Hund'."""
+    p = word.split()
+    return " ".join(p[1:]) if len(p) > 1 and p[0].lower() in _ART else word
+
+
+def _fill_q(u, lang, sent):
+    a, b = sent
+    toks = a.rstrip(".?!").split()
+    cont = {norm(_core(w)): _core(w) for w, _t in u["words"]}
+    cand = [i for i, t in enumerate(toks) if norm(t) in cont]
+    if not cand:
+        return None
+    i = random.choice(cand)
+    ans = toks[i].strip(",")
+    pool = [v for v in cont.values() if norm(v) != norm(ans) and " " not in v]
+    if len(pool) < 3:
+        return None
+    cloze = " ".join(("____" if k == i else t) for k, t in enumerate(toks)) + a[len(a.rstrip(".?!")):]
+    return {"t": "fill", "prompt": b, "cloze": cloze, "opts": _opts(ans, pool), "ans": ans, "say_ans": a}
+
+
+_TEMPLATES = [
+    ["mc_tr", "mc_tr", "mc_tg", "listen", "fill", "fill", "tf", "build", "type", "match"],
+    ["mc_tg", "mc_tg", "mc_tr", "listen", "listen", "fill", "tf", "build", "type", "match"],
+    ["mc_tr", "mc_tg", "listen", "fill", "tf", "tf", "build", "build", "type", "match"],
+    ["mc_tr", "mc_tg", "mc_tg", "listen", "fill", "tf", "build", "type", "type", "match"],
+]
+
+
 def make_lesson(lang, ui, rnd=None):
-    """Bir ünite için 10 alıştırmalık ders: 3 çoktan seçmeli, 2 dinle, 2 cümle kur, 2 yaz, 1 eşleştirme."""
-    r = rnd or random
+    """Bir ünite için 10 alıştırmalık, her seferinde farklı ders (rastgele şablon, kelime ve cümle seçimi)."""
     st_ = random.getstate()
     if rnd is not None:
         random.setstate(rnd.getstate())
     try:
         u = UNITS[lang][ui]
         allw = [w for un in UNITS[lang] for w in un["words"]]
+        tr_pool = [b for _a, b in allw]
+        tg_pool = [a for a, _b in allw]
         w = list(u["words"])
         random.shuffle(w)
         s = list(u["sents"])
         random.shuffle(s)
-        tr_pool = [b for _a, b in allw]
-        tg_pool = [a for a, _b in allw]
+        wi = [0]
+        si = [0]
+
+        def nw():
+            x = w[wi[0] % len(w)]
+            wi[0] += 1
+            return x
+
+        def ns():
+            x = s[si[0] % len(s)]
+            si[0] += 1
+            return x
         qs = []
-        for a, b in w[:2]:
-            qs.append({"t": "mc_tr", "prompt": a, "say": a, "opts": _opts(b, [x for _y, x in u["words"]] + tr_pool), "ans": b})
-        for a, b in w[2:3]:
-            qs.append({"t": "mc_tg", "prompt": b, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a, "say_ans": a})
-        for a, b in w[3:5]:
-            qs.append({"t": "listen", "say": a, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a})
-        for a, b in s[:2]:
-            toks = a.rstrip(".?!").split()
-            ex = random.sample([t for sa, _sb in [p for un in UNITS[lang] for p in un["sents"]] for t in sa.rstrip(".?!").split() if t not in toks], 2)
-            bank = toks + ex
-            random.shuffle(bank)
-            qs.append({"t": "build", "prompt": b, "say": a, "bank": bank, "ans": " ".join(toks), "say_ans": a})
-        for a, b in w[5:7]:
-            qs.append({"t": "type", "prompt": b, "ans": a, "say_ans": a})
-        mp = w[7:10] + w[:2]
-        mp = [x for i, x in enumerate(mp) if norm(x[1]) not in {norm(y[1]) for y in mp[:i]}][:5]
-        right = list(range(len(mp)))
-        random.shuffle(right)
-        qs.append({"t": "match", "pairs": mp, "right": right, "ans": "; ".join(f"{a} = {b}" for a, b in mp)})
+        for t in random.choice(_TEMPLATES):
+            if t == "mc_tr":
+                a, b = nw()
+                qs.append({"t": "mc_tr", "prompt": a, "say": a, "opts": _opts(b, [x for _y, x in u["words"]] + tr_pool), "ans": b})
+            elif t == "mc_tg":
+                a, b = nw()
+                qs.append({"t": "mc_tg", "prompt": b, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a, "say_ans": a})
+            elif t == "listen":
+                a, b = nw()
+                qs.append({"t": "listen", "say": a, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a})
+            elif t == "tf":
+                a, b = nw()
+                ok = random.random() < 0.5
+                shown = b
+                if not ok:
+                    shown = random.choice([y for _x, y in u["words"] if norm(y) != norm(b)])
+                qs.append({"t": "tf", "prompt": f"“{a}” = “{shown}”", "say": a, "opts": ["Doğru", "Yanlış"], "ans": "Doğru" if ok else "Yanlış",
+                           "info": f"{a} = {b}", "say_ans": a})
+            elif t == "fill":
+                q = None
+                for _ in range(len(s)):
+                    q = _fill_q(u, lang, ns())
+                    if q:
+                        break
+                if q is None:
+                    a, b = nw()
+                    q = {"t": "mc_tr", "prompt": a, "say": a, "opts": _opts(b, [x for _y, x in u["words"]] + tr_pool), "ans": b}
+                qs.append(q)
+            elif t == "build":
+                a, b = ns()
+                toks = a.rstrip(".?!").split()
+                ex = random.sample([x for sa, _sb in [p for un in UNITS[lang] for p in un["sents"]] for x in sa.rstrip(".?!").split() if x not in toks], 2)
+                bank = toks + ex
+                random.shuffle(bank)
+                qs.append({"t": "build", "prompt": b, "say": a, "bank": bank, "ans": " ".join(toks), "say_ans": a})
+            elif t == "type":
+                a, b = nw()
+                qs.append({"t": "type", "prompt": b, "ans": a, "say_ans": a})
+            else:
+                mp = []
+                seen = set()
+                for a, b in w:
+                    if norm(b) not in seen:
+                        seen.add(norm(b))
+                        mp.append((a, b))
+                    if len(mp) == 5:
+                        break
+                random.shuffle(mp)
+                right = list(range(len(mp)))
+                random.shuffle(right)
+                qs.append({"t": "match", "pairs": mp, "right": right, "ans": "; ".join(f"{a} = {b}" for a, b in mp)})
         random.shuffle(qs)
         return qs
     finally:
@@ -51408,6 +51551,14 @@ def play():
     elif t == "listen":
         st.markdown("<div class='dl-q'>Duyduğunu seç</div>", unsafe_allow_html=True)
         _say(q["say"], lang, label="🔊 Dinle", key=rk)
+    elif t == "fill":
+        st.markdown("<div class='dl-q'>Boşluğu doldur</div>", unsafe_allow_html=True)
+        st.markdown(wb.format(html.escape(q["cloze"])), unsafe_allow_html=True)
+        st.caption("Anlamı: " + q["prompt"])
+    elif t == "tf":
+        st.markdown("<div class='dl-q'>Doğru mu, yanlış mı?</div>", unsafe_allow_html=True)
+        st.markdown(wb.format(html.escape(q["prompt"])), unsafe_allow_html=True)
+        _say(q["say"], lang, key=rk)
     elif t == "match":
         st.markdown("<div class='dl-q'>Eşleşen çiftleri bul</div>", unsafe_allow_html=True)
     elif t == "build":
@@ -51416,7 +51567,7 @@ def play():
     else:
         st.markdown("<div class='dl-q'>Bunu " + ("Almancaya" if lang == "de" else "İngilizceye") + " çevir</div>", unsafe_allow_html=True)
         st.markdown(wb.format(html.escape(q["prompt"])), unsafe_allow_html=True)
-    if t in ("mc_tr", "mc_tg", "listen"):
+    if t in ("mc_tr", "mc_tg", "listen", "fill", "tf"):
         with st.container(key="dl_opts"):
             for r0 in range(0, len(q["opts"]), 2):
                 cols = st.columns(2)
@@ -51468,7 +51619,7 @@ def play():
         if fb["ok"]:
             st.markdown(f"<div class='dl-fb ok'><b>{'Harika!' if t != 'match' else 'Hepsini eşleştirdin!'}</b></div>", unsafe_allow_html=True)
         else:
-            st.markdown(f"<div class='dl-fb bad'><b>Doğru cevap:</b><small>{html.escape(str(q['ans']))}</small></div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='dl-fb bad'><b>Doğru cevap:</b><small>{html.escape(str(q['ans']))}" + (f" — doğrusu: {html.escape(q['info'])}" if q.get("info") else "") + "</small></div>", unsafe_allow_html=True)
         if "say_ans" in q:
             _say(q["say_ans"], lang, label="🔊 Doğru cevabı dinle", key="a" + rk)
         st.button("Devam", key=f"dl_next{'ok' if fb['ok'] else 'bad'}{rk}", use_container_width=True, on_click=_next)

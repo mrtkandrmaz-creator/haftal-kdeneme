@@ -759,3 +759,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Dualingo: çoktan seçmeli/dinle şıkları 2'li (2×2), cümle kutucukları 3'lü sıralarla yan yana; telefonda alt alta düşmez.
 - Dualingo ders ekranı Duolingo görünümüne yaklaştırıldı: ✕ + yeşil ilerleme çubuğu + ❤️ sayacı, beyaz 3B şık kartları (doğru yeşil, yanlış kırmızı, seçili mavi), büyük yeşil 'Kontrol et/Devam' düğmesi (yanlışta kırmızı), yeşil/kırmızı geri bildirim paneli, ders sonu XP-doğruluk-seri kartları.
 - Dualingo: günlük XP hedefi kaldırıldı (kullanıcı isteği).
+- Dualingo çeşitlilik: 8 → 14 ünite (yeni: Vücut, Giysiler, Hava ve Mevsimler, Meslekler, Gün ve Aylar, Ev ve Eşyalar); eski ünitelere +6 kelime +3 cümle (üniteler 12-16 kelime / 6-7 cümle); iki yeni alıştırma türü: boşluk doldur (cümleden kelime) ve doğru/yanlış; her ders 4 şablondan rastgele seçilir ve kelimeler her seferinde farklı karışır.

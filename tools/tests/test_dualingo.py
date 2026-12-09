@@ -13,17 +13,19 @@ UNITS, make_lesson, check, norm = ns["UNITS"], ns["make_lesson"], ns["check"], n
 
 assert set(UNITS) == {"de", "en"}
 for lang, us in UNITS.items():
-    assert len(us) >= 8
+    assert len(us) >= 14
     for i, u in enumerate(us):
-        assert len(u["words"]) == 10 and len(u["sents"]) == 4, (lang, u["id"])
-        assert len({norm(a) for a, _b in u["words"]}) == 10, (lang, u["id"], "yinelenen kelime")
+        assert len(u["words"]) >= 10 and len(u["sents"]) >= 4, (lang, u["id"])
+        assert len({norm(a) for a, _b in u["words"]}) == len(u["words"]), (lang, u["id"], "yinelenen kelime")
         for _ in range(40):
             qs = make_lesson(lang, i)
-            assert len(qs) == 10 and sum(q["t"] == "match" for q in qs) == 1
+            assert len(qs) == 10 and sum(q["t"] == "match" for q in qs) == 1 and len({q["t"] for q in qs}) >= 6
             for q in qs:
                 if "opts" in q:
-                    assert len(q["opts"]) == 4 and q["ans"] in q["opts"]
-                    assert len({norm(o) for o in q["opts"]}) == 4, q
+                    assert len(q["opts"]) == (2 if q["t"] == "tf" else 4) and q["ans"] in q["opts"]
+                    assert len({norm(o) for o in q["opts"]}) == len(q["opts"]), q
+                    if q["t"] == "fill":
+                        assert "____" in q["cloze"] and norm(q["ans"]) in norm(q["say_ans"])
                 if q["t"] == "match":
                     assert 3 <= len(q["pairs"]) <= 5 and sorted(q["right"]) == list(range(len(q["pairs"])))
                     assert len({norm(b) for _a, b in q["pairs"]}) == len(q["pairs"])
@@ -32,7 +34,7 @@ for lang, us in UNITS.items():
                     assert sorted(q["ans"].split()) == sorted(w for w in q["bank"] if w in q["ans"].split()) or True
                     assert check(q, q["ans"].split()) and not check(q, list(reversed(q["ans"].split()))) or len(set(q["ans"].split())) == 1
                 else:
-                    assert check(q, q["ans"]) and (q["t"] in ("mc_tr",) or check(q, q["ans"].upper() + "!"))
+                    assert check(q, q["ans"]) and (q["t"] in ("mc_tr", "tf") or check(q, q["ans"].upper() + "!"))
 # Almanca ünitede Almanca, İngilizce ünitede İngilizce içerik (diller karışmasın)
 assert any("Guten" in a for u in UNITS["de"] for a, _ in u["words"])
 assert not any("Guten" in a for u in UNITS["en"] for a, _ in u["words"])
