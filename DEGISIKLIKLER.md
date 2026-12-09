@@ -762,3 +762,10 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Dualingo çeşitlilik: 8 → 14 ünite (yeni: Vücut, Giysiler, Hava ve Mevsimler, Meslekler, Gün ve Aylar, Ev ve Eşyalar); eski ünitelere +6 kelime +3 cümle (üniteler 12-16 kelime / 6-7 cümle); iki yeni alıştırma türü: boşluk doldur (cümleden kelime) ve doğru/yanlış; her ders 4 şablondan rastgele seçilir ve kelimeler her seferinde farklı karışır.
 - Dualingo: 'Almanca isimlerde artikeli de yaz' uyarısı İngilizce derslerde de görünüyordu; yalnız Almanca derslerde gösteriliyor.
 - Dualingo kelime odaklı genişleme: 14 → 24 ünite (+Sayılar, Sıfatlar, Duygular, Ulaşım, Meyve-Sebze, Eşyalar-Teknoloji, Doğa, Spor-Hobi, Alışveriş, Yerler-Yönler); her dilde 340 kelime, 132 cümle. Duolingo gibi: ders başında 'Yeni kelimeler' kartı (emoji + okunuş 🔊) ve resimli alıştırma 'Hangisi bu?' (emojiden kelimeyi seç; ~200 kelimenin emojisi var).
+
+## Dualingo: çok renkli tema, yeni üniteler, mikrofonla telaffuz (2026-12-09)
+- Renkler Duolingo gibi çok renkli: her 4 ünite bir bölüm (mor, mavi, yeşil, turuncu, pembe, turkuaz). Yol düğümleri, bölüm şeridi, "BAŞLA" balonu, ders ilerleme çubuğu ve Kontrol et/Devam düğmeleri bölümün rengini alır (ilk bölüm mor). Doğru cevap yeşil, yanlış kırmızı kalır.
+- Her dilde 8 yeni ünite (Zaman, Restoran, Sağlık, Doğadaki Hayvanlar, Fiiller 2, Tanışma, Okul 2, Bayram): 32 ünite, 452 kelime, 164 cümle; yeni emojiler.
+- Yeni alıştırma "Bunu sesli söyle": tarayıcı mikrofonu (SpeechRecognition) ile söylenen kelime hedefle karşılaştırılır; "Şimdi konuşamam" ile geçilebilir; desteklenmeyen tarayıcıda uyarı verir.
+- Yeni alıştırma "Bu kelime nasıl okunur?" (Almanca; kural tabanlı yaklaşık Türkçe okunuş, ör. Schule → şule). Her derste 1 sesli söyleme, Almancada 1 okunuş sorusu.
+- Test: tools/tests/test_dualingo.py (speak/pron kontrolleri) geçiyor.

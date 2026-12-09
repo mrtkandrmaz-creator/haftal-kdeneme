@@ -19,7 +19,7 @@ for lang, us in UNITS.items():
         assert len({norm(a) for a, _b in u["words"]}) == len(u["words"]), (lang, u["id"], "yinelenen kelime")
         for _ in range(40):
             qs = make_lesson(lang, i)
-            assert len(qs) == 10 and sum(q["t"] == "match" for q in qs) == 1 and len({q["t"] for q in qs}) >= 6
+            assert len(qs) == 10 and sum(q["t"] == "match" for q in qs) == 1 and len({q["t"] for q in qs}) >= 6 and sum(q["t"] == "speak" for q in qs) == 1
             for q in qs:
                 if "opts" in q:
                     assert len(q["opts"]) == (2 if q["t"] == "tf" else 4) and q["ans"] in q["opts"]
@@ -34,7 +34,10 @@ for lang, us in UNITS.items():
                     assert sorted(q["ans"].split()) == sorted(w for w in q["bank"] if w in q["ans"].split()) or True
                     assert check(q, q["ans"].split()) and not check(q, list(reversed(q["ans"].split()))) or len(set(q["ans"].split())) == 1
                 else:
-                    assert check(q, q["ans"]) and (q["t"] in ("mc_tr", "tf") or check(q, q["ans"].upper() + "!"))
+                    if q["t"] == "speak":
+                        assert q["word"] and q["tr"] and (lang == "en" or q["pron"])
+                        continue
+                    assert check(q, q["ans"]) and (q["t"] in ("mc_tr", "tf", "pron") or check(q, q["ans"].upper() + "!"))
 # Almanca ünitede Almanca, İngilizce ünitede İngilizce içerik (diller karışmasın)
 assert any("Guten" in a for u in UNITS["de"] for a, _ in u["words"])
 assert not any("Guten" in a for u in UNITS["en"] for a, _ in u["words"])

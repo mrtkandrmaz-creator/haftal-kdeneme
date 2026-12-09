@@ -51069,6 +51069,51 @@ _EMO = {
 def emo(tr):
     return _EMO.get(str(tr).casefold().strip(), "")
 
+_DE += [
+    ("saat", "⏰", "Zaman ve Saat", "die Stunde=saat (süre);die Minute=dakika;die Sekunde=saniye;der Tag=gün;die Woche=hafta;der Monat=ay (takvim);das Jahr=yıl;früh=erken;spät=geç;jetzt=şimdi;immer=her zaman;nie=asla;oft=sık sık;manchmal=bazen",
+     "Es ist spät.|Geç oldu.;;Ich komme jetzt.|Şimdi geliyorum.;;Ein Jahr hat zwölf Monate.|Bir yılda on iki ay var.;;Ich stehe früh auf.|Erken kalkarım."),
+    ("restoran", "🍽️", "Restoranda", "das Restaurant=restoran;die Speisekarte=menü;der Kellner=garson;die Rechnung=hesap;das Frühstück=kahvaltı;das Mittagessen=öğle yemeği;das Abendessen=akşam yemeği;die Pizza=pizza;der Kuchen=pasta / kek;das Eis=dondurma;der Kaffee=kahve;das Glas=bardak;die Gabel=çatal;der Löffel=kaşık",
+     "Die Rechnung, bitte.|Hesap lütfen.;;Ich möchte eine Pizza.|Bir pizza istiyorum.;;Das Eis schmeckt gut.|Dondurma lezzetli.;;Der Kellner bringt den Kaffee.|Garson kahveyi getiriyor."),
+    ("saglik", "🏥", "Sağlık", "die Gesundheit=sağlık;der Husten=öksürük;der Schnupfen=nezle;die Kopfschmerzen=baş ağrısı;das Pflaster=yara bandı;die Medizin=ilaç;die Spritze=iğne;der Zahn=diş;der Hals=boğaz;der Bauch=karın;die Grippe=grip;ausruhen=dinlenmek;der Verband=sargı;das Fieber=ateş",
+     "Ich habe Husten.|Öksürüğüm var.;;Du musst dich ausruhen.|Dinlenmen gerek.;;Mein Bauch tut weh.|Karnım ağrıyor.;;Nimm die Medizin.|İlacı al."),
+    ("hayvan2", "🦋", "Doğadaki Hayvanlar", "der Schmetterling=kelebek;die Biene=arı;die Ameise=karınca;der Frosch=kurbağa;der Wolf=kurt;der Fuchs=tilki;der Adler=kartal;die Schildkröte=kaplumbağa;der Delfin=yunus;der Hai=köpek balığı;das Kamel=deve;die Giraffe=zürafa;der Tiger=kaplan;das Krokodil=timsah",
+     "Die Biene fliegt.|Arı uçuyor.;;Der Wolf heult.|Kurt uluyor.;;Die Giraffe ist sehr groß.|Zürafa çok büyük.;;Ich sehe einen Adler.|Bir kartal görüyorum."),
+    ("fiil2", "🏃", "Fiiller 2", "öffnen=açmak;schließen=kapatmak;helfen=yardım etmek;fragen=sormak;antworten=cevaplamak;suchen=aramak;finden=bulmak;warten=beklemek;lachen=gülmek;weinen=ağlamak;tragen=taşımak;geben=vermek;nehmen=almak;zeigen=göstermek",
+     "Ich öffne die Tür.|Kapıyı açıyorum.;;Kannst du mir helfen?|Bana yardım edebilir misin?;;Ich suche meinen Schlüssel.|Anahtarımı arıyorum.;;Bitte warte hier.|Lütfen burada bekle."),
+    ("tanisma", "🤝", "Tanışma", "der Nachbar=komşu;der Gast=misafir;die Einladung=davet;die Party=parti;der Geburtstag=doğum günü;die Telefonnummer=telefon numarası;die Adresse=adres;die E-Mail=e-posta;der Vorname=ad;der Nachname=soyad;verheiratet=evli;ledig=bekâr;jung=genç;die Nationalität=uyruk",
+     "Wie ist deine Adresse?|Adresin nedir?;;Das ist mein Nachbar.|Bu benim komşum.;;Ich habe heute Geburtstag.|Bugün doğum günüm.;;Meine Telefonnummer ist neun drei.|Telefon numaram dokuz üç."),
+    ("okul2", "📚", "Okul 2", "das Wörterbuch=sözlük;die Bibliothek=kütüphane;die Schere=makas;der Kleber=yapıştırıcı;das Papier=kâğıt;der Bleistift=kurşun kalem;der Füller=dolma kalem;die Landkarte=harita;der Globus=küre;die Mathematik=matematik;die Geschichte=tarih;die Erdkunde=coğrafya;die Wissenschaft=bilim;die Kunst=sanat",
+     "Ich brauche eine Schere.|Bir makasa ihtiyacım var.;;Wir gehen in die Bibliothek.|Kütüphaneye gidiyoruz.;;Mathematik ist schwer.|Matematik zor.;;Ich suche das Wörterbuch.|Sözlüğü arıyorum."),
+    ("bayram", "🎉", "Bayram ve Kutlama", "das Fest=bayram / şenlik;die Hochzeit=düğün;die Kerze=mum;der Luftballon=balon;das Lied=şarkı;das Feuerwerk=havai fişek;der Wunsch=dilek;feiern=kutlamak;schenken=hediye etmek;das Lächeln=gülümseme;die Freude=sevinç;der Gruß=selam;die Süßigkeit=şekerleme;die Überraschung=sürpriz",
+     "Wir feiern heute.|Bugün kutluyoruz.;;Die Kinder lieben Süßigkeiten.|Çocuklar şekerleme sever.;;Ich schenke dir ein Buch.|Sana bir kitap hediye ediyorum.;;Das Feuerwerk ist schön.|Havai fişek güzel."),
+]
+_EN += [
+    ("saat", "⏰", "Zaman ve Saat", "hour=saat (süre);minute=dakika;second=saniye;day=gün;week=hafta;month=ay (takvim);year=yıl;early=erken;late=geç;now=şimdi;always=her zaman;never=asla;often=sık sık;sometimes=bazen",
+     "It is late.|Geç oldu.;;I am coming now.|Şimdi geliyorum.;;A year has twelve months.|Bir yılda on iki ay var.;;I get up early.|Erken kalkarım."),
+    ("restoran", "🍽️", "Restoranda", "restaurant=restoran;menu=menü;waiter=garson;bill=hesap;breakfast=kahvaltı;lunch=öğle yemeği;dinner=akşam yemeği;pizza=pizza;cake=pasta / kek;ice cream=dondurma;coffee=kahve;glass=bardak;fork=çatal;spoon=kaşık",
+     "The bill, please.|Hesap lütfen.;;I would like a pizza.|Bir pizza istiyorum.;;The ice cream is tasty.|Dondurma lezzetli.;;The waiter brings the coffee.|Garson kahveyi getiriyor."),
+    ("saglik", "🏥", "Sağlık", "health=sağlık;cough=öksürük;runny nose=burun akıntısı;headache=baş ağrısı;plaster=yara bandı;medicine=ilaç;injection=iğne;tooth=diş;throat=boğaz;stomach=karın;flu=grip;rest=dinlenmek;bandage=sargı;fever=ateş",
+     "I have a cough.|Öksürüğüm var.;;You must rest.|Dinlenmen gerek.;;My stomach hurts.|Karnım ağrıyor.;;Take the medicine.|İlacı al."),
+    ("hayvan2", "🦋", "Doğadaki Hayvanlar", "butterfly=kelebek;bee=arı;ant=karınca;frog=kurbağa;wolf=kurt;fox=tilki;eagle=kartal;turtle=kaplumbağa;dolphin=yunus;shark=köpek balığı;camel=deve;giraffe=zürafa;tiger=kaplan;crocodile=timsah",
+     "The bee flies.|Arı uçuyor.;;The wolf howls.|Kurt uluyor.;;The giraffe is very tall.|Zürafa çok uzun.;;I see an eagle.|Bir kartal görüyorum."),
+    ("fiil2", "🏃", "Fiiller 2", "begin=başlamak;finish=bitirmek;help=yardım etmek;ask=sormak;answer=cevaplamak;look for=aramak;find=bulmak;wait=beklemek;laugh=gülmek;cry=ağlamak;carry=taşımak;give=vermek;take=almak;show=göstermek",
+     "I begin the lesson.|Dersi başlatıyorum.;;Can you help me?|Bana yardım edebilir misin?;;I look for my key.|Anahtarımı arıyorum.;;Please wait here.|Lütfen burada bekle."),
+    ("tanisma", "🤝", "Tanışma", "neighbour=komşu;guest=misafir;invitation=davet;party=parti;birthday=doğum günü;phone number=telefon numarası;address=adres;email=e-posta;first name=ad;surname=soyad;married=evli;single=bekâr;young=genç;nationality=uyruk",
+     "What is your address?|Adresin nedir?;;This is my neighbour.|Bu benim komşum.;;Today is my birthday.|Bugün doğum günüm.;;My phone number is nine three.|Telefon numaram dokuz üç."),
+    ("okul2", "📚", "Okul 2", "dictionary=sözlük;library=kütüphane;scissors=makas;glue=yapıştırıcı;paper=kâğıt;pen=dolma kalem;map=harita;globe=küre;maths=matematik;history=tarih;geography=coğrafya;science=bilim;art=sanat;lesson=ders",
+     "I need scissors.|Makasa ihtiyacım var.;;We go to the library.|Kütüphaneye gidiyoruz.;;Maths is difficult.|Matematik zor.;;I look for the dictionary.|Sözlüğü arıyorum."),
+    ("bayram", "🎉", "Bayram ve Kutlama", "festival=bayram / şenlik;wedding=düğün;candle=mum;balloon=balon;song=şarkı;fireworks=havai fişek;wish=dilek;celebrate=kutlamak;smile=gülümseme;joy=sevinç;greeting=selam;sweets=şekerleme;holiday=tatil;surprise=sürpriz",
+     "We celebrate today.|Bugün kutluyoruz.;;Children love sweets.|Çocuklar şekerleme sever.;;I give you a book.|Sana bir kitap veriyorum.;;The fireworks are beautiful.|Havai fişek güzel."),
+]
+_EMO.update({
+    "restoran": "🍽️", "menü": "📋", "garson": "🤵", "hesap": "🧾", "kahvaltı": "🥐", "öğle yemeği": "🥪", "akşam yemeği": "🍝", "pizza": "🍕", "pasta / kek": "🍰", "dondurma": "🍦", "kahve": "☕", "bardak": "🥤", "çatal": "🍴", "kaşık": "🥄",
+    "öksürük": "🤧", "nezle": "🤧", "burun akıntısı": "🤧", "baş ağrısı": "🤕", "yara bandı": "🩹", "ilaç": "💊", "iğne": "💉", "diş": "🦷", "grip": "🤒", "ateş": "🌡️", "sağlık": "❤️‍🩹", "dinlenmek": "🛌",
+    "kelebek": "🦋", "arı": "🐝", "karınca": "🐜", "kurbağa": "🐸", "kurt": "🐺", "tilki": "🦊", "kartal": "🦅", "kaplumbağa": "🐢", "yunus": "🐬", "köpek balığı": "🦈", "deve": "🐫", "zürafa": "🦒", "kaplan": "🐯", "timsah": "🐊",
+    "doğum günü": "🎂", "telefon numarası": "📞", "adres": "📍", "e-posta": "📧", "parti": "🥳", "sözlük": "📘", "kütüphane": "📚", "makas": "✂️", "kâğıt": "📄", "dolma kalem": "🖋️", "harita": "🗺️", "küre": "🌍", "matematik": "➕",
+    "tarih": "🏺", "coğrafya": "🌎", "bilim": "🔬", "sanat": "🖼️", "bayram / şenlik": "🎊", "düğün": "💒", "mum": "🕯️", "balon": "🎈", "şarkı": "🎶", "havai fişek": "🎆", "dilek": "🌠", "kutlamak": "🎉", "gülümseme": "🙂",
+    "şekerleme": "🍭", "tatil": "🏖️", "sürpriz": "🎁", "gülmek": "😂", "ağlamak": "😭", "aramak": "🔍", "bulmak": "🔎", "yardım etmek": "🤝", "ders": "📓",
+})
+
 RAW = {"de": _DE, "en": _EN}
 _EX = {"de": _EX_DE, "en": _EX_EN}
 _ART = {"der", "die", "das", "a", "an", "the", "to"}
@@ -51126,11 +51171,38 @@ def _fill_q(u, lang, sent):
 
 
 _TEMPLATES = [
-    ["pic", "pic", "mc_tr", "listen", "fill", "fill", "tf", "build", "type", "match"],
-    ["mc_tg", "pic", "mc_tr", "listen", "listen", "fill", "tf", "build", "type", "match"],
-    ["pic", "mc_tg", "listen", "fill", "tf", "tf", "build", "build", "type", "match"],
-    ["mc_tr", "pic", "pic", "listen", "fill", "tf", "build", "type", "type", "match"],
+    ["pic", "speak", "mc_tr", "listen", "fill", "pron", "tf", "build", "type", "match"],
+    ["mc_tg", "pic", "pron", "listen", "speak", "fill", "tf", "build", "type", "match"],
+    ["pic", "mc_tg", "listen", "fill", "tf", "speak", "build", "pron", "type", "match"],
+    ["mc_tr", "pic", "pron", "listen", "fill", "tf", "build", "type", "speak", "match"],
 ]
+
+
+def _pron_de(word):
+    """Almanca sözcüğün yaklaşık Türkçe okunuşu (kural tabanlı; 'okunuş ≈' olarak gösterilir)."""
+    out = []
+    for tok in _core(word).lower().replace("ß", "$").replace("ss", "$").split():
+        t = re.sub(r"^sp", "şp", tok)
+        t = re.sub(r"^st", "şt", t)
+        t = t.replace("tsch", "ç").replace("sch", "ş").replace("chs", "ks").replace("tion", "tsyon")
+        t = t.replace("ph", "f").replace("qu", "kv").replace("ck", "k").replace("tz", "ts")
+        t = re.sub(r"(ei|ai|ey|ay)", "ay", t)
+        t = re.sub(r"(eu|äu)", "oy", t)
+        t = t.replace("ie", "i").replace("ee", "e").replace("aa", "a").replace("oo", "o")
+        t = re.sub(r"([aeiouäöüy])h(?=[^aeiouäöüy]|$)", r"\1", t)
+        t = t.replace("ch", "h")
+        t = re.sub(r"(?<!t)z", "ts", t)
+        t = re.sub(r"(?<![şkpt])s(?=[aeiouäöüy])", "z", t).replace("$", "s")
+        t = t.replace("w", "§").replace("v", "f").replace("§", "v")
+        t = t.replace("j", "y").replace("ä", "e").replace("c", "k")
+        t = re.sub(r"er$", "ır", t)
+        t = re.sub(r"ig$", "iç", t)
+        t = re.sub(r"([bdfgklmnprt])\1", r"\1", t)
+        t = re.sub(r"b$", "p", t)
+        t = re.sub(r"d$", "t", t)
+        t = re.sub(r"g$", "k", t)
+        out.append(t)
+    return " ".join(out)
 
 
 def make_lesson(lang, ui, rnd=None):
@@ -51181,6 +51253,17 @@ def make_lesson(lang, ui, rnd=None):
             elif t == "listen":
                 a, b = nw()
                 qs.append({"t": "listen", "say": a, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a})
+            elif t == "speak":
+                a, b = nw()
+                qs.append({"t": "speak", "word": a, "tr": b, "say": a, "pron": _pron_de(a) if lang == "de" else ""})
+            elif t == "pron":
+                a, b = nw()
+                if lang != "de":
+                    qs.append({"t": "listen", "say": a, "opts": _opts(a, [x for x, _y in u["words"]] + tg_pool), "ans": a})
+                    continue
+                ra = _pron_de(a)
+                pool_ = [_pron_de(x) for x, _y in allw if norm(_pron_de(x)) != norm(ra)]
+                qs.append({"t": "pron", "prompt": a, "say": a, "opts": _opts(ra, pool_), "ans": ra, "say_ans": a, "info": f"{a} → {ra}"})
             elif t == "tf":
                 a, b = nw()
                 ok = random.random() < 0.5
@@ -51270,8 +51353,35 @@ _MATCH_CSS = """<style>
 </style>"""
 
 
+# Duolingo'daki gibi çok renkli bölümler: (ana renk, koyu gölge) — ilk renk mor
+_THEMES = [("#ce82ff", "#a568cc"), ("#1cb0f6", "#1899d6"), ("#58cc02", "#46a302"), ("#ff9600", "#cc7800"), ("#ff86d0", "#cd679f"), ("#00cd9c", "#00a67d")]
+
+
+def _theme(ui):
+    return 0 if ui < 0 else (ui // 4) % len(_THEMES)
+
+
+def _rgb(h):
+    return ",".join(str(int(h[i:i + 2], 16)) for i in (1, 3, 5))
+
+
+def _theme_css():
+    o = []
+    for i, (c, d) in enumerate(_THEMES):
+        o.append(f'[class*="st-key-dl_ucur{i}_"] button{{background:{c} !important;box-shadow:0 7px 0 {d} !important;animation:dlpulse{i} 1.8s infinite}}'
+                 f'[class*="st-key-dl_ucur{i}_"] button:active{{box-shadow:0 2px 0 {d} !important}}'
+                 f'@keyframes dlpulse{i}{{0%{{outline:0 solid rgba({_rgb(c)},.55);outline-offset:0}}70%{{outline:12px solid rgba({_rgb(c)},0);outline-offset:4px}}100%{{outline:0 solid rgba({_rgb(c)},0)}}}}'
+                 f'.dl-bub.t{i}{{color:{d}}}')
+    return "<style>" + "".join(o) + "</style>"
+
+
+def _lesson_theme(th):
+    c, d = _THEMES[th % len(_THEMES)]
+    return f"<style>.stApp{{--dl-c:{c};--dl-d:{d}}}</style>"
+
+
 _PATH_CSS = """<style>
-.dl-ban{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#58cc02,#3fa300);color:#fff;border-radius:18px;padding:14px 18px;margin:10px 0 14px;box-shadow:0 5px 0 #2f7d00}
+.dl-ban{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;border-radius:18px;padding:14px 18px;margin:10px 0 14px}
 .dl-ban small{display:block;opacity:.85;font-weight:700;letter-spacing:.06em}
 .dl-ban b{font-size:1.25rem}
 .dl-ban span{background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:.85rem;white-space:nowrap}
@@ -51283,16 +51393,13 @@ _PATH_CSS = """<style>
   transition:transform .12s ease, box-shadow .12s ease}
 .st-key-dl_path button p{font-size:1.9rem !important;margin:0 !important;line-height:1;color:#fff !important}
 .st-key-dl_path button:active:not(:disabled){transform:translateY(5px)}
-[class*="st-key-dl_ucur_"] button{background:#58cc02 !important;box-shadow:0 7px 0 #3d9100 !important;animation:dlpulse 1.8s infinite}
-[class*="st-key-dl_ucur_"] button:active{box-shadow:0 2px 0 #3d9100 !important}
 [class*="st-key-dl_udone_"] button{background:#ffc800 !important;box-shadow:0 7px 0 #c99700 !important}
 [class*="st-key-dl_udone_"] button:active{box-shadow:0 2px 0 #c99700 !important}
 [class*="st-key-dl_ugold_"] button{background:linear-gradient(145deg,#ffd84d,#ff9f1a) !important;box-shadow:0 7px 0 #c26a00 !important}
 [class*="st-key-dl_ugold_"] button:active{box-shadow:0 2px 0 #c26a00 !important}
 [class*="st-key-dl_ulock_"] button{background:#e5e5e5 !important;box-shadow:0 7px 0 #b7b7b7 !important;opacity:1 !important}
 [class*="st-key-dl_ulock_"] button p{color:#9a9a9a !important}
-@keyframes dlpulse{0%{outline:0 solid rgba(88,204,2,.55);outline-offset:0}70%{outline:12px solid rgba(88,204,2,0);outline-offset:4px}100%{outline:0 solid rgba(88,204,2,0)}}
-.dl-bub{position:relative;background:#fff;border:2px solid #d9d9d9;color:#58cc02;font-weight:800;font-size:.8rem;border-radius:12px;padding:3px 10px;margin:0 auto 10px;width:max-content;box-shadow:0 3px 0 #d9d9d9;animation:dlbob 1.4s ease-in-out infinite}
+.dl-bub{position:relative;background:#fff;border:2px solid #d9d9d9;font-weight:800;font-size:.8rem;border-radius:12px;padding:3px 10px;margin:0 auto 10px;width:max-content;box-shadow:0 3px 0 #d9d9d9;animation:dlbob 1.4s ease-in-out infinite}
 .dl-bub:after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fff;border-right:2px solid #d9d9d9;border-bottom:2px solid #d9d9d9;transform:translateX(-50%) rotate(45deg)}
 .dl-bubsp{height:34px}
 @keyframes dlbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -51412,11 +51519,12 @@ def home():
     st.progress(min(1.0, (xp % 100) / 100), text=f"Sonraki seviyeye {100 - xp % 100} XP")
     cr = p["crowns"].get(lang, {})
     units = dil.UNITS[lang]
-    st.markdown(_PATH_CSS, unsafe_allow_html=True)
+    st.markdown(_PATH_CSS + _theme_css(), unsafe_allow_html=True)
     opens = [k == 0 or int(cr.get(units[k - 1]["id"], 0)) >= 1 for k in range(len(units))]
     cur_i = next((k for k, u in enumerate(units) if opens[k] and int(cr.get(u["id"], 0)) < 1), None)
     ban = cur_i if cur_i is not None else len(units) - 1
-    st.markdown(f"<div class='dl-ban'><div><small>ÜNİTE {ban + 1} / {len(units)}</small><b>{units[ban]['ico']} {html.escape(units[ban]['ad'])}</b></div>"
+    bc, bd = _THEMES[_theme(ban)]
+    st.markdown(f"<div class='dl-ban' style='background:linear-gradient(135deg,{bc},{bd});box-shadow:0 5px 0 {bd}'><div><small>ÜNİTE {ban + 1} / {len(units)}</small><b>{units[ban]['ico']} {html.escape(units[ban]['ad'])}</b></div>"
                 f"<span>{len(units[ban]['words'])} kelime • {len(units[ban]['sents'])} cümle</span></div>", unsafe_allow_html=True)
     pos_pat = [2, 3, 4, 3, 2, 1, 0, 1]
     with st.container(key="dl_path"):
@@ -51426,11 +51534,11 @@ def home():
             cols = st.columns(5)
             with cols[pos_pat[k % len(pos_pat)]]:
                 if state == "cur":
-                    st.markdown("<div class='dl-bub'>BAŞLA</div>", unsafe_allow_html=True)
+                    st.markdown(f"<div class='dl-bub t{_theme(k)}'>BAŞLA</div>", unsafe_allow_html=True)
                 else:
                     st.markdown("<div class='dl-bubsp'></div>", unsafe_allow_html=True)
                 ico = "🔒" if state == "lock" else ("👑" if state == "gold" else ("⭐" if state == "done" else u["ico"]))
-                st.button(ico, key=f"dl_u{state}_{k}", disabled=state == "lock", on_click=_start, args=(lang, k), help=f"{u['ad']}" + ("" if state != "lock" else " — önceki üniteyi tamamla"))
+                st.button(ico, key=f"dl_u{state}{_theme(k) if state == 'cur' else ''}_{k}", disabled=state == "lock", on_click=_start, args=(lang, k), help=f"{u['ad']}" + ("" if state != "lock" else " — önceki üniteyi tamamla"))
                 stars = "⭐" * n + "☆" * (3 - n) if state != "lock" else ""
                 st.markdown(f"<div class='dl-nl'>{k + 1}. {html.escape(u['ad'])}<br><span>{stars}</span></div>", unsafe_allow_html=True)
     done = [i for i, u in enumerate(units) if int(cr.get(u["id"], 0)) >= 1]
@@ -51455,7 +51563,7 @@ def _start(lang, ui):
         title = dil.UNITS[lang][ui]["ad"]
     intro = dil.intro_words(lang, ui, qs) if ui >= 0 else None
     st.session_state.dl_run = {"lang": lang, "ui": ui, "title": title, "qs": qs, "n": len(qs), "i": 0, "hearts": _HEARTS, "wrong": 0, "fb": None, "sel": [], "rid": random.randrange(10 ** 6),
-                               "intro": intro, "seen": not intro}
+                               "intro": intro, "seen": not intro, "th": _theme(ui)}
     st.session_state.page = "dil_play"
 
 
@@ -51487,7 +51595,7 @@ def _next():
 
 def _finish(ok):
     r = st.session_state.dl_run
-    res = {"ok": ok, "title": r["title"], "wrong": r["wrong"], "xp": 0, "lang": r["lang"], "acc": int(round(100 * r["n"] / max(1, r["n"] + r["wrong"])))}
+    res = {"ok": ok, "th": r.get("th", 0), "title": r["title"], "wrong": r["wrong"], "xp": 0, "lang": r["lang"], "acc": int(round(100 * r["n"] / max(1, r["n"] + r["wrong"])))}
     if ok:
         xp = 10 + (5 if r["wrong"] == 0 else 0)
         p = _prog()
@@ -51512,6 +51620,31 @@ def _seen():
     r = st.session_state.get("dl_run")
     if r:
         r["seen"] = True
+
+
+def _mic(word, lang, color, key=""):
+    """Mikrofonla telaffuz: tarayıcının konuşma tanıma özelliği (Chrome/Android/Safari); sonuç kutuda gösterilir."""
+    tg = dil.LANGS[lang]["tts"]
+    core = dil._core(word)
+    h = ("<div style='font-family:system-ui,sans-serif;text-align:center'>"
+         "<button id='m' style='font-size:1.15rem;font-weight:800;padding:12px 26px;border-radius:999px;border:0;color:#fff;cursor:pointer;background:" + color + ";box-shadow:0 4px 0 rgba(0,0,0,.2)'>🎤 Konuş</button>"
+         "<div id='r' style='margin-top:10px;font-size:1rem;font-weight:700;min-height:24px;color:#3c3c3c'></div></div>"
+         "<script>var T=" + json.dumps(word) + ",C=" + json.dumps(core) + ",L=" + json.dumps(tg) + ";"
+         "function nm(s){return s.toLowerCase().replace(/ß/g,'ss').replace(/[^\\p{L}\\s]/gu,'').replace(/\\s+/g,' ').trim();}"
+         "function lev(a,b){var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i];}for(j=1;j<=b.length;j++){d[0][j]=j;}"
+         "for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length];}"
+         "function sim(a,b){a=nm(a);b=nm(b);var m=Math.max(a.length,b.length);return m?1-lev(a,b)/m:0;}"
+         "var m=document.getElementById('m'),r=document.getElementById('r');"
+         "m.onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;"
+         "if(!SR){r.innerHTML='Bu tarayıcı mikrofonla tanımayı desteklemiyor (Chrome / Android önerilir). Aşağıdan geçebilirsin.';return;}"
+         "var rec=new SR();rec.lang=L;rec.maxAlternatives=5;rec.interimResults=false;m.textContent='🎙️ Dinliyorum…';"
+         "rec.onresult=function(e){var best=0,txt='';for(var i=0;i<e.results[0].length;i++){var t=e.results[0][i].transcript,s=Math.max(sim(t,T),sim(t,C));if(s>=best){best=s;txt=t;}}"
+         "if(best>=0.7){r.innerHTML='<span style=\"color:#58a700\">✅ Harika! Duyduğum: '+txt+'</span>';}"
+         "else{r.innerHTML='<span style=\"color:#ea2b2b\">🔁 Duyduğum: '+txt+' — tekrar dene</span>';}};"
+         "rec.onerror=function(e){r.innerHTML=(e.error=='not-allowed'||e.error=='service-not-allowed')?'Mikrofon izni verilmedi: tarayıcı ayarlarından izin ver.':(e.error=='no-speech'?'Ses duyamadım, tekrar dene.':'Tanıma çalışmadı ('+e.error+'). Aşağıdan geçebilirsin.');};"
+         "rec.onend=function(){m.textContent='🎤 Konuş';};try{rec.start();}catch(x){r.textContent='Mikrofon başlatılamadı.';}};"
+         "</script><!--" + str(key) + "-->")
+    components.html(h, height=110)
 
 
 def _say_many(items, lang, key=""):
@@ -51584,7 +51717,7 @@ def _check_type(key):
 _LESSON_CSS = """<style>
 .dl-top{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
 .dl-pbar{flex:1;height:16px;background:#e5e5e5;border-radius:999px;overflow:hidden}
-.dl-pbar i{display:block;height:100%;background:#58cc02;border-radius:999px;box-shadow:inset 0 5px 0 rgba(255,255,255,.25);transition:width .4s ease}
+.dl-pbar i{display:block;height:100%;background:var(--dl-c,#ce82ff);border-radius:999px;box-shadow:inset 0 5px 0 rgba(255,255,255,.25);transition:width .4s ease}
 .dl-hrt{font-weight:800;color:#ff4b4b;font-size:1.15rem;white-space:nowrap}
 .st-key-dl_quit button{border:0 !important;background:transparent !important;color:#afafaf !important;font-size:1.5rem !important;min-height:2.2rem;padding:0 !important;box-shadow:none !important}
 .st-key-dl_quit button:hover{color:#777 !important}
@@ -51610,7 +51743,11 @@ _LESSON_CSS = """<style>
 [class*="st-key-dl_on"] button:disabled,[class*="st-key-dl_tn"] button:disabled{opacity:.55 !important}
 [class*="st-key-dl_chk"] button,[class*="st-key-dl_nextok"] button,[class*="st-key-dl_nextbad"] button{border:0 !important;border-radius:16px !important;min-height:3.4rem;text-transform:uppercase;letter-spacing:.06em}
 [class*="st-key-dl_chk"] button p,[class*="st-key-dl_nextok"] button p,[class*="st-key-dl_nextbad"] button p{font-weight:800;font-size:1.05rem;color:#fff !important}
-[class*="st-key-dl_chk"] button,[class*="st-key-dl_nextok"] button{background:#58cc02 !important;box-shadow:0 5px 0 #3d9100 !important}
+[class*="st-key-dl_chk"] button,[class*="st-key-dl_nextok"] button,[class*="st-key-dl_spdone"] button{background:var(--dl-c,#ce82ff) !important;box-shadow:0 5px 0 var(--dl-d,#a568cc) !important}
+[class*="st-key-dl_spskip"] button{background:#fff !important;border:2px solid #e5e5e5 !important;color:#777 !important;border-radius:16px !important;box-shadow:0 4px 0 #e5e5e5 !important;min-height:3rem}
+[class*="st-key-dl_spskip"] button p{color:#777 !important;font-weight:700}
+[class*="st-key-dl_spdone"] button{border:0 !important;border-radius:16px !important;min-height:3.4rem;text-transform:uppercase;letter-spacing:.06em}
+[class*="st-key-dl_spdone"] button p{font-weight:800;font-size:1.05rem;color:#fff !important}
 [class*="st-key-dl_nextbad"] button{background:#ff4b4b !important;box-shadow:0 5px 0 #ea2b2b !important}
 [class*="st-key-dl_chk"] button:disabled{background:#e5e5e5 !important;box-shadow:0 5px 0 #b7b7b7 !important;opacity:1 !important}
 [class*="st-key-dl_chk"] button:disabled p{color:#afafaf !important}
@@ -51628,7 +51765,7 @@ _LESSON_CSS = """<style>
 .dl-stat b{display:block;font-size:1.5rem;padding:12px 0}
 .dl-fin{text-align:center;margin:18px 0 6px}
 .dl-fin .em{font-size:4rem}
-.dl-fin h2{color:#ffc800;font-weight:800;margin:6px 0}
+.dl-fin h2{color:var(--dl-c,#ce82ff);font-weight:800;margin:6px 0}
 @media (max-width:640px){.dl-w{font-size:1.45rem}.dl-q{font-size:1.3rem}}
 </style>"""
 
@@ -51644,7 +51781,7 @@ def play():
     fb = r["fb"]
     t = q["t"]
     rk = f"{r['rid']}_{r['i']}"
-    st.markdown(_LESSON_CSS, unsafe_allow_html=True)
+    st.markdown(_LESSON_CSS + _lesson_theme(r.get("th", 0)), unsafe_allow_html=True)
     if r.get("intro") and not r.get("seen"):
         st.button("✕", key="dl_quit", on_click=_quit, help="Dersten çık")
         st.markdown("<div class='dl-q'>🆕 Yeni kelimeler</div><div style='color:#777;margin-bottom:8px'>Önce bu kelimelere bak; sonra derste kullanacaksın.</div>", unsafe_allow_html=True)
@@ -51676,6 +51813,16 @@ def play():
     elif t == "pic":
         st.markdown("<div class='dl-q'>Hangisi bu?</div>", unsafe_allow_html=True)
         st.markdown("<div class='dl-w' style='font-size:4.2rem;line-height:1.1;padding:12px 28px'>" + q["emoji"] + "</div>", unsafe_allow_html=True)
+    elif t == "speak":
+        st.markdown("<div class='dl-q'>Bunu sesli söyle</div>", unsafe_allow_html=True)
+        st.markdown(wb.format(html.escape(q["word"])), unsafe_allow_html=True)
+        st.caption("Anlamı: " + q["tr"] + (f"  •  okunuşu ≈ {q['pron']}" if q.get("pron") else ""))
+        _say(q["say"], lang, label="🔊 Önce dinle", key=rk)
+        _mic(q["word"], lang, _THEMES[r.get("th", 0) % len(_THEMES)][0], key=rk)
+    elif t == "pron":
+        st.markdown("<div class='dl-q'>Bu kelime nasıl okunur?</div>", unsafe_allow_html=True)
+        st.markdown(wb.format(html.escape(q["prompt"])), unsafe_allow_html=True)
+        _say(q["say"], lang, key=rk)
     elif t == "fill":
         st.markdown("<div class='dl-q'>Boşluğu doldur</div>", unsafe_allow_html=True)
         st.markdown(wb.format(html.escape(q["cloze"])), unsafe_allow_html=True)
@@ -51692,7 +51839,11 @@ def play():
     else:
         st.markdown("<div class='dl-q'>Bunu " + ("Almancaya" if lang == "de" else "İngilizceye") + " çevir</div>", unsafe_allow_html=True)
         st.markdown(wb.format(html.escape(q["prompt"])), unsafe_allow_html=True)
-    if t in ("mc_tr", "mc_tg", "listen", "fill", "tf", "pic"):
+    if t == "speak":
+        st.button("Devam", key=f"dl_spdone{rk}", use_container_width=True, on_click=_next)
+        st.button("🔇 Şimdi konuşamam", key=f"dl_spskip{rk}", use_container_width=True, on_click=_next)
+        return
+    if t in ("mc_tr", "mc_tg", "listen", "fill", "tf", "pic", "pron"):
         with st.container(key="dl_opts"):
             for r0 in range(0, len(q["opts"]), 2):
                 cols = st.columns(2)
@@ -51756,14 +51907,14 @@ def done():
         nav("dil")
         st.rerun()
         return
-    st.markdown(_LESSON_CSS, unsafe_allow_html=True)
+    st.markdown(_LESSON_CSS + _lesson_theme(res.get("th", 0)), unsafe_allow_html=True)
     if res["ok"]:
         st.balloons()
         acc = res.get("acc", 100)
         st.markdown("<div class='dl-fin'><div class='em'>🏆</div><h2>Ders tamamlandı!</h2></div>"
                     "<div class='dl-stat'>"
                     f"<div style='border-color:#ffc800'><small style='background:#ffc800'>TOPLAM XP</small><b style='color:#ffc800'>⚡ {res['xp']}</b></div>"
-                    f"<div style='border-color:#58cc02'><small style='background:#58cc02'>DOĞRULUK</small><b style='color:#58cc02'>🎯 %{acc}</b></div>"
+                    f"<div style='border-color:var(--dl-c)'><small style='background:var(--dl-c)'>DOĞRULUK</small><b style='color:var(--dl-d)'>🎯 %{acc}</b></div>"
                     f"<div style='border-color:#ff9600'><small style='background:#ff9600'>SERİ</small><b style='color:#ff9600'>🔥 {res.get('streak', 0)}</b></div></div>", unsafe_allow_html=True)
         if res["wrong"] == 0:
             st.success("Hatasız bitirdin: +5 XP bonus!")
