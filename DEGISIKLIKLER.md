@@ -760,3 +760,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Dualingo ders ekranı Duolingo görünümüne yaklaştırıldı: ✕ + yeşil ilerleme çubuğu + ❤️ sayacı, beyaz 3B şık kartları (doğru yeşil, yanlış kırmızı, seçili mavi), büyük yeşil 'Kontrol et/Devam' düğmesi (yanlışta kırmızı), yeşil/kırmızı geri bildirim paneli, ders sonu XP-doğruluk-seri kartları.
 - Dualingo: günlük XP hedefi kaldırıldı (kullanıcı isteği).
 - Dualingo çeşitlilik: 8 → 14 ünite (yeni: Vücut, Giysiler, Hava ve Mevsimler, Meslekler, Gün ve Aylar, Ev ve Eşyalar); eski ünitelere +6 kelime +3 cümle (üniteler 12-16 kelime / 6-7 cümle); iki yeni alıştırma türü: boşluk doldur (cümleden kelime) ve doğru/yanlış; her ders 4 şablondan rastgele seçilir ve kelimeler her seferinde farklı karışır.
+- Dualingo: 'Almanca isimlerde artikeli de yaz' uyarısı İngilizce derslerde de görünüyordu; yalnız Almanca derslerde gösteriliyor.

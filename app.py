@@ -51612,7 +51612,7 @@ def play():
     elif t == "type":
         key = f"dl_in{rk}"
         st.text_input("Cevabın", key=key, disabled=fb is not None, label_visibility="collapsed", placeholder="Buraya yaz")
-        st.caption("Büyük/küçük harf ve noktalama fark etmez. Almanca isimlerde artikeli de yaz (der, die, das).")
+        st.caption("Büyük/küçük harf ve noktalama fark etmez." + (" Almanca isimlerde artikeli de yaz (der, die, das)." if lang == "de" else ""))
         if fb is None:
             st.button("Kontrol et", key=f"dl_chk{rk}", use_container_width=True, on_click=_check_type, args=(key,))
     if fb is not None:
