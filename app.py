@@ -51027,10 +51027,10 @@ from .state import nav
 _HEARTS = 5
 
 _MATCH_CSS = """<style>
-.st-key-dl_match div[data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;gap:.6rem !important}
-.st-key-dl_match div[data-testid="stColumn"],.st-key-dl_match div[data-testid="column"]{min-width:0 !important;flex:1 1 0 !important;width:auto !important}
-.st-key-dl_match button{min-height:3.2rem;white-space:normal;line-height:1.15}
-.st-key-dl_match button p{font-size:.95rem;word-break:break-word}
+.st-key-dl_match div[data-testid="stHorizontalBlock"],.st-key-dl_opts div[data-testid="stHorizontalBlock"],.st-key-dl_tiles div[data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;gap:.6rem !important}
+.st-key-dl_match div[data-testid="stColumn"],.st-key-dl_match div[data-testid="column"],.st-key-dl_opts div[data-testid="stColumn"],.st-key-dl_opts div[data-testid="column"],.st-key-dl_tiles div[data-testid="stColumn"],.st-key-dl_tiles div[data-testid="column"]{min-width:0 !important;flex:1 1 0 !important;width:auto !important}
+.st-key-dl_match button,.st-key-dl_opts button,.st-key-dl_tiles button{min-height:3.2rem;white-space:normal;line-height:1.15}
+.st-key-dl_match button p,.st-key-dl_opts button p,.st-key-dl_tiles button p{font-size:.98rem;word-break:break-word}
 </style>"""
 
 
@@ -51390,14 +51390,21 @@ def play():
         st.markdown(big.format(html.escape(q["prompt"])), unsafe_allow_html=True)
         st.caption("Örnek yazım: küçük/büyük harf ve noktalama fark etmez; Almanca isimlerde artikeli de yaz (der, die, das).")
     if t in ("mc_tr", "mc_tg", "listen"):
-        for k, o in enumerate(q["opts"]):
-            mark = ""
-            if fb is not None:
-                if dil.norm(o) == dil.norm(q["ans"]):
-                    mark = "✅ "
-                elif dil.norm(o) == dil.norm(str(fb["given"])):
-                    mark = "❌ "
-            st.button(mark + o, key=f"dl_o{rk}_{k}", use_container_width=True, disabled=fb is not None, on_click=_answer, args=(o,))
+        st.markdown(_MATCH_CSS, unsafe_allow_html=True)
+        with st.container(key="dl_opts"):
+            per = 2
+            for r0 in range(0, len(q["opts"]), per):
+                cols = st.columns(per)
+                for c_, k in zip(cols, range(r0, min(r0 + per, len(q["opts"])))):
+                    o = q["opts"][k]
+                    mark = ""
+                    if fb is not None:
+                        if dil.norm(o) == dil.norm(q["ans"]):
+                            mark = "✅ "
+                        elif dil.norm(o) == dil.norm(str(fb["given"])):
+                            mark = "❌ "
+                    with c_:
+                        st.button(mark + o, key=f"dl_o{rk}_{k}", use_container_width=True, disabled=fb is not None, on_click=_answer, args=(o,))
     elif t == "match":
         m = r.get("m") if (r.get("m") or {}).get("i") == r["i"] else {"left": None, "done": [], "i": r["i"]}
         st.markdown(_MATCH_CSS, unsafe_allow_html=True)
@@ -51413,10 +51420,13 @@ def play():
     elif t == "build":
         sel = r["sel"]
         st.markdown("<div style='min-height:44px;border-bottom:2px solid #9bb;padding:6px;font-size:1.2rem'>" + html.escape(" ".join(q["bank"][i] for i in sel)) + "</div>", unsafe_allow_html=True)
-        cols = st.columns(min(4, len(q["bank"])))
-        for i, w in enumerate(q["bank"]):
-            with cols[i % len(cols)]:
-                st.button(("✔ " if i in sel else "") + w, key=f"dl_t{rk}_{i}", use_container_width=True, disabled=fb is not None, on_click=_toggle_tile, args=(i,))
+        st.markdown(_MATCH_CSS, unsafe_allow_html=True)
+        with st.container(key="dl_tiles"):
+            for r0 in range(0, len(q["bank"]), 3):
+                cols = st.columns(3)
+                for c_, i in zip(cols, range(r0, min(r0 + 3, len(q["bank"])))):
+                    with c_:
+                        st.button(("✔ " if i in sel else "") + q["bank"][i], key=f"dl_t{rk}_{i}", use_container_width=True, disabled=fb is not None, on_click=_toggle_tile, args=(i,))
         if fb is None:
             b1, b2 = st.columns(2)
             with b1:
