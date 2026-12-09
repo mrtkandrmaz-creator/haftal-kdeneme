@@ -51359,6 +51359,8 @@ _LESSON_CSS = """<style>
 .dl-hrt{font-weight:800;color:#ff4b4b;font-size:1.15rem;white-space:nowrap}
 .st-key-dl_quit button{border:0 !important;background:transparent !important;color:#afafaf !important;font-size:1.5rem !important;min-height:2.2rem;padding:0 !important;box-shadow:none !important}
 .st-key-dl_quit button:hover{color:#777 !important}
+.st-key-dl_head div[data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;gap:.4rem !important;align-items:center}
+.st-key-dl_head div[data-testid="stColumn"],.st-key-dl_head div[data-testid="column"]{min-width:0 !important}
 .dl-q{font-size:1.55rem;font-weight:800;color:#3c3c3c;margin:6px 0 12px}
 .dl-w{display:inline-block;font-size:1.7rem;font-weight:800;border:2px solid #e5e5e5;border-radius:16px;padding:10px 18px;margin:4px 0 14px;box-shadow:0 4px 0 #e5e5e5;background:#fff;color:#3c3c3c}
 .dl-line{min-height:3.2rem;border-top:2px solid #e5e5e5;border-bottom:2px solid #e5e5e5;padding:10px 4px;font-size:1.25rem;font-weight:700;margin:8px 0 14px;color:#3c3c3c}
@@ -51409,14 +51411,15 @@ def play():
     t = q["t"]
     rk = f"{r['rid']}_{r['i']}"
     st.markdown(_LESSON_CSS, unsafe_allow_html=True)
-    top = st.columns([1, 7, 2])
-    with top[0]:
-        st.button("✕", key="dl_quit", on_click=_quit, help="Dersten çık")
-    with top[1]:
-        pct = int(100 * r["i"] / max(1, len(r["qs"])))
-        st.markdown(f"<div class='dl-top'><div class='dl-pbar'><i style='width:{max(pct, 4)}%'></i></div></div>", unsafe_allow_html=True)
-    with top[2]:
-        st.markdown(f"<div class='dl-top'><span class='dl-hrt'>❤️ {r['hearts']}</span></div>", unsafe_allow_html=True)
+    with st.container(key="dl_head"):
+        top = st.columns([1, 6, 2])
+        with top[0]:
+            st.button("✕", key="dl_quit", on_click=_quit, help="Dersten çık")
+        with top[1]:
+            pct = int(100 * r["i"] / max(1, len(r["qs"])))
+            st.markdown(f"<div class='dl-top'><div class='dl-pbar'><i style='width:{max(pct, 4)}%'></i></div></div>", unsafe_allow_html=True)
+        with top[2]:
+            st.markdown(f"<div class='dl-top'><span class='dl-hrt'>❤️ {r['hearts']}</span></div>", unsafe_allow_html=True)
     wb = "<div class='dl-w'>{}</div>"
     if t == "mc_tr":
         st.markdown("<div class='dl-q'>Bu kelime ne demek?</div>", unsafe_allow_html=True)
@@ -51434,7 +51437,7 @@ def play():
         st.markdown("<div class='dl-q'>Bu cümleyi çevir</div>", unsafe_allow_html=True)
         st.markdown(wb.format(html.escape(q["prompt"])), unsafe_allow_html=True)
     else:
-        st.markdown("<div class='dl-q'>Bunu " + dil.LANGS[lang]["ad"] + "ya çevir</div>".replace("Almanca" + "ya", "Almancaya").replace("İngilizce" + "ya", "İngilizceye"), unsafe_allow_html=True)
+        st.markdown("<div class='dl-q'>Bunu " + ("Almancaya" if lang == "de" else "İngilizceye") + " çevir</div>", unsafe_allow_html=True)
         st.markdown(wb.format(html.escape(q["prompt"])), unsafe_allow_html=True)
     if t in ("mc_tr", "mc_tg", "listen"):
         with st.container(key="dl_opts"):
