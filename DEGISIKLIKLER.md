@@ -779,3 +779,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Dualingo modern tasarım (canlı gradyan): gradyan üst başlık ve çipler, parlayan yol düğmeleri, yumuşak gölgeli kartlar/şıklar, gradyan ilerleme çubuğu ve düğmeler, gradyan geri bildirim ve bitiş kartları.
 - Dualingo baykuş mascot: ana ekranda selamlama, derste başlangıç/yarı yol/doğru/yanlış mesajları, bitiş ve sınav ekranlarında konuşma balonu.
 - Dualingo: yumuşak giriş animasyonları (soru, kart, geri bildirim), cam efektli baykuş balonu/can çipi ve altta yapışık cam işlem çubuğu (Kontrol et / Devam); 'hareketi azalt' ayarına saygı.
+- Dualingo seri takvimi: ana ekranda son 7 günü gösteren ateş çizgisi (çalışılan günler 🔥, bugün halkalı); günler ders/sınav/konuşma tamamlanınca kaydedilir, eski seriler geriye doğru türetilir.

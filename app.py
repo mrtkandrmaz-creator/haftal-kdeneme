@@ -51554,6 +51554,18 @@ _OWL = {
 }
 
 
+def _week_html(p):
+    names = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
+    days = set(p.get("days", []))
+    t0 = _tod()
+    cells = []
+    for i in range(6, -1, -1):
+        d_ = t0 - dt.timedelta(days=i)
+        on = str(d_) in days
+        cells.append(f"<div class='dl-wd{' on' if on else ''}{' today' if i == 0 else ''}'>{names[d_.weekday()]}<i>{'🔥' if on else ''}</i></div>")
+    return "<div class='dl-week'>" + "".join(cells) + "</div>"
+
+
 def _owl(kind, key, text=None, cls=""):
     import zlib
     msgs = _OWL.get(kind, [""])
@@ -51674,6 +51686,13 @@ _MODERN_CSS = """<style>
 .dl-fin .em{filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
 .dl-stat div{border:0 !important;border-radius:20px !important;box-shadow:0 12px 24px rgba(0,0,0,.1)}
 .dl-stat small{padding:6px 0 !important}
+.dl-week{display:flex;justify-content:space-between;gap:6px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #ede9fe;border-radius:22px;padding:10px 12px;box-shadow:0 10px 22px rgba(139,92,246,.14);margin:4px 0 8px}
+.dl-wd{flex:1;text-align:center;font-size:.72rem;font-weight:800;color:#94a3b8}
+.dl-wd i{display:flex;width:2.2rem;height:2.2rem;margin:5px auto 0;border-radius:50%;align-items:center;justify-content:center;background:#f1f5f9;font-style:normal;font-size:1.15rem}
+.dl-wd.on{color:#ea580c}
+.dl-wd.on i{background:linear-gradient(135deg,#fb923c,#ef4444);box-shadow:0 6px 12px rgba(239,68,68,.35)}
+.dl-wd.today{color:#7c3aed}
+.dl-wd.today i{outline:2px solid #a78bfa;outline-offset:2px}
 .dl-owl{display:flex;align-items:flex-end;gap:10px;margin:8px 0 10px}
 .dl-owl .o{font-size:2.7rem;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18));animation:dlowl 2.4s ease-in-out infinite}
 .dl-owl .b{position:relative;background:#fff;border-radius:18px 18px 18px 4px;padding:9px 15px;font-weight:700;color:#3c3c3c;box-shadow:0 8px 18px rgba(139,92,246,.18);border:1.5px solid #ede9fe;max-width:80%}
@@ -51748,6 +51767,13 @@ def _prog():
     d.setdefault("speak_n", 0)
     d.setdefault("perfect", 0)
     d.setdefault("best", 0)
+    if not d.get("days") and d.get("last") and int(d.get("streak", 0)) > 0:  # eski kayıtlardan seri günlerini türet
+        try:
+            l0 = dt.date.fromisoformat(d["last"])
+            d["days"] = [str(l0 - dt.timedelta(days=i)) for i in range(int(d["streak"]))][::-1]
+        except Exception:
+            d["days"] = []
+    d.setdefault("days", [])
     return d
 
 
@@ -51814,6 +51840,7 @@ def home():
                 f"<span class='c4'>🏅 Seviye: <b>{xp // 100 + 1}</b></span>"
                 + "".join(f"<span class='c0'>🎖️ <b>{k_}</b></span>" for k_, v_ in p["exams"].get(lang, {}).items() if int(v_) >= 1)
                 + "</div>", unsafe_allow_html=True)
+    st.markdown(_week_html(p), unsafe_allow_html=True)
     _owl("start", "h", text=(f"{streak} günlük serin var, bozma! 🔥" if streak else "Bugün küçük bir ders yapalım mı?") + (" Seviyeni bulmak için aşağıdaki testi de deneyebilirsin." if not any(int(v) >= 1 for v in p["crowns"].get(lang, {}).values()) else ""))
     st.progress(min(1.0, (xp % 100) / 100), text=f"Sonraki seviyeye {100 - xp % 100} XP")
     st.button("🌐 Dili değiştir", key="dl_chlang", on_click=lambda: st.session_state.pop("dl_sess", None))
@@ -52011,6 +52038,8 @@ def _finish(ok):
             cr = p["crowns"].setdefault(lang, {})
             cr[uid] = min(3, int(cr.get(uid, 0)) + 1)
         today = str(_tod())
+        if today not in p["days"]:
+            p["days"] = (p["days"] + [today])[-90:]
         if p.get("last") != today:
             p["streak"] = int(p.get("streak", 0)) + 1 if p.get("last") == str(_tod() - dt.timedelta(days=1)) else 1
             p["last"] = today
