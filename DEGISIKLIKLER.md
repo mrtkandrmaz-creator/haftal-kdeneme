@@ -772,3 +772,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Dualingo her açılışta dil seçimini sorar (Almanca/İngilizce); seçilen dille devam edilir; ana ekranda 'Dili değiştir' düğmesi.
 - Dualingo seviyeler: A1'den sonra A2 (16), B1 (16), B2 (12) ünite; her dilde 76 ünite, ~1000 kelime. Yolda seviye başlıkları, yanlış şıklar aynı seviyeden.
 - Dualingo C1 seviyesi: her dilde +12 ünite (toplam 88 ünite, ~1190 kelime); seviyeler A1-B2-C1.
+- Dualingo ders içi iyileştirmeler: cevaptan sonra kelimenin örnek cümlesi (kelimelerin ~%45'i için), doğru/yanlış ses efekti (Web Audio), cümle kurma/yazma sorularında yanlış kelimelerin kırmızı üstü çizili gösterimi.

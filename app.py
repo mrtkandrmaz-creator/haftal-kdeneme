@@ -51436,6 +51436,34 @@ def make_lesson(lang, ui, rnd=None):
             random.setstate(st_)
 
 
+_EXIDX = {}
+
+
+def example(lang, word):
+    """Kelimenin geçtiği bir örnek cümle (Almanca/İngilizce, Türkçe) ya da None."""
+    if lang not in _EXIDX:
+        idx = {}
+        sents = [(a, b, " " + norm(a) + " ") for un in UNITS[lang] for a, b in un["sents"]]
+        for un in UNITS[lang]:
+            for a, _b in un["words"]:
+                c = " " + norm(_core(a)) + " "
+                if c.strip():
+                    for sa, sb, sn in sents:
+                        if c in sn:
+                            idx.setdefault(norm(a), (sa, sb))
+                            break
+        _EXIDX[lang] = idx
+    return _EXIDX[lang].get(norm(word))
+
+
+def diff_tokens(given, ans):
+    """Cevap kelimelerini konumuna göre karşılaştır: [(kelime, doğru_mu)]."""
+    if isinstance(given, str):
+        given = given.split()
+    a = ans.split()
+    return [(g, i < len(a) and norm(g) == norm(a[i])) for i, g in enumerate(given)]
+
+
 def intro_words(lang, ui, qs):
     """Dersteki alıştırmalarda geçen ilk (en çok 6) kelime: ders başında 'Yeni kelimeler' kartı için."""
     u = UNITS[lang][ui]
@@ -51781,6 +51809,13 @@ def _mic(word, lang, color, key=""):
     components.html(h, height=110)
 
 
+def _sfx(ok, key=""):
+    """Doğru/yanlış ses efekti (Web Audio; tarayıcı izin vermezse sessiz kalır)."""
+    seq = "[[660,0],[880,.12]]" if ok else "[[220,0],[165,.14]]"
+    components.html("<script>try{var C=window.AudioContext||window.webkitAudioContext,c=new C(),t=c.currentTime;" + seq +
+                    ".forEach(function(n){var o=c.createOscillator(),g=c.createGain();o.type='" + ("sine" if ok else "triangle") + "';o.frequency.value=n[0];g.gain.setValueAtTime(.15,t+n[1]);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+.18);o.connect(g);g.connect(c.destination);o.start(t+n[1]);o.stop(t+n[1]+.2);});}catch(e){}</script><!--" + str(key) + "-->", height=0)
+
+
 def _say_many(items, lang, key=""):
     tts = dil.LANGS[lang]["tts"]
     btn = "".join(f"<button data-i='{i}' style='font-size:1rem;padding:6px 12px;margin:3px;border-radius:12px;border:1px solid #9bb;background:#eef6ff;cursor:pointer'>🔊 {html.escape(a)}</button>" for i, (a, _b, _e) in enumerate(items))
@@ -52030,6 +52065,19 @@ def play():
             st.markdown(f"<div class='dl-fb ok'><b>{'Harika!' if t != 'match' else 'Hepsini eşleştirdin!'}</b></div>", unsafe_allow_html=True)
         else:
             st.markdown(f"<div class='dl-fb bad'><b>Doğru cevap:</b><small>{html.escape(str(q['ans']))}" + (f" — doğrusu: {html.escape(q['info'])}" if q.get("info") else "") + "</small></div>", unsafe_allow_html=True)
+        if not fb["ok"] and t in ("build", "type") and fb.get("given"):
+            parts = "".join(f"<span style='color:{'#58a700' if ok_ else '#ea2b2b'};font-weight:800;{'' if ok_ else 'text-decoration:line-through;'}margin-right:6px'>{html.escape(w_)}</span>" for w_, ok_ in dil.diff_tokens(fb["given"], str(q["ans"])))
+            st.markdown(f"<div style='margin:6px 0;font-size:1.05rem'>Senin cevabın: {parts}</div>", unsafe_allow_html=True)
+        ex_ = None
+        for key_ in ("say_ans", "say", "word", "ans"):
+            v_ = q.get(key_)
+            if isinstance(v_, str) and q["t"] not in ("build",):
+                ex_ = dil.example(lang, v_)
+                if ex_:
+                    break
+        if ex_:
+            st.markdown(f"<div style='margin:6px 0;padding:10px 14px;border-radius:14px;background:#f4f4f4;color:#3c3c3c'>💬 <b>Örnek:</b> {html.escape(ex_[0])}<br><small style='color:#777'>{html.escape(ex_[1])}</small></div>", unsafe_allow_html=True)
+        _sfx(fb["ok"], key=rk)
         if "say_ans" in q:
             _say(q["say_ans"], lang, label="🔊 Doğru cevabı dinle", key="a" + rk)
         st.button("Devam", key=f"dl_next{'ok' if fb['ok'] else 'bad'}{rk}", use_container_width=True, on_click=_next)
