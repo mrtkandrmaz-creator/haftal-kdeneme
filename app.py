@@ -51464,6 +51464,20 @@ def diff_tokens(given, ans):
     return [(g, i < len(a) and norm(g) == norm(a[i])) for i, g in enumerate(given)]
 
 
+def make_exam(lang, lvl, n=20):
+    """Seviye sonu sınavı: seviyedeki ünitelerden karışık n soru (konuşma sorusu hariç)."""
+    idx = [i for i, u in enumerate(UNITS[lang]) if u["lvl"] == lvl]
+    random.shuffle(idx)
+    qs = []
+    k = 0
+    while len(qs) < n and k < len(idx) * 3:
+        i = idx[k % len(idx)]
+        k += 1
+        qs += [q for q in make_lesson(lang, i)[:5] if q["t"] != "speak"][:4]
+    random.shuffle(qs)
+    return qs[:n]
+
+
 def intro_words(lang, ui, qs):
     """Dersteki alıştırmalarda geçen ilk (en çok 6) kelime: ders başında 'Yeni kelimeler' kartı için."""
     u = UNITS[lang][ui]
@@ -51560,6 +51574,8 @@ _PATH_CSS = """<style>
 @keyframes dlbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .dl-lvl{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-weight:800;color:#777;font-size:.95rem;border-top:2px solid #e5e5e5;padding-top:12px}
 .dl-lvl span{background:#ce82ff;color:#fff;border-radius:10px;padding:3px 10px;letter-spacing:.06em}
+.dl-exam{border-radius:16px;padding:10px 14px;margin:10px 0 4px;font-weight:800;text-align:center}
+.dl-exam.ok{background:#fff4cc;color:#a87900;border:2px solid #ffc800}
 .dl-nl{text-align:center;font-size:.76rem;font-weight:700;line-height:1.25;margin-top:10px;color:#475569;max-width:5.6rem}
 .dl-nl span{font-size:.7rem}
 </style>"""
@@ -51610,6 +51626,7 @@ def _prog():
     d.setdefault("crowns", {})
     d.setdefault("streak", 0)
     d.setdefault("last", "")
+    d.setdefault("exams", {})
     return d
 
 
@@ -51673,14 +51690,19 @@ def home():
                 f"<span style='background:#fff4e0;border-radius:14px;padding:6px 12px'>{L['bayrak']} <b>{L['ad']}</b></span>"
                 f"<span style='background:#ffe9e0;border-radius:14px;padding:6px 12px'>🔥 Seri: <b>{streak}</b> gün</span>"
                 f"<span style='background:#fffbd6;border-radius:14px;padding:6px 12px'>⭐ XP: <b>{xp}</b></span>"
-                f"<span style='background:#e6f7e6;border-radius:14px;padding:6px 12px'>🏅 Seviye: <b>{xp // 100 + 1}</b></span></div>", unsafe_allow_html=True)
+                f"<span style='background:#e6f7e6;border-radius:14px;padding:6px 12px'>🏅 Seviye: <b>{xp // 100 + 1}</b></span>"
+                + "".join(f"<span style='background:#fff4cc;border-radius:14px;padding:6px 12px'>🎖️ <b>{k_}</b></span>" for k_, v_ in p["exams"].get(lang, {}).items() if int(v_) >= 1)
+                + "</div>", unsafe_allow_html=True)
     st.progress(min(1.0, (xp % 100) / 100), text=f"Sonraki seviyeye {100 - xp % 100} XP")
     st.button("🌐 Dili değiştir", key="dl_chlang", on_click=lambda: st.session_state.pop("dl_sess", None))
     cr = p["crowns"].get(lang, {})
     units = dil.UNITS[lang]
     st.markdown(_PATH_CSS + _theme_css(), unsafe_allow_html=True)
-    opens = [k == 0 or int(cr.get(units[k - 1]["id"], 0)) >= 1 for k in range(len(units))]
+    ex_ = p["exams"].get(lang, {})
+    opens = [k == 0 or (int(cr.get(units[k - 1]["id"], 0)) >= 1 and (units[k - 1]["lvl"] == units[k]["lvl"] or int(ex_.get(units[k - 1]["lvl"], 0)) >= 1)) for k in range(len(units))]
     cur_i = next((k for k, u in enumerate(units) if opens[k] and int(cr.get(u["id"], 0)) < 1), None)
+    if cur_i is None:  # tüm üniteler bitti: sınavı geçilmemiş son seviye şeridi göster
+        cur_i = next((k for k, u in enumerate(units) if (k == len(units) - 1 or units[k + 1]["lvl"] != u["lvl"]) and int(ex_.get(u["lvl"], 0)) < 1), None)
     ban = cur_i if cur_i is not None else len(units) - 1
     bc, bd = _THEMES[_theme(ban)]
     st.markdown(f"<div class='dl-ban' style='background:linear-gradient(135deg,{bc},{bd});box-shadow:0 5px 0 {bd}'><div><small>{units[ban]['lvl']} • ÜNİTE {sum(1 for x in units[:ban + 1] if x['lvl'] == units[ban]['lvl'])} / {sum(1 for x in units if x['lvl'] == units[ban]['lvl'])}</small><b>{units[ban]['ico']} {html.escape(units[ban]['ad'])}</b></div>"
@@ -51703,6 +51725,17 @@ def home():
                 st.button(ico, key=f"dl_u{state}{_theme(k) if state == 'cur' else ''}_{k}", disabled=state == "lock", on_click=_start, args=(lang, k), help=f"{u['ad']}" + ("" if state != "lock" else " — önceki üniteyi tamamla"))
                 stars = "⭐" * n + "☆" * (3 - n) if state != "lock" else ""
                 st.markdown(f"<div class='dl-nl'>{k + 1}. {html.escape(u['ad'])}<br><span>{stars}</span></div>", unsafe_allow_html=True)
+            if k == len(units) - 1 or units[k + 1]["lvl"] != u["lvl"]:
+                lv_ = u["lvl"]
+                lv_units = [x for x in units if x["lvl"] == lv_]
+                all_done = all(int(cr.get(x["id"], 0)) >= 1 for x in lv_units)
+                passed = int(ex_.get(lv_, 0)) >= 1
+                if passed:
+                    st.markdown(f"<div class='dl-exam ok'>🏅 {lv_} seviyesi tamamlandı • sınav geçildi (en iyi %{int(ex_.get(lv_, 0))})</div>", unsafe_allow_html=True)
+                    st.button(f"🔁 {lv_} sınavını tekrar çöz", key=f"dl_exr_{lv_}", on_click=_start_exam, args=(lang, lv_))
+                else:
+                    st.button(f"📝 {lv_} Seviye Sınavı (20 soru)" if all_done else f"🔒 {lv_} Seviye Sınavı — önce tüm üniteleri bitir", key=f"dl_exa_{lv_}", disabled=not all_done, use_container_width=True, on_click=_start_exam, args=(lang, lv_),
+                              help="20 soru, en fazla 4 yanlış. Geçersen rozet kazanır ve sonraki seviye açılır." if all_done else None)
     done = [i for i, u in enumerate(units) if int(cr.get(u["id"], 0)) >= 1]
     if len(done) >= 2:
         st.button("🎲 Karışık tekrar (öğrendiğin ünitelerden)", key="dl_mix", use_container_width=True, on_click=_start, args=(lang, -1))
@@ -51729,6 +51762,13 @@ def _start(lang, ui):
     st.session_state.page = "dil_play"
 
 
+def _start_exam(lang, lvl):
+    qs = dil.make_exam(lang, lvl)
+    st.session_state.dl_run = {"lang": lang, "ui": -2, "title": f"{lvl} Seviye Sınavı", "qs": qs, "n": len(qs), "i": 0, "hearts": _HEARTS, "wrong": 0, "fb": None, "sel": [],
+                               "rid": random.randrange(10 ** 6), "intro": None, "seen": True, "th": 0, "exam": lvl}
+    st.session_state.page = "dil_play"
+
+
 def _answer(val):
     r = st.session_state.get("dl_run")
     if not r or r["fb"] is not None:
@@ -51739,7 +51779,8 @@ def _answer(val):
     if not ok:
         r["hearts"] -= 1
         r["wrong"] += 1
-        r["qs"].append(dict(q))
+        if not r.get("exam"):
+            r["qs"].append(dict(q))
 
 
 def _next():
@@ -51757,11 +51798,16 @@ def _next():
 
 def _finish(ok):
     r = st.session_state.dl_run
-    res = {"ok": ok, "th": r.get("th", 0), "title": r["title"], "wrong": r["wrong"], "xp": 0, "lang": r["lang"], "acc": int(round(100 * r["n"] / max(1, r["n"] + r["wrong"])))}
+    res = {"exam": r.get("exam"), "ok": ok, "th": r.get("th", 0), "title": r["title"], "wrong": r["wrong"], "xp": 0, "lang": r["lang"], "acc": int(round(100 * (r["n"] - r["wrong"]) / max(1, r["n"]))) if r.get("exam") else int(round(100 * r["n"] / max(1, r["n"] + r["wrong"])))}
     if ok:
         xp = 10 + (5 if r["wrong"] == 0 else 0)
+        if r.get("exam"):
+            xp = 30
         p = _prog()
         lang = r["lang"]
+        if r.get("exam"):
+            ex = p["exams"].setdefault(lang, {})
+            ex[r["exam"]] = max(int(ex.get(r["exam"], 0)), res["acc"])
         p["xp"][lang] = int(p["xp"].get(lang, 0)) + xp
         if r["ui"] >= 0:
             uid = dil.UNITS[lang][r["ui"]]["id"]
@@ -52093,16 +52139,18 @@ def done():
     if res["ok"]:
         st.balloons()
         acc = res.get("acc", 100)
-        st.markdown("<div class='dl-fin'><div class='em'>🏆</div><h2>Ders tamamlandı!</h2></div>"
+        st.markdown("<div class='dl-fin'><div class='em'>🏆</div><h2>" + (f"{res['exam']} sınavını geçtin! 🏅" if res.get("exam") else "Ders tamamlandı!") + "</h2></div>"
                     "<div class='dl-stat'>"
                     f"<div style='border-color:#ffc800'><small style='background:#ffc800'>TOPLAM XP</small><b style='color:#ffc800'>⚡ {res['xp']}</b></div>"
                     f"<div style='border-color:var(--dl-c)'><small style='background:var(--dl-c)'>DOĞRULUK</small><b style='color:var(--dl-d)'>🎯 %{acc}</b></div>"
                     f"<div style='border-color:#ff9600'><small style='background:#ff9600'>SERİ</small><b style='color:#ff9600'>🔥 {res.get('streak', 0)}</b></div></div>", unsafe_allow_html=True)
-        if res["wrong"] == 0:
+        if res.get("exam"):
+            st.success(f"{res['exam']} rozeti kazandın, sonraki seviye açıldı! (+30 XP)")
+        elif res["wrong"] == 0:
             st.success("Hatasız bitirdin: +5 XP bonus!")
         st.caption(html.escape(res["title"]))
     else:
-        st.markdown("<div class='dl-fin'><div class='em'>💔</div><h2 style='color:#ff4b4b'>Canların bitti</h2><p>Sorun değil, tekrar dene! Yanlışlardan öğrenmek dil öğrenmenin parçasıdır.</p></div>", unsafe_allow_html=True)
+        st.markdown("<div class='dl-fin'><div class='em'>💔</div><h2 style='color:#ff4b4b'>" + ("Sınavı geçemedin" if res.get("exam") else "Canların bitti") + "</h2><p>" + ("20 soruda en fazla 4 yanlış yapabilirsin. Üniteleri tekrar edip yeniden dene!" if res.get("exam") else "Sorun değil, tekrar dene! Yanlışlardan öğrenmek dil öğrenmenin parçasıdır.") + "</p></div>", unsafe_allow_html=True)
     st.button("Devam", key="dl_nextok_done", use_container_width=True, on_click=nav, args=("dil",))
 '''
 
