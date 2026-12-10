@@ -51556,8 +51556,8 @@ def _rgb(h):
 def _theme_css():
     o = []
     for i, (c, d) in enumerate(_THEMES):
-        o.append(f'[class*="st-key-dl_ucur{i}_"] button{{background:{c} !important;box-shadow:0 7px 0 {d} !important;animation:dlpulse{i} 1.8s infinite}}'
-                 f'[class*="st-key-dl_ucur{i}_"] button:active{{box-shadow:0 2px 0 {d} !important}}'
+        o.append(f'[class*="st-key-dl_ucur{i}_"] button{{background:linear-gradient(145deg,{c},{d}) !important;box-shadow:0 12px 24px rgba({_rgb(c)},.5),inset 0 -5px 0 rgba(0,0,0,.14) !important;animation:dlpulse{i} 1.8s infinite}}'
+                 f'[class*="st-key-dl_ucur{i}_"] button:active{{box-shadow:0 3px 8px rgba({_rgb(c)},.4) !important}}'
                  f'@keyframes dlpulse{i}{{0%{{outline:0 solid rgba({_rgb(c)},.55);outline-offset:0}}70%{{outline:12px solid rgba({_rgb(c)},0);outline-offset:4px}}100%{{outline:0 solid rgba({_rgb(c)},0)}}}}'
                  f'.dl-bub.t{i}{{color:{d}}}')
     return "<style>" + "".join(o) + "</style>"
@@ -51597,6 +51597,67 @@ _PATH_CSS = """<style>
 .dl-exam.ok{background:#fff4cc;color:#a87900;border:2px solid #ffc800}
 .dl-nl{text-align:center;font-size:.76rem;font-weight:700;line-height:1.25;margin-top:10px;color:#475569;max-width:5.6rem}
 .dl-nl span{font-size:.7rem}
+</style>"""
+
+
+_MODERN_CSS = """<style>
+.dl-hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 22px 20px;margin:4px 0 14px;color:#fff;background:linear-gradient(120deg,#7c3aed 0%,#c026d3 48%,#f43f5e 100%);box-shadow:0 14px 34px rgba(124,58,237,.35)}
+.dl-hero:before,.dl-hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.dl-hero:before{width:170px;height:170px;right:-40px;top:-60px}
+.dl-hero:after{width:110px;height:110px;right:70px;bottom:-60px;background:rgba(255,255,255,.10)}
+.dl-hero h1{margin:0;font-size:1.9rem;font-weight:900;letter-spacing:-.01em;color:#fff}
+.dl-hero p{margin:4px 0 0;opacity:.92;font-size:.95rem;color:#fff}
+.dl-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.dl-chips span{border-radius:999px;padding:7px 14px;font-weight:700;font-size:.9rem;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.14)}
+.dl-chips .c0{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.dl-chips .c1{background:linear-gradient(135deg,#ef4444,#f43f5e)}
+.dl-chips .c2{background:linear-gradient(135deg,#eab308,#f59e0b)}
+.dl-chips .c3{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
+.dl-chips .c4{background:linear-gradient(135deg,#10b981,#14b8a6)}
+.stProgress div[data-baseweb="progress-bar"] > div > div{background:linear-gradient(90deg,#8b5cf6,#ec4899) !important;border-radius:999px}
+.stProgress div[data-baseweb="progress-bar"] > div{border-radius:999px}
+.dl-ban{border-radius:24px !important;padding:18px 22px !important;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.2) !important}
+.dl-ban:after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.16)}
+.dl-ban b{font-size:1.35rem}
+.dl-lvl{border-top:0 !important;padding-top:0 !important}
+.dl-lvl span{background:linear-gradient(135deg,#8b5cf6,#ec4899) !important;border-radius:999px !important;padding:4px 14px !important;box-shadow:0 6px 14px rgba(139,92,246,.35)}
+.dl-lvl:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#e9d5ff,transparent)}
+.st-key-dl_path button{width:4.6rem !important;height:4.6rem !important;min-height:4.6rem !important}
+[class*="st-key-dl_udone_"] button{background:linear-gradient(145deg,#fde047,#f59e0b) !important;box-shadow:0 10px 20px rgba(245,158,11,.4),inset 0 -5px 0 rgba(0,0,0,.12) !important}
+[class*="st-key-dl_ugold_"] button{background:linear-gradient(145deg,#fbbf24,#ea580c) !important;box-shadow:0 10px 22px rgba(234,88,12,.45),inset 0 -5px 0 rgba(0,0,0,.14) !important}
+[class*="st-key-dl_ulock_"] button{background:linear-gradient(145deg,#f1f5f9,#cbd5e1) !important;box-shadow:0 6px 12px rgba(100,116,139,.25),inset 0 -4px 0 rgba(0,0,0,.08) !important}
+.dl-bub{border:0 !important;border-radius:999px !important;padding:5px 14px !important;box-shadow:0 8px 18px rgba(0,0,0,.16) !important}
+.dl-bub:after{border:0 !important;box-shadow:3px 3px 6px rgba(0,0,0,.08)}
+.dl-nl{font-weight:800;color:#334155}
+.dl-exam.ok{border-radius:20px;background:linear-gradient(135deg,#fef3c7,#fde68a);border:0;box-shadow:0 8px 18px rgba(245,158,11,.25)}
+[class*="st-key-dl_exa_"] button,[class*="st-key-dl_exr_"] button,.st-key-dl_place button,.st-key-dl_speak button,.st-key-dl_mix button,.st-key-dl_chlang button{border-radius:18px !important;border:0 !important;font-weight:800 !important;box-shadow:0 8px 18px rgba(99,102,241,.22) !important;background:linear-gradient(135deg,#eef2ff,#fae8ff) !important;color:#4c1d95 !important}
+[class*="st-key-dl_exa_"] button:disabled{background:#f1f5f9 !important;color:#94a3b8 !important;box-shadow:none !important}
+.st-key-dl_place button p,.st-key-dl_speak button p,.st-key-dl_mix button p,[class*="st-key-dl_exa_"] button p,[class*="st-key-dl_exr_"] button p,.st-key-dl_chlang button p{color:inherit !important;font-weight:800}
+/* ders ekranı */
+.dl-pbar{height:14px !important;background:#ede9fe !important}
+.dl-pbar i{background:linear-gradient(90deg,var(--dl-c,#8b5cf6),#ec4899) !important;box-shadow:0 0 12px rgba(236,72,153,.45) !important}
+.dl-hrt{background:#fff1f2;border-radius:999px;padding:4px 12px;box-shadow:0 4px 10px rgba(244,63,94,.15)}
+.dl-q{font-weight:900 !important;letter-spacing:-.01em}
+.dl-w{border:0 !important;border-radius:22px !important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--dl-c,#8b5cf6),#ec4899) border-box !important;border:2px solid transparent !important;box-shadow:0 12px 26px rgba(139,92,246,.18) !important}
+.st-key-dl_opts button,.st-key-dl_tiles button,.st-key-dl_match button{border:1.5px solid #e2e8f0 !important;border-radius:20px !important;box-shadow:0 8px 18px rgba(15,23,42,.08) !important;min-height:3.8rem !important}
+.st-key-dl_opts button:hover:not(:disabled),.st-key-dl_tiles button:hover:not(:disabled),.st-key-dl_match button:hover:not(:disabled){transform:translateY(-3px);border-color:var(--dl-c,#8b5cf6) !important;box-shadow:0 14px 24px rgba(139,92,246,.22) !important}
+[class*="st-key-dl_oy"] button,[class*="st-key-dl_md"] button{background:linear-gradient(135deg,#d1fae5,#a7f3d0) !important;border-color:#10b981 !important;box-shadow:0 10px 20px rgba(16,185,129,.28) !important;color:#047857 !important}
+[class*="st-key-dl_ox"] button{background:linear-gradient(135deg,#ffe4e6,#fecdd3) !important;border-color:#f43f5e !important;box-shadow:0 10px 20px rgba(244,63,94,.25) !important;color:#be123c !important}
+[class*="st-key-dl_ts"] button,[class*="st-key-dl_ms"] button{background:linear-gradient(135deg,#ede9fe,#fae8ff) !important;border-color:#a78bfa !important;box-shadow:0 10px 20px rgba(139,92,246,.25) !important;color:#6d28d9 !important}
+[class*="st-key-dl_chk"] button,[class*="st-key-dl_nextok"] button,[class*="st-key-dl_spdone"] button{background:linear-gradient(135deg,var(--dl-c,#8b5cf6),#ec4899) !important;box-shadow:0 12px 24px rgba(139,92,246,.4) !important;border-radius:20px !important;min-height:3.6rem !important}
+[class*="st-key-dl_nextbad"] button{background:linear-gradient(135deg,#f43f5e,#fb7185) !important;box-shadow:0 12px 24px rgba(244,63,94,.38) !important;border-radius:20px !important;min-height:3.6rem !important}
+[class*="st-key-dl_chk"] button:disabled{background:#e2e8f0 !important;box-shadow:none !important}
+.dl-fb{border-radius:22px !important;padding:16px 20px !important;box-shadow:0 10px 22px rgba(0,0,0,.08)}
+.dl-fb.ok{background:linear-gradient(135deg,#d1fae5,#bbf7d0) !important;color:#047857 !important}
+.dl-fb.bad{background:linear-gradient(135deg,#ffe4e6,#fecdd3) !important;color:#be123c !important}
+.dl-nw{border:0 !important;border-radius:22px !important;box-shadow:0 10px 22px rgba(139,92,246,.16) !important;background:linear-gradient(180deg,#fff,#faf5ff) !important}
+.dl-line{border:0 !important;border-radius:18px;background:#f5f3ff;padding:12px 14px !important}
+.stTextInput input{border-radius:20px !important;border:1.5px solid #ddd6fe !important;background:#faf5ff !important}
+/* bitiş ekranı */
+.dl-fin h2{background:linear-gradient(90deg,var(--dl-c,#8b5cf6),#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:2rem !important;font-weight:900 !important}
+.dl-fin .em{filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
+.dl-stat div{border:0 !important;border-radius:20px !important;box-shadow:0 12px 24px rgba(0,0,0,.1)}
+.dl-stat small{padding:6px 0 !important}
 </style>"""
 
 
@@ -51685,7 +51746,7 @@ def _say(text, lang, label="🔊 Dinle", key=""):
 # ------------------------------------------------------------------ ana ekran
 def home():
     st.button("⬅ Ana sayfa", key="dl_back", on_click=nav, args=("home",))
-    st.markdown("<div class='hero'><h1>🦉 Dualingo</h1><p>Duolingo tarzı kısa dersler • Almanca ve İngilizce • can, XP, seri ve taçlar</p></div>", unsafe_allow_html=True)
+    st.markdown(_MODERN_CSS + "<div class='dl-hero'><h1>🦉 Dualingo</h1><p>Kısa dersler • Almanca ve İngilizce • A1'den C1'e • can, XP, seri ve rozetler</p></div>", unsafe_allow_html=True)
     p = _prog()
     lang = p.get("lang") if st.session_state.get("dl_sess") else None
     if lang not in dil.LANGS:
@@ -51708,18 +51769,18 @@ def home():
     last = p.get("last", "")
     if last and last != str(_tod()) and last != str(_tod() - dt.timedelta(days=1)):
         streak = 0
-    st.markdown(f"<div style='display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px'>"
-                f"<span style='background:#fff4e0;border-radius:14px;padding:6px 12px'>{L['bayrak']} <b>{L['ad']}</b></span>"
-                f"<span style='background:#ffe9e0;border-radius:14px;padding:6px 12px'>🔥 Seri: <b>{streak}</b> gün</span>"
-                f"<span style='background:#fffbd6;border-radius:14px;padding:6px 12px'>⭐ XP: <b>{xp}</b></span>"
-                f"<span style='background:#e6f7e6;border-radius:14px;padding:6px 12px'>🏅 Seviye: <b>{xp // 100 + 1}</b></span>"
-                + "".join(f"<span style='background:#fff4cc;border-radius:14px;padding:6px 12px'>🎖️ <b>{k_}</b></span>" for k_, v_ in p["exams"].get(lang, {}).items() if int(v_) >= 1)
+    st.markdown(f"<div class='dl-chips'>"
+                f"<span class='c3'>{L['bayrak']} <b>{L['ad']}</b></span>"
+                f"<span class='c1'>🔥 Seri: <b>{streak}</b> gün</span>"
+                f"<span class='c2'>⭐ XP: <b>{xp}</b></span>"
+                f"<span class='c4'>🏅 Seviye: <b>{xp // 100 + 1}</b></span>"
+                + "".join(f"<span class='c0'>🎖️ <b>{k_}</b></span>" for k_, v_ in p["exams"].get(lang, {}).items() if int(v_) >= 1)
                 + "</div>", unsafe_allow_html=True)
     st.progress(min(1.0, (xp % 100) / 100), text=f"Sonraki seviyeye {100 - xp % 100} XP")
     st.button("🌐 Dili değiştir", key="dl_chlang", on_click=lambda: st.session_state.pop("dl_sess", None))
     cr = p["crowns"].get(lang, {})
     units = dil.UNITS[lang]
-    st.markdown(_PATH_CSS + _theme_css(), unsafe_allow_html=True)
+    st.markdown(_PATH_CSS + _theme_css() + _MODERN_CSS, unsafe_allow_html=True)
     ex_ = p["exams"].get(lang, {})
     opens = [k == 0 or (int(cr.get(units[k - 1]["id"], 0)) >= 1 and (units[k - 1]["lvl"] == units[k]["lvl"] or int(ex_.get(units[k - 1]["lvl"], 0)) >= 1)) for k in range(len(units))]
     cur_i = next((k for k, u in enumerate(units) if opens[k] and int(cr.get(u["id"], 0)) < 1), None)
@@ -52099,7 +52160,7 @@ def play():
     fb = r["fb"]
     t = q["t"]
     rk = f"{r['rid']}_{r['i']}"
-    st.markdown(_LESSON_CSS + _lesson_theme(r.get("th", 0)), unsafe_allow_html=True)
+    st.markdown(_LESSON_CSS + _lesson_theme(r.get("th", 0)) + _MODERN_CSS, unsafe_allow_html=True)
     if r.get("intro") and not r.get("seen"):
         st.button("✕", key="dl_quit", on_click=_quit, help="Dersten çık")
         st.markdown("<div class='dl-q'>🆕 Yeni kelimeler</div><div style='color:#777;margin-bottom:8px'>Önce bu kelimelere bak; sonra derste kullanacaksın.</div>", unsafe_allow_html=True)
@@ -52238,7 +52299,7 @@ def done():
         nav("dil")
         st.rerun()
         return
-    st.markdown(_LESSON_CSS + _lesson_theme(res.get("th", 0)), unsafe_allow_html=True)
+    st.markdown(_LESSON_CSS + _lesson_theme(res.get("th", 0)) + _MODERN_CSS, unsafe_allow_html=True)
     if res.get("place"):
         st.balloons()
         det = " • ".join(f"{lv}: {res['lc'].get(lv, 0)}/4" for lv in dil.LEVELS)
