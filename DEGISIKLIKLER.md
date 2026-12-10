@@ -775,3 +775,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Dualingo ders içi iyileştirmeler: cevaptan sonra kelimenin örnek cümlesi (kelimelerin ~%45'i için), doğru/yanlış ses efekti (Web Audio), cümle kurma/yazma sorularında yanlış kelimelerin kırmızı üstü çizili gösterimi.
 - Dualingo seviye sonu sınavı: her seviyenin sonunda 20 soruluk sınav (en fazla 4 yanlış); geçince seviye rozeti + 30 XP, sonraki seviye açılır.
 - Dualingo: ayrı 'Konuşma pratiği' (5 kelime + 5 cümle, mikrofonla, tamamlayınca 10 XP) ve 🏆 Başarılar bölümü (seri, XP, kelime, altın ünite, konuşma, hatasız ders, seviye rozetleri).
+- Dualingo seviye belirleme testi: 20 soru (her seviyeden 4); bir seviyede 3/4 doğru yapılırsa geçilir; ilk geçilemeyen seviyeden başlanır, öncesi tamamlandı sayılır.

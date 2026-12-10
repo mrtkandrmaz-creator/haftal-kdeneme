@@ -51478,6 +51478,25 @@ def make_exam(lang, lvl, n=20):
     return qs[:n]
 
 
+LEVELS = ["A1", "A2", "B1", "B2", "C1"]
+
+
+def make_placement(lang, per=4):
+    """Seviye belirleme: her seviyeden `per` soru, seviye sırasıyla (kolaydan zora)."""
+    out = []
+    for lv in LEVELS:
+        idx = [i for i, u in enumerate(UNITS[lang]) if u["lvl"] == lv]
+        random.shuffle(idx)
+        qs = []
+        for i in idx[:4]:
+            qs += [q for q in make_lesson(lang, i)[:6] if q["t"] not in ("speak", "match", "tf")][:2]
+        random.shuffle(qs)
+        for q in qs[:per]:
+            q["lvl"] = lv
+            out.append(q)
+    return out
+
+
 def intro_words(lang, ui, qs):
     """Dersteki alıştırmalarda geçen ilk (en çok 6) kelime: ders başında 'Yeni kelimeler' kartı için."""
     u = UNITS[lang][ui]
@@ -51742,6 +51761,7 @@ def home():
     done = [i for i, u in enumerate(units) if int(cr.get(u["id"], 0)) >= 1]
     if len(done) >= 2:
         st.button("🎲 Karışık tekrar (öğrendiğin ünitelerden)", key="dl_mix", use_container_width=True, on_click=_start, args=(lang, -1))
+    st.button("🎯 Seviye belirleme testi (20 soru)", key="dl_place", use_container_width=True, on_click=_start_place, args=(lang,), help="Dili zaten biliyorsan seviyeni bul; öncesindeki üniteler tamamlandı sayılır.")
     st.button("🎤 Konuşma pratiği (10 kelime/cümle)", key="dl_speak", use_container_width=True, on_click=_start_speak, args=(lang,))
     bd = _badges(p, lang)
     with st.expander(f"🏆 Başarılar ({sum(1 for b in bd if b[3])}/{len(bd)})"):
@@ -51814,6 +51834,13 @@ def _badges(p, lang):
     return out
 
 
+def _start_place(lang):
+    qs = dil.make_placement(lang)
+    st.session_state.dl_run = {"lang": lang, "ui": -4, "title": "Seviye belirleme", "qs": qs, "n": len(qs), "i": 0, "hearts": 999, "wrong": 0, "fb": None, "sel": [],
+                               "rid": random.randrange(10 ** 6), "intro": None, "seen": True, "th": 4, "place": True, "lc": {}}
+    st.session_state.page = "dil_play"
+
+
 def _start_exam(lang, lvl):
     qs = dil.make_exam(lang, lvl)
     st.session_state.dl_run = {"lang": lang, "ui": -2, "title": f"{lvl} Seviye Sınavı", "qs": qs, "n": len(qs), "i": 0, "hearts": _HEARTS, "wrong": 0, "fb": None, "sel": [],
@@ -51828,10 +51855,12 @@ def _answer(val):
     q = r["qs"][r["i"]]
     ok = dil.check(q, val)
     r["fb"] = {"ok": ok, "given": val}
+    if r.get("place") and ok:
+        r["lc"][q["lvl"]] = r["lc"].get(q["lvl"], 0) + 1
     if not ok:
         r["hearts"] -= 1
         r["wrong"] += 1
-        if not r.get("exam"):
+        if not r.get("exam") and not r.get("place"):
             r["qs"].append(dict(q))
 
 
@@ -51850,6 +51879,22 @@ def _next():
 
 def _finish(ok):
     r = st.session_state.dl_run
+    if r.get("place"):
+        lang = r["lang"]
+        placed = next((lv for lv in dil.LEVELS if r["lc"].get(lv, 0) < 3), None)
+        upto = dil.LEVELS if placed is None else dil.LEVELS[:dil.LEVELS.index(placed)]
+        p = _prog()
+        cr = p["crowns"].setdefault(lang, {})
+        ex = p["exams"].setdefault(lang, {})
+        for u in dil.UNITS[lang]:
+            if u["lvl"] in upto and int(cr.get(u["id"], 0)) < 1:
+                cr[u["id"]] = 1
+        for lv in upto:
+            ex[lv] = max(int(ex.get(lv, 0)), 80)
+        _save(p)
+        st.session_state.dl_res = {"ok": True, "place": placed or "C1+", "placed_lv": placed, "th": 4, "title": r["title"], "wrong": r["wrong"], "xp": 0, "lang": lang, "acc": 100, "lc": dict(r["lc"]), "skipped": len(upto)}
+        st.session_state.page = "dil_done"
+        return
     res = {"exam": r.get("exam"), "ok": ok, "th": r.get("th", 0), "title": r["title"], "wrong": r["wrong"], "xp": 0, "lang": r["lang"], "acc": int(round(100 * (r["n"] - r["wrong"]) / max(1, r["n"]))) if r.get("exam") else int(round(100 * r["n"] / max(1, r["n"] + r["wrong"])))}
     if ok:
         xp = 10 + (5 if r["wrong"] == 0 else 0)
@@ -52071,7 +52116,7 @@ def play():
             pct = int(100 * r["i"] / max(1, len(r["qs"])))
             st.markdown(f"<div class='dl-top'><div class='dl-pbar'><i style='width:{max(pct, 4)}%'></i></div></div>", unsafe_allow_html=True)
         with top[2]:
-            st.markdown(f"<div class='dl-top'><span class='dl-hrt'>❤️ {r['hearts']}</span></div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='dl-top'><span class='dl-hrt'>{'🎯' if r.get('place') else '❤️ ' + str(r['hearts'])}</span></div>", unsafe_allow_html=True)
     wb = "<div class='dl-w'>{}</div>"
     if t == "mc_tr":
         st.markdown("<div class='dl-q'>Bu kelime ne demek?</div>", unsafe_allow_html=True)
@@ -52194,6 +52239,14 @@ def done():
         st.rerun()
         return
     st.markdown(_LESSON_CSS + _lesson_theme(res.get("th", 0)), unsafe_allow_html=True)
+    if res.get("place"):
+        st.balloons()
+        det = " • ".join(f"{lv}: {res['lc'].get(lv, 0)}/4" for lv in dil.LEVELS)
+        st.markdown(f"<div class='dl-fin'><div class='em'>🎯</div><h2>Seviyen: {'C1 ve üstü' if not res.get('placed_lv') else res['placed_lv']}</h2>"
+                    f"<p>{'Tüm seviyeler tamamlandı olarak işaretlendi.' if not res.get('placed_lv') else ('Önceki seviyeler tamamlandı olarak işaretlendi; ' + res['placed_lv'] + ' seviyesinden başlıyorsun.' if res.get('skipped') else 'A1 seviyesinden başlıyorsun.')}</p>"
+                    f"<p style='color:#777;font-size:.9rem'>{det}</p></div>", unsafe_allow_html=True)
+        st.button("Yola dön", key="dl_nextok_place", use_container_width=True, on_click=nav, args=("dil",))
+        return
     if res["ok"]:
         st.balloons()
         acc = res.get("acc", 100)
