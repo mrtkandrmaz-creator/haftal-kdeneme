@@ -51627,6 +51627,9 @@ def _prog():
     d.setdefault("streak", 0)
     d.setdefault("last", "")
     d.setdefault("exams", {})
+    d.setdefault("speak_n", 0)
+    d.setdefault("perfect", 0)
+    d.setdefault("best", 0)
     return d
 
 
@@ -51739,6 +51742,13 @@ def home():
     done = [i for i, u in enumerate(units) if int(cr.get(u["id"], 0)) >= 1]
     if len(done) >= 2:
         st.button("🎲 Karışık tekrar (öğrendiğin ünitelerden)", key="dl_mix", use_container_width=True, on_click=_start, args=(lang, -1))
+    st.button("🎤 Konuşma pratiği (10 kelime/cümle)", key="dl_speak", use_container_width=True, on_click=_start_speak, args=(lang,))
+    bd = _badges(p, lang)
+    with st.expander(f"🏆 Başarılar ({sum(1 for b in bd if b[3])}/{len(bd)})"):
+        cards = "".join(f"<div style='border:2px solid {'#ffc800' if e_ else '#e5e5e5'};background:{'#fff9db' if e_ else '#f7f7f7'};border-radius:16px;padding:10px;text-align:center;{'' if e_ else 'filter:grayscale(1);opacity:.65'}'>"
+                        f"<div style='font-size:1.9rem'>{i_}</div><b style='font-size:.9rem'>{html.escape(t_)}</b><div style='font-size:.75rem;color:#777'>{html.escape(d_)}</div>"
+                        f"<div style='font-size:.75rem;font-weight:800;color:{'#a87900' if e_ else '#999'}'>{'✔ Kazandın' if e_ else pg_}</div></div>" for i_, t_, d_, e_, pg_ in bd)
+        st.markdown(f"<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px'>{cards}</div>", unsafe_allow_html=True)
     st.caption("Her dersin 10 alıştırması var. Yanlışta bir can gider (5 can); yanlış yaptığın alıştırma sona eklenir. 🔊 düğmesi cihazının sesiyle okur.")
 
 
@@ -51760,6 +51770,48 @@ def _start(lang, ui):
     st.session_state.dl_run = {"lang": lang, "ui": ui, "title": title, "qs": qs, "n": len(qs), "i": 0, "hearts": _HEARTS, "wrong": 0, "fb": None, "sel": [], "rid": random.randrange(10 ** 6),
                                "intro": intro, "seen": not intro, "th": _theme(ui)}
     st.session_state.page = "dil_play"
+
+
+def _start_speak(lang):
+    p = _prog()
+    cr = p["crowns"].get(lang, {})
+    units = [u for u in dil.UNITS[lang] if int(cr.get(u["id"], 0)) >= 1] or dil.UNITS[lang][:3]
+    ws = [w for u in units for w in u["words"]]
+    ss = [x for u in units for x in u["sents"]]
+    random.shuffle(ws)
+    random.shuffle(ss)
+    qs = [{"t": "speak", "word": a, "tr": b, "say": a, "pron": dil._pron_de(a) if lang == "de" else ""} for a, b in ws[:5]]
+    qs += [{"t": "speak", "word": a, "tr": b, "say": a, "pron": ""} for a, b in ss[:5]]
+    random.shuffle(qs)
+    st.session_state.dl_run = {"lang": lang, "ui": -3, "title": "Konuşma pratiği", "qs": qs, "n": len(qs), "i": 0, "hearts": _HEARTS, "wrong": 0, "fb": None, "sel": [],
+                               "rid": random.randrange(10 ** 6), "intro": None, "seen": True, "th": 1, "speakmode": True}
+    st.session_state.page = "dil_play"
+
+
+def _badges(p, lang):
+    cr = p["crowns"].get(lang, {})
+    units = dil.UNITS[lang]
+    words = sum(len(u["words"]) for u in units if int(cr.get(u["id"], 0)) >= 1)
+    golds = sum(1 for u in units if int(cr.get(u["id"], 0)) >= 3)
+    xp = int(p["xp"].get(lang, 0))
+    best = max(int(p.get("best", 0)), int(p.get("streak", 0)))
+    ex = p["exams"].get(lang, {})
+    out = []
+    for n_, t_ in ((3, "Isınıyorum"), (7, "Haftalık seri"), (30, "Aylık seri")):
+        out.append(("🔥", f"{n_} günlük seri", t_, best >= n_, f"{min(best, n_)}/{n_}"))
+    for n_ in (100, 500, 1000):
+        out.append(("⭐", f"{n_} XP", "Bu dilde topla", xp >= n_, f"{min(xp, n_)}/{n_}"))
+    for n_ in (50, 200, 500):
+        out.append(("📚", f"{n_} kelime", "Bitirdiğin ünitelerden", words >= n_, f"{min(words, n_)}/{n_}"))
+    for n_ in (3, 10):
+        out.append(("👑", f"{n_} altın ünite", "Üniteyi 3 kez bitir", golds >= n_, f"{min(golds, n_)}/{n_}"))
+    for n_ in (1, 5):
+        out.append(("🎤", f"{n_} konuşma pratiği", "Konuşma pratiğini tamamla", int(p.get("speak_n", 0)) >= n_, f"{min(int(p.get('speak_n', 0)), n_)}/{n_}"))
+    for n_ in (1, 10):
+        out.append(("🎯", f"{n_} hatasız ders", "Hiç yanlış yapmadan bitir", int(p.get("perfect", 0)) >= n_, f"{min(int(p.get('perfect', 0)), n_)}/{n_}"))
+    for lv_ in ("A1", "A2", "B1", "B2", "C1"):
+        out.append(("🎖️", f"{lv_} seviyesi", "Seviye sınavını geç", int(ex.get(lv_, 0)) >= 1, "sınav"))
+    return out
 
 
 def _start_exam(lang, lvl):
@@ -51818,6 +51870,12 @@ def _finish(ok):
             p["streak"] = int(p.get("streak", 0)) + 1 if p.get("last") == str(_tod() - dt.timedelta(days=1)) else 1
             p["last"] = today
         _save(p)
+        if r.get("speakmode"):
+            p["speak_n"] = int(p.get("speak_n", 0)) + 1
+        elif r["wrong"] == 0 and not r.get("exam"):
+            p["perfect"] = int(p.get("perfect", 0)) + 1
+        p["best"] = max(int(p.get("best", 0)), int(p["streak"]))
+        _save(p)
         res["xp"] = xp
         res["streak"] = p["streak"]
     st.session_state.dl_res = res
@@ -51847,7 +51905,7 @@ def _mic(word, lang, color, key=""):
          "if(!SR){r.innerHTML='Bu tarayıcı mikrofonla tanımayı desteklemiyor (Chrome / Android önerilir). Aşağıdan geçebilirsin.';return;}"
          "var rec=new SR();rec.lang=L;rec.maxAlternatives=5;rec.interimResults=false;m.textContent='🎙️ Dinliyorum…';"
          "rec.onresult=function(e){var best=0,txt='';for(var i=0;i<e.results[0].length;i++){var t=e.results[0][i].transcript,s=Math.max(sim(t,T),sim(t,C));if(s>=best){best=s;txt=t;}}"
-         "if(best>=0.7){r.innerHTML='<span style=\"color:#58a700\">✅ Harika! Duyduğum: '+txt+'</span>';}"
+         "if(best>=0.7){r.innerHTML='<span style=\"color:#58a700\">✅ Harika! Duyduğum: '+txt+'</span>';try{var bs=window.parent.document.querySelectorAll('button');for(var q=0;q<bs.length;q++){if(/^\\s*devam\\s*$/i.test(bs[q].textContent)){bs[q].style.outline='3px solid #58a700';break;}}}catch(z){}}"
          "else{r.innerHTML='<span style=\"color:#ea2b2b\">🔁 Duyduğum: '+txt+' — tekrar dene</span>';}};"
          "rec.onerror=function(e){r.innerHTML=(e.error=='not-allowed'||e.error=='service-not-allowed')?'Mikrofon izni verilmedi: tarayıcı ayarlarından izin ver.':(e.error=='no-speech'?'Ses duyamadım, tekrar dene.':'Tanıma çalışmadı ('+e.error+'). Aşağıdan geçebilirsin.');};"
          "rec.onend=function(){m.textContent='🎤 Konuş';};try{rec.start();}catch(x){r.textContent='Mikrofon başlatılamadı.';}};"
