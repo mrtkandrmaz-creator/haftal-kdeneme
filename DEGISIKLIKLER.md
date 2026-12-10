@@ -778,3 +778,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Dualingo seviye belirleme testi: 20 soru (her seviyeden 4); bir seviyede 3/4 doğru yapılırsa geçilir; ilk geçilemeyen seviyeden başlanır, öncesi tamamlandı sayılır.
 - Dualingo modern tasarım (canlı gradyan): gradyan üst başlık ve çipler, parlayan yol düğmeleri, yumuşak gölgeli kartlar/şıklar, gradyan ilerleme çubuğu ve düğmeler, gradyan geri bildirim ve bitiş kartları.
 - Dualingo baykuş mascot: ana ekranda selamlama, derste başlangıç/yarı yol/doğru/yanlış mesajları, bitiş ve sınav ekranlarında konuşma balonu.
+- Dualingo: yumuşak giriş animasyonları (soru, kart, geri bildirim), cam efektli baykuş balonu/can çipi ve altta yapışık cam işlem çubuğu (Kontrol et / Devam); 'hareketi azalt' ayarına saygı.

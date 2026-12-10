@@ -51680,6 +51680,22 @@ _MODERN_CSS = """<style>
 .dl-owl.ok .b{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#a7f3d0}
 .dl-owl.bad .b{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border-color:#fecdd3}
 @keyframes dlowl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+/* yumuşak geçişler */
+@keyframes dlin{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.dl-q,.dl-w,.dl-fb,.dl-nwg,.dl-hero,.dl-ban,.dl-fin,.dl-stat,.dl-line{animation:dlin .38s cubic-bezier(.22,.8,.3,1) both}
+.dl-owl{animation:dlin .38s cubic-bezier(.22,.8,.3,1) both}
+.dl-nw:nth-child(2){animation-delay:.05s}.dl-nw:nth-child(3){animation-delay:.1s}.dl-nw:nth-child(4){animation-delay:.15s}.dl-nw:nth-child(5){animation-delay:.2s}.dl-nw:nth-child(6){animation-delay:.25s}
+.dl-nw{animation:dlin .4s cubic-bezier(.22,.8,.3,1) both}
+.st-key-dl_opts button,.st-key-dl_tiles button,.st-key-dl_match button{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease !important}
+/* cam efekti + altta yapışık işlem çubuğu */
+.dl-owl .b,.dl-hrt{background:rgba(255,255,255,.72) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dl-owl.ok .b{background:rgba(209,250,229,.75) !important}
+.dl-owl.bad .b{background:rgba(255,228,230,.78) !important}
+.dl-chips span{border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.st-key-dl_act,[class*="st-key-dl_chk"],[class*="st-key-dl_nextok"],[class*="st-key-dl_nextbad"],[class*="st-key-dl_spdone"]{position:sticky;bottom:10px;z-index:60;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.7);border-radius:26px;padding:8px;margin-top:10px;box-shadow:0 14px 34px rgba(76,29,149,.22)}
+.st-key-dl_act [class*="st-key-dl_chk"]{position:static;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none;padding:0;margin:0}
+.st-key-dl_act [class*="st-key-dl_undo"]{margin:0}
+@media (prefers-reduced-motion:reduce){.dl-q,.dl-w,.dl-fb,.dl-nwg,.dl-hero,.dl-ban,.dl-fin,.dl-stat,.dl-line,.dl-owl,.dl-nw,.dl-owl .o{animation:none !important}}
 </style>"""
 
 
