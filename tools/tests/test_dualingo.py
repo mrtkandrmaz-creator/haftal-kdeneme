@@ -13,7 +13,7 @@ UNITS, make_lesson, check, norm = ns["UNITS"], ns["make_lesson"], ns["check"], n
 
 assert set(UNITS) == {"de", "en"}
 for lang, us in UNITS.items():
-    assert len(us) >= 76
+    assert len(us) >= 88
     for i, u in enumerate(us):
         assert len(u["words"]) >= 10 and len(u["sents"]) >= 4, (lang, u["id"])
         assert len({norm(a) for a, _b in u["words"]}) == len(u["words"]), (lang, u["id"], "yinelenen kelime")
