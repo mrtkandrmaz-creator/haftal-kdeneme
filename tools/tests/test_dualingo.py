@@ -38,6 +38,10 @@ for lang, us in UNITS.items():
                         assert q["word"] and q["tr"] and (lang == "en" or q["pron"])
                         continue
                     assert check(q, q["ans"]) and (q["t"] in ("mc_tr", "tf", "pron") or check(q, q["ans"].upper() + "!"))
+for lang in UNITS:
+    for _ in range(20):
+        pl = ns["make_placement"](lang)
+        assert len(pl) == 30 and all(sum(q["lvl"] == lv for q in pl) == 6 for lv in ns["LEVELS"]), lang
 # Almanca ünitede Almanca, İngilizce ünitede İngilizce içerik (diller karışmasın)
 assert any("Guten" in a for u in UNITS["de"] for a, _ in u["words"])
 assert not any("Guten" in a for u in UNITS["en"] for a, _ in u["words"])

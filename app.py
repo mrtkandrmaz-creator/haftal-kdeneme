@@ -51481,15 +51481,17 @@ def make_exam(lang, lvl, n=20):
 LEVELS = ["A1", "A2", "B1", "B2", "C1"]
 
 
-def make_placement(lang, per=4):
+def make_placement(lang, per=6):
     """Seviye belirleme: her seviyeden `per` soru, seviye sırasıyla (kolaydan zora)."""
     out = []
     for lv in LEVELS:
         idx = [i for i, u in enumerate(UNITS[lang]) if u["lvl"] == lv]
         random.shuffle(idx)
         qs = []
-        for i in idx[:4]:
+        for i in idx[:8]:
             qs += [q for q in make_lesson(lang, i)[:6] if q["t"] not in ("speak", "match", "tf")][:2]
+            if len(qs) >= per + 2:
+                break
         random.shuffle(qs)
         for q in qs[:per]:
             q["lvl"] = lv
@@ -51897,7 +51899,7 @@ def home():
     done = [i for i, u in enumerate(units) if int(cr.get(u["id"], 0)) >= 1]
     if len(done) >= 2:
         st.button("🎲 Karışık tekrar (öğrendiğin ünitelerden)", key="dl_mix", use_container_width=True, on_click=_start, args=(lang, -1))
-    st.button("🎯 Seviye belirleme testi (20 soru)", key="dl_place", use_container_width=True, on_click=_start_place, args=(lang,), help="Dili zaten biliyorsan seviyeni bul; öncesindeki üniteler tamamlandı sayılır.")
+    st.button("🎯 Seviye belirleme testi (en fazla 30 soru)", key="dl_place", use_container_width=True, on_click=_start_place, args=(lang,), help="Her seviyeden 6 soru; geçmek için 5 doğru gerekir. Geçemediğin seviyede test biter, öncesindeki üniteler tamamlandı sayılır.")
     st.button("🎤 Konuşma pratiği (10 kelime/cümle)", key="dl_speak", use_container_width=True, on_click=_start_speak, args=(lang,))
     bd = _badges(p, lang)
     with st.expander(f"🏆 Başarılar ({sum(1 for b in bd if b[4])}/{len(bd)})"):
@@ -51994,6 +51996,9 @@ def _badges(p, lang):
     return out
 
 
+_PLACE_PASS = 5  # her seviyede 6 sorudan en az 5 doğru
+
+
 def _start_place(lang):
     qs = dil.make_placement(lang)
     st.session_state.dl_run = {"lang": lang, "ui": -4, "title": "Seviye belirleme", "qs": qs, "n": len(qs), "i": 0, "hearts": 999, "wrong": 0, "fb": None, "sel": [],
@@ -52030,7 +52035,11 @@ def _next():
         return
     r["fb"] = None
     r["sel"] = []
+    cur = r["qs"][r["i"]] if r["i"] < len(r["qs"]) else None
     r["i"] += 1
+    if r.get("place") and cur is not None and (r["i"] >= len(r["qs"]) or r["qs"][r["i"]]["lvl"] != cur["lvl"]) and r["lc"].get(cur["lvl"], 0) < _PLACE_PASS:
+        _finish(True)  # bu seviye geçilemedi: sonraki seviyeler sorulmadan test biter
+        return
     if r["hearts"] <= 0:
         _finish(False)
     elif r["i"] >= len(r["qs"]):
@@ -52041,7 +52050,7 @@ def _finish(ok):
     r = st.session_state.dl_run
     if r.get("place"):
         lang = r["lang"]
-        placed = next((lv for lv in dil.LEVELS if r["lc"].get(lv, 0) < 3), None)
+        placed = next((lv for lv in dil.LEVELS if r["lc"].get(lv, 0) < _PLACE_PASS), None)
         upto = dil.LEVELS if placed is None else dil.LEVELS[:dil.LEVELS.index(placed)]
         p = _prog()
         cr = p["crowns"].setdefault(lang, {})
@@ -52413,7 +52422,7 @@ def done():
     st.markdown(_css(_LESSON_CSS, _lesson_theme(res.get("th", 0)), _MODERN_CSS), unsafe_allow_html=True)
     if res.get("place"):
         st.balloons()
-        det = " • ".join(f"{lv}: {res['lc'].get(lv, 0)}/4" for lv in dil.LEVELS)
+        det = " • ".join(f"{lv}: {res['lc'].get(lv, 0)}/6" for lv in dil.LEVELS)
         st.markdown(f"<div class='dl-fin'><div class='em'>🎯</div><h2>Seviyen: {'C1 ve üstü' if not res.get('placed_lv') else res['placed_lv']}</h2>"
                     f"<p>{'Tüm seviyeler tamamlandı olarak işaretlendi.' if not res.get('placed_lv') else ('Önceki seviyeler tamamlandı olarak işaretlendi; ' + res['placed_lv'] + ' seviyesinden başlıyorsun.' if res.get('skipped') else 'A1 seviyesinden başlıyorsun.')}</p>"
                     f"<p style='color:#777;font-size:.9rem'>{det}</p></div>", unsafe_allow_html=True)
