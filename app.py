@@ -51530,6 +51530,14 @@ from .state import nav
 
 _HEARTS = 5
 
+def _css(*parts):
+    """CSS parçalarını tek satırlık tek <style> bloğuna birleştirir (Markdown HTML bloğu ortada kesilip CSS'i metin olarak göstermesin)."""
+    import re as _re
+    body = "".join(_re.sub(r"</?style>", "", p) for p in parts)
+    body = _re.sub(r"/\*.*?\*/", "", body, flags=_re.S)
+    return "<style>" + _re.sub(r"\s*\n\s*", " ", body) + "</style>"
+
+
 _MATCH_CSS = """<style>
 .st-key-dl_match div[data-testid="stHorizontalBlock"],.st-key-dl_opts div[data-testid="stHorizontalBlock"],.st-key-dl_tiles div[data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;gap:.6rem !important}
 .st-key-dl_match div[data-testid="stColumn"],.st-key-dl_match div[data-testid="column"],.st-key-dl_opts div[data-testid="stColumn"],.st-key-dl_opts div[data-testid="column"],.st-key-dl_tiles div[data-testid="stColumn"],.st-key-dl_tiles div[data-testid="column"]{min-width:0 !important;flex:1 1 0 !important;width:auto !important}
@@ -51810,11 +51818,11 @@ def _say(text, lang, label="🔊 Dinle", key=""):
 # ------------------------------------------------------------------ ana ekran
 def home():
     st.button("⬅ Ana sayfa", key="dl_back", on_click=nav, args=("home",))
-    st.markdown(_MODERN_CSS + "<div class='dl-hero'><h1>🦉 Dualingo</h1><p>Kısa dersler • Almanca ve İngilizce • A1'den C1'e • can, XP, seri ve rozetler</p></div>", unsafe_allow_html=True)
+    st.markdown(_css(_MODERN_CSS) + "<div class='dl-hero'><h1>🦉 Dualingo</h1><p>Kısa dersler • Almanca ve İngilizce • A1'den C1'e • can, XP, seri ve rozetler</p></div>", unsafe_allow_html=True)
     p = _prog()
     lang = p.get("lang") if st.session_state.get("dl_sess") else None
     if lang not in dil.LANGS:
-        st.markdown(_PICK_CSS, unsafe_allow_html=True)
+        st.markdown(_css(_PICK_CSS), unsafe_allow_html=True)
         st.markdown("<div class='dl-pick-h'><div class='dl-greet'>Hallo! &nbsp;•&nbsp; Hello! &nbsp;•&nbsp; Merhaba!</div>"
                     "<h2>Hangi dili öğrenmek istiyorsun?</h2><p>Bir dil seç, sana özel kısa derslerle başla. İstediğin zaman değiştirebilirsin.</p></div>", unsafe_allow_html=True)
         c1, c2 = st.columns(2)
@@ -51846,7 +51854,7 @@ def home():
     st.button("🌐 Dili değiştir", key="dl_chlang", on_click=lambda: st.session_state.pop("dl_sess", None))
     cr = p["crowns"].get(lang, {})
     units = dil.UNITS[lang]
-    st.markdown(_PATH_CSS + _theme_css() + _MODERN_CSS, unsafe_allow_html=True)
+    st.markdown(_css(_PATH_CSS, _theme_css(), _MODERN_CSS), unsafe_allow_html=True)
     ex_ = p["exams"].get(lang, {})
     opens = [k == 0 or (int(cr.get(units[k - 1]["id"], 0)) >= 1 and (units[k - 1]["lvl"] == units[k]["lvl"] or int(ex_.get(units[k - 1]["lvl"], 0)) >= 1)) for k in range(len(units))]
     cur_i = next((k for k, u in enumerate(units) if opens[k] and int(cr.get(u["id"], 0)) < 1), None)
@@ -52228,7 +52236,7 @@ def play():
     fb = r["fb"]
     t = q["t"]
     rk = f"{r['rid']}_{r['i']}"
-    st.markdown(_LESSON_CSS + _lesson_theme(r.get("th", 0)) + _MODERN_CSS, unsafe_allow_html=True)
+    st.markdown(_css(_LESSON_CSS, _lesson_theme(r.get("th", 0)), _MODERN_CSS), unsafe_allow_html=True)
     if r.get("intro") and not r.get("seen"):
         st.button("✕", key="dl_quit", on_click=_quit, help="Dersten çık")
         _owl("intro", r["rid"])
@@ -52374,7 +52382,7 @@ def done():
         nav("dil")
         st.rerun()
         return
-    st.markdown(_LESSON_CSS + _lesson_theme(res.get("th", 0)) + _MODERN_CSS, unsafe_allow_html=True)
+    st.markdown(_css(_LESSON_CSS, _lesson_theme(res.get("th", 0)), _MODERN_CSS), unsafe_allow_html=True)
     if res.get("place"):
         st.balloons()
         det = " • ".join(f"{lv}: {res['lc'].get(lv, 0)}/4" for lv in dil.LEVELS)

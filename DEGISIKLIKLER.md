@@ -780,3 +780,4 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Dualingo baykuş mascot: ana ekranda selamlama, derste başlangıç/yarı yol/doğru/yanlış mesajları, bitiş ve sınav ekranlarında konuşma balonu.
 - Dualingo: yumuşak giriş animasyonları (soru, kart, geri bildirim), cam efektli baykuş balonu/can çipi ve altta yapışık cam işlem çubuğu (Kontrol et / Devam); 'hareketi azalt' ayarına saygı.
 - Dualingo seri takvimi: ana ekranda son 7 günü gösteren ateş çizgisi (çalışılan günler 🔥, bugün halkalı); günler ders/sınav/konuşma tamamlanınca kaydedilir, eski seriler geriye doğru türetilir.
+- Dualingo hata düzeltmesi: CSS birden fazla <style> bloğu birleşince Markdown ortada kesip CSS metnini ekranda gösteriyordu; tüm CSS tek satırlık tek <style> bloğuna çevrildi (_css yardımcısı).
