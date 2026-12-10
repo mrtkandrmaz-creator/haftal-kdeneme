@@ -51774,6 +51774,7 @@ def _prog():
     d.setdefault("exams", {})
     d.setdefault("speak_n", 0)
     d.setdefault("perfect", 0)
+    d.setdefault("lessons", 0)
     d.setdefault("best", 0)
     if not d.get("days") and d.get("last") and int(d.get("streak", 0)) > 0:  # eski kayıtlardan seri günlerini türet
         try:
@@ -51899,11 +51900,17 @@ def home():
     st.button("🎯 Seviye belirleme testi (20 soru)", key="dl_place", use_container_width=True, on_click=_start_place, args=(lang,), help="Dili zaten biliyorsan seviyeni bul; öncesindeki üniteler tamamlandı sayılır.")
     st.button("🎤 Konuşma pratiği (10 kelime/cümle)", key="dl_speak", use_container_width=True, on_click=_start_speak, args=(lang,))
     bd = _badges(p, lang)
-    with st.expander(f"🏆 Başarılar ({sum(1 for b in bd if b[3])}/{len(bd)})"):
-        cards = "".join(f"<div style='border:2px solid {'#ffc800' if e_ else '#e5e5e5'};background:{'#fff9db' if e_ else '#f7f7f7'};border-radius:16px;padding:10px;text-align:center;{'' if e_ else 'filter:grayscale(1);opacity:.65'}'>"
-                        f"<div style='font-size:1.9rem'>{i_}</div><b style='font-size:.9rem'>{html.escape(t_)}</b><div style='font-size:.75rem;color:#777'>{html.escape(d_)}</div>"
-                        f"<div style='font-size:.75rem;font-weight:800;color:{'#a87900' if e_ else '#999'}'>{'✔ Kazandın' if e_ else pg_}</div></div>" for i_, t_, d_, e_, pg_ in bd)
-        st.markdown(f"<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px'>{cards}</div>", unsafe_allow_html=True)
+    with st.expander(f"🏆 Başarılar ({sum(1 for b in bd if b[4])}/{len(bd)})"):
+        cats = list(dict.fromkeys(b[0] for b in bd))
+        parts = []
+        for c_ in cats:
+            items = [b for b in bd if b[0] == c_]
+            cards = "".join(f"<div style='border:2px solid {'#ffc800' if e_ else '#e5e5e5'};background:{'linear-gradient(135deg,#fff9db,#ffedd5)' if e_ else '#f7f7f7'};border-radius:16px;padding:10px;text-align:center;{'' if e_ else 'filter:grayscale(1);opacity:.6'}'>"
+                            f"<div style='font-size:1.9rem'>{i_}</div><b style='font-size:.88rem'>{html.escape(t_)}</b><div style='font-size:.72rem;color:#777'>{html.escape(d_)}</div>"
+                            f"<div style='font-size:.75rem;font-weight:800;color:{'#a87900' if e_ else '#999'}'>{'✔ Kazandın' if e_ else pg_}</div></div>" for _c, i_, t_, d_, e_, pg_ in items)
+            parts.append(f"<div style='font-weight:800;margin:14px 0 6px'>{c_} <span style='color:#94a3b8;font-weight:700'>({sum(1 for b in items if b[4])}/{len(items)})</span></div>"
+                         f"<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px'>{cards}</div>")
+        st.markdown("".join(parts), unsafe_allow_html=True)
     st.caption("Her dersin 10 alıştırması var. Yanlışta bir can gider (5 can); yanlış yaptığın alıştırma sona eklenir. 🔊 düğmesi cihazının sesiyle okur.")
 
 
@@ -51944,28 +51951,46 @@ def _start_speak(lang):
 
 
 def _badges(p, lang):
+    """(kategori, ikon, başlık, açıklama, kazanıldı, ilerleme) listesi."""
     cr = p["crowns"].get(lang, {})
     units = dil.UNITS[lang]
+    done_u = sum(1 for u in units if int(cr.get(u["id"], 0)) >= 1)
     words = sum(len(u["words"]) for u in units if int(cr.get(u["id"], 0)) >= 1)
     golds = sum(1 for u in units if int(cr.get(u["id"], 0)) >= 3)
     xp = int(p["xp"].get(lang, 0))
+    xp_all = sum(int(v) for v in p["xp"].values())
     best = max(int(p.get("best", 0)), int(p.get("streak", 0)))
     ex = p["exams"].get(lang, {})
+    speak = int(p.get("speak_n", 0))
+    perf = int(p.get("perfect", 0))
+    les = int(p.get("lessons", 0))
     out = []
-    for n_, t_ in ((3, "Isınıyorum"), (7, "Haftalık seri"), (30, "Aylık seri")):
-        out.append(("🔥", f"{n_} günlük seri", t_, best >= n_, f"{min(best, n_)}/{n_}"))
-    for n_ in (100, 500, 1000):
-        out.append(("⭐", f"{n_} XP", "Bu dilde topla", xp >= n_, f"{min(xp, n_)}/{n_}"))
-    for n_ in (50, 200, 500):
-        out.append(("📚", f"{n_} kelime", "Bitirdiğin ünitelerden", words >= n_, f"{min(words, n_)}/{n_}"))
-    for n_ in (3, 10):
-        out.append(("👑", f"{n_} altın ünite", "Üniteyi 3 kez bitir", golds >= n_, f"{min(golds, n_)}/{n_}"))
-    for n_ in (1, 5):
-        out.append(("🎤", f"{n_} konuşma pratiği", "Konuşma pratiğini tamamla", int(p.get("speak_n", 0)) >= n_, f"{min(int(p.get('speak_n', 0)), n_)}/{n_}"))
-    for n_ in (1, 10):
-        out.append(("🎯", f"{n_} hatasız ders", "Hiç yanlış yapmadan bitir", int(p.get("perfect", 0)) >= n_, f"{min(int(p.get('perfect', 0)), n_)}/{n_}"))
-    for lv_ in ("A1", "A2", "B1", "B2", "C1"):
-        out.append(("🎖️", f"{lv_} seviyesi", "Seviye sınavını geç", int(ex.get(lv_, 0)) >= 1, "sınav"))
+
+    def tiers(cat, ico, vals, cur, title, desc):
+        for n_, i_ in zip(vals, ico):
+            out.append((cat, i_, title.format(n=n_), desc, cur >= n_, f"{min(cur, n_)}/{n_}"))
+    tiers("🔥 Seri", ["🔥", "🔥", "⚡", "🌋", "☄️", "👑"], [3, 7, 14, 30, 60, 100], best, "{n} günlük seri", "Art arda her gün çalış")
+    tiers("⭐ XP", ["✨", "⭐", "🌟", "💫", "🏅", "🏆"], [100, 250, 500, 1000, 2500, 5000], xp, "{n} XP", "Bu dilde topla")
+    tiers("📚 Kelime", ["🌱", "🌿", "🍀", "🌳", "📖", "📚", "🎓", "🧠"], [25, 50, 100, 200, 300, 500, 750, 1000], words, "{n} kelime", "Bitirdiğin ünitelerden")
+    tiers("🧭 Yolculuk", ["🚩", "🧭", "🗺️", "⛰️", "🚀", "🛰️"], [1, 5, 10, 20, 40, 80], done_u, "{n} ünite", "Üniteyi bitir")
+    tiers("📝 Dersler", ["📝", "✏️", "📒", "📘", "🎒", "🏫"], [1, 10, 25, 50, 100, 250], les, "{n} ders", "Ders tamamla")
+    tiers("👑 Altın", ["🥉", "🥈", "🥇", "💎", "👑"], [1, 3, 10, 25, 50], golds, "{n} altın ünite", "Üniteyi 3 kez bitir")
+    tiers("🎯 Hatasız", ["🎯", "🏹", "🔮", "🧿", "🌠"], [1, 5, 10, 25, 50], perf, "{n} hatasız ders", "Hiç yanlış yapmadan bitir")
+    tiers("🎤 Konuşma", ["🎤", "🗣️", "📣", "🎙️"], [1, 5, 10, 25], speak, "{n} konuşma pratiği", "Konuşma pratiğini tamamla")
+    lvls = ["A1", "A2", "B1", "B2", "C1"]
+    lv_ico = {"A1": "🌱", "A2": "🌿", "B1": "🌳", "B2": "🏔️", "C1": "🚀"}
+    for lv_ in lvls:
+        us = [u for u in units if u["lvl"] == lv_]
+        dn = sum(1 for u in us if int(cr.get(u["id"], 0)) >= 1)
+        gd = sum(1 for u in us if int(cr.get(u["id"], 0)) >= 3)
+        out.append(("🎖️ Seviyeler", lv_ico[lv_], f"{lv_} sınavı", "Seviye sınavını geç", int(ex.get(lv_, 0)) >= 1, "sınav"))
+        out.append(("🎖️ Seviyeler", "🛤️", f"{lv_} yolu", f"{lv_} ünitelerinin hepsini bitir", dn == len(us) and bool(us), f"{dn}/{len(us)}"))
+        out.append(("🎖️ Seviyeler", "💛", f"{lv_} altın", f"{lv_} ünitelerinin hepsini 3 taça çıkar", gd == len(us) and bool(us), f"{gd}/{len(us)}"))
+        out.append(("🎖️ Seviyeler", "💯", f"{lv_} sınavı %100", "Sınavı hiç yanlışsız geç", int(ex.get(lv_, 0)) >= 100, "tam puan"))
+    out.append(("✨ Özel", "🎯", "Kaşif", "Seviye belirleme testini çöz", bool(p.get("placed")), "test"))
+    out.append(("✨ Özel", "🌍", "Çok dilli", "Hem Almanca hem İngilizcede XP kazan", all(int(p["xp"].get(k, 0)) > 0 for k in ("de", "en")), "2 dil"))
+    out.append(("✨ Özel", "🐉", "Süper öğrenci", "Toplam 3000 XP", xp_all >= 3000, f"{min(xp_all, 3000)}/3000"))
+    out.append(("✨ Özel", "🦉", "Baykuşun dostu", "50 ders tamamla ve 7 gün seri yap", les >= 50 and best >= 7, "50 ders + 7 gün"))
     return out
 
 
@@ -52026,6 +52051,7 @@ def _finish(ok):
                 cr[u["id"]] = 1
         for lv in upto:
             ex[lv] = max(int(ex.get(lv, 0)), 80)
+        p["placed"] = True
         _save(p)
         st.session_state.dl_res = {"ok": True, "place": placed or "C1+", "placed_lv": placed, "th": 4, "title": r["title"], "wrong": r["wrong"], "xp": 0, "lang": lang, "acc": 100, "lc": dict(r["lc"]), "skipped": len(upto)}
         st.session_state.page = "dil_done"
@@ -52056,6 +52082,8 @@ def _finish(ok):
             p["speak_n"] = int(p.get("speak_n", 0)) + 1
         elif r["wrong"] == 0 and not r.get("exam"):
             p["perfect"] = int(p.get("perfect", 0)) + 1
+        if not r.get("speakmode") and not r.get("exam"):
+            p["lessons"] = int(p.get("lessons", 0)) + 1
         p["best"] = max(int(p.get("best", 0)), int(p["streak"]))
         _save(p)
         res["xp"] = xp
