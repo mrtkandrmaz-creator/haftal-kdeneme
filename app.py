@@ -51545,6 +51545,22 @@ _THEMES = [("#ce82ff", "#a568cc"), ("#1cb0f6", "#1899d6"), ("#58cc02", "#46a302"
 _LVLTXT = {"A1": "Başlangıç", "A2": "Temel", "B1": "Orta", "B2": "Orta üstü", "C1": "İleri"}
 
 
+_OWL = {
+    "ok": ["Harikasın! 🎉", "Aynen öyle!", "Çok iyi gidiyorsun!", "Mükemmel!", "Bravo, devam!", "Süper, bunu biliyorsun!", "Tam isabet! 🎯"],
+    "bad": ["Sorun değil, tekrar bakalım.", "Yanlışlar öğretir, devam et!", "Az kaldı, bir dahaki sefere!", "Doğrusunu not al, sonra yine karşına çıkacak.", "Pes yok! 💪"],
+    "start": ["Hadi başlayalım! 🚀", "Bugün yeni kelimeler öğreniyoruz!", "Hazırsan başlıyoruz!"],
+    "half": ["Yarısı bitti, devam!", "Harika gidiyorsun, az kaldı!", "Yolun yarısındayız! 🔥"],
+    "intro": ["Önce bu kelimelere bir göz at!", "Yeni kelimeler geldi, dinle ve tekrar et!"],
+}
+
+
+def _owl(kind, key, text=None, cls=""):
+    import zlib
+    msgs = _OWL.get(kind, [""])
+    m = text or msgs[zlib.crc32(str(key).encode()) % len(msgs)]
+    st.markdown(f"<div class='dl-owl {cls}'><span class='o'>🦉</span><div class='b'>{html.escape(m)}</div></div>", unsafe_allow_html=True)
+
+
 def _theme(ui):
     return 0 if ui < 0 else (ui // 4) % len(_THEMES)
 
@@ -51658,6 +51674,12 @@ _MODERN_CSS = """<style>
 .dl-fin .em{filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
 .dl-stat div{border:0 !important;border-radius:20px !important;box-shadow:0 12px 24px rgba(0,0,0,.1)}
 .dl-stat small{padding:6px 0 !important}
+.dl-owl{display:flex;align-items:flex-end;gap:10px;margin:8px 0 10px}
+.dl-owl .o{font-size:2.7rem;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18));animation:dlowl 2.4s ease-in-out infinite}
+.dl-owl .b{position:relative;background:#fff;border-radius:18px 18px 18px 4px;padding:9px 15px;font-weight:700;color:#3c3c3c;box-shadow:0 8px 18px rgba(139,92,246,.18);border:1.5px solid #ede9fe;max-width:80%}
+.dl-owl.ok .b{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#a7f3d0}
+.dl-owl.bad .b{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border-color:#fecdd3}
+@keyframes dlowl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
 </style>"""
 
 
@@ -51776,6 +51798,7 @@ def home():
                 f"<span class='c4'>🏅 Seviye: <b>{xp // 100 + 1}</b></span>"
                 + "".join(f"<span class='c0'>🎖️ <b>{k_}</b></span>" for k_, v_ in p["exams"].get(lang, {}).items() if int(v_) >= 1)
                 + "</div>", unsafe_allow_html=True)
+    _owl("start", "h", text=(f"{streak} günlük serin var, bozma! 🔥" if streak else "Bugün küçük bir ders yapalım mı?") + (" Seviyeni bulmak için aşağıdaki testi de deneyebilirsin." if not any(int(v) >= 1 for v in p["crowns"].get(lang, {}).values()) else ""))
     st.progress(min(1.0, (xp % 100) / 100), text=f"Sonraki seviyeye {100 - xp % 100} XP")
     st.button("🌐 Dili değiştir", key="dl_chlang", on_click=lambda: st.session_state.pop("dl_sess", None))
     cr = p["crowns"].get(lang, {})
@@ -52163,6 +52186,7 @@ def play():
     st.markdown(_LESSON_CSS + _lesson_theme(r.get("th", 0)) + _MODERN_CSS, unsafe_allow_html=True)
     if r.get("intro") and not r.get("seen"):
         st.button("✕", key="dl_quit", on_click=_quit, help="Dersten çık")
+        _owl("intro", r["rid"])
         st.markdown("<div class='dl-q'>🆕 Yeni kelimeler</div><div style='color:#777;margin-bottom:8px'>Önce bu kelimelere bak; sonra derste kullanacaksın.</div>", unsafe_allow_html=True)
         cards = "".join(f"<div class='dl-nw'><span class='e'>{e or '🔤'}</span><b>{html.escape(a)}</b><small>{html.escape(b)}</small></div>" for a, b, e in r["intro"])
         st.markdown(f"<div class='dl-nwg'>{cards}</div>", unsafe_allow_html=True)
@@ -52178,6 +52202,11 @@ def play():
             st.markdown(f"<div class='dl-top'><div class='dl-pbar'><i style='width:{max(pct, 4)}%'></i></div></div>", unsafe_allow_html=True)
         with top[2]:
             st.markdown(f"<div class='dl-top'><span class='dl-hrt'>{'🎯' if r.get('place') else '❤️ ' + str(r['hearts'])}</span></div>", unsafe_allow_html=True)
+    if fb is None and not r.get("place"):
+        if r["i"] == 0:
+            _owl("start", r["rid"])
+        elif r["i"] == r["n"] // 2 and not r.get("exam"):
+            _owl("half", r["rid"])
     wb = "<div class='dl-w'>{}</div>"
     if t == "mc_tr":
         st.markdown("<div class='dl-q'>Bu kelime ne demek?</div>", unsafe_allow_html=True)
@@ -52271,6 +52300,7 @@ def play():
         if fb is None:
             st.button("Kontrol et", key=f"dl_chk{rk}", use_container_width=True, on_click=_check_type, args=(key,))
     if fb is not None:
+        _owl("ok" if fb["ok"] else "bad", rk, cls="ok" if fb["ok"] else "bad")
         if fb["ok"]:
             st.markdown(f"<div class='dl-fb ok'><b>{'Harika!' if t != 'match' else 'Hepsini eşleştirdin!'}</b></div>", unsafe_allow_html=True)
         else:
@@ -52316,12 +52346,14 @@ def done():
                     f"<div style='border-color:#ffc800'><small style='background:#ffc800'>TOPLAM XP</small><b style='color:#ffc800'>⚡ {res['xp']}</b></div>"
                     f"<div style='border-color:var(--dl-c)'><small style='background:var(--dl-c)'>DOĞRULUK</small><b style='color:var(--dl-d)'>🎯 %{acc}</b></div>"
                     f"<div style='border-color:#ff9600'><small style='background:#ff9600'>SERİ</small><b style='color:#ff9600'>🔥 {res.get('streak', 0)}</b></div></div>", unsafe_allow_html=True)
+        _owl("ok", "d", text=("Muhteşemsin, hatasız bitirdin! 🏆" if res["wrong"] == 0 and not res.get("exam") else "Sınavı geçtin, rozet senin! 🎖️" if res.get("exam") else "Ders tamam! Bir sonrakine hazır mısın?"), cls="ok")
         if res.get("exam"):
             st.success(f"{res['exam']} rozeti kazandın, sonraki seviye açıldı! (+30 XP)")
         elif res["wrong"] == 0:
             st.success("Hatasız bitirdin: +5 XP bonus!")
         st.caption(html.escape(res["title"]))
     else:
+        _owl("bad", "f", text="Pes yok, bir dahaki sefere olacak! 💪", cls="bad")
         st.markdown("<div class='dl-fin'><div class='em'>💔</div><h2 style='color:#ff4b4b'>" + ("Sınavı geçemedin" if res.get("exam") else "Canların bitti") + "</h2><p>" + ("20 soruda en fazla 4 yanlış yapabilirsin. Üniteleri tekrar edip yeniden dene!" if res.get("exam") else "Sorun değil, tekrar dene! Yanlışlardan öğrenmek dil öğrenmenin parçasıdır.") + "</p></div>", unsafe_allow_html=True)
     st.button("Devam", key="dl_nextok_done", use_container_width=True, on_click=nav, args=("dil",))
 '''
