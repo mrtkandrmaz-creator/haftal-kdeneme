@@ -1,10 +1,10 @@
 # Yerel havuz otomatik doğrulama raporu
 
-_2026-12-10_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
+_2026-12-11_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
-- Bu çalışmada denetlenen: **240** soru · doğrulanan: **221** · kesin hatalı: **15** · doğrulayıcıya ulaşılamayan: 4
-- Toplam doğrulanmış: 1993 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 151
-- Kalıp denetimi: 979 kalıp izleniyor; karantinada: 5
+- Bu çalışmada denetlenen: **240** soru · doğrulanan: **212** · kesin hatalı: **28** · doğrulayıcıya ulaşılamayan: 0
+- Toplam doğrulanmış: 2205 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 179
+- Kalıp denetimi: 1088 kalıp izleniyor; karantinada: 5
 
 ## Karantinadaki kalıplar (otomatik, 14 gün sonra yeniden denenir)
 
@@ -18,8 +18,9 @@ _2026-12-10_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
 | Kalıp | Denetlenen | Hatalı | Oran | Şekilli | Örnek |
 |---|---|---|---|---|---|
-| `_mf_yn_koli` | 2 | 2 | %100 | hayır | Bir kitaptaki etkinlik inceleniyor.
-Bir kırtasiyeci 42 kalemi, her bir → 6 |
+| `_tf_gn_halk_oyunu` | 2 | 2 | %100 | hayır | Tabloda halk oyunu, özelliği ve yöresi ile ilgili dört satır verilmişt → L satırı |
+| `_sf_ss_yol3` | 2 | 2 | %100 | evet (yalnız rapor) | Öğretmenin tahtaya çizdiği şekle göre şu soruyu yanıtlayınız.
+Bir maha → S |
 | `_mf_ond_buyuk` | 1 | 1 | %100 | hayır | Şu soruyu yanıtlayınız.
 Aşağıdaki ondalık gösterimlerden hangisi en bü → 8,4 |
 | `_mf_lset_isin` | 5 | 5 | %100 | evet (yalnız rapor) | Bir öğrenci konu tekrarı yapıyor.
@@ -30,11 +31,18 @@ Yandaki şekilde I., II. ve III. ile  → I |
 | `_mf_ac_cift` | 5 | 5 | %100 | hayır | Bir çalışma kâğıdında şu soru vardır.
 Ölçüleri 27° ve 63° olan iki açı → Tümler açılardır |
 | `_mf5_tg_kesis` | 1 | 1 | %100 | hayır | Bir düzlemde birbirine paralel olmayan ve aynı noktadan geçmeyen 4 doğ → 6 |
-| `_ff_uz_gec_gece` | 2 | 2 | %100 | evet (yalnız rapor) | Verilen şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → R |
+| `_ftr_yuz` | 2 | 2 | %100 | evet (yalnız rapor) | Şekle göre aşağıdaki soruyu cevaplayınız.
+Arkadaşı sözünü tutmayınca M → T |
+| `_ff_uz_gec_gece_yarisi` | 2 | 2 | %100 | evet (yalnız rapor) | Yandaki şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → L |
+| `_ff_uz_gec_gece` | 5 | 5 | %100 | evet (yalnız rapor) | Verilen şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → R |
+| `_ff_el_sembol_isim` | 2 | 2 | %100 | evet (yalnız rapor) | Şekilde bir devre elemanının sembolü K harfiyle gösterilmiştir.
+Verile → Açık anahtar |
+| `_ff_el_sema_degis` | 2 | 2 | %100 | evet (yalnız rapor) | Ders sırasında incelenen şekle bakarak aşağıdaki soruyu çözünüz.
+Şekil → Azalır. |
 | `_ff_el_kart_hangi` | 5 | 5 | %100 | evet (yalnız rapor) | Aşağıdaki görsele göre soruya cevap veriniz.
 Şekilde dört elektrik dev → R |
-| `_ff_cd_alan_say` | 2 | 2 | %100 | evet (yalnız rapor) | Şekilde bir mikroskoptan bakıldığında görülen görüntü verilmiştir.
-Bun → 1 |
+| `_mf_vt_pikto_top` | 5 | 4 | %80 | evet (yalnız rapor) | Görselde verilen bilgilere göre soruya cevap veriniz.
+Aşağıdaki şekil  → 250 |
 | `_mf_od_esit_say` | 5 | 4 | %80 | evet (yalnız rapor) | Bir okul yazılısında şu soru yer almıştır.
 Yandaki şekilde eş parçalar → 2 |
 | `_ff_uz_gec_gunduz` | 5 | 4 | %80 | evet (yalnız rapor) | Şekle göre aşağıdaki soruyu cevaplayınız.
@@ -62,26 +70,18 @@ Verilen şekilde farklı göst → L |
 Bu → M satırı |
 | `_bkt1_5_dogru` | 5 | 3 | %60 | hayır | Atatürk'ü Tanımak konusunda verilen bilgilerden hangisi doğrudur? → Doğada çöp bırakmanın zararlar |
 | `_bkt0_2_onc` | 5 | 3 | %60 | hayır | I. Uzun eşek, oyuncuların eğilen arkadaşlarının üzerinden atlayarak ge → I ve III |
-| `_mf_vt_pikto_top` | 2 | 1 | %50 | evet (yalnız rapor) | Görselde verilen bilgilere göre soruya cevap veriniz.
-Aşağıdaki şekil  → 250 |
-| `_ff_cd_sl_gorev` | 2 | 1 | %50 | evet (yalnız rapor) | Şekilde mikroskopta incelenmek üzere hazırlanan bir örnek gösterilmişt → İncelenecek örneğin üzerine ko |
-| `_ff_cd_mk_ozellik2` | 2 | 1 | %50 | evet (yalnız rapor) | Verilen şekilde mikroskopla incelenen dört canlı harflerle gösterilmiş → S |
-| `_ff_cd_kart_ayni` | 2 | 1 | %50 | evet (yalnız rapor) | Verilen şekilde harflerle gösterilen canlılar aynı gruptadır.
-Buna gör → Meşe ağacı |
-| `_ff_cd_alan_yok` | 2 | 1 | %50 | evet (yalnız rapor) | Verilen şekilde bir mikroskoptan bakıldığında görülen görüntü verilmiş → Amip |
-| `_sf_bg_kultur_davranis` | 5 | 2 | %40 | hayır | Tabloda dört davranış verilmiştir.
-Aşağıdaki davranışlardan hangisi fa → M satırı |
-| `_mf_yuz_oran` | 5 | 2 | %40 | hayır | Bir matematik ödevinde şu soru yer alıyor.
-Burak, 40 soruluk bir denem → %75 |
-| `_mf_yn_tum_rampa` | 5 | 2 | %40 | evet (yalnız rapor) | Bir tekrar testinde şu soru sorulmuştur.
-Duvar yere diktir. Bir merdiv → 65 |
-| `_mf_bd_rakam` | 5 | 2 | %40 | evet (yalnız rapor) | Verilen şekilde bir doğal sayı basamak tablosunda gösterilmiştir.
-K il → 6 |
-| `_mf_abk_deger` | 5 | 2 | %40 | evet (yalnız rapor) | Görseldeki abaküste her çubuk bir basamağı göstermektedir.
-Buna göre R → 60 |
-| `_mf5_pr_tablo` | 5 | 2 | %40 | hayır | Tablodaki verilerden yararlanarak aşağıdaki soruyu çözünüz.
-Tabloda ba → R |
-| `_ff_yn2_kuf` | 5 | 2 | %40 | hayır | Tabloya göre nemli ve ılık ile kuru ve ılık için ölçülen değerler aras → 22 cm² |
-| `_ff_uz_buy_ad` | 5 | 2 | %40 | evet (yalnız rapor) | Yandaki şekilde Güneş, Dünya ve Ay'ın büyüklükleri karşılaştırmalı ola → Ay |
-| `_ff_kv_etki_say` | 5 | 2 | %40 | evet (yalnız rapor) | Çalışma kâğıdındaki şekle bakarak aşağıdaki soruyu çözünüz.
-Şekilde ci → 2 |
+| `_mf_tum_cift` | 2 | 1 | %50 | evet (yalnız rapor) | Bir kitaptaki etkinlik inceleniyor.
+Şekilde ölçüsü verilen açı, aşağıd → 40° |
+| `_mf_od_serit` | 2 | 1 | %50 | evet (yalnız rapor) | Bir matematik ödevinde şu soru yer alıyor.
+Görseldeki şerit 4 eş parça → %75 |
+| `_mf_od_hangi` | 2 | 1 | %50 | evet (yalnız rapor) | Konu tekrarı için hazırlanan bir soru:
+Yandaki şekilde 100 eş kareye b → L |
+| `_mf_ks_en` | 2 | 1 | %50 | evet (yalnız rapor) | Verilen şekilde aynı uzunlukta dört şeridin taralı kısımları harflerle → P |
+| `_mf_dogru_say` | 2 | 1 | %50 | evet (yalnız rapor) | Verilen şekilde I., II., III. ve IV. ile numaralandırılmış çizimlerden → 2 |
+| `_mf_ac_but_cift` | 2 | 1 | %50 | hayır | Bir öğrenci konu tekrarı yapıyor.
+Ölçüleri 81° ve 99° olan iki açı içi → Bütünler açılardır |
+| `_ff_uz_yor_evre` | 2 | 1 | %50 | evet (yalnız rapor) | Şekilde Ay'ın Dünya çevresindeki sekiz konumu harflerle gösterilmiştir → Yeni Ay |
+| `_bkt5_5_onc` | 2 | 1 | %50 | hayır | I. Eller sabunla en az 2 saniye yıkanmalıdır.
+II. Küçük bir yanığa diş → Yalnız III |
+| `_bkt4_1_onc` | 2 | 1 | %50 | hayır | I. Şiirde dize ve kıta bulunur.
+II. “Hep senin suçun!” sözü olumlu dil → I ve III |
