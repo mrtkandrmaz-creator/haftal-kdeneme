@@ -1,10 +1,10 @@
 # Yerel havuz otomatik doğrulama raporu
 
-_2026-12-12_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
+_2026-12-13_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
-- Bu çalışmada denetlenen: **240** soru · doğrulanan: **213** · kesin hatalı: **27** · doğrulayıcıya ulaşılamayan: 0
-- Toplam doğrulanmış: 2418 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 206
-- Kalıp denetimi: 1186 kalıp izleniyor; karantinada: 7
+- Bu çalışmada denetlenen: **240** soru · doğrulanan: **228** · kesin hatalı: **12** · doğrulayıcıya ulaşılamayan: 0
+- Toplam doğrulanmış: 2646 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 218
+- Kalıp denetimi: 1295 kalıp izleniyor; karantinada: 7
 
 ## Karantinadaki kalıplar (otomatik, 14 gün sonra yeniden denenir)
 
@@ -33,7 +33,6 @@ Yandaki şekilde I., II. ve III. ile  → I |
 | `_ftr_yuz` | 5 | 5 | %100 | evet (yalnız rapor) | Şekle göre aşağıdaki soruyu cevaplayınız.
 Arkadaşı sözünü tutmayınca M → T |
 | `_ff_uz_gec_gece` | 5 | 5 | %100 | evet (yalnız rapor) | Verilen şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → R |
-| `_ff_mk_kuf_say` | 2 | 2 | %100 | evet (yalnız rapor) | Bir öğrenci gözlem defterine çizim yapmıştır. Şekilde bir ekmek dilimi → 3 |
 | `_ff_el_sembol_isim` | 5 | 5 | %100 | evet (yalnız rapor) | Şekilde bir devre elemanının sembolü K harfiyle gösterilmiştir.
 Verile → Açık anahtar |
 | `_ff_el_kart_hangi` | 5 | 5 | %100 | evet (yalnız rapor) | Aşağıdaki görsele göre soruya cevap veriniz.
@@ -67,21 +66,22 @@ Verilen şekilde farklı göst → L |
 | `_ff_uz_gec_oglen` | 5 | 3 | %60 | evet (yalnız rapor) | Verilen şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → K |
 | `_ff_uz_buy_en` | 5 | 3 | %60 | evet (yalnız rapor) | Görselde verilen bilgilere göre soruya cevap veriniz.
 Şekilde Güneş, D → T |
+| `_ff_lt_kart_say` | 5 | 3 | %60 | evet (yalnız rapor) | Verilen şekildeki düzenekte lambadan çıkan ışık, kartlardaki deliklerd → 0 |
 | `_ff_lt_kart_dur` | 5 | 3 | %60 | evet (yalnız rapor) | Aşağıdaki görselde verilen bilgiler doğrultusunda sorulanı bulunuz.
 Şe → M |
 | `_ff_kv_etki_cift` | 5 | 3 | %60 | evet (yalnız rapor) | Verilen şekilde verilenleri dikkate alarak şu soruyu yanıtlayınız.
 Şek → M ve T |
+| `_ff_el_sembol_ad` | 5 | 3 | %60 | evet (yalnız rapor) | Şekilde verilenleri dikkate alarak sorulanı bulunuz.
+Şekilde dört devr → K |
 | `_fen_en_konum` | 5 | 3 | %60 | evet (yalnız rapor) | Look at the picture. Where is the ball? → It is in the box. |
 | `_df_tab_cami_bolum` | 5 | 3 | %60 | hayır | Tabloda caminin bölümü ve işlevi ile ilgili dört satır verilmiştir.
 Bu → M satırı |
 | `_bkt1_5_dogru` | 5 | 3 | %60 | hayır | Atatürk'ü Tanımak konusunda verilen bilgilerden hangisi doğrudur? → Doğada çöp bırakmanın zararlar |
 | `_bkt0_2_onc` | 5 | 3 | %60 | hayır | I. Uzun eşek, oyuncuların eğilen arkadaşlarının üzerinden atlayarak ge → I ve III |
-| `_mf_rect_cevre` | 2 | 1 | %50 | evet (yalnız rapor) | Şekildeki dikdörtgenin çevresi kaç cm’dir? → 64 |
-| `_mf_ks_cikar` | 2 | 1 | %50 | evet (yalnız rapor) | Bir deneme sınavında şu soru sorulmuştur.
-Yandaki şekilde aynı bütünün → 4/10 |
-| `_mf_gv_izg_cevre` | 2 | 1 | %50 | evet (yalnız rapor) | Konu tekrarı için hazırlanan bir soru:
-Şekildeki boyalı dikdörtgenin ç → 16 cm |
-| `_ff_uz_gec_dogus` | 2 | 1 | %50 | evet (yalnız rapor) | Verilen şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → L |
-| `_ff_lt_kart_say` | 2 | 1 | %50 | evet (yalnız rapor) | Verilen şekildeki düzenekte lambadan çıkan ışık, kartlardaki deliklerd → 0 |
-| `_ff_el_sembol_ad` | 2 | 1 | %50 | evet (yalnız rapor) | Şekilde verilenleri dikkate alarak sorulanı bulunuz.
-Şekilde dört devr → K |
+| `_mf_gv_cokgen_kose` | 2 | 1 | %50 | evet (yalnız rapor) | Bir kitaptaki etkinlik inceleniyor.
+Şekildeki çokgenin köşe sayısı ile → 12 |
+| `_mf5_pr_para_tablo` | 2 | 1 | %50 | hayır | Çalışma kâğıdındaki şekle bakarak aşağıdaki soruyu çözünüz.
+Tabloya gö → Can |
+| `_ff_yn2_iletim` | 2 | 1 | %50 | hayır | Tabloya göre cam ile bakır için ölçülen değerler arasındaki fark kaç s → 20 sn |
+| `_ff_cd_agac_iki` | 2 | 1 | %50 | evet (yalnız rapor) | Şekilde canlıların sınıflandırılması gösterilmiştir. K ve L ile göster → K: Mikroskobik canlılar, L: Ha |
+| `_bkt3_2_onc` | 2 | 1 | %50 | hayır | I. Misafirperverlik, konuğu iyi ağırlama ve konuk sever olma demektir. → Yalnız I |
