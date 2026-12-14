@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 os.environ["DENEMEMATIK_DATA"] = tempfile.mkdtemp()
 import build_pool as bp  # noqa: E402
 
-f = glob.glob(os.path.join(ROOT, "pool/5/matematik/iki_cemberin_kesisimi*.json.gz"))[0]
+f = glob.glob(os.path.join(ROOT, "pool/5/matematik/iki_cemberin_kesismesiyle*.json.gz"))[0]
 qs = json.load(gzip.open(f, "rt", encoding="utf-8"))["qs"]
 assert len(qs) >= 1000, len(qs)
 assert all(q.get("shape") for q in qs)
@@ -23,7 +23,7 @@ ai, cur, st = bp.load_pkg(os.path.join(ROOT, "app.py"))
 os.environ["DENEMEMATIK_POOL_DIR"] = os.path.join(ROOT, "pool")
 M = getattr(cur, "MEB_MAT", None) or getattr(st, "MEB_MAT", None)
 th, ks = [x for x in M["5"] if x[0].startswith("3. Tema")][0]
-assert "kenar ve açılarına göre çıkarım" in ks[-1]
+assert "kenar ve açılarına göre yorumlanması" in ks[-1]
 out = ai.pool_questions("Matematik", cur.GRADE_LABELS["5"], th + ": " + ks[-1], n=30)
 assert len(out) == 30 and all(q.get("shape") for q in out)
 assert all(str(q.get("fam", "")).startswith("_mf5_kes") for q in out)

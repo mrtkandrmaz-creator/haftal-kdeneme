@@ -93,7 +93,7 @@ C = {
        _u("Açı Ölçme (MAT.5.3.3-4)", "Açı ölçme ve çizme; Açı türleri; Açıortay"),
        _u("Açı İlişkileri: Tümler, Bütünler, Komşu ve Ters Açılar (MAT.5.3.4)", "Tümler açılar (toplamı 90°); Bütünler açılar (toplamı 180°); Komşu açılar; Ters (karşıt) açılar; Kesişen iki doğrunun oluşturduğu açılar"),
        _u("Çokgenler ve Çember (MAT.5.3.5-7)", "Çokgenlerin elemanları; Çember ve daire elemanları; Çokgen çizimi"),
-       _u("İki Çemberin Kesişimi ve Üçgenler (MAT.5.3.7)", "İki çemberin kesişimiyle oluşan üçgenler; Eşkenar, ikizkenar, çeşitkenar üçgen; Üçgenlerin kenar ve açılarına göre çıkarım yapabilme; Çemberlerin kesişimi"),
+       _u("İki Çemberin Kesişmesiyle Oluşan Üçgenlerin Kenar ve Açılarına Göre Yorumlanması (MAT.5.3.7)", "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması; İki çemberin kesişmesiyle oluşan üçgenlerin açılarına göre yorumlanması; Çemberlerin kesişimi"),
        _u("Basamak Değerlerini Çözümleme (MAT.5.1.1)", "Milyonlu sayılar; Bölük; Basamak değeri; Sayı okuma-yazma; Çok basamaklı sayılar"),
        _u("Doğal Sayılarla Dört İşlem (MAT.5.1.2)", "Dört işlem problemleri; Zihinden işlem; Tahmin"),
        _u("Dikdörtgenin Çevre ve Alanı (MAT.5.4.1-2)", "Çevre uzunluğu; Alan ölçme; Alan problemleri"),
@@ -324,7 +324,7 @@ MEB_MAT = {
             "MAT.5.3.4. Düzlemde iki ya da üç doğrunun oluşturduğu açılara ilişkin çıkarım yapabilme",
             "MAT.5.3.5. Çokgenleri düzlemde ardışık kesişen doğruların oluşturduğu kapalı şekiller olarak yorumlayabilme",
             "MAT.5.3.6. Çokgenlerin kenar ve açı özelliklerine yönelik deneyimlerini yansıtabilme",
-            "MAT.5.3.7. İki çemberin kesişimiyle oluşan üçgenlerin kenar ve açılarına göre çıkarım yapabilme (eşkenar, ikizkenar, çeşitkenar)"]),
+            "MAT.5.3.7. İki çemberin kesişmesiyle oluşan üçgenlerin kenar ve açılarına göre yorumlanması (çıkarım yapabilme: eşkenar, ikizkenar, çeşitkenar)"]),
         ("4. Tema: Geometrik Nicelikler", [
             "MAT.5.4.1. Kenar uzunlukları doğal sayı olan bir dikdörtgenin çevre uzunluğu verildiğinde kenar uzunluklarını yorumlayabilme",
             "MAT.5.4.2. Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme",
@@ -42689,7 +42689,7 @@ def _mf5_kes_tur_es(subject):
         cor = cor.replace(" üçgen", " üçgendir")
     sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, show_d=(pat == 2))
     ex = f"|{a}{c}| = |{b}{c}| = {_kes_f(r1)} {u} ve |{a}{b}| = {_kes_f(dd)} {u}; {_KES_EX[cl]} üçgendir."
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, cor), ex, shape=sh)
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, (o, cor), ex, shape=sh)
 
 
 def _mf5_kes_tur_fark(subject):
@@ -42716,7 +42716,7 @@ def _mf5_kes_tur_fark(subject):
         cor = cor.replace(" üçgen", " üçgendir")
     sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, show_d=(pat == 2))
     ex = f"|{a}{c}| = {_kes_f(r1)}, |{b}{c}| = {_kes_f(r2)}, |{a}{b}| = {_kes_f(dd)} {u}; {_KES_EX[cl]} üçgendir."
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, cor), ex, shape=sh)
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, (o, cor), ex, shape=sh)
 
 
 def _mf5_kes_tur_gecen(subject):
@@ -42752,7 +42752,7 @@ def _mf5_kes_tur_gecen(subject):
     ex = {"esk": "Her çember diğerinin merkezinden geçtiği için |AC| = |BC| = |AB| olur: eşkenar üçgen.",
           "ikiz": "Çemberler eş olduğundan |AC| = |BC| olur; çemberler birbirinin merkezinden geçmediği için |AB| bu yarıçapa eşit değildir. Tam olarak iki kenar eşittir: ikizkenar üçgen.",
           "ces": "Yarıçaplar farklı ve hiçbir çember diğerinin merkezinden geçmediği için üç kenar da farklıdır: çeşitkenar üçgen."}[cl]
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, cor), ex, shape=sh)
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, (o, cor), ex, shape=sh)
 
 
 def _mf5_kes_cevre(subject):
@@ -42783,7 +42783,7 @@ def _mf5_kes_cevre(subject):
         wr2 = [cp - 1, cp + 1, cp + 0.5, cp - 0.5, r1 + r2, 2 * cp]
         o = _mf_opts(cp, [w for w in wr2 if w != cp], lambda v: f"{_kes_f(v)} {u}", sort=False)
     sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u)
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, f"|{a}{c}| + |{b}{c}| + |{a}{b}| = {_kes_f(r1)} + {_kes_f(r2)} + {_kes_f(dd)} = {_kes_f(cp)} {u}.", shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, o, f"|{a}{c}| + |{b}{c}| + |{a}{b}| = {_kes_f(r1)} + {_kes_f(r2)} + {_kes_f(dd)} = {_kes_f(cp)} {u}.", shape=sh) if o else None
 
 
 def _mf5_kes_cevre_gecen(subject):
@@ -42812,7 +42812,7 @@ def _mf5_kes_cevre_gecen(subject):
         wr = [r1 + r2, 2 * (r1 + r2), cp + dd, cp - 1, cp + 2, r1 * r2]
     o = _mf_opts(cp, [w for w in wr if w != cp and w > 0], lambda v: f"{_kes_f(v)} {u}")
     ex = ("Çemberler birbirinin merkezinden geçtiği için |AB| = |AC| = |BC| = yarıçap olur; çevre = 3 × " + _kes_f(r1) + f" = {_kes_f(cp)} {u}.") if mode == "esk" else f"Merkezden geçen çemberin yarıçapı |AB| kadardır: |AB| = {_kes_f(dd)} {u}. Çevre = {_kes_f(r1)} + {_kes_f(r2)} + {_kes_f(dd)} = {_kes_f(cp)} {u}."
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, ex, shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, o, ex, shape=sh) if o else None
 
 
 def _mf5_kes_eksik(subject):
@@ -42849,7 +42849,7 @@ def _mf5_kes_eksik(subject):
     wr = [w for w in wr if w != ans and w > 0]
     o = _mf_opts(ans, wr, lambda v: f"{_kes_f(v)} {u}", sort=False)
     ex = f"Çevre = |{a}{c}| + |{b}{c}| + |{a}{b}| = {_kes_f(cp)}; bilinmeyen kenar {_kes_f(ans)} {u} bulunur."
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, ex, shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, o, ex, shape=sh) if o else None
 
 
 def _mf5_kes_dortgen(subject):
@@ -42869,7 +42869,7 @@ def _mf5_kes_dortgen(subject):
     sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, sides=("AC", "BC", "AD", "BD"), show_d=True, tri=False)
     o = _mf_opts(cp, [w for w in wr if w != cp and w > 0], lambda v: f"{_kes_f(v)} {u}")
     ex = f"|{a}{c}| = |{a}{d_}| = {_kes_f(r1)} ve |{b}{c}| = |{b}{d_}| = {_kes_f(r2)}; çevre = 2 × ({_kes_f(r1)} + {_kes_f(r2)}) = {_kes_f(cp)} {u}."
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, ex, shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, o, ex, shape=sh) if o else None
 
 
 def _mf5_kes_esit(subject):
@@ -42890,7 +42890,7 @@ def _mf5_kes_esit(subject):
         pass
     o = _mf_opts(cor, [w for w in wr if w != cor and w > 0 and (w != dd)], lambda v: f"{_kes_f(v)} {u}")
     ex = f"|{a}{d_}| = |{a}{c}| = {_kes_f(r1)} ve |{b}{d_}| = |{b}{c}| = {_kes_f(r2)} (aynı çemberin yarıçapları). Toplam = {_kes_f(r1)} + {_kes_f(r2)} = {_kes_f(cor)} {u}."
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, ex, shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, o, ex, shape=sh) if o else None
 
 
 def _kes_stmts(a, b, c, d_, r1, r2, dd):
@@ -42929,7 +42929,7 @@ def _mf5_kes_dogru(subject):
     q = (f"Şekilde {a} ve {b} merkezli iki çember {c} ve {d_} noktalarında kesişmektedir. Yarıçaplar ve merkezler arası uzaklık şekilde verilmiştir.\n"
          f"Buna göre aşağıdakilerden hangisi {'doğrudur' if want_true else 'yanlıştır'}?")
     ex = f"Şekildeki ölçülere göre |{a}{c}| = {_kes_f(r1)}, |{b}{c}| = {_kes_f(r2)}, |{a}{b}| = {_kes_f(dd)} {u}. “{cor}” ifadesi {'doğrudur' if want_true else 'yanlıştır'}."
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, cor), ex, shape=sh)
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, (o, cor), ex, shape=sh)
 
 
 def _mf5_kes_en_uzun(subject):
@@ -42945,7 +42945,7 @@ def _mf5_kes_en_uzun(subject):
     random.shuffle(o)
     sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u)
     q = f"Şekilde {a} ve {b} merkezli iki çember {c} noktasında kesişmektedir. Uzunluklar şekilde verilmiştir.\n{a}{b}{c} üçgeninin en {'uzun' if longest else 'kısa'} kenarı hangisidir?"
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, pick), f"Kenarlar {_kes_f(r1)}, {_kes_f(r2)} ve {_kes_f(dd)} {u}; en {'uzun' if longest else 'kısa'} olan {pick} kenarıdır.", shape=sh)
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, (o, pick), f"Kenarlar {_kes_f(r1)}, {_kes_f(r2)} ve {_kes_f(dd)} {u}; en {'uzun' if longest else 'kısa'} olan {pick} kenarıdır.", shape=sh)
 
 
 def _mf5_kes_ters(subject):
@@ -42969,7 +42969,7 @@ def _mf5_kes_ters(subject):
     ol = [fm(p) for p in o]
     random.shuffle(ol)
     sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u)
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (ol, fm((r1, r2))), f"{a} merkezli çemberin yarıçapı |{a}{c}| = {_kes_f(r1)} {u}, {b} merkezli çemberin yarıçapı |{b}{c}| = {_kes_f(r2)} {u} olmalıdır.", shape=sh)
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, (ol, fm((r1, r2))), f"{a} merkezli çemberin yarıçapı |{a}{c}| = {_kes_f(r1)} {u}, {b} merkezli çemberin yarıçapı |{b}{c}| = {_kes_f(r2)} {u} olmalıdır.", shape=sh)
 
 
 def _mf5_kes_ciz(subject):
@@ -42986,11 +42986,11 @@ def _mf5_kes_ciz(subject):
         o, cor = _kes_tur_opts(cl)
         q = steps + f"\nBu çizim sonunda oluşan {a}{b}{c} üçgeni hangi üçgendir?"
         ex = f"Kenarlar {_kes_f(r1)}, {_kes_f(r2)}, {_kes_f(dd)} {u}; {_KES_EX[cl]} üçgendir."
-        return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, cor), ex, shape=sh)
+        return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, (o, cor), ex, shape=sh)
     cp = r1 + r2 + dd
     wr = [r1 + r2, cp + dd, cp - 1, cp + 1, 2 * (r1 + r2), r1 * r2]
     o = _mf_opts(cp, [w for w in wr if w != cp and w > 0], lambda v: f"{_kes_f(v)} {u}")
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", steps + f"\nBuna göre {a}{b}{c} üçgeninin çevresi kaç {u}'dir?", o, f"Çevre = {_kes_f(r1)} + {_kes_f(r2)} + {_kes_f(dd)} = {_kes_f(cp)} {u}.", shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", steps + f"\nBuna göre {a}{b}{c} üçgeninin çevresi kaç {u}'dir?", o, f"Çevre = {_kes_f(r1)} + {_kes_f(r2)} + {_kes_f(dd)} = {_kes_f(cp)} {u}.", shape=sh) if o else None
 
 
 def _mf5_kes_kosul(subject):
@@ -43031,7 +43031,7 @@ def _mf5_kes_kosul(subject):
         sh["d"] = float(cor) if mode == "ces" else float(r1)
         sh["sides"]["AB"] = "?"
     o = _mf_opts(cor, [w for w in wr if w != cor and w > 0], lambda v: f"{v} {u}", sort=False)
-    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, ex, shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, o, ex, shape=sh) if o else None
 
 
 def _kes_ang_opts(ans, extra):
@@ -43051,7 +43051,7 @@ def _mf5_kes_aci_esk(subject):
         f"Şekilde {a} ve {b} merkezli eş çemberler birbirinin merkezinden geçmektedir ve {c} noktasında kesişmektedir. Kenar uzunlukları şekilde verilmiştir.\nBuna göre m({nm}) kaç derecedir?",
         f"Yarıçapları {r} {u} olan {a} ve {b} merkezli çemberlerin her biri diğerinin merkezinden geçiyor. Kesişim noktalarından biri {c}'dir.\n{a}{b}{c} üçgeninde m({nm}) kaç derecedir?"])
     o = _kes_ang_opts(60, [30, 45, 90, 120, 180 - 60 - 30, 75])
-    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, o, f"Üç kenar da {r} {u} olduğundan {a}{b}{c} eşkenar üçgendir; eşkenar üçgenin her açısı 60°'dir.", shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin açılarına göre yorumlanması", q, o, f"Üç kenar da {r} {u} olduğundan {a}{b}{c} eşkenar üçgendir; eşkenar üçgenin her açısı 60°'dir.", shape=sh) if o else None
 
 
 def _mf5_kes_aci_tepe(subject):
@@ -43068,7 +43068,7 @@ def _mf5_kes_aci_tepe(subject):
     nm = {"A": f"{b}{a}{c}", "B": f"{a}{b}{c}"}[ask]
     q = f"Şekilde {a} ve {b} merkezli eş çemberler {c} noktasında kesişmektedir. |{a}{c}| = |{b}{c}| = {r} {u} ve m({a}{c}{b}) = {phi}°'dir.\nBuna göre m({nm}) kaç derecedir?"
     o = _kes_ang_opts(base, [phi // 2, 180 - phi, 90 - phi, 2 * base, base + 10, base - 10, 90 - base, phi + base])
-    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, o, f"{a}{b}{c} ikizkenar üçgendir (|{a}{c}| = |{b}{c}|), taban açıları eşittir: (180° − {phi}°) ÷ 2 = {base}°.", shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin açılarına göre yorumlanması", q, o, f"{a}{b}{c} ikizkenar üçgendir (|{a}{c}| = |{b}{c}|), taban açıları eşittir: (180° − {phi}°) ÷ 2 = {base}°.", shape=sh) if o else None
 
 
 def _mf5_kes_aci_taban(subject):
@@ -43083,7 +43083,7 @@ def _mf5_kes_aci_taban(subject):
           "sides": {"AC": f"{r} {u}", "BC": f"{r} {u}"}, "angles": {"A": f"{beta}°", "B": f"{beta}°", "C": "?"}}
     q = f"Şekilde {a} ve {b} merkezli, yarıçapları {r} {u} olan çemberler {c} noktasında kesişmektedir. m({b}{a}{c}) = m({a}{b}{c}) = {beta}°'dir.\nBuna göre m({a}{c}{b}) kaç derecedir?"
     o = _kes_ang_opts(phi, [beta, 2 * beta, 90 - beta, 180 - beta, 90, phi + 10, phi - 10, 360 - 2 * beta])
-    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, o, f"Üçgenin iç açıları toplamı 180°'dir: 180° − {beta}° − {beta}° = {phi}°.", shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin açılarına göre yorumlanması", q, o, f"Üçgenin iç açıları toplamı 180°'dir: 180° − {beta}° − {beta}° = {phi}°.", shape=sh) if o else None
 
 
 def _mf5_kes_aci_gecen(subject):
@@ -43098,7 +43098,7 @@ def _mf5_kes_aci_gecen(subject):
           "sides": {"AB": f"{r} {u}", "AC": f"{r} {u}"}, "angles": {"A": f"{alpha}°", "B": "?"}}
     q = f"Şekilde {a} merkezli çember {b} noktasından geçmektedir. Bu çember ile {b} merkezli çember {c} noktasında kesişiyor. |{a}{b}| = |{a}{c}| = {r} {u} ve m({b}{a}{c}) = {alpha}°'dir.\nBuna göre m({a}{b}{c}) kaç derecedir?"
     o = _kes_ang_opts(base, [alpha // 2, 180 - alpha, 90 - alpha, 2 * base, base + 10, base - 10, alpha, 90 - base])
-    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, o, f"{a}{b}{c} ikizkenar üçgendir (|{a}{b}| = |{a}{c}|); {b} ve {c} açıları eşittir: (180° − {alpha}°) ÷ 2 = {base}°.", shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin açılarına göre yorumlanması", q, o, f"{a}{b}{c} ikizkenar üçgendir (|{a}{b}| = |{a}{c}|); {b} ve {c} açıları eşittir: (180° − {alpha}°) ÷ 2 = {base}°.", shape=sh) if o else None
 
 
 def _mf5_kes_aci_tur(subject):
@@ -43133,7 +43133,7 @@ def _mf5_kes_aci_tur(subject):
     q = f"Şekilde {a} ve {b} merkezli iki çember {c} noktasında kesişmektedir. m({b}{a}{c}) = {x}° ve m({a}{b}{c}) = {y}°'dir.\nBuna göre {a}{b}{c} üçgeni kenarlarına göre hangisidir?"
     o, cor = _kes_tur_opts(cl)
     ex = f"Üçüncü açı 180° − {x}° − {y}° = {z}°. Açılar {x}°, {y}°, {z}°: " + {"esk": "üç açı eşit olduğundan üç kenar da eşit, eşkenar üçgendir.", "ikiz": "iki açı eşit olduğundan karşılarındaki iki kenar eşit, ikizkenar üçgendir.", "ces": "üç açı da farklı olduğundan kenarlar da farklıdır: çeşitkenar üçgendir."}[cl]
-    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, (o, cor), ex, shape=sh)
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin açılarına göre yorumlanması", q, (o, cor), ex, shape=sh)
 
 
 def _mf5_kes_aci_dortgen(subject):
@@ -43149,7 +43149,7 @@ def _mf5_kes_aci_dortgen(subject):
           "sides": {"AC": f"{r} {u}", "BC": f"{r} {u}"}, "angles": {"C": f"{phi}°", "CAD": "?"}}
     q = f"Şekilde {a} ve {b} merkezli, yarıçapları {r} {u} olan eş çemberler {c} ve {d_} noktalarında kesişmektedir. m({a}{c}{b}) = {phi}°'dir.\nBuna göre m({c}{a}{d_}) kaç derecedir?"
     o = _kes_ang_opts(cad, [base, phi, 2 * phi, 180 - base, cad + 10, cad - 10, 90, 360 - cad])
-    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, o, f"{a}{b}{c} ikizkenardır: m({c}{a}{b}) = (180° − {phi}°) ÷ 2 = {base}°. {d_} noktası {c}'nin {a}{b} doğrusuna göre simetriği olduğundan m({c}{a}{d_}) = 2 × {base}° = {cad}°.", shape=sh) if o else None
+    return _mf_raw(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin açılarına göre yorumlanması", q, o, f"{a}{b}{c} ikizkenardır: m({c}{a}{b}) = (180° − {phi}°) ÷ 2 = {base}°. {d_} noktası {c}'nin {a}{b} doğrusuna göre simetriği olduğundan m({c}{a}{d_}) = 2 × {base}° = {cad}°.", shape=sh) if o else None
 
 
 _KES_FAMS = [(_mf5_kes_tur_es, 2), (_mf5_kes_tur_fark, 2), (_mf5_kes_tur_gecen, 2), (_mf5_kes_cevre, 2), (_mf5_kes_cevre_gecen, 2), (_mf5_kes_eksik, 3), (_mf5_kes_dortgen, 3),
