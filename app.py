@@ -13437,7 +13437,6 @@ def _mf_inter(subject):
     return _mf_raw(subject, "Çember ve üçgen", q, o, f"|AC| = |BC| = {r} cm. Çevre = {r} + {r} + |AB| = {c}, buradan |AB| = {c} − {2 * r} = {dd} cm.", shape=sh) if o else None
 
 
-_MF_GENS += [(_mf_inter, ("çember", "kesişen çember", "iki çember"), (5,))]
 
 
 # ---------------------------------------------------------------- 5-6. SINIF: OLASILIK ve VERİ (kodla hesaplanan, görselle birebir uyumlu)
@@ -42453,7 +42452,7 @@ def _ck_tri(subject, ra, rb, d, q, cor, wrongs, ex, labels=None, ticks=None):
     sh = {"type": "geo", "sub_type": "polyfree", "pts": pts, "vlabels": ["A", "B", "C"], "side_labels": sl}
     if ticks:
         sh["ticks"] = ticks
-    return _gvq(subject, "İki çemberin kesişimi ve üçgen", q, cor, wrongs, ex, sh)
+    return _gvq(subject, "İki çemberin kesişmesiyle oluşan üçgenlerin kenarlarına göre yorumlanması", q, cor, wrongs, ex, sh)
 
 
 def _mf5_ck_tur(subject):
@@ -42574,7 +42573,6 @@ def _mf5_cv_eksik_kenar(subject):
 _M5N_FAMS = [(_mf5_pr_olasi_tab, ("olasılık",), 2, "MAT.5.6.1"), (_mf5_pr_kutu, ("olasılık",), 2, "MAT.5.6.1"), (_mf5_pr_kart, ("olasılık",), 3, "MAT.5.6.1"),
              (_mf5_cb_fis, ("cebirsel düşünme",), 3, "MAT.5.2.2"), (_mf5_cb_para_ustu, ("cebirsel düşünme",), 3, "MAT.5.2.2"), (_mf5_cb_ifade_tab, ("cebirsel düşünme",), 3, "MAT.5.2.2"), (_mf5_cb_adim_tab, ("cebirsel düşünme",), 2, "MAT.5.2.2"),
              (_mf5_ort_tab, ("cebirsel düşünme",), 2, "MAT.5.2.3"), (_mf5_ort_kural, ("cebirsel düşünme",), 2, "MAT.5.2.3"),
-             (_mf5_ck_tur, ("üçgen", "çember"), 3, "MAT.5.3.7"), (_mf5_ck_cevre, ("üçgen", "çember"), 3, "MAT.5.3.7"), (_mf5_ck_eksik, ("üçgen", "çember"), 2, "MAT.5.3.7"), (_mf5_ck_esit, ("üçgen", "çember"), 3, "MAT.5.3.7"),
              (_mf5_cv_dik_tab, ("çevre", "alan"), 2, "MAT.5.4.1"), (_mf5_cv_dik_sekil, ("çevre", "alan"), 1, "MAT.5.4.1"), (_mf5_cv_eksik_kenar, ("çevre", "alan"), 2, "MAT.5.4.1")]
 for _f, _kw, _d, _cd in _M5N_FAMS:
     _MF_GENS.append((_m5_lead2(_f), _kw, (5,)))
