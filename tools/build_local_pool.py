@@ -103,6 +103,9 @@ def _mask(q):
     return re.sub(r"\s+", " ", t.lower()).strip() + "|" + str(sh.get("type") or "") + "|" + re.sub(r"\d+", "0", ttl) + cont
 
 
+_STRICT = "İki Çemberin Kesişmesiyle"  # MAT.5.3.7 ünitesi: yalnız kendi kazanımının kalıpları, daha yüksek aile/biçim sınırı
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--grades", default="5")
@@ -203,7 +206,7 @@ def main():
                 for f, kw in fams:
                     if f.__name__ in args.skip_fam.split(","):
                         continue
-                    if args.only_unit and sj == "Matematik":  # yalnız ünitenin kazanımına ait aileler
+                    if (args.only_unit or _STRICT in unit) and sj == "Matematik":  # yalnız ünitenin kazanımına ait aileler
                         _uk = set(_kz_of(ai, unit, ""))
                         if not (_uk & set((getattr(ai, "_MF_ITEMCODE", {}) or {}).get(f.__name__) or [])):
                             continue
@@ -213,8 +216,8 @@ def main():
                         continue
                     item = getattr(f, "ITEM", None)
                     got, forms = [], collections.Counter()
-                    for _ in range(args.tries):
-                        if len(got) >= args.per_family:
+                    for _ in range(max(args.tries, 1500) if _STRICT in unit else args.tries):
+                        if len(got) >= (max(args.per_family, 220) if _STRICT in unit else args.per_family):
                             break
                         try:
                             r = f(sj)
@@ -228,16 +231,17 @@ def main():
                         if sj == "Matematik" and "MAT.5.1.1" in _kz_of(ai, unit, f.__name__) and not bp.mat511_ok(f.__name__, q):
                             continue  # altı basamaklı sayılar: yalnız 6 basamaklı, günlük hayat problemi yok
                         s, m = _bkey(ai, q), _mask(q)
-                        if not s or s in stems or forms[m] >= args.per_form:
+                        if not s or s in stems or forms[m] >= (max(args.per_form, 20) if _STRICT in unit else args.per_form):
                             continue
                         stems.add(s)
                         forms[m] += 1
                         got.append(q)
                     per.append((f.__name__, got))
                 pick, i = [], 0
-                while len(pick) < args.max_per_unit and any(i < len(x[1]) for x in per):
+                _mx = max(args.max_per_unit, 6000) if _STRICT in unit else args.max_per_unit
+                while len(pick) < _mx and any(i < len(x[1]) for x in per):
                     for fn, gl in per:
-                        if i < len(gl) and len(pick) < args.max_per_unit:
+                        if i < len(gl) and len(pick) < _mx:
                             pick.append((fn, gl[i]))
                     i += 1
                 for fn, q in pick:
