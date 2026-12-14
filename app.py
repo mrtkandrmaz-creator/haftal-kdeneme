@@ -13871,10 +13871,14 @@ def math_questions(grade_label, n, topics="", seen=(), dl=0):
     rkey = ("gen", "Matematik", g_key)
     byname = {f.__name__: f for f in sel if f.__name__ not in _bad_tpl_set()}
     _want_kz = set(re.findall(r"MAT\.\d\.\d\.\d", str(topics or "")))
-    if _want_kz:  # kazanım kodu seçilmişse: başka kazanıma ait (kodu bilinen) kalıplar anahtar sözcükle sızmasın
-        _f2 = {k: v for k, v in byname.items() if not _MF_ITEMCODE.get(k) or set(_MF_ITEMCODE[k]) & _want_kz}
-        if _f2:
-            byname = _f2
+    if _want_kz:  # kazanım kodu seçilmişse: yalnız o kazanımın kodlu kalıpları (anahtar sözcük eşleşmese de); başka kazanımdan sızma yok
+        _cod = {f.__name__: f for f, kw, gs in _MF_GENS if g in gs and f.__name__ not in _bad_tpl_set() and set(_MF_ITEMCODE.get(f.__name__) or []) & _want_kz}
+        if _cod:
+            byname = _cod
+        else:
+            _f2 = {k: v for k, v in byname.items() if not _MF_ITEMCODE.get(k) or set(_MF_ITEMCODE[k]) & _want_kz}
+            if _f2:
+                byname = _f2
     byname = _dl_filter(byname, dl, "Matematik", grade_label, topics)
     _geo_nm = {f.__name__ for f, kw in pool if any(re.search(r"açı|çokgen|çember|geometri|çizim|çevre|alan|dörtgen|üçgen|ışın|inşa", k) for k in kw)}
     for _pass in range(2):  # her kalıptan sınav başına en çok 1 soru (2. tur yalnızca eksik kalırsa)
@@ -43154,7 +43158,7 @@ _KES_FAMS = [(_mf5_kes_tur_es, 2), (_mf5_kes_tur_fark, 2), (_mf5_kes_tur_gecen, 
              (_mf5_kes_esit, 3), (_mf5_kes_dogru, 3), (_mf5_kes_en_uzun, 2), (_mf5_kes_ters, 3), (_mf5_kes_ciz, 3), (_mf5_kes_kosul, 4),
              (_mf5_kes_aci_esk, 2), (_mf5_kes_aci_tepe, 3), (_mf5_kes_aci_taban, 3), (_mf5_kes_aci_gecen, 4), (_mf5_kes_aci_tur, 3), (_mf5_kes_aci_dortgen, 4)]
 for _f, _d in _KES_FAMS:
-    _MF_GENS.append((_f, ("çemberlerin kesişimi",), (5,)))
+    _MF_GENS.append((_f, ("çemberlerin kesişimi", "çemberin kesişmesiyle", "kesişen çember"), (5,)))
     _DIFF_OF[_f.__name__] = _d
     _MF_ITEMCODE[_f.__name__] = ["MAT.5.3.7"]
     _G5_ONLY.add(_f.__name__)
@@ -44403,6 +44407,11 @@ def generate_mc(plan, grade_label, difficulty, scope_label, avoid=None, focus=""
         p = st_["p"]
         subj, n = p["subject"], p["n"]
         try:
+            if subj == "Matematik" and not demo_mode() and not like and os.environ.get("DENEMEMATIK_NO_POOL") != "1" and re.search(r"MAT\.\d\.\d\.\d", str(p.get("topics", ""))):
+                try:  # 000) kazanım seçildiyse önce o kazanıma özgü doğrulanmış havuz: diğer kaynaklar konu dışı soru karıştırmasın
+                    take(st_, pool_questions(subj, grade_label, p.get("topics", ""), n, seen=seen, difficulty=difficulty, extra=2 * n))
+                except Exception:
+                    pass
             if bank_ok:  # 00) beğenilen sorulara benzer havuzdan (en çok %40)
                 try:
                     from . import store

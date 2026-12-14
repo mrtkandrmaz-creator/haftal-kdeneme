@@ -28,3 +28,8 @@ out = ai.pool_questions("Matematik", cur.GRADE_LABELS["5"], th + ": " + ks[-1], 
 assert len(out) == 30 and all(q.get("shape") for q in out)
 assert all(str(q.get("fam", "")).startswith("_mf5_kes") for q in out)
 print("test_kesisim OK", len(qs))
+# sınav akışı: yalnız MAT.5.3.7 seçilince havuz + canlı kalıplar yalnız bu konudan soru verir (başka kazanım sızmaz)
+qs2, _e = ai.generate_mc([{"subject": "Matematik", "n": 30, "topics": th + ": " + ks[-1]}], cur.GRADE_LABELS["5"], cur.DIFFICULTIES[2], "x", keys=[], use_bank=False, deposit=False)
+assert len(qs2) == 30, len(qs2)
+assert all(str(q.get("fam") or q.get("tpl") or "").startswith("_mf5_kes") for q in qs2), [q.get("fam") or q.get("tpl") for q in qs2]
+print("sınav akışı OK")
