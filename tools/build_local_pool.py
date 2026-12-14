@@ -17,7 +17,7 @@ ROOT = bp.ROOT
 _UNIT_KZ = {"Temel Geometrik Çizimler": ["MAT.5.3.1", "MAT.5.3.2"], "Açı Ölçme": ["MAT.5.3.3", "MAT.5.3.4"], "Açı İlişkileri": ["MAT.5.3.4"],
             "Çokgenler ve Çember": ["MAT.5.3.5", "MAT.5.3.6", "MAT.5.3.7"], "Basamak Değerlerini": ["MAT.5.1.1"], "Doğal Sayılarla Dört İşlem": ["MAT.5.1.2"],
             "Dikdörtgenin Çevre": ["MAT.5.4.1", "MAT.5.4.2", "MAT.5.4.3", "MAT.5.4.4"], "Kesirler": ["MAT.5.1.3", "MAT.5.1.4"], "Ondalık Gösterim": ["MAT.5.1.3"],
-            "Veri Toplama": ["MAT.5.5.1", "MAT.5.5.2"], "İşlemlerle Cebirsel": ["MAT.5.2.1", "MAT.5.2.2", "MAT.5.2.3", "MAT.5.2.4"], "Veriden Olasılığa": ["MAT.5.6.1", "MAT.5.6.2"]}
+            "Veri Toplama": ["MAT.5.5.1", "MAT.5.5.2"], "İşlemlerle Cebirsel": ["MAT.5.2.1", "MAT.5.2.2", "MAT.5.2.3", "MAT.5.2.4"], "Veriden Olasılığa": ["MAT.5.6.1", "MAT.5.6.2"], "İki Çemberin Kesişimi": ["MAT.5.3.7"]}
 _UNIT_KZ_EXTRA = {"Veri Toplama": ["MAT.5.2.3"]}  # örüntü kalıpları (yalnız kendi kalıp kodu 5.2.3 ise bu kazanıma bağlanır)
 
 
@@ -112,6 +112,8 @@ def main():
     ap.add_argument("--per-form", type=int, default=3, help="aynı kalıptan (sayılar maskeli) en çok kaç soru")
     ap.add_argument("--bad-dir", default="", help="userdata dalındaki data/ klasörü: hatalı bildirilen soru/kalıplar havuza girmez ve eski kayıtlardan silinir")
     ap.add_argument("--per-family", type=int, default=60, help="bir ünitede aile başına en çok soru")
+    ap.add_argument("--only-unit", default="", help="yalnız adında bu metin geçen üniteleri yeniden üret; diğer ünitelerin yerel kayıtlarına dokunma")
+    ap.add_argument("--skip-fam", default="", help="virgülle ayrılmış aile adları: bu ünite üretiminde kullanılmaz")
     args = ap.parse_args()
     random.seed()
     os.environ["DENEMEMATIK_NO_POOL"] = "1"
@@ -184,7 +186,8 @@ def main():
             if want and sj not in want:
                 continue
             path, have = bp.read_pool(ai, label, sj)
-            keep = [q for q in have if q.get("src") != "local"]
+            _ou = args.only_unit
+            keep = [q for q in have if q.get("src") != "local" or (_ou and _ou not in str(q.get("unit") or ""))]
             _n0 = len(keep)
             keep = [q for q in keep if not ai._is_bad(ai._stem(q)) and not ai._is_bad_form(q) and not ai._is_bad_exact(q.get("question"), (q.get("options") or {}).get(str(q.get("answer", "")).upper()[:1]))]
             if len(keep) != _n0:
@@ -193,9 +196,17 @@ def main():
             new = []
             _tsets = bp.unit_topic_sets(C[sj])
             for unit, topics in C[sj]:
+                if args.only_unit and args.only_unit not in unit:
+                    continue
                 utxt = unit + ": " + "; ".join(topics)
                 per = []
                 for f, kw in fams:
+                    if f.__name__ in args.skip_fam.split(","):
+                        continue
+                    if args.only_unit and sj == "Matematik":  # yalnız ünitenin kazanımına ait aileler
+                        _uk = set(_kz_of(ai, unit, ""))
+                        if not (_uk & set((getattr(ai, "_MF_ITEMCODE", {}) or {}).get(f.__name__) or [])):
+                            continue
                     if not any(ai._kw_hit(utxt.lower(), k) for k in kw):
                         continue
                     if f.__name__ in skip_fam or (f.__name__, unit) in skip_pair:

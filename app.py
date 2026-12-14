@@ -93,6 +93,7 @@ C = {
        _u("Açı Ölçme (MAT.5.3.3-4)", "Açı ölçme ve çizme; Açı türleri; Açıortay"),
        _u("Açı İlişkileri: Tümler, Bütünler, Komşu ve Ters Açılar (MAT.5.3.4)", "Tümler açılar (toplamı 90°); Bütünler açılar (toplamı 180°); Komşu açılar; Ters (karşıt) açılar; Kesişen iki doğrunun oluşturduğu açılar"),
        _u("Çokgenler ve Çember (MAT.5.3.5-7)", "Çokgenlerin elemanları; Çember ve daire elemanları; Çokgen çizimi"),
+       _u("İki Çemberin Kesişimi ve Üçgenler (MAT.5.3.7)", "İki çemberin kesişimiyle oluşan üçgenler; Eşkenar, ikizkenar, çeşitkenar üçgen; Üçgenlerin kenar ve açılarına göre çıkarım yapabilme; Çemberlerin kesişimi"),
        _u("Basamak Değerlerini Çözümleme (MAT.5.1.1)", "Milyonlu sayılar; Bölük; Basamak değeri; Sayı okuma-yazma; Çok basamaklı sayılar"),
        _u("Doğal Sayılarla Dört İşlem (MAT.5.1.2)", "Dört işlem problemleri; Zihinden işlem; Tahmin"),
        _u("Dikdörtgenin Çevre ve Alanı (MAT.5.4.1-2)", "Çevre uzunluğu; Alan ölçme; Alan problemleri"),
@@ -323,7 +324,7 @@ MEB_MAT = {
             "MAT.5.3.4. Düzlemde iki ya da üç doğrunun oluşturduğu açılara ilişkin çıkarım yapabilme",
             "MAT.5.3.5. Çokgenleri düzlemde ardışık kesişen doğruların oluşturduğu kapalı şekiller olarak yorumlayabilme",
             "MAT.5.3.6. Çokgenlerin kenar ve açı özelliklerine yönelik deneyimlerini yansıtabilme",
-            "MAT.5.3.7. İki çemberin kesişimiyle oluşan üçgenlerin kenar özelliklerine ilişkin çıkarım yapabilme (eşkenar, ikizkenar, çeşitkenar)"]),
+            "MAT.5.3.7. İki çemberin kesişimiyle oluşan üçgenlerin kenar ve açılarına göre çıkarım yapabilme (eşkenar, ikizkenar, çeşitkenar)"]),
         ("4. Tema: Geometrik Nicelikler", [
             "MAT.5.4.1. Kenar uzunlukları doğal sayı olan bir dikdörtgenin çevre uzunluğu verildiğinde kenar uzunluklarını yorumlayabilme",
             "MAT.5.4.2. Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme",
@@ -2762,11 +2763,105 @@ def _geo_lines3(ax, d):
     ax.set_ylim(-3.6, 3.6)
 
 
+def _geo_cember_kes(ax, d):
+    """İki çemberin kesişimi (MAT.5.3.7): A ve B merkezli çemberler C (ve istenirse D) noktalarında kesişir; ABC üçgeni çizilir.
+    r1, r2, d (gerçek oranlarla çizilir) | names [A,B,C,D] | sides {AB,AC,BC,AD,BD,CD: yazı} | angles {A,B,C,CAD,CBD: yazı}
+    | show_d | ticks (eş kenar işareti) | tri (ABC içi boyalı) | caption."""
+    from matplotlib.patches import Arc
+    r1, r2, dd = _f(d.get("r1", 4), 4), _f(d.get("r2", 4), 4), _f(d.get("d", 4), 4)
+    nm = (list(map(str, d.get("names") or [])) + ["A", "B", "C", "D"])[:4]
+    sd = d.get("sides") if isinstance(d.get("sides"), dict) else {}
+    ag = d.get("angles") if isinstance(d.get("angles"), dict) else {}
+    show_d = bool(d.get("show_d"))
+    x = (dd * dd + r1 * r1 - r2 * r2) / (2 * dd)
+    y = max(0.0, r1 * r1 - x * x) ** .5
+    lo, hi = min(-r1, dd - r2), max(r1, dd + r2)
+    sc = min(8.2 / (hi - lo), 5.5 / (2 * max(r1, r2)))
+    ox = -(lo + hi) / 2
+    P = lambda px, py: np.array([(px + ox) * sc, py * sc])
+    A, B, C, D = P(0, 0), P(dd, 0), P(x, y), P(x, -y)
+    ax.add_patch(Circle(A, r1 * sc, fc="#e0f2fe", ec=BLUE, lw=2, alpha=.45, zorder=1))
+    ax.add_patch(Circle(B, r2 * sc, fc="#fef3c7", ec=ORANGE, lw=2, alpha=.45, zorder=1))
+    if d.get("tri", True):
+        ax.add_patch(Polygon([A, B, C], closed=True, fc="#bbf7d0", ec="none", alpha=.55, zorder=2))
+    segs = [("AB", A, B, INK, "-"), ("AC", A, C, BLUE, "-"), ("BC", B, C, ORANGE, "-")]
+    if show_d:
+        segs += [("AD", A, D, BLUE, "--"), ("BD", B, D, ORANGE, "--")]
+        if "CD" in sd:
+            segs.append(("CD", C, D, SLATE, ":"))
+    cen = (A + B + C + (D if show_d else C)) / (4 if show_d else 3) if show_d else (A + B + C) / 3
+    for key, p, q, col, ls in segs:
+        ax.plot([p[0], q[0]], [p[1], q[1]], color=col, lw=2.2, ls=ls, zorder=6)
+    if d.get("ticks"):  # eş uzunlukları kısa çizgilerle göster
+        grp = {}
+        for key, p, q, col, ls in segs:
+            if key == "CD":
+                continue
+            grp.setdefault(round(float(np.hypot(*(p - q))), 3), []).append((p, q))
+        k = 0
+        for L, items in grp.items():
+            if len(items) < 2:
+                continue
+            k += 1
+            for p, q in items:
+                m, u = (p + q) / 2, (q - p) / max(1e-9, np.hypot(*(q - p)))
+                n = np.array([-u[1], u[0]])
+                for i in range(k):
+                    c0 = m + u * (i - (k - 1) / 2) * .11
+                    ax.plot([c0[0] - n[0] * .1, c0[0] + n[0] * .1], [c0[1] - n[1] * .1, c0[1] + n[1] * .1], color=INK, lw=1.8, zorder=8)
+    for key, p, q, col, ls in segs:
+        t = sd.get(key, "")
+        if not t:
+            continue
+        m = (p + q) / 2
+        v = m - cen
+        nv = v / max(1e-9, np.hypot(*v))
+        off = 0.0 if (key == "AB" and show_d) or key == "CD" else .34
+        if key in ("AB",) and not show_d:
+            nv = np.array([0., -1.])
+        pos = m + nv * off
+        qm = str(t).strip() in ("?", "x")
+        ax.text(pos[0], pos[1], str(t), fontsize=9.5, fontweight="bold", color="#7c3aed" if qm else INK, ha="center", va="center", zorder=9,
+                bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=.92))
+    def arc(V, P1, P2, label, col):
+        a0 = np.degrees(np.arctan2(P1[1] - V[1], P1[0] - V[0]))
+        a1 = np.degrees(np.arctan2(P2[1] - V[1], P2[0] - V[0]))
+        da = (a1 - a0 + 180) % 360 - 180
+        lo_, hi_ = (a0, a0 + da) if da >= 0 else (a0 + da, a0)
+        r = min(.62, .38 * min(np.hypot(*(P1 - V)), np.hypot(*(P2 - V))))
+        r = max(r, .3)
+        ax.add_patch(Arc(V, 2 * r, 2 * r, theta1=lo_, theta2=hi_, color=col, lw=2, zorder=7))
+        mid = np.radians((lo_ + hi_) / 2)
+        qm = str(label).strip() in ("?", "x")
+        ax.text(V[0] + (r + .36) * np.cos(mid), V[1] + (r + .36) * np.sin(mid), str(label), fontsize=9.5, fontweight="bold", color="#7c3aed" if qm else col, ha="center", va="center", zorder=9,
+                bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=.85))
+    if ag.get("A"):
+        arc(A, B, C, ag["A"], BLUE)
+    if ag.get("B"):
+        arc(B, A, C, ag["B"], ORANGE)
+    if ag.get("C"):
+        arc(C, A, B, ag["C"], GREEN)
+    if show_d and ag.get("CAD"):
+        arc(A, C, D, ag["CAD"], "#7c3aed")
+    if show_d and ag.get("CBD"):
+        arc(B, C, D, ag["CBD"], "#7c3aed")
+    pts = [(A, nm[0], (-.05, -.42)), (B, nm[1], (.05, -.42)), (C, nm[2], (0, .34))]
+    if show_d:
+        pts.append((D, nm[3], (0, -.34)))
+    for pt, name, off in pts:
+        ax.plot(*pt, "o", color=INK, ms=5.5, zorder=10)
+        ax.text(pt[0] + off[0], pt[1] + off[1], name, fontsize=11.5, fontweight="bold", ha="center", va="center", zorder=11)
+    if d.get("caption"):
+        ax.text(0, -3.3, str(d["caption"]), fontsize=9.5, fontweight="bold", color=GREEN, ha="center", va="center")
+    ax.set_xlim(-4.5, 4.5)
+    ax.set_ylim(-3.65 if d.get("caption") else -3.0, 3.0)
+
+
 def _geo(ax, d):
     sub = str(d.get("sub_type", "polygon")).lower()
     ax.set_aspect("equal")
     _NEWGEO = {"protractor": _geo_protractor, "clock": _geo_clock, "grid": _geo_grid, "polyfree": _geo_polyfree, "rays": _geo_rays,
-               "ptsline": _geo_ptsline, "ptsscatter": _geo_ptsscatter, "lines3": _geo_lines3}
+               "ptsline": _geo_ptsline, "ptsscatter": _geo_ptsscatter, "lines3": _geo_lines3, "cember_kesisim": _geo_cember_kes}
     if sub in _NEWGEO:
         return _NEWGEO[sub](ax, d)
     if sub in ("nested_triangles", "iç_içe_üçgen"):
@@ -18964,8 +19059,8 @@ _GV_FAMS = [
     (_mf_gv_izg_eksik, ("alan", "birim kare"), 5, ["MAT.5.4.2"]), (_mf_gv_L_cevre, ("çevre",), 5, ["MAT.5.4.4"]), (_mf_gv_L_alan, ("alan",), 5, ["MAT.5.4.4"]),
     (_mf_gv_U, ("alan", "çevre"), 5, ["MAT.5.4.4"]), (_mf_gv_cerceve, ("alan",), 5, ["MAT.5.4.4"]), (_mf_gv_kare_dizi, ("alan", "çevre"), 4, ["MAT.5.4.3"]),
     (_mf_gv_duzgun_cevre, ("çokgen", "kenar"), 3, ["MAT.5.3.6"]), (_mf_gv_duzgun_kenar, ("çokgen", "kenar"), 4, ["MAT.5.3.6"]),
-    (_mf_gv_ucgen_cevre, ("üçgen", "kenar", "çokgen"), 3, ["MAT.5.3.7"]), (_mf_gv_ucgen_tur, ("üçgen", "kenar"), 3, ["MAT.5.3.7"]), (_mf_gv_ucgen_eksik, ("üçgen", "kenar"), 4, ["MAT.5.3.7"]),
-    (_mf_gv_ikizkenar_cevre, ("üçgen", "kenar"), 3, ["MAT.5.3.7"]), (_mf_gv_kosegen, ("çokgen", "köşegen"), 4, ["MAT.5.3.5"]), (_mf_gv_cokgen_kose, ("çokgen",), 3, ["MAT.5.3.5"]),
+    (_mf_gv_ucgen_cevre, ("üçgen", "kenar", "çokgen"), 3, ["MAT.5.3.6"]), (_mf_gv_ucgen_tur, ("üçgen", "kenar"), 3, ["MAT.5.3.6"]), (_mf_gv_ucgen_eksik, ("üçgen", "kenar"), 4, ["MAT.5.3.6"]),
+    (_mf_gv_ikizkenar_cevre, ("üçgen", "kenar"), 3, ["MAT.5.3.6"]), (_mf_gv_kosegen, ("çokgen", "köşegen"), 4, ["MAT.5.3.5"]), (_mf_gv_cokgen_kose, ("çokgen",), 3, ["MAT.5.3.5"]),
     (_mf_gv_dik_say, ("çokgen", "açı"), 3, ["MAT.5.3.6"]), (_mf_gv_aci_sayisi, ("açı ölç", "ışın"), 5, ["MAT.5.3.3"]), (_mf_gv_dp_say, ("doğru parça", "doğru", "ışın"), 5, ["MAT.5.3.1"]),
     (_mf_gv_dp_nokta, ("doğru parça", "doğru", "nokta"), 5, ["MAT.5.3.1"]), (_mf_gv_uc_dogru, ("açı ilişki", "açı ölç"), 5, ["MAT.5.3.4"]), (_mf_gv_aci_tur_bak, ("açı tür", "açı ölç"), 3, ["MAT.5.3.3"]),
     (_mf_gv_cember_el, ("çember",), 3, ["MAT.5.3.2"]),
@@ -34120,6 +34215,7 @@ def pool_questions(subject, grade_label, topics="", n=1, seen=(), difficulty="",
     cand = _head + _tail
     out, stems = [], set(seen)
     per_unit = {}
+    _nun = len({t[5].get("unit", "") for t in cand})
     _txt_n = 0
     _txt_quota = max(1, int(n * _GEO_TEXT_SHARE + 0.5)) if _geo_subj else n + extra
     for _pass, (far, _tp, _u, _o, _r, q) in [(ps, t) for ps in (0, 1) for t in cand]:
@@ -34129,8 +34225,8 @@ def pool_questions(subject, grade_label, topics="", n=1, seen=(), difficulty="",
         if _gtxt and _pass == 0 and _txt_n >= _txt_quota:
             continue  # geometri: şekilsiz soru kotası doldu; şekilli sorular yetmezse 2. turda alınır
         un = q.get("unit", "")
-        if per_unit.get(un, 0) >= max(2, -(-n // 2)):
-            continue
+        if _nun > 1 and per_unit.get(un, 0) >= max(2, -(-n // 2)):
+            continue  # tek üniteli seçimde (ör. yalnız MAT.5.3.7) ünite sınırı yoktur
         clean = {k: v for k, v in q.items() if k not in ("_sty", "unit", "topics", "d", "ts", "pool", "local", "seed", "vfd", "_gp", "id", "tpl", "pid", "listen")}
         try:
             x = _norm_q(clean, subject)
@@ -42484,6 +42580,588 @@ for _f, _kw, _d, _cd in _M5N_FAMS:
     _MF_GENS.append((_m5_lead2(_f), _kw, (5,)))
     _DIFF_OF[_f.__name__] = _d
     _MF_ITEMCODE[_f.__name__] = [_cd]
+
+
+# ---- MAT.5.3.7: iki çemberin kesişimiyle oluşan üçgenlerde kenar ve açılara göre çıkarım (tamamı şekilli)
+def _kes_names():
+    return random.choice([("A", "B", "C", "D"), ("A", "B", "C", "D"), ("A", "B", "C", "D"), ("K", "L", "M", "N"), ("O", "M", "T", "S"), ("E", "F", "G", "H"), ("P", "R", "S", "T")])
+
+
+def _kes_f(v):
+    v = float(v)
+    return str(int(v)) if v.is_integer() else str(round(v, 1)).replace(".", ",")
+
+
+def _kes_val(lo=2, hi=12, half=0.2):
+    v = random.randint(lo, hi)
+    return v + 0.5 if random.random() < half and v < hi else v
+
+
+def _kes_cls(r1, r2, d):
+    if abs(r1 - r2) < 1e-9 and abs(r1 - d) < 1e-9:
+        return "esk"
+    if abs(r1 - r2) < 1e-9 or abs(r1 - d) < 1e-9 or abs(r2 - d) < 1e-9:
+        return "ikiz"
+    return "ces"
+
+
+def _kes_right(a, b, c):
+    s = sorted([a, b, c])
+    return abs(s[0] ** 2 + s[1] ** 2 - s[2] ** 2) < 1e-6
+
+
+def _kes_ok(r1, r2, d):
+    return abs(r1 - r2) < d < r1 + r2 and not _kes_right(r1, r2, d)
+
+
+def _kes_trio(kind):
+    """kind: esk | ikiz_es (eş çember, d != r) | ikiz_a (r1 = d) | ikiz_b (r2 = d) | ces -> (r1, r2, d)"""
+    for _ in range(400):
+        if kind == "esk":
+            r = _kes_val(2, 12)
+            return r, r, r
+        if kind == "ikiz_es":
+            r = _kes_val(3, 12)
+            d = random.choice([x for x in [i / 2 for i in range(2, 4 * 12)] if x < 2 * r and x != r and x <= 14])
+            if d == int(d) or random.random() < .3:
+                if _kes_ok(r, r, d):
+                    return r, r, d
+        elif kind in ("ikiz_a", "ikiz_b"):
+            d = _kes_val(3, 12)
+            r = random.choice([x for x in [i / 2 for i in range(2, 30)] if x != d and abs(x - d) < d < x + d and x <= 14])
+            t = (d, r, d) if kind == "ikiz_a" else (r, d, d)
+            if _kes_ok(*t):
+                return t
+        else:
+            r1, r2, d = _kes_val(2, 12), _kes_val(2, 12), _kes_val(2, 14)
+            if len({r1, r2, d}) == 3 and _kes_ok(r1, r2, d):
+                return r1, r2, d
+    return 4, 4, 4
+
+
+def _kes_sh(r1, r2, d, nm, u, sides=("AB", "AC", "BC"), **kw):
+    lab = {"AB": d, "AC": r1, "BC": r2, "AD": r1, "BD": r2}
+    sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r1, "r2": r2, "d": d, "names": list(nm),
+          "sides": {k: f"{_kes_f(lab[k])} {u}" for k in sides}}
+    sh.update(kw)
+    return sh
+
+
+_KES_TUR = {"esk": "Eşkenar üçgen", "ikiz": "İkizkenar üçgen", "ces": "Çeşitkenar üçgen"}
+
+
+def _kes_tur_opts(c):
+    if c == "esk":
+        o = ["Eşkenar üçgen", "Çeşitkenar üçgen", "Dik üçgen", "Geniş açılı üçgen"]
+    elif c == "ikiz":
+        o = ["İkizkenar üçgen", "Eşkenar üçgen", "Çeşitkenar üçgen", "Dik üçgen"]
+    else:
+        o = ["Çeşitkenar üçgen", "Eşkenar üçgen", "İkizkenar üçgen", "Dik üçgen"]
+    cor = o[0]
+    random.shuffle(o)
+    return o, cor
+
+
+_KES_EX = {"esk": "üç kenar da eşit uzunlukta olduğu için eşkenar", "ikiz": "yalnızca iki kenar eşit uzunlukta olduğu için ikizkenar", "ces": "üç kenar da farklı uzunlukta olduğu için çeşitkenar"}
+
+
+def _mf5_kes_tur_es(subject):
+    """Eş çemberler (yarıçaplar eşit): |AB| ile yarıçap karşılaştırılarak üçgen türü."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    r = _kes_val(3, 12)
+    kind = random.choice(["esk", "ikiz_es", "ikiz_es"])
+    r1, r2, dd = _kes_trio(kind) if kind == "esk" else _kes_trio("ikiz_es")
+    cl = _kes_cls(r1, r2, dd)
+    cue = f"Çemberler birbirinin merkezinden {'geçiyor' if cl == 'esk' else 'geçmiyor'}." if random.random() < .6 else ""
+    pat = random.randint(0, 3)
+    if pat == 0:
+        q = f"Şekilde {a} ve {b} merkezli, yarıçapları eşit iki çember {c} noktasında kesişmektedir. Çemberlerin yarıçapları {_kes_f(r1)} {u}, |{a}{b}| = {_kes_f(dd)} {u}'dir.\n{a}{b}{c} üçgeni hangi üçgendir?"
+    elif pat == 1:
+        q = f"Yarıçapları eşit; {cue or 'iki çember kesişiyor.'}\nYarıçaplar {_kes_f(r1)} {u} ve {_kes_f(r2)} {u}, |{a}{b}| = {_kes_f(dd)} {u}.\nÖlçmeden, yarıçaplara bakarak {a}{b}{c} üçgeninin türünü bulunuz."
+    elif pat == 2:
+        q = f"{a} ve {b} merkezli eş çemberler {c} ve {d_} noktalarında kesişiyor. Eş çemberlerin yarıçapı {_kes_f(r1)} {u}, merkezler arası uzaklık {_kes_f(dd)} {u}'dir.\nBuna göre {a}{b}{c} üçgeni için aşağıdakilerden hangisi doğrudur?"
+    else:
+        q = f"Aşağıdaki şekilde {a} ve {b} merkezli eş çemberler çizilmiştir. {a}{b}{c} üçgeninin kenar uzunlukları şekilde gösterilmiştir.\nBu üçgen kenarlarına göre hangisidir?"
+    o, cor = _kes_tur_opts(cl)
+    if pat == 2:
+        o = [x.replace(" üçgen", " üçgendir") for x in o]
+        cor = cor.replace(" üçgen", " üçgendir")
+    sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, show_d=(pat == 2))
+    ex = f"|{a}{c}| = |{b}{c}| = {_kes_f(r1)} {u} ve |{a}{b}| = {_kes_f(dd)} {u}; {_KES_EX[cl]} üçgendir."
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, cor), ex, shape=sh)
+
+
+def _mf5_kes_tur_fark(subject):
+    """Yarıçapları farklı çemberler: |AB| ve yarıçaplara göre üçgen türü (bir çember diğerinin merkezinden geçebilir)."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    kind = random.choice(["ces", "ces", "ikiz_a", "ikiz_b"])
+    r1, r2, dd = _kes_trio(kind)
+    if abs(r1 - r2) < 1e-9:
+        return None
+    cl = _kes_cls(r1, r2, dd)
+    pat = random.randint(0, 3)
+    if pat == 0:
+        q = f"Şekilde {a} ve {b} merkezli iki çember {c} noktasında kesişmektedir. |{a}{c}| = {_kes_f(r1)} {u}, |{b}{c}| = {_kes_f(r2)} {u} ve |{a}{b}| = {_kes_f(dd)} {u}'dir.\nBuna göre {a}{b}{c} üçgeni hangi üçgendir?"
+    elif pat == 1:
+        q = f"Yarıçapları farklı iki çemberin merkezleri {a} ve {b}'dir. Çemberler {c} noktasında kesişiyor. Yarıçaplar {_kes_f(r1)} {u} ve {_kes_f(r2)} {u}, |{a}{b}| = {_kes_f(dd)} {u}'dir.\nÖlçmeden, kenar uzunluklarına bakarak {a}{b}{c} üçgeninin türünü bulunuz."
+    elif pat == 2:
+        q = f"{a} merkezli çemberin yarıçapı {_kes_f(r1)} {u}, {b} merkezli çemberin yarıçapı {_kes_f(r2)} {u}'dir. Merkezler arası uzaklık |{a}{b}| = {_kes_f(dd)} {u}'dir. Çemberler {c} ve {d_} noktalarında kesişiyor.\n{a}{b}{c} üçgeni kenar uzunluklarına göre hangisidir?"
+    else:
+        q = f"Şekilde farklı büyüklükteki iki çemberin kesişim noktalarından biri {c}'dir. Çemberlerin yarıçapları ve merkezler arası uzaklık şekilde verilmiştir.\n{a}{b}{c} üçgeni için aşağıdakilerden hangisi söylenebilir?"
+    o, cor = _kes_tur_opts(cl)
+    if pat == 3:
+        o = [x.replace(" üçgen", " üçgendir") for x in o]
+        cor = cor.replace(" üçgen", " üçgendir")
+    sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, show_d=(pat == 2))
+    ex = f"|{a}{c}| = {_kes_f(r1)}, |{b}{c}| = {_kes_f(r2)}, |{a}{b}| = {_kes_f(dd)} {u}; {_KES_EX[cl]} üçgendir."
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, cor), ex, shape=sh)
+
+
+def _mf5_kes_tur_gecen(subject):
+    """Çemberin diğerinin merkezinden geçmesi: eşkenar / ikizkenar çıkarımı (sayısız, yalnız şekil ve ifade)."""
+    a, b, c, d_ = _kes_names()
+    case = random.choice(["esk", "ikiz_a", "ikiz_b", "es_gecmez", "ces"])
+    r = random.randint(3, 9)
+    if case == "esk":
+        r1, r2, dd, txt, cl = r, r, r, f"{a} merkezli çember {b} noktasından, {b} merkezli çember {a} noktasından geçmektedir. Çemberlerin yarıçapları eşittir.", "esk"
+    elif case == "ikiz_a":
+        dd = r
+        r2 = random.choice([x for x in range(2, 2 * r) if x != r])
+        r1, txt, cl = r, f"{a} merkezli çember {b} noktasından geçmektedir. {b} merkezli çemberin yarıçapı bu çemberinkinden farklıdır.", "ikiz"
+    elif case == "ikiz_b":
+        dd = r
+        r1 = random.choice([x for x in range(2, 2 * r) if x != r])
+        r2, txt, cl = r, f"{b} merkezli çember {a} noktasından geçmektedir. {a} merkezli çemberin yarıçapı bu çemberinkinden farklıdır.", "ikiz"
+    elif case == "es_gecmez":
+        r1 = r2 = r
+        dd = random.choice([x for x in range(2, 2 * r) if x != r])
+        txt, cl = f"{a} ve {b} merkezli çemberler eştir ve hiçbiri diğerinin merkezinden geçmemektedir.", "ikiz"
+    else:
+        for _ in range(100):
+            r1, r2, dd = random.randint(2, 9), random.randint(2, 9), random.randint(2, 9)
+            if len({r1, r2, dd}) == 3 and _kes_ok(r1, r2, dd):
+                break
+        txt, cl = f"{a} ve {b} merkezli çemberlerin yarıçapları farklıdır ve çemberlerden hiçbiri diğerinin merkezinden geçmemektedir.", "ces"
+    if not _kes_ok(r1, r2, dd) and cl != "esk":
+        return None
+    sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r1, "r2": r2, "d": dd, "names": [a, b, c, d_], "sides": {}}
+    q = f"Şekilde iki çember {c} noktasında kesişmektedir. {txt}\nBuna göre {a}{b}{c} üçgeni hangi üçgendir?"
+    o, cor = _kes_tur_opts(cl)
+    ex = {"esk": "Her çember diğerinin merkezinden geçtiği için |AC| = |BC| = |AB| olur: eşkenar üçgen.",
+          "ikiz": "Çemberler eş olduğundan |AC| = |BC| olur; çemberler birbirinin merkezinden geçmediği için |AB| bu yarıçapa eşit değildir. Tam olarak iki kenar eşittir: ikizkenar üçgen.",
+          "ces": "Yarıçaplar farklı ve hiçbir çember diğerinin merkezinden geçmediği için üç kenar da farklıdır: çeşitkenar üçgen."}[cl]
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, cor), ex, shape=sh)
+
+
+def _mf5_kes_cevre(subject):
+    """ABC üçgeninin çevresi (yarıçaplar ve |AB| şekilde)."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    kind = random.choice(["es", "esk", "fark", "fark", "ikiz_a"])
+    if kind == "es":
+        r1, r2, dd = _kes_trio("ikiz_es")
+    elif kind == "esk":
+        r1, r2, dd = _kes_trio("esk")
+    elif kind == "ikiz_a":
+        r1, r2, dd = _kes_trio("ikiz_a")
+    else:
+        r1, r2, dd = _kes_trio("ces")
+    cp = r1 + r2 + dd
+    pat = random.randint(0, 2)
+    if pat == 0:
+        q = f"Şekilde {a} ve {b} merkezli iki çember {c} noktasında kesişmektedir. Yarıçaplar ve merkezler arası uzaklık şekilde verilmiştir.\n{a}{b}{c} üçgeninin çevresi kaç {u}'dir?".replace(f"{u}'dir", f"{u}'dir")
+    elif pat == 1:
+        q = f"{a} merkezli çemberin yarıçapı {_kes_f(r1)} {u}, {b} merkezli çemberin yarıçapı {_kes_f(r2)} {u}'dir. |{a}{b}| = {_kes_f(dd)} {u}'dir. Çemberler {c} noktasında kesişiyor.\nBuna göre {a}{b}{c} üçgeninin çevre uzunluğu kaç {u}'dir?"
+    else:
+        q = f"Aşağıdaki şekilde {a} ve {b} merkezli çemberlerin kesişim noktası {c}'dir. Kenar uzunlukları şekilde verilen {a}{b}{c} üçgeninin çevresi kaç {u}'dir?"
+    wr = [r1 + r2, cp - dd + 1, cp + dd, cp - 1, cp + 1, 2 * r1 + 2 * r2, r1 * r2, 2 * cp]
+    wr = [w for w in wr if w != cp and w > 0]
+    o = _mf_opts(cp, wr, lambda v: f"{_kes_f(v)} {u}") if float(cp).is_integer() else None
+    if not o:
+        wr2 = [cp - 1, cp + 1, cp + 0.5, cp - 0.5, r1 + r2, 2 * cp]
+        o = _mf_opts(cp, [w for w in wr2 if w != cp], lambda v: f"{_kes_f(v)} {u}", sort=False)
+    sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u)
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, f"|{a}{c}| + |{b}{c}| + |{a}{b}| = {_kes_f(r1)} + {_kes_f(r2)} + {_kes_f(dd)} = {_kes_f(cp)} {u}.", shape=sh) if o else None
+
+
+def _mf5_kes_cevre_gecen(subject):
+    """Çemberler birbirinin merkezinden geçer (eşkenar): yalnız yarıçap verilir, çevre = 3r (ders kitabındaki OMT / KLM tipi)."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    mode = random.choice(["esk", "esk", "fark"])
+    if mode == "esk":
+        r = _kes_val(3, 12, .15)
+        r1 = r2 = dd = r
+        q = random.choice([
+            f"Şekilde {a} ve {b} merkezli eş çemberlerin yarıçapları {_kes_f(r)} {u}'dir. Çemberler birbirinin merkezinden geçmektedir ve {c} noktasında kesişmektedir.\nBuna göre {a}{b}{c} üçgeninin çevre uzunluğu kaç {u}'dir?",
+            f"Aşağıdaki {a} ve {b} merkezli eş çemberlerin yarıçap uzunlukları {_kes_f(r)} {u}'dir. Her çember diğerinin merkezinden geçmektedir.\nBuna göre çemberlerin kesişimiyle oluşan {a}{b}{c} üçgeninin çevresi kaç {u}'dir?"])
+        cp = 3 * r
+        sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, sides=("AC", "BC"))
+        wr = [2 * r, 4 * r, r + 2, 6 * r, r * r, 3 * r + 1, 3 * r - 1]
+    else:
+        r1, r2 = random.sample([x for x in range(3, 10)], 2)
+        dd = random.choice([r1, r2])
+        if not _kes_ok(r1, r2, dd):
+            return None
+        q = (f"Şekildeki {a} merkezli çemberin yarıçapı {_kes_f(r1)} {u}, {b} merkezli çemberin yarıçapı {_kes_f(r2)} {u}'dir. "
+             f"{'A' if dd == r1 else 'B'}".replace("A", a).replace("B", b) + f" merkezli çember diğer çemberin merkezinden geçmektedir.\nBuna göre {a}{b}{c} üçgeninin çevresi kaç {u}'dir?")
+        cp = r1 + r2 + dd
+        sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, sides=("AC", "BC"))
+        wr = [r1 + r2, 2 * (r1 + r2), cp + dd, cp - 1, cp + 2, r1 * r2]
+    o = _mf_opts(cp, [w for w in wr if w != cp and w > 0], lambda v: f"{_kes_f(v)} {u}")
+    ex = ("Çemberler birbirinin merkezinden geçtiği için |AB| = |AC| = |BC| = yarıçap olur; çevre = 3 × " + _kes_f(r1) + f" = {_kes_f(cp)} {u}.") if mode == "esk" else f"Merkezden geçen çemberin yarıçapı |AB| kadardır: |AB| = {_kes_f(dd)} {u}. Çevre = {_kes_f(r1)} + {_kes_f(r2)} + {_kes_f(dd)} = {_kes_f(cp)} {u}."
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, ex, shape=sh) if o else None
+
+
+def _mf5_kes_eksik(subject):
+    """Çevre verilip eksik kenar (yarıçap ya da |AB|) bulunur; bilinmeyen şekilde '?' ile gösterilir."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    mode = random.choice(["ab_es", "ab_fark", "r_es", "r2"])
+    if mode == "ab_es":
+        r1, r2, dd = _kes_trio("ikiz_es")
+        cp, ask, ans = 2 * r1 + dd, "AB", dd
+        q = f"Şekilde {a} ve {b} merkezli, yarıçapları {_kes_f(r1)} {u} olan iki çember {c} noktasında kesişmektedir. {a}{b}{c} üçgeninin çevresi {_kes_f(cp)} {u} olduğuna göre |{a}{b}| kaç {u}'dir?"
+        sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, sides=("AC", "BC"), caption=f"Çevre = {_kes_f(cp)} {u}")
+        sh["sides"]["AB"] = "?"
+    elif mode == "ab_fark":
+        r1, r2, dd = _kes_trio("ces")
+        cp, ans = r1 + r2 + dd, dd
+        q = f"Şekilde {a} ve {b} merkezli iki çember {c} noktasında kesişmektedir. Yarıçaplar {_kes_f(r1)} {u} ve {_kes_f(r2)} {u}'dir. {a}{b}{c} üçgeninin çevresi {_kes_f(cp)} {u} olduğuna göre merkezler arası uzaklık kaç {u}'dir?"
+        sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, sides=("AC", "BC"), caption=f"Çevre = {_kes_f(cp)} {u}")
+        sh["sides"]["AB"] = "?"
+    elif mode == "r_es":
+        r1, r2, dd = _kes_trio("ikiz_es")
+        cp, ans = 2 * r1 + dd, r1
+        q = f"Şekilde {a} ve {b} merkezli, yarıçapları eşit iki çember {c} noktasında kesişmektedir. |{a}{b}| = {_kes_f(dd)} {u} ve {a}{b}{c} üçgeninin çevresi {_kes_f(cp)} {u}'dir.\nBuna göre çemberlerin yarıçapı kaç {u}'dir?"
+        sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, sides=("AB",), caption=f"Çevre = {_kes_f(cp)} {u}")
+        sh["sides"]["AC"] = "?"
+        sh["sides"]["BC"] = "?"
+    else:
+        r1, r2, dd = _kes_trio("ces")
+        cp, ans = r1 + r2 + dd, r2
+        q = f"{a} ve {b} merkezli iki çember {c} noktasında kesişmektedir. {a} merkezli çemberin yarıçapı {_kes_f(r1)} {u}, |{a}{b}| = {_kes_f(dd)} {u} ve {a}{b}{c} üçgeninin çevresi {_kes_f(cp)} {u}'dir.\nBuna göre {b} merkezli çemberin yarıçapı kaç {u}'dir?"
+        sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, sides=("AB", "AC"), caption=f"Çevre = {_kes_f(cp)} {u}")
+        sh["sides"]["BC"] = "?"
+    wr = [cp - ans, cp - 2 * ans, cp, ans + 1, ans - 1, ans + 2, cp // 2 if isinstance(cp, int) else ans + 3, ans * 2]
+    wr = [w for w in wr if w != ans and w > 0]
+    o = _mf_opts(ans, wr, lambda v: f"{_kes_f(v)} {u}", sort=False)
+    ex = f"Çevre = |{a}{c}| + |{b}{c}| + |{a}{b}| = {_kes_f(cp)}; bilinmeyen kenar {_kes_f(ans)} {u} bulunur."
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, ex, shape=sh) if o else None
+
+
+def _mf5_kes_dortgen(subject):
+    """C ve D kesişim noktaları: ACBD dörtgeninin çevresi (AC = AD, BC = BD yarıçaplardır)."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    if random.random() < .5:
+        r1, r2, dd = _kes_trio("ikiz_es")
+        cp = 4 * r1
+        q = f"Şekilde {a} ve {b} merkezli, yarıçapları {_kes_f(r1)} {u} olan iki çember {c} ve {d_} noktalarında kesişmektedir.\n{a}{c}{b}{d_} dörtgeninin çevresi kaç {u}'dir?"
+        wr = [3 * r1, 2 * r1 + dd, 2 * r1, 5 * r1, r1 + dd, 2 * (r1 + dd), cp + 2]
+    else:
+        r1, r2, dd = _kes_trio("ces")
+        cp = 2 * (r1 + r2)
+        q = f"Şekilde {a} merkezli çemberin yarıçapı {_kes_f(r1)} {u}, {b} merkezli çemberin yarıçapı {_kes_f(r2)} {u}'dir. Çemberler {c} ve {d_} noktalarında kesişiyor.\n{a}{c}{b}{d_} dörtgeninin çevresi kaç {u}'dir?"
+        wr = [r1 + r2 + dd, 2 * r1 + r2, r1 + 2 * r2, 2 * (r1 + r2 + dd), r1 + r2, cp + 2, cp - 2]
+    sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u, sides=("AC", "BC", "AD", "BD"), show_d=True, tri=False)
+    o = _mf_opts(cp, [w for w in wr if w != cp and w > 0], lambda v: f"{_kes_f(v)} {u}")
+    ex = f"|{a}{c}| = |{a}{d_}| = {_kes_f(r1)} ve |{b}{c}| = |{b}{d_}| = {_kes_f(r2)}; çevre = 2 × ({_kes_f(r1)} + {_kes_f(r2)}) = {_kes_f(cp)} {u}."
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, ex, shape=sh) if o else None
+
+
+def _mf5_kes_esit(subject):
+    """Aynı çemberin yarıçapları eşittir: |AC| = |AD|, |BC| = |BD| ... toplamı istenir (cevap şekilde yazılı değildir)."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    r1, r2, dd = _kes_trio(random.choice(["ces", "ikiz_a", "ikiz_b", "ikiz_es"]))
+    mode = random.choice(["ad_bd", "ad_bc", "ac_bd", "ad_bd"])
+    ask = {"ad_bd": f"|{a}{d_}| + |{b}{d_}|", "ad_bc": f"|{a}{d_}| + |{b}{c}|", "ac_bd": f"|{a}{c}| + |{b}{d_}|"}[mode]
+    sd = {"AC": f"{_kes_f(r1)} {u}", "BC": f"{_kes_f(r2)} {u}"}
+    if random.random() < .5:
+        sd["AB"] = f"{_kes_f(dd)} {u}"
+    sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r1, "r2": r2, "d": dd, "names": [a, b, c, d_], "show_d": True, "sides": sd}
+    q = f"Şekilde {a} ve {b} merkezli iki çember {c} ve {d_} noktalarında kesişmektedir. Verilen uzunluklar şekilde gösterilmiştir.\nBuna göre {ask} toplamı kaç {u}'dir?"
+    cor = r1 + r2
+    wr = [dd + r1, dd + r2, 2 * r1, 2 * r2, r1 + r2 + dd, cor + 1, cor - 1, abs(r1 - r2)]
+    if mode == "ad_bd":
+        pass
+    o = _mf_opts(cor, [w for w in wr if w != cor and w > 0 and (w != dd)], lambda v: f"{_kes_f(v)} {u}")
+    ex = f"|{a}{d_}| = |{a}{c}| = {_kes_f(r1)} ve |{b}{d_}| = |{b}{c}| = {_kes_f(r2)} (aynı çemberin yarıçapları). Toplam = {_kes_f(r1)} + {_kes_f(r2)} = {_kes_f(cor)} {u}."
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, ex, shape=sh) if o else None
+
+
+def _kes_stmts(a, b, c, d_, r1, r2, dd):
+    t = [(f"|{a}{c}| = |{b}{c}|", abs(r1 - r2) < 1e-9), (f"|{a}{b}| = |{a}{c}|", abs(dd - r1) < 1e-9), (f"|{a}{b}| = |{b}{c}|", abs(dd - r2) < 1e-9),
+         (f"|{a}{c}| = |{a}{d_}|", True), (f"|{b}{c}| = |{b}{d_}|", True), (f"|{a}{c}| = |{b}{d_}|", abs(r1 - r2) < 1e-9),
+         (f"{a}{b}{c} üçgeni eşkenardır", _kes_cls(r1, r2, dd) == "esk"), (f"{a}{b}{c} üçgeni ikizkenardır", _kes_cls(r1, r2, dd) == "ikiz"),
+         (f"{a}{b}{c} üçgeni çeşitkenardır", _kes_cls(r1, r2, dd) == "ces"), (f"{a} merkezli çember {b} noktasından geçer", abs(dd - r1) < 1e-9),
+         (f"{b} merkezli çember {a} noktasından geçer", abs(dd - r2) < 1e-9), (f"Çemberlerin yarıçapları eşittir", abs(r1 - r2) < 1e-9)]
+    return t
+
+
+def _mf5_kes_dogru(subject):
+    """Şekle göre 'hangisi doğrudur / yanlıştır' (kenar eşitlikleri ve üçgen türü)."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    r1, r2, dd = _kes_trio(random.choice(["ces", "ikiz_a", "ikiz_b", "ikiz_es", "esk"]))
+    st_ = _kes_stmts(a, b, c, d_, r1, r2, dd)
+    tr = [s for s, v in st_ if v]
+    fl = [s for s, v in st_ if not v]
+    want_true = random.random() < .5
+    if want_true:
+        if not tr or len(fl) < 3:
+            return None
+        cor = random.choice(tr)
+        ws = random.sample([x for x in fl], 3)
+    else:
+        if not fl or len(tr) < 3:
+            return None
+        cor = random.choice(fl)
+        ws = random.sample(tr, 3)
+    # çelişen ifadeler aynı şıkta olmasın: eşkenar doğruysa ikizkenar ifadesi de doğru sayılmasın diye eşkenarda ikizkenar ifadesi zaten yanlış tutulur
+    o = [cor] + ws
+    random.shuffle(o)
+    sd = {"AB": f"{_kes_f(dd)} {u}", "AC": f"{_kes_f(r1)} {u}", "BC": f"{_kes_f(r2)} {u}"}
+    sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r1, "r2": r2, "d": dd, "names": [a, b, c, d_], "show_d": True, "sides": sd}
+    q = (f"Şekilde {a} ve {b} merkezli iki çember {c} ve {d_} noktalarında kesişmektedir. Yarıçaplar ve merkezler arası uzaklık şekilde verilmiştir.\n"
+         f"Buna göre aşağıdakilerden hangisi {'doğrudur' if want_true else 'yanlıştır'}?")
+    ex = f"Şekildeki ölçülere göre |{a}{c}| = {_kes_f(r1)}, |{b}{c}| = {_kes_f(r2)}, |{a}{b}| = {_kes_f(dd)} {u}. “{cor}” ifadesi {'doğrudur' if want_true else 'yanlıştır'}."
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, cor), ex, shape=sh)
+
+
+def _mf5_kes_en_uzun(subject):
+    """ABC üçgeninde en uzun / en kısa kenar."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    r1, r2, dd = _kes_trio("ces")
+    longest = random.random() < .5
+    sides = {f"|{a}{c}|": r1, f"|{b}{c}|": r2, f"|{a}{b}|": dd}
+    pick = max(sides, key=sides.get) if longest else min(sides, key=sides.get)
+    o = [f"|{a}{c}|", f"|{b}{c}|", f"|{a}{b}|"]
+    o.append(random.choice([f"|{a}{c}| = |{b}{c}|", "Üçü de eşittir"]))
+    random.shuffle(o)
+    sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u)
+    q = f"Şekilde {a} ve {b} merkezli iki çember {c} noktasında kesişmektedir. Uzunluklar şekilde verilmiştir.\n{a}{b}{c} üçgeninin en {'uzun' if longest else 'kısa'} kenarı hangisidir?"
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, pick), f"Kenarlar {_kes_f(r1)}, {_kes_f(r2)} ve {_kes_f(dd)} {u}; en {'uzun' if longest else 'kısa'} olan {pick} kenarıdır.", shape=sh)
+
+
+def _mf5_kes_ters(subject):
+    """Ters çizim: kenar uzunlukları verilen üçgeni çizmek için çemberlerin yarıçapları."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    kind = random.choice(["ces", "ces", "ikiz_a", "ikiz_es", "esk"])
+    r1, r2, dd = _kes_trio(kind)
+    q = (f"Kenar uzunlukları |{a}{b}| = {_kes_f(dd)} {u}, |{a}{c}| = {_kes_f(r1)} {u} ve |{b}{c}| = {_kes_f(r2)} {u} olan {a}{b}{c} üçgeni, "
+         f"{a} ve {b} merkezli iki çemberin kesişim noktası {c} alınarak çizilecektir.\nBu çizim için {a} ve {b} merkezli çemberlerin yarıçapları sırasıyla kaç {u} olmalıdır?")
+    pairs = [(r1, r2), (r2, r1), (dd, r1), (dd, r2), (r1, dd), (r2, dd), (r1 + 1, r2), (r1, r2 + 1)]
+    seen, ops = set(), []
+    for p in pairs:
+        if p != (r1, r2) and p not in seen and p[0] > 0 and p[1] > 0:
+            seen.add(p)
+            ops.append(p)
+    if len(ops) < 3:
+        return None
+    o = [(r1, r2)] + random.sample(ops, 3)
+    fm = lambda p: f"{_kes_f(p[0])} {u} ve {_kes_f(p[1])} {u}"
+    ol = [fm(p) for p in o]
+    random.shuffle(ol)
+    sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u)
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (ol, fm((r1, r2))), f"{a} merkezli çemberin yarıçapı |{a}{c}| = {_kes_f(r1)} {u}, {b} merkezli çemberin yarıçapı |{b}{c}| = {_kes_f(r2)} {u} olmalıdır.", shape=sh)
+
+
+def _mf5_kes_ciz(subject):
+    """Çizim adımları anlatılır; elde edilen üçgenin türü ya da çevresi sorulur."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    kind = random.choice(["esk", "ikiz_es", "ikiz_a", "ces"])
+    r1, r2, dd = _kes_trio(kind)
+    steps = (f"1. adım: |{a}{b}| = {_kes_f(dd)} {u} olacak şekilde {a}{b} doğru parçası çizilir.\n2. adım: {a} merkezli, yarıçapı {_kes_f(r1)} {u} olan çember çizilir.\n"
+             f"3. adım: {b} merkezli, yarıçapı {_kes_f(r2)} {u} olan çember çizilir.\n4. adım: Çemberlerin kesişim noktalarından biri {c} olarak işaretlenir ve {c} noktası {a} ile {b}'ye birleştirilir.")
+    sh = _kes_sh(r1, r2, dd, (a, b, c, d_), u)
+    if random.random() < .5:
+        cl = _kes_cls(r1, r2, dd)
+        o, cor = _kes_tur_opts(cl)
+        q = steps + f"\nBu çizim sonunda oluşan {a}{b}{c} üçgeni hangi üçgendir?"
+        ex = f"Kenarlar {_kes_f(r1)}, {_kes_f(r2)}, {_kes_f(dd)} {u}; {_KES_EX[cl]} üçgendir."
+        return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, (o, cor), ex, shape=sh)
+    cp = r1 + r2 + dd
+    wr = [r1 + r2, cp + dd, cp - 1, cp + 1, 2 * (r1 + r2), r1 * r2]
+    o = _mf_opts(cp, [w for w in wr if w != cp and w > 0], lambda v: f"{_kes_f(v)} {u}")
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", steps + f"\nBuna göre {a}{b}{c} üçgeninin çevresi kaç {u}'dir?", o, f"Çevre = {_kes_f(r1)} + {_kes_f(r2)} + {_kes_f(dd)} = {_kes_f(cp)} {u}.", shape=sh) if o else None
+
+
+def _mf5_kes_kosul(subject):
+    """Hangi |AB| uzaklığında ABC üçgeni eşkenar / ikizkenar / çeşitkenar olur?"""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    mode = random.choice(["esk", "ikiz", "ces", "ces"])
+    if mode == "esk":
+        r = random.randint(3, 12)
+        q = f"Şekilde {a} ve {b} merkezli, yarıçapları {r} {u} olan iki çember {c} noktasında kesişmektedir. {a}{b}{c} üçgeni eşkenar olduğuna göre bu üçgenin çevresi kaç {u}'dir?"
+        cor = 3 * r
+        wr = [2 * r, 4 * r, 3 * r + 1, 3 * r - 1, r * r, 2 * r + 1]
+        sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r, "r2": r, "d": r, "names": [a, b, c, d_], "sides": {"AC": f"{r} {u}", "BC": f"{r} {u}", "AB": "?"}}
+        ex = f"Eşkenar olduğu için |{a}{b}| = |{a}{c}| = |{b}{c}| = {r} {u}; çevre = 3 × {r} = {3 * r} {u}."
+    else:
+        r1, r2 = random.sample(range(3, 11), 2)
+        for _t in range(40):
+            if mode != "ikiz" or (max(r1, r2) < 2 * min(r1, r2)):
+                break
+            r1, r2 = random.sample(range(3, 11), 2)
+        if mode == "ikiz" and max(r1, r2) >= 2 * min(r1, r2):
+            return None
+        sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r1, "r2": r2, "d": 5, "names": [a, b, c, d_], "sides": {"AC": f"{r1} {u}", "BC": f"{r2} {u}", "AB": "?"}}
+        lo, hi = abs(r1 - r2), r1 + r2
+        if mode == "ikiz":
+            q = f"Şekilde yarıçapı {r1} {u} olan {a} merkezli çember ile yarıçapı {r2} {u} olan {b} merkezli çember {c} noktasında kesişmektedir. {a}{b}{c} üçgeninin ikizkenar olabilmesi için |{a}{b}| iki farklı değer alabilir. Bu değerlerin toplamı kaç {u}'dir?"
+            cor = r1 + r2
+            wr = [abs(r1 - r2), 2 * r1, 2 * r2, r1 + r2 + 1, r1 + r2 - 1, 2 * (r1 + r2)]
+            ex = f"İkizkenar olması için |{a}{b}| = {r1} {u} ({a}{c} ile eşit) ya da |{a}{b}| = {r2} {u} ({b}{c} ile eşit) olmalıdır. Toplam: {r1} + {r2} = {cor} {u}."
+        else:
+            q = f"Şekilde yarıçapı {r1} {u} olan {a} merkezli çember ile yarıçapı {r2} {u} olan {b} merkezli çember {c} noktasında kesişmektedir. {a}{b}{c} üçgeninin çeşitkenar olması için |{a}{b}| aşağıdakilerden hangisi olabilir?"
+            pool = [x for x in range(lo + 1, hi) if x not in (r1, r2) and not _kes_right(r1, r2, x)]
+            if not pool:
+                return None
+            cor = random.choice(pool)
+            wr = [r1, r2, hi, hi + 1, lo, lo + 0 if lo > 0 else hi + 3]
+            ex = f"Üç kenar da farklı olmalı: |{a}{b}| ≠ {r1}, {r2} ve çemberlerin kesişmesi için {lo} < |{a}{b}| < {hi}. {cor} {u} uygundur."
+        sh["d"] = float(cor) if mode == "ces" else float(r1)
+        sh["sides"]["AB"] = "?"
+    o = _mf_opts(cor, [w for w in wr if w != cor and w > 0], lambda v: f"{v} {u}", sort=False)
+    return _mf_raw(subject, "Çemberlerin kesişimi ve üçgen", q, o, ex, shape=sh) if o else None
+
+
+def _kes_ang_opts(ans, extra):
+    ws = [w for w in dict.fromkeys(extra) if w != ans and 0 < w < 180]
+    return _mf_opts(ans, ws, lambda v: f"{v}°", sort=False)
+
+
+def _mf5_kes_aci_esk(subject):
+    """Çemberler birbirinin merkezinden geçer: ABC eşkenar, her açı 60°."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    r = random.randint(3, 12)
+    v = random.choice("ABC")
+    nm = {"A": f"{b}{a}{c}", "B": f"{a}{b}{c}", "C": f"{a}{c}{b}"}[v]
+    sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r, "r2": r, "d": r, "names": [a, b, c, d_], "sides": {"AB": f"{r} {u}", "AC": f"{r} {u}", "BC": f"{r} {u}"}, "angles": {v: "?"}}
+    q = random.choice([
+        f"Şekilde {a} ve {b} merkezli eş çemberler birbirinin merkezinden geçmektedir ve {c} noktasında kesişmektedir. Kenar uzunlukları şekilde verilmiştir.\nBuna göre m({nm}) kaç derecedir?",
+        f"Yarıçapları {r} {u} olan {a} ve {b} merkezli çemberlerin her biri diğerinin merkezinden geçiyor. Kesişim noktalarından biri {c}'dir.\n{a}{b}{c} üçgeninde m({nm}) kaç derecedir?"])
+    o = _kes_ang_opts(60, [30, 45, 90, 120, 180 - 60 - 30, 75])
+    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, o, f"Üç kenar da {r} {u} olduğundan {a}{b}{c} eşkenar üçgendir; eşkenar üçgenin her açısı 60°'dir.", shape=sh) if o else None
+
+
+def _mf5_kes_aci_tepe(subject):
+    """Eş çemberler: |AC| = |BC|; tepe açısı verilir, taban açısı bulunur."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    r = random.randint(3, 12)
+    phi = random.choice([30, 40, 50, 70, 80, 90, 100, 110, 120, 140])
+    dd = 2 * r * _m.sin(_m.radians(phi / 2))
+    base = (180 - phi) // 2
+    sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r, "r2": r, "d": dd, "names": [a, b, c, d_], "ticks": True,
+          "sides": {"AC": f"{r} {u}", "BC": f"{r} {u}"}, "angles": {"C": f"{phi}°", random.choice("AB"): "?"}}
+    ask = [k for k in "AB" if sh["angles"].get(k) == "?"][0]
+    nm = {"A": f"{b}{a}{c}", "B": f"{a}{b}{c}"}[ask]
+    q = f"Şekilde {a} ve {b} merkezli eş çemberler {c} noktasında kesişmektedir. |{a}{c}| = |{b}{c}| = {r} {u} ve m({a}{c}{b}) = {phi}°'dir.\nBuna göre m({nm}) kaç derecedir?"
+    o = _kes_ang_opts(base, [phi // 2, 180 - phi, 90 - phi, 2 * base, base + 10, base - 10, 90 - base, phi + base])
+    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, o, f"{a}{b}{c} ikizkenar üçgendir (|{a}{c}| = |{b}{c}|), taban açıları eşittir: (180° − {phi}°) ÷ 2 = {base}°.", shape=sh) if o else None
+
+
+def _mf5_kes_aci_taban(subject):
+    """Eş çemberler: taban açıları verilir, tepe açısı bulunur."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    r = random.randint(3, 12)
+    beta = random.choice([25, 30, 35, 40, 45, 50, 55, 65, 70, 75, 80])
+    dd = 2 * r * _m.cos(_m.radians(beta))
+    phi = 180 - 2 * beta
+    sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r, "r2": r, "d": dd, "names": [a, b, c, d_], "ticks": True,
+          "sides": {"AC": f"{r} {u}", "BC": f"{r} {u}"}, "angles": {"A": f"{beta}°", "B": f"{beta}°", "C": "?"}}
+    q = f"Şekilde {a} ve {b} merkezli, yarıçapları {r} {u} olan çemberler {c} noktasında kesişmektedir. m({b}{a}{c}) = m({a}{b}{c}) = {beta}°'dir.\nBuna göre m({a}{c}{b}) kaç derecedir?"
+    o = _kes_ang_opts(phi, [beta, 2 * beta, 90 - beta, 180 - beta, 90, phi + 10, phi - 10, 360 - 2 * beta])
+    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, o, f"Üçgenin iç açıları toplamı 180°'dir: 180° − {beta}° − {beta}° = {phi}°.", shape=sh) if o else None
+
+
+def _mf5_kes_aci_gecen(subject):
+    """A merkezli çember B'den geçer: |AB| = |AC|; A'daki açı verilir, B'deki açı bulunur."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    r = random.randint(3, 12)
+    alpha = random.choice([20, 30, 40, 50, 70, 80, 100, 110, 120, 140])
+    r2 = 2 * r * _m.sin(_m.radians(alpha / 2))
+    base = (180 - alpha) // 2
+    sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r, "r2": r2, "d": r, "names": [a, b, c, d_], "ticks": True,
+          "sides": {"AB": f"{r} {u}", "AC": f"{r} {u}"}, "angles": {"A": f"{alpha}°", "B": "?"}}
+    q = f"Şekilde {a} merkezli çember {b} noktasından geçmektedir. Bu çember ile {b} merkezli çember {c} noktasında kesişiyor. |{a}{b}| = |{a}{c}| = {r} {u} ve m({b}{a}{c}) = {alpha}°'dir.\nBuna göre m({a}{b}{c}) kaç derecedir?"
+    o = _kes_ang_opts(base, [alpha // 2, 180 - alpha, 90 - alpha, 2 * base, base + 10, base - 10, alpha, 90 - base])
+    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, o, f"{a}{b}{c} ikizkenar üçgendir (|{a}{b}| = |{a}{c}|); {b} ve {c} açıları eşittir: (180° − {alpha}°) ÷ 2 = {base}°.", shape=sh) if o else None
+
+
+def _mf5_kes_aci_tur(subject):
+    """İki açı verilir: kenarlara göre üçgen türü (eşit açılar karşısındaki kenarlar eşittir)."""
+    a, b, c, d_ = _kes_names()
+    kind = random.choice(["esk", "ikiz1", "ikiz2", "ces"])
+    if kind == "esk":
+        x, y = 60, 60
+    elif kind == "ikiz1":
+        x = random.choice([30, 35, 40, 45, 50, 55, 65, 70, 75]); y = x
+    elif kind == "ikiz2":
+        x = random.choice([30, 40, 50, 70, 80]); z0 = random.choice([30, 40, 50, 70, 80]); y = 180 - x - z0 if z0 == x else None
+        if y is None or y <= 0 or y == x:
+            y = 180 - 2 * x
+        if y <= 0 or y == x or y >= 150:
+            return None
+    else:
+        x, y = random.choice([30, 40, 50, 70]), random.choice([35, 45, 55, 65, 75, 80])
+    z = 180 - x - y
+    if z <= 0:
+        return None
+    ang = sorted([x, y, z])
+    cl = "esk" if ang[0] == ang[2] else ("ikiz" if len(set(ang)) == 2 else "ces")
+    if cl == "ces" and 90 in ang:
+        return None
+    c0 = 6.0
+    sa, sb, sc_ = _m.sin(_m.radians(x)), _m.sin(_m.radians(y)), _m.sin(_m.radians(z))
+    r1, r2 = c0 * sb / sc_, c0 * sa / sc_
+    if r1 < 0.2 or r2 < 0.2 or not (abs(r1 - r2) < c0 < r1 + r2):
+        return None
+    sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r1, "r2": r2, "d": c0, "names": [a, b, c, d_], "sides": {}, "angles": {"A": f"{x}°", "B": f"{y}°", "C": "?"}}
+    q = f"Şekilde {a} ve {b} merkezli iki çember {c} noktasında kesişmektedir. m({b}{a}{c}) = {x}° ve m({a}{b}{c}) = {y}°'dir.\nBuna göre {a}{b}{c} üçgeni kenarlarına göre hangisidir?"
+    o, cor = _kes_tur_opts(cl)
+    ex = f"Üçüncü açı 180° − {x}° − {y}° = {z}°. Açılar {x}°, {y}°, {z}°: " + {"esk": "üç açı eşit olduğundan üç kenar da eşit, eşkenar üçgendir.", "ikiz": "iki açı eşit olduğundan karşılarındaki iki kenar eşit, ikizkenar üçgendir.", "ces": "üç açı da farklı olduğundan kenarlar da farklıdır: çeşitkenar üçgendir."}[cl]
+    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, (o, cor), ex, shape=sh)
+
+
+def _mf5_kes_aci_dortgen(subject):
+    """Eş çemberler, C ve D kesişim noktaları: D, C'nin AB'ye göre simetriğidir; m(CAD) = 2·m(CAB)."""
+    a, b, c, d_ = _kes_names()
+    u = random.choice(["cm", "cm", "br"])
+    r = random.randint(3, 12)
+    phi = random.choice([20, 40, 60, 80, 100, 120])
+    dd = 2 * r * _m.sin(_m.radians(phi / 2))
+    base = (180 - phi) // 2
+    cad = 2 * base
+    sh = {"type": "geo", "sub_type": "cember_kesisim", "r1": r, "r2": r, "d": dd, "names": [a, b, c, d_], "show_d": True, "ticks": True,
+          "sides": {"AC": f"{r} {u}", "BC": f"{r} {u}"}, "angles": {"C": f"{phi}°", "CAD": "?"}}
+    q = f"Şekilde {a} ve {b} merkezli, yarıçapları {r} {u} olan eş çemberler {c} ve {d_} noktalarında kesişmektedir. m({a}{c}{b}) = {phi}°'dir.\nBuna göre m({c}{a}{d_}) kaç derecedir?"
+    o = _kes_ang_opts(cad, [base, phi, 2 * phi, 180 - base, cad + 10, cad - 10, 90, 360 - cad])
+    return _mf_raw(subject, "Çemberlerin kesişimi ve açılar", q, o, f"{a}{b}{c} ikizkenardır: m({c}{a}{b}) = (180° − {phi}°) ÷ 2 = {base}°. {d_} noktası {c}'nin {a}{b} doğrusuna göre simetriği olduğundan m({c}{a}{d_}) = 2 × {base}° = {cad}°.", shape=sh) if o else None
+
+
+_KES_FAMS = [(_mf5_kes_tur_es, 2), (_mf5_kes_tur_fark, 2), (_mf5_kes_tur_gecen, 2), (_mf5_kes_cevre, 2), (_mf5_kes_cevre_gecen, 2), (_mf5_kes_eksik, 3), (_mf5_kes_dortgen, 3),
+             (_mf5_kes_esit, 3), (_mf5_kes_dogru, 3), (_mf5_kes_en_uzun, 2), (_mf5_kes_ters, 3), (_mf5_kes_ciz, 3), (_mf5_kes_kosul, 4),
+             (_mf5_kes_aci_esk, 2), (_mf5_kes_aci_tepe, 3), (_mf5_kes_aci_taban, 3), (_mf5_kes_aci_gecen, 4), (_mf5_kes_aci_tur, 3), (_mf5_kes_aci_dortgen, 4)]
+for _f, _d in _KES_FAMS:
+    _MF_GENS.append((_f, ("çemberlerin kesişimi",), (5,)))
+    _DIFF_OF[_f.__name__] = _d
+    _MF_ITEMCODE[_f.__name__] = ["MAT.5.3.7"]
+    _G5_ONLY.add(_f.__name__)
+
+
 
 
 # ---- MAT.5.2.1 (eşitliğin korunumu, işlem özellikleri) ve MAT.5.3.2 (pergel, cetvel, çember çizimi) ek kalıplar

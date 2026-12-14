@@ -13,7 +13,8 @@
 "ondalik_gosterim_ve_yuzdeler_3673.json": "Ondalık Gösterim ve Yüzdeler",
 "veri_toplama_ve_degerlendirme_a1e6.json": "Veri Toplama ve Değerlendirme",
 "islemlerle_cebirsel_dusunme_mat_5_2_1_4_5f29.json": "İşlemlerle Cebirsel Düşünme (MAT.5.2.1-4)",
-"veriden_olasiliga_mat_5_6_1_2_247b.json": "Veriden Olasılığa (MAT.5.6.1-2)"
+"veriden_olasiliga_mat_5_6_1_2_247b.json": "Veriden Olasılığa (MAT.5.6.1-2)",
+"iki_cemberin_kesisimi_ve_ucgenler_mat_5_3_7_6c4c.json": "İki Çemberin Kesişimi ve Üçgenler (MAT.5.3.7)"
 },
 "kz": {
 "5_tema_istatistiksel_arastirma_sureci_9196.json": [
@@ -40,8 +41,7 @@
 "MAT.5.3.1",
 "MAT.5.3.2",
 "MAT.5.3.5",
-"MAT.5.3.6",
-"MAT.5.3.7"
+"MAT.5.3.6"
 ],
 "basamak_degerlerini_cozumleme_mat_5_1_1_2296.json": [
 "MAT.5.1.1",
@@ -86,6 +86,9 @@
 "MAT.5.5.1",
 "MAT.5.6.1",
 "MAT.5.6.2"
+],
+"iki_cemberin_kesisimi_ve_ucgenler_mat_5_3_7_6c4c.json": [
+"MAT.5.3.7"
 ]
 }
 }
