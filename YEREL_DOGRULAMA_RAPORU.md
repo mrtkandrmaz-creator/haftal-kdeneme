@@ -1,10 +1,10 @@
 # Yerel havuz otomatik doğrulama raporu
 
-_2026-12-14_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
+_2026-12-15_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
-- Bu çalışmada denetlenen: **240** soru · doğrulanan: **229** · kesin hatalı: **7** · doğrulayıcıya ulaşılamayan: 4
-- Toplam doğrulanmış: 2875 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 225
-- Kalıp denetimi: 1403 kalıp izleniyor; karantinada: 7
+- Bu çalışmada denetlenen: **240** soru · doğrulanan: **213** · kesin hatalı: **23** · doğrulayıcıya ulaşılamayan: 4
+- Toplam doğrulanmış: 3088 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 248
+- Kalıp denetimi: 1515 kalıp izleniyor; karantinada: 7
 
 ## Karantinadaki kalıplar (otomatik, 14 gün sonra yeniden denenir)
 
@@ -24,19 +24,25 @@ _2026-12-14_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 Yandaki şekilde I., II. ve III. ile  → I |
 | `_mf_lset_dogru` | 5 | 5 | %100 | evet (yalnız rapor) | Aşağıdaki problemi çözünüz.
 Şekilde I., II. ve III. ile gösterilen çiz → III |
+| `_mf_kare` | 1 | 1 | %100 | evet (yalnız rapor) | Verilen şekilde çevresi verilen karenin bir kenarı kaç cm’dir? → 12 |
 | `_mf_cember_ad` | 5 | 5 | %100 | evet (yalnız rapor) | Şekildeki O merkezli çemberde gösterilen BC doğru parçasına ne ad veri → Çap |
 | `_mf_ac_cift` | 5 | 5 | %100 | hayır | Bir çalışma kâğıdında şu soru vardır.
 Ölçüleri 27° ve 63° olan iki açı → Tümler açılardır |
+| `_mf6s_bd_fark` | 2 | 2 | %100 | evet (yalnız rapor) | Şekle göre sorulanı bulunuz.
+Şekilde altı basamaklı bir doğal sayı bas → 30 300 |
 | `_ftr_yuz` | 5 | 5 | %100 | evet (yalnız rapor) | Şekle göre aşağıdaki soruyu cevaplayınız.
 Arkadaşı sözünü tutmayınca M → T |
 | `_ff_uz_gec_gece` | 5 | 5 | %100 | evet (yalnız rapor) | Verilen şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → R |
+| `_ff_tb_atik` | 2 | 2 | %100 | hayır | Tabloda atık, maddesi ve geri dönüşümü ile ilgili dört satır verilmişt → K satırı |
+| `_ff_md_tanecik_gaz` | 2 | 2 | %100 | evet (yalnız rapor) | Verilen şekilden yararlanarak soruyu çözünüz.
+Şekilde bir maddenin kat → K |
+| `_ff_lt_boru_say` | 2 | 2 | %100 | evet (yalnız rapor) | Verilen şekilde verilenleri dikkate alarak sorulanı bulunuz.
+Şekilde d → 2 |
 | `_ff_el_sembol_isim` | 5 | 5 | %100 | evet (yalnız rapor) | Şekilde bir devre elemanının sembolü K harfiyle gösterilmiştir.
 Verile → Açık anahtar |
 | `_ff_el_kart_hangi` | 5 | 5 | %100 | evet (yalnız rapor) | Aşağıdaki görsele göre soruya cevap veriniz.
 Şekilde dört elektrik dev → R |
-| `_ff_cd_mk_hareket` | 2 | 2 | %100 | evet (yalnız rapor) | Mikroskopla incelenen ve şekilde gösterilen K canlısı, hareketini şeki → Kamçı |
-| `_fdn_cami2` | 2 | 2 | %100 | evet (yalnız rapor) | Aşağıdaki görsele göre sorulanı bulunuz.
-Şekilde bir caminin bölümleri → Kubbe |
+| `_ff_cd_alan_cok` | 2 | 2 | %100 | evet (yalnız rapor) | Verilen şekilde bir mikroskoptan bakıldığında görülen görüntü verilmiş → Paramesyum |
 | `_sf_ss_yol3` | 5 | 4 | %80 | evet (yalnız rapor) | Öğretmenin tahtaya çizdiği şekle göre şu soruyu yanıtlayınız.
 Bir maha → S |
 | `_mf_vt_pikto_top` | 5 | 4 | %80 | evet (yalnız rapor) | Görselde verilen bilgilere göre soruya cevap veriniz.
@@ -49,8 +55,11 @@ Yandaki şekilde eş parçalar → 2 |
 | `_ff_uz_gec_gece_yarisi` | 5 | 4 | %80 | evet (yalnız rapor) | Yandaki şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → L |
 | `_ff_cv_say` | 5 | 4 | %80 | evet (yalnız rapor) | Öğretmenin tahtaya çizdiği şekle göre soruya cevap veriniz.
 Şekilde ev → 1 |
+| `_ff_cd_mk_hareket` | 5 | 4 | %80 | evet (yalnız rapor) | Mikroskopla incelenen ve şekilde gösterilen K canlısı, hareketini şeki → Kamçı |
 | `_fdn_cami` | 5 | 4 | %80 | evet (yalnız rapor) | Şekilde verilenleri dikkate alarak soruyu çözünüz.
 Şekilde bir caminin → L |
+| `_fdn_cami2` | 4 | 3 | %75 | evet (yalnız rapor) | Aşağıdaki görsele göre sorulanı bulunuz.
+Şekilde bir caminin bölümleri → Kubbe |
 | `_ff_dh_isk_sirala` | 6 | 4 | %67 | evet (yalnız rapor) | Aşağıdaki görselde verilen bilgiler doğrultusunda sorulanı bulunuz.
 Bi → M - R - P - K |
 | `_tf_gn_halk_oyunu` | 5 | 3 | %60 | hayır | Tabloda halk oyunu, özelliği ve yöresi ile ilgili dört satır verilmişt → L satırı |
@@ -77,10 +86,3 @@ Verilen şekilde farklı göst → L |
 | `_df_tab_cami_bolum` | 5 | 3 | %60 | hayır | Tabloda caminin bölümü ve işlevi ile ilgili dört satır verilmiştir.
 Bu → M satırı |
 | `_bkt1_5_dogru` | 5 | 3 | %60 | hayır | Atatürk'ü Tanımak konusunda verilen bilgilerden hangisi doğrudur? → Doğada çöp bırakmanın zararlar |
-| `_bkt0_2_onc` | 5 | 3 | %60 | hayır | I. Uzun eşek, oyuncuların eğilen arkadaşlarının üzerinden atlayarak ge → I ve III |
-| `_mf_ond_buyuk` | 2 | 1 | %50 | hayır | Şu soruyu yanıtlayınız.
-Aşağıdaki ondalık gösterimlerden hangisi en bü → 8,4 |
-| `_mf5_tg_kesis` | 2 | 1 | %50 | hayır | Bir düzlemde birbirine paralel olmayan ve aynı noktadan geçmeyen 4 doğ → 6 |
-| `_ff_tb_hal_5` | 2 | 1 | %50 | hayır | Tabloda olay ve hâl değişimi ile ilgili beş satır verilmiştir. Bu satı → L ve N |
-| `_ff_lt_golge_uzak` | 2 | 1 | %50 | evet (yalnız rapor) | Aşağıdaki görselde verilen bilgiler doğrultusunda soruya cevap veriniz → R |
-| `_fen_en_speed` | 2 | 1 | %50 | evet (yalnız rapor) | Look at the picture. How many km/h faster is the horse than the elepha → 25 |
