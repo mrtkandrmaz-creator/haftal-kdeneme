@@ -1,10 +1,10 @@
 # Yerel havuz otomatik doğrulama raporu
 
-_2026-12-15_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
+_2026-12-16_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
-- Bu çalışmada denetlenen: **240** soru · doğrulanan: **213** · kesin hatalı: **23** · doğrulayıcıya ulaşılamayan: 4
-- Toplam doğrulanmış: 3088 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 248
-- Kalıp denetimi: 1515 kalıp izleniyor; karantinada: 7
+- Bu çalışmada denetlenen: **240** soru · doğrulanan: **226** · kesin hatalı: **14** · doğrulayıcıya ulaşılamayan: 0
+- Toplam doğrulanmış: 3314 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 262
+- Kalıp denetimi: 1613 kalıp izleniyor; karantinada: 7
 
 ## Karantinadaki kalıplar (otomatik, 14 gün sonra yeniden denenir)
 
@@ -24,25 +24,21 @@ _2026-12-15_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 Yandaki şekilde I., II. ve III. ile  → I |
 | `_mf_lset_dogru` | 5 | 5 | %100 | evet (yalnız rapor) | Aşağıdaki problemi çözünüz.
 Şekilde I., II. ve III. ile gösterilen çiz → III |
-| `_mf_kare` | 1 | 1 | %100 | evet (yalnız rapor) | Verilen şekilde çevresi verilen karenin bir kenarı kaç cm’dir? → 12 |
+| `_mf_dg_alet` | 2 | 2 | %100 | hayır | Matematik dersinde şu soru çözülüyor.
+Dik doğru çizmek için en uygun a → gönye |
 | `_mf_cember_ad` | 5 | 5 | %100 | evet (yalnız rapor) | Şekildeki O merkezli çemberde gösterilen BC doğru parçasına ne ad veri → Çap |
 | `_mf_ac_cift` | 5 | 5 | %100 | hayır | Bir çalışma kâğıdında şu soru vardır.
 Ölçüleri 27° ve 63° olan iki açı → Tümler açılardır |
-| `_mf6s_bd_fark` | 2 | 2 | %100 | evet (yalnız rapor) | Şekle göre sorulanı bulunuz.
-Şekilde altı basamaklı bir doğal sayı bas → 30 300 |
+| `_mf5_kes_en_uzun` | 2 | 2 | %100 | evet (yalnız rapor) | Şekilde P ve R merkezli iki çember S noktasında kesişmektedir. Uzunluk → /RS/ |
 | `_ftr_yuz` | 5 | 5 | %100 | evet (yalnız rapor) | Şekle göre aşağıdaki soruyu cevaplayınız.
 Arkadaşı sözünü tutmayınca M → T |
+| `_ff_yn2_dina_ay` | 2 | 2 | %100 | hayır | Bu cisim Ay'a götürülüp dinamometreyle ölçülürse dinamometre kaç N gös → 10 N |
 | `_ff_uz_gec_gece` | 5 | 5 | %100 | evet (yalnız rapor) | Verilen şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → R |
-| `_ff_tb_atik` | 2 | 2 | %100 | hayır | Tabloda atık, maddesi ve geri dönüşümü ile ilgili dört satır verilmişt → K satırı |
-| `_ff_md_tanecik_gaz` | 2 | 2 | %100 | evet (yalnız rapor) | Verilen şekilden yararlanarak soruyu çözünüz.
-Şekilde bir maddenin kat → K |
-| `_ff_lt_boru_say` | 2 | 2 | %100 | evet (yalnız rapor) | Verilen şekilde verilenleri dikkate alarak sorulanı bulunuz.
-Şekilde d → 2 |
 | `_ff_el_sembol_isim` | 5 | 5 | %100 | evet (yalnız rapor) | Şekilde bir devre elemanının sembolü K harfiyle gösterilmiştir.
 Verile → Açık anahtar |
+| `_ff_el_sembol_acikkapali` | 2 | 2 | %100 | evet (yalnız rapor) | Yandaki şekilde dört devre elemanının sembolü harflerle gösterilmiştir → S |
 | `_ff_el_kart_hangi` | 5 | 5 | %100 | evet (yalnız rapor) | Aşağıdaki görsele göre soruya cevap veriniz.
 Şekilde dört elektrik dev → R |
-| `_ff_cd_alan_cok` | 2 | 2 | %100 | evet (yalnız rapor) | Verilen şekilde bir mikroskoptan bakıldığında görülen görüntü verilmiş → Paramesyum |
 | `_sf_ss_yol3` | 5 | 4 | %80 | evet (yalnız rapor) | Öğretmenin tahtaya çizdiği şekle göre şu soruyu yanıtlayınız.
 Bir maha → S |
 | `_mf_vt_pikto_top` | 5 | 4 | %80 | evet (yalnız rapor) | Görselde verilen bilgilere göre soruya cevap veriniz.
@@ -82,7 +78,9 @@ Verilen şekilde farklı göst → L |
 Şek → M ve T |
 | `_ff_el_sembol_ad` | 5 | 3 | %60 | evet (yalnız rapor) | Şekilde verilenleri dikkate alarak sorulanı bulunuz.
 Şekilde dört devr → K |
+| `_ff_cd_alan_cok` | 5 | 3 | %60 | evet (yalnız rapor) | Verilen şekilde bir mikroskoptan bakıldığında görülen görüntü verilmiş → Paramesyum |
 | `_fen_en_konum` | 5 | 3 | %60 | evet (yalnız rapor) | Look at the picture. Where is the ball? → It is in the box. |
 | `_df_tab_cami_bolum` | 5 | 3 | %60 | hayır | Tabloda caminin bölümü ve işlevi ile ilgili dört satır verilmiştir.
 Bu → M satırı |
 | `_bkt1_5_dogru` | 5 | 3 | %60 | hayır | Atatürk'ü Tanımak konusunda verilen bilgilerden hangisi doğrudur? → Doğada çöp bırakmanın zararlar |
+| `_bkt0_2_onc` | 5 | 3 | %60 | hayır | I. Uzun eşek, oyuncuların eğilen arkadaşlarının üzerinden atlayarak ge → I ve III |
