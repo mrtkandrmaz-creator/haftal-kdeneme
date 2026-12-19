@@ -1,10 +1,10 @@
 # Yerel havuz otomatik doğrulama raporu
 
-_2026-12-18_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
+_2026-12-19_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
-- Bu çalışmada denetlenen: **240** soru · doğrulanan: **200** · kesin hatalı: **27** · doğrulayıcıya ulaşılamayan: 13
-- Toplam doğrulanmış: 3731 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 311
-- Kalıp denetimi: 1748 kalıp izleniyor; karantinada: 8
+- Bu çalışmada denetlenen: **240** soru · doğrulanan: **220** · kesin hatalı: **11** · doğrulayıcıya ulaşılamayan: 9
+- Toplam doğrulanmış: 3951 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 322
+- Kalıp denetimi: 1753 kalıp izleniyor; karantinada: 8
 
 ## Karantinadaki kalıplar (otomatik, 14 gün sonra yeniden denenir)
 
@@ -14,6 +14,7 @@ _2026-12-18_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 - `_df_yn_r_kuran` — 2026-12-18 tarihinden beri · hata 4/5
 - `_mf_ac_but_cift` — 2026-12-12 tarihinden beri · hata 3/5
 - `_mf_ac_cift` — 2026-12-05 tarihinden beri · hata 5/5
+- `_mf_yn_aci_cift_roman` — 2026-12-19 tarihinden beri · hata 4/5
 - `_mf_yn_yuzde_roman` — 2026-12-06 tarihinden beri · hata 3/5
 - `_tf_gn_halk_oyunu` — 2026-12-12 tarihinden beri · hata 3/5
 
@@ -21,9 +22,6 @@ _2026-12-18_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
 | Kalıp | Denetlenen | Hatalı | Oran | Şekilli | Örnek |
 |---|---|---|---|---|---|
-| `_sf_yn_fis` | 1 | 1 | %100 | evet (yalnız rapor) | Fişe göre kasiyer kaç ₺ para üstü vermelidir? → 45 ₺ |
-| `_mf_yn_aci_cift_roman` | 2 | 2 | %100 | hayır | Matematik dersinde şu soru çözülüyor.
-Verilenlere göre aşağıdaki yargı → I ve II |
 | `_mf_lset_isin` | 5 | 5 | %100 | evet (yalnız rapor) | Bir öğrenci konu tekrarı yapıyor.
 Yandaki şekilde I., II. ve III. ile  → I |
 | `_mf_lset_dogru` | 5 | 5 | %100 | evet (yalnız rapor) | Aşağıdaki problemi çözünüz.
@@ -31,8 +29,6 @@ Yandaki şekilde I., II. ve III. ile  → I |
 | `_mf_gv_uc_dogru` | 5 | 5 | %100 | evet (yalnız rapor) | Bir okul yazılısında şu soru yer almıştır.
 Yandaki şekilde üç doğru O  → 80° |
 | `_mf_cember_ad` | 5 | 5 | %100 | evet (yalnız rapor) | Şekildeki O merkezli çemberde gösterilen BC doğru parçasına ne ad veri → Çap |
-| `_mf_ang_butunler` | 2 | 2 | %100 | evet (yalnız rapor) | Bir öğrenci konu tekrarı yapıyor.
-Şekilde ölçüsü verilen AOB açısının  → 110 |
 | `_mf_ac_cift` | 5 | 5 | %100 | hayır | Bir çalışma kâğıdında şu soru vardır.
 Ölçüleri 27° ve 63° olan iki açı → Tümler açılardır |
 | `_ftr_yuz` | 5 | 5 | %100 | evet (yalnız rapor) | Şekle göre aşağıdaki soruyu cevaplayınız.
@@ -44,12 +40,17 @@ Verile → Açık anahtar |
 | `_ff_el_kart_hangi` | 5 | 5 | %100 | evet (yalnız rapor) | Aşağıdaki görsele göre soruya cevap veriniz.
 Şekilde dört elektrik dev → R |
 | `_ff_cd_mk_ad` | 5 | 5 | %100 | evet (yalnız rapor) | Bir öğrenci mikroskopla incelediği canlıyı şekildeki gibi çizmiştir. R → Öglena |
+| `_sf_yn_fis` | 5 | 4 | %80 | evet (yalnız rapor) | Fişe göre kasiyer kaç ₺ para üstü vermelidir? → 45 ₺ |
 | `_sf_ss_yol3` | 5 | 4 | %80 | evet (yalnız rapor) | Öğretmenin tahtaya çizdiği şekle göre şu soruyu yanıtlayınız.
 Bir maha → S |
+| `_mf_yn_aci_cift_roman` | 5 | 4 | %80 | hayır | Matematik dersinde şu soru çözülüyor.
+Verilenlere göre aşağıdaki yargı → I ve II |
 | `_mf_vt_pikto_top` | 5 | 4 | %80 | evet (yalnız rapor) | Görselde verilen bilgilere göre soruya cevap veriniz.
 Aşağıdaki şekil  → 250 |
 | `_mf_od_esit_say` | 5 | 4 | %80 | evet (yalnız rapor) | Bir okul yazılısında şu soru yer almıştır.
 Yandaki şekilde eş parçalar → 2 |
+| `_mf_ang_butunler` | 5 | 4 | %80 | evet (yalnız rapor) | Bir öğrenci konu tekrarı yapıyor.
+Şekilde ölçüsü verilen AOB açısının  → 110 |
 | `_ff_uz_yor_evre` | 5 | 4 | %80 | evet (yalnız rapor) | Şekilde Ay'ın Dünya çevresindeki sekiz konumu harflerle gösterilmiştir → Yeni Ay |
 | `_ff_uz_gys_ad` | 5 | 4 | %80 | evet (yalnız rapor) | Verilen şekilde Güneş'in bölümleri harflerle gösterilmiştir.
 Bu bilgil → Yüzey |
