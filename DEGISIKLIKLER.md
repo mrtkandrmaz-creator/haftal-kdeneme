@@ -800,3 +800,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Gece doğrulaması günde ~50 çağrı yapıyor (günlük kotayı doldurması olası değil); 123/240 'ulaşılamadı' büyük olasılıkla dakikalık hız sınırı (arka arkaya çağrı, bekleme yok).
 - `oto_dogrulama.run_pass`: gruplar arası 4 sn bekleme, ulaşılamayan grup 25/50 sn soğumayla 2 kez yeniden denenir, üst üste 4 grup ulaşılamazsa kalan denenmez (kota boşa gitmez). Banka doğrulamasından sonra 90 sn bekleme; iş süre sınırı 50 dk.
 - Uyarı: Cerebras/OpenRouter/SambaNova anahtarları GitHub'da boş; eklenirse yük dağılır.
+
+## API kullanımını azaltma
+- Sınav sonrası arka plan yapay zekâ doldurmaları (`bank_topup_async`, `like_refill_async`) varsayılan KAPALI (`DENEMEMATIK_ARKA_AI=1` ile açılır). Sınav sorusu zaten havuz → şablon → banka sırasıyla gelir, yapay zekâ yalnız eksik kalan için.
+- Anahtarsız ölçüm (40 soruluk, 3 rastgele ünite, "4. Güçlendirilmiş"): 5. sınıf Almanca hariç tüm dersler 40/40; 8. sınıf Fen 20, İnkılap 12–16, Almanca 6–8. sınıf 24 soru yalnız havuz+şablonla dolar.

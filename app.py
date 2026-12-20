@@ -8628,6 +8628,7 @@ EXTRA_FIRST = 2    # ilk turda fazladan istenen soru (elenenler için yedek; tam
 CALL_TIMEOUT = 18  # sn; takılan çağrı bütün üretimi bekletmesin, havuz sıradaki modele geçsin
 GROQ_REASONING = "low"  # gpt-oss modellerinde düşünme süresini kısaltır
 # İKİNCİ MODEL KONTROLÜ: üretilen soru, ayrı (hızlı) bir modele cevabı gösterilmeden çözdürülür; tutmayanlar elenir.
+ARKA_PLAN_AI = os.environ.get("DENEMEMATIK_ARKA_AI", "0") == "1"  # KAPALI (varsayılan): sınav sonrası arka planda yapay zekâyla banka/benzer soru doldurma yok; sorular hazır havuz+şablondan gelir, API yalnız eksik kalan için kullanılır
 STRICT_MODE = ("Matematik", "Fen Bilimleri") if os.environ.get("DENEMEMATIK_SIKI", "1") != "0" else ()  # SIKI MOD: bu derslerde canlı yapay zekâ sorusu ancak İKİ bağımsız çözücü cevabı onaylarsa girer; hazır kalıp/şablon/havuz önceliklidir
 FAIL_CLOSED_SUBJECTS = ("Matematik", "Fen Bilimleri", "Sosyal Bilgiler", "Türkçe", "Din Kültürü ve Ahlak Bilgisi", "İngilizce")  # doğrulanamayan canlı soru elenir
 STRICT_VERIFY = ("Türkçe", "Sosyal Bilgiler")  # bu derslerde canlı üretimde de ikinci model doğrulaması yapılır (katı mod)
@@ -44881,7 +44882,7 @@ def bank_topup_async(plan, grade_label, difficulty, scope_label, used_qs=()):
     """Sınav üretildikten sonra arka planda, bu kapsamın bankasını bir sonraki sınav için tamamlar (en fazla bir sınav boyu).
     Ana iş parçacığında çağrılır; anahtarlar ve kaçınılacak soru listesi burada alınır, işi daemon iş parçacığı yapar."""
     difficulty = _bump_diff(difficulty)  # generate_mc ile aynı (bir üst) kademe: banka anahtarları uyuşsun
-    if demo_mode() or not plan:
+    if not ARKA_PLAN_AI or demo_mode() or not plan:
         return False
     try:
         from . import store
@@ -45325,6 +45326,8 @@ def similar_questions(q, grade_label="", n=3):
 
 def like_refill_async(grade_label, difficulty, per_src=5, max_src=2):
     """Beğenilen soruların benzer havuzunu büyütür: havuzda en az benzeri kalan beğenilenler için 2'şer soru daha üretir."""
+    if not ARKA_PLAN_AI:
+        return
     try:
         from . import store
         cnt = store.lpool_per_src()
