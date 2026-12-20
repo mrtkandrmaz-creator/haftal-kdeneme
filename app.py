@@ -34217,7 +34217,7 @@ def pool_questions(subject, grade_label, topics="", n=1, seen=(), difficulty="",
     dw = None
     try:
         from . import curriculum as _cu
-        dw = _cu.DIFFICULTIES.index(difficulty)
+        dw = _cu.DIFFICULTIES.index(difficulty) + 1  # havuzdaki "d" 1-6 kademe; liste dizini 0'dan başlar (eskiden bir kademe kolay seçiliyordu)
     except Exception:
         pass
     cand = []
@@ -34241,7 +34241,7 @@ def pool_questions(subject, grade_label, topics="", n=1, seen=(), difficulty="",
             ov = len(want & _pool_tok(f"{q.get('unit', '')} {q.get('topic', '')} {q.get('topics', '')}")) if want else 0
             if want and not ov:
                 continue
-        far = dw is not None and isinstance(q.get("d"), int) and abs(q["d"] - dw) > 1
+        far = min(abs(q["d"] - dw), 3) if (dw is not None and isinstance(q.get("d"), int)) else 0  # seçilen kademeye uzaklık: önce tam kademe, sonra komşular
         _r = random.random()
         _tp = 0
         if _geo_subj and not q.get("shape") and _GEO_UNIT_RE.search(f"{q.get('unit', '')} {q.get('topic', '')}"):
@@ -47708,7 +47708,7 @@ def modes():
 
 # ------------------------------------------------------------------ ortak bileşenler
 def difficulty_select(key):
-    return theme.pick_cards(f"v_{key}", cur.DIFFICULTIES, cur.DIFFICULTIES[2], 3, "dif", label="📊 Soru Zorluk Derecesi (Kademe Seçimi)")
+    return theme.pick_cards(f"v_{key}", cur.DIFFICULTIES, cur.DIFFICULTIES[3], 3, "dif", label="📊 Soru Zorluk Derecesi (Kademe Seçimi)")
 
 
 WEIGHTS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0]

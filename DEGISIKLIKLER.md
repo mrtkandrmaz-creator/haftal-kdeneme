@@ -789,3 +789,9 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - MAT.5.3.7 MEB programına göre genişletildi (resmî kazanım: 'iki noktada kesişen çember çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik muhakeme'; alt basamaklar: varsayım, örneklerden tür belirleme, karşılaştırma, doğrulanabilir önerme, çember özellikleriyle gerekçelendirme). 7 yeni şekilli kalıp: gerekçe, genel önerme (her zaman doğru/yanlış), öğrenci çıkarımları, ABC–ABD üçgen karşılaştırması, kesişme aralığı (|r1−r2| < |AB| < r1+r2), eş çember dizisi (MEB 'Süsleme' etkinliği) eşkenar üçgen sayısı ve çevre toplamı. Yeni çizici cember_dizi. Havuz 3375 → 5230 soru (26 aile).
 - Yerel havuz kurucusu: MAT.5.3.7 ünitesi gece yenilemesinde de yalnız kendi kalıplarıyla, ≥220/aile ve ≥6000 sınırıyla üretilir (varsayılan 60/aile gece komutu üniteyi küçültmesin).
 - Yeni sınav türü: 🧩 Özel Deneme (Sınav türleri ekranında). İstediğin derslerden çoklu seçim, her dersten istediğin ünite/konu (ve isteğe bağlı kazanım) seçimi; 20/40/60/80 soru; ders arası dağılım eşit ya da konu sayısına göre; seçilmeyen derste tüm konular. Test: tools/tests/test_ozel_deneme.py.
+
+## Zorluk düzeltmesi (sorular çok kolay geliyordu)
+- `pool_questions`: zorluk indeksi 1 eksik hesaplanıyordu (Orta seçilince havuz d1–d3 getiriyordu); düzeltildi, ayrıca seçilen seviyeye en yakın sorular önce geliyor.
+- Varsayılan zorluk "3. Orta" yerine "4. Güçlendirilmiş" oldu (kart seçicide).
+- Havuzdan ortalama d (Orta seçimi): Mat 2,3→3,1; Fen 2,9→3,0; Türkçe 2,4→3,2; Sosyal 2,4→3,0; Din 2,4→3,0; İng 2,4→3,0.
+- MAT.5.3.7 havuzu gece yenilemesinde 1964'e düşmüştü (20 şekilsiz); yeniden kuruldu: 5232 soru, hepsi şekilli.
