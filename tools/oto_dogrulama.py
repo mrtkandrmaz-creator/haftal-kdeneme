@@ -103,24 +103,54 @@ def pick(by_fam, s, per_family, max_q, rng):
     return out[:max_q]
 
 
-def run_pass(verifier, qs, batch, offset):
+PACE = float(os.environ.get("OTO_DOG_PACE", "4"))          # sn; gruplar arası bekleme (dakikalık hız sınırlarına takılmamak için)
+RETRY_WAIT = float(os.environ.get("OTO_DOG_RETRY_WAIT", "25"))  # sn; ulaşılamayan grup için soğuma, her denemede katlanır
+RETRIES = int(os.environ.get("OTO_DOG_RETRIES", "2"))
+STOP_AFTER = 4                                              # üst üste bu kadar grup ulaşılamazsa kalanı denemeden bırak (kota boşa harcanmasın)
+
+
+def _unreachable(chunk, kept):
+    """Doğrulayıcıya ulaşılamadıysa sorular olduğu gibi (hiçbiri 'vfd' işaretsiz) döner."""
+    return kept is None or (len(kept) == len(chunk) and not any(q.get("vfd") for q in kept))
+
+
+def run_pass(verifier, qs, batch, offset, sleep=None):
     """verifier(list_of_q, offset) -> bağımsız modelin cevabı bizimle aynı olanlar 'vfd' işaretli, reddedilenler listede yok.
+    Ulaşılamayan grup soğuma beklemesiyle RETRIES kez yeniden denenir; üst üste STOP_AFTER grup ulaşılamazsa kalanlar 'unv' bırakılır.
     -> {sig: 'ok'|'bad'|'unv'}"""
+    import time
+    sleep = sleep or time.sleep
     res = {}
+    fails = 0
     for b0 in range(0, len(qs), batch):
-        chunk = [dict(q) for q in qs[b0:b0 + batch]]
-        try:
-            kept = verifier(chunk, offset + b0)
-        except Exception:
-            kept = None
-        if kept is None:
-            for q in qs[b0:b0 + batch]:
+        part = qs[b0:b0 + batch]
+        if fails >= STOP_AFTER:
+            for q in part:
                 res[sig(q)] = "unv"
             continue
+        kept = None
+        for att in range(RETRIES + 1):
+            chunk = [dict(q) for q in part]
+            try:
+                kept = verifier(chunk, offset + b0 + att * 3)
+            except Exception:
+                kept = None
+            if not _unreachable(chunk, kept):
+                break
+            if att < RETRIES:
+                sleep(RETRY_WAIT * (2 ** att))
+        if _unreachable(part, kept):
+            fails += 1
+            for q in part:
+                res[sig(q)] = "unv"
+            continue
+        fails = 0
         kmap = {(q["question"], tuple(sorted(q["options"].items()))): bool(q.get("vfd")) for q in kept}
-        for q in qs[b0:b0 + batch]:
+        for q in part:
             k = (q["question"], tuple(sorted(q["options"].items())))
             res[sig(q)] = "bad" if k not in kmap else ("ok" if kmap[k] else "unv")
+        if PACE > 0:
+            sleep(PACE)
     return res
 
 

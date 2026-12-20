@@ -795,3 +795,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Varsayılan zorluk "3. Orta" yerine "4. Güçlendirilmiş" oldu (kart seçicide).
 - Havuzdan ortalama d (Orta seçimi): Mat 2,3→3,1; Fen 2,9→3,0; Türkçe 2,4→3,2; Sosyal 2,4→3,0; Din 2,4→3,0; İng 2,4→3,0.
 - MAT.5.3.7 havuzu gece yenilemesinde 1964'e düşmüştü (20 şekilsiz); yeniden kuruldu: 5232 soru, hepsi şekilli.
+
+## Doğrulayıcı kota/hız sınırı
+- Gece doğrulaması günde ~50 çağrı yapıyor (günlük kotayı doldurması olası değil); 123/240 'ulaşılamadı' büyük olasılıkla dakikalık hız sınırı (arka arkaya çağrı, bekleme yok).
+- `oto_dogrulama.run_pass`: gruplar arası 4 sn bekleme, ulaşılamayan grup 25/50 sn soğumayla 2 kez yeniden denenir, üst üste 4 grup ulaşılamazsa kalan denenmez (kota boşa gitmez). Banka doğrulamasından sonra 90 sn bekleme; iş süre sınırı 50 dk.
+- Uyarı: Cerebras/OpenRouter/SambaNova anahtarları GitHub'da boş; eklenirse yük dağılır.

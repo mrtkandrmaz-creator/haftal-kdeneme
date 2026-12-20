@@ -26,6 +26,28 @@ def fake(rule):
     return v
 
 
+od.PACE = 0; od.RETRY_WAIT = 0
+
+# 0) ulaşılamayan grup yeniden denenir: ilk 2 çağrı ulaşılamaz, 3.sü çalışır -> ok
+calls = {'n': 0}
+def flaky(chunk, off):
+    calls['n'] += 1
+    if calls['n'] <= 2:
+        return None
+    for q in chunk:
+        q['vfd'] = True
+    return chunk
+q0 = [mk(9)]
+assert od.run_pass(flaky, q0, 1, 0)[od.sig(q0[0])] == 'ok' and calls['n'] == 3
+# üst üste ulaşılamayan gruplar sonrası kalan denenmez
+calls['n'] = 0
+def dead(chunk, off):
+    calls['n'] += 1
+    return None
+qq = [mk(i) for i in range(20, 32)]
+r = od.run_pass(dead, qq, 1, 0)
+assert set(r.values()) == {'unv'} and calls['n'] == od.STOP_AFTER * (od.RETRIES + 1), calls
+
 # 1) iki geçiş: her iki geçişte reddedilen -> bad; yalnız ilkinde reddedilen -> ok; hiç ulaşılamayan -> unv
 qs = [mk(1), mk(2), mk(3), mk(4)]
 rule = lambda q, off: "bad" if q["question"] == "Soru 1?" else (("bad" if off < 11 else "ok") if q["question"] == "Soru 2?" else "ok")
