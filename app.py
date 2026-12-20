@@ -47697,6 +47697,7 @@ def modes():
         ("agis", "indigo", "🗓️ AGİS", "Akademik Gelişim İzleme Sınavı • ayın ilk haftasında, önceki ayı ölçer"),
         ("oyss", "orange", "📝 MEB OYSS Genel Deneme",
          "Ortak Yazılı Sınav • 5 senaryo • 100 puan • 40 dk" if official else "OYSS formatında antrenman (resmî uygulama 5-6-7. sınıfta)"),
+        ("ozel", "teal", "🧩 Özel Deneme", "İstediğin derslerden, istediğin konuları seç • 20 / 40 / 60 / 80 soru"),
         ("topic", "violet", "🎯 Konu Tarama", "Ünite ve kazanım seç • 10-30 soru"),
         ("bank", "pink", "🧠 Yeni Nesil Soru Bankası", "Beceri temelli • görsel ve veri yoğun karma sorular"),
         ("leaf", "green", "📄 Yaprak Test", "Tek kazanım • 5-25 soru • PDF'e hazır"),
@@ -48085,7 +48086,7 @@ def run():
 
 def _run():
     mode = st.session_state.mode
-    {"weekly": weekly, "agis": weekly, "oyss": oyss, "topic": topic, "leaf": topic, "bank": bank,
+    {"weekly": weekly, "agis": weekly, "oyss": oyss, "topic": topic, "leaf": topic, "bank": bank, "ozel": ozel,
      "lgs": general, "gds": general, "tempo": general, "wrongexam": wrongexam}.get(mode, weekly)()
 
 
@@ -48377,6 +48378,146 @@ def topic():
                                    ", ".join(tt) if leaf else unit_short, diff, plan)
             meta["topic_info"] = {"subject": w["subj"], "unit": w["unit"]}
             su._gen_mc(plan, meta, w["unit"])
+
+
+# ------------------------------------------------------------------ ÖZEL DENEME: istediğin derslerden, istediğin konulardan; 20-40-60-80 soru
+OZEL_N = [20, 40, 60, 80]
+
+
+def _alloc(total, weights):
+    """Toplamı ağırlıklarla orantılı, en büyük kalan yöntemiyle tam sayılara böler (toplam korunur)."""
+    tw = sum(weights) or 1
+    raw = [total * x / tw for x in weights]
+    out = [int(v) for v in raw]
+    for i in sorted(range(len(raw)), key=lambda i: raw[i] - out[i], reverse=True)[: total - sum(out)]:
+        out[i] += 1
+    return out
+
+
+def _ozel_selection(g, w):
+    """[(ders, [(ünite, [konu/kazanım metinleri])])] — ünite seçilmemişse dersin tüm üniteleri; kazanım seçilmemişse ünitenin tamamı."""
+    res = []
+    for sj in [x for x in cur.subjects_for(g) if x in (w.get("subs") or [])]:
+        us = cur.units(g, sj)
+        chosen = [u for u in us if u[0] in (w.get("usel", {}).get(sj) or [])] or list(us)
+        rows = []
+        for un, tps in chosen:
+            kz = [t for t in (w.get("kz", {}).get(f"{sj}|{un}") or []) if t in tps]
+            rows.append((un, kz or list(tps)))
+        if rows:
+            res.append((sj, rows))
+    return res
+
+
+def _ozel_plan(sel, total, by_units, per_item=10):
+    """Ders payı (eşit ya da konu sayısına göre) -> ünite payı (eşit) -> plan öğeleri (her öğe en çok per_item soru)."""
+    wts = [len(r) if by_units else 1 for _s, r in sel]
+    plan, counts = [], {}
+    for (sj, rows), ns in zip(sel, _alloc(total, wts)):
+        if ns <= 0:
+            continue
+        counts[sj] = ns
+        alloc = _alloc(ns, [1] * len(rows))
+        order = sorted(range(len(rows)), key=lambda i: -alloc[i])
+        items = []
+        for i in order:
+            k = alloc[i]
+            while k > 0:
+                take = min(per_item, k)
+                for it in items:
+                    if it["n"] + take <= per_item:
+                        it["n"] += take
+                        it["units"].append(i)
+                        break
+                else:
+                    items.append({"n": take, "units": [i]})
+                k -= take
+        for it in items:
+            us_ = list(dict.fromkeys(it["units"]))
+            plan.append({"subject": sj, "n": it["n"], "topics": " | ".join(f"{rows[i][0]}: " + ", ".join(rows[i][1]) for i in us_),
+                         "short": "; ".join(rows[i][0].split(" (MAT")[0] for i in us_)})
+    return plan, counts
+
+
+def ozel():
+    g = st.session_state.grade
+    gl = cur.GRADE_LABELS[g]
+    w = wz()
+    w["step"] = 1
+    w.setdefault("subs", [])
+    w.setdefault("usel", {})
+    w.setdefault("kz", {})
+    st.button("⬅ Sınav türleri", key="oz_back", on_click=back, args=("modes",))
+    st.markdown(f"<div class='wz-head'><div class='wz-title'>🧩 {gl} • Özel Deneme</div><div class='wz-sub'>Dersleri ve konuları sen seç • 20 / 40 / 60 / 80 soru</div></div>", unsafe_allow_html=True)
+
+    st.markdown("<div class='pick-lbl'>1️⃣ Hangi dersler? <small style='color:#64748b;font-weight:600'>(birden fazla seçebilirsin)</small></div>", unsafe_allow_html=True)
+    subs = cur.subjects_for(g)
+    cards = [(s, cur.SUBJECT_ICONS.get(s, ""), s) for s in subs]
+    theme.cells(cards, 4, lambda c: choice(f"oz_s_{c[0]}", c[1], c[2], "seçildi ✓" if c[0] in w["subs"] else "dokun ve seç", c[0] in w["subs"], toggle_in, args=("subs", c[0])))
+    c1, c2 = st.columns(2)
+    c1.button("🌟 Tüm dersler", key="oz_all", on_click=setv, kwargs=dict(subs=list(subs)), use_container_width=True)
+    c2.button("🧹 Seçimi temizle", key="oz_none", on_click=setv, kwargs=dict(subs=[], usel={}, kz={}), use_container_width=True)
+    w["subs"] = [s for s in w["subs"] if s in subs]
+
+    for sj in [s for s in subs if s in w["subs"]]:
+        us = cur.units(g, sj)
+        sel_u = [u for u in (w["usel"].get(sj) or []) if u in dict(us)]
+        w["usel"][sj] = sel_u
+        st.markdown(f"<div class='pick-lbl'>2️⃣ {cur.SUBJECT_ICONS.get(sj, '')} {sj} • hangi konular? <small style='color:#64748b;font-weight:600'>(seçmezsen dersin tüm konuları gelir)</small></div>", unsafe_allow_html=True)
+
+        def _unit(it, sj=sj, sel_u=sel_u):
+            i, (un, tps) = it
+            choice(f"oz_u_{sj}_{i}", "📚", un.split(" (MAT")[0][:60], f"{len(tps)} kazanım" + (" • seçildi ✓" if un in sel_u else ""), un in sel_u,
+                   lambda sj=sj, un=un: _toggle_unit(sj, un))
+        theme.cells(list(enumerate(us)), 3, _unit)
+        if sel_u:
+            with st.expander(f"🎯 {sj}: kazanım seç (isteğe bağlı — seçmezsen seçili ünitelerin tamamı)", expanded=False):
+                for un in sel_u:
+                    tps = dict(us)[un]
+                    key = f"oz_k_{sj}_{un}"
+                    cur_k = [t for t in (w["kz"].get(f"{sj}|{un}") or []) if t in tps]
+                    pick = st.multiselect(un.split(" (MAT")[0], tps, default=cur_k, key=key, format_func=lambda t: t[:120])
+                    w["kz"][f"{sj}|{un}"] = pick
+
+    st.markdown("<div class='pick-lbl'>3️⃣ Kaç soru?</div>", unsafe_allow_html=True)
+    n = theme.pick_cards("v_ozel_n", OZEL_N, 40, 4, "cnt", label_fn=lambda x: f"{x}\nsoru")
+    sel = _ozel_selection(g, w)
+    by_units = False
+    if len(sel) > 1:
+        mode_ = st.radio("Dersler arası dağılım", ["Derslere eşit", "Konu sayısına göre"], horizontal=True, key="oz_dist")
+        by_units = mode_ == "Konu sayısına göre"
+    diff = su.difficulty_select("diff_oz")
+    if not sel:
+        st.info("Başlamak için en az bir ders seç.")
+        return
+    plan, counts = _ozel_plan(sel, n, by_units)
+    minutes = max(1, n * su.SEC_PER_Q // 60)
+    rows = []
+    for sj, rws in sel:
+        if sj in counts:
+            names = [r[0].split(" (MAT")[0] for r in rws]
+            txt = "; ".join(names[:4]) + (f" … (+{len(names) - 4})" if len(names) > 4 else "")
+            rows.append((f"{cur.SUBJECT_ICONS.get(sj, '')} {sj}", counts[sj], txt))
+    theme.html_table(["Ders", "Soru", "Konular"], rows, num_cols=(1,))
+    st.caption(f"Toplam **{sum(counts.values())} soru** • süre **{minutes} dk**")
+    if sum(counts.values()) < n:
+        st.warning("Seçimine göre soru sayısı tam dağıtılamadı; daha az ders/konu seç.")
+    if st.button("🚀 Soruları Üret", key="gen_oz", type="primary", use_container_width=True):
+        label = "Özel Deneme • " + ", ".join(counts)
+        meta = su._meta_common(gl, "ozel", f"{gl} Özel Deneme ({sum(counts.values())} soru)", ", ".join(counts), diff, plan)
+        meta["duration_sec"] = minutes * 60
+        meta["info_line"] = f"{sum(counts.values())} soru • {minutes} dk"
+        su._gen_mc(plan, meta, label)
+
+
+def _toggle_unit(sj, un):
+    w = wz()
+    lst = list(w["usel"].get(sj) or [])
+    if un in lst:
+        lst.remove(un)
+    else:
+        lst.append(un)
+    w["usel"][sj] = lst
 
 
 # ------------------------------------------------------------------ SORU BANKASI
@@ -49247,7 +49388,7 @@ from . import theme
 from .state import nav
 
 SPARK = "▁▂▃▄▅▆▇█"
-MODE_NAMES = {"lgs": "LGS Deneme", "gds": "Genel Değerlendirme", "tempo": "Tempo", "wrongexam": "Yanlışlarımdan", "weekly": "Haftalık", "agis": "AGİS", "monthly": "AGİS", "oyss": "OYSS", "topic": "Konu Tarama", "bank": "Soru Bankası", "leaf": "Yaprak Test", "archive": "Arşiv Testi"}
+MODE_NAMES = {"lgs": "LGS Deneme", "gds": "Genel Değerlendirme", "tempo": "Tempo", "wrongexam": "Yanlışlarımdan", "weekly": "Haftalık", "agis": "AGİS", "monthly": "AGİS", "oyss": "OYSS", "ozel": "Özel Deneme", "topic": "Konu Tarama", "bank": "Soru Bankası", "leaf": "Yaprak Test", "archive": "Arşiv Testi"}
 
 
 def spark(vals):
