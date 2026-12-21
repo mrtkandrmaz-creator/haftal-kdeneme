@@ -1,8 +1,6 @@
 # Gece doğrulama sağlık özeti
 
-_2026-12-20_ · durum: **SORUN VAR**
-
-- ❌ Doğrulayıcıya ulaşılamadı: 123/240 soru doğrulanamadı (anahtarlar bitmiş / kota dolmuş olabilir)
+_2026-12-21_ · durum: **sağlıklı**
 
 ## Adımlar
 
@@ -17,6 +15,7 @@ _2026-12-20_ · durum: **SORUN VAR**
 
 | Gün | Denetlenen | Doğrulanan | Kesin hatalı | Ulaşılamayan |
 |---|---|---|---|---|
+| 2026-12-21 | 240 | 224 | 8 | 8 |
 | 2026-12-20 | 240 | 117 | 0 | 123 |
 | 2026-12-19 | 240 | 220 | 11 | 9 |
 | 2026-12-18 | 240 | 200 | 27 | 13 |
@@ -30,4 +29,3 @@ _2026-12-20_ · durum: **SORUN VAR**
 | 2026-12-10 | 240 | 221 | 15 | 4 |
 | 2026-12-09 | 240 | 220 | 12 | 8 |
 | 2026-12-08 | 240 | 212 | 28 | 0 |
-| 2026-12-07 | 240 | 225 | 15 | 0 |
