@@ -1,10 +1,10 @@
 # Yerel havuz otomatik doğrulama raporu
 
-_2026-12-22_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
+_2026-12-23_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
-- Bu çalışmada denetlenen: **240** soru · doğrulanan: **229** · kesin hatalı: **11** · doğrulayıcıya ulaşılamayan: 0
-- Toplam doğrulanmış: 4521 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 340
-- Kalıp denetimi: 1753 kalıp izleniyor; karantinada: 5
+- Bu çalışmada denetlenen: **240** soru · doğrulanan: **223** · kesin hatalı: **17** · doğrulayıcıya ulaşılamayan: 0
+- Toplam doğrulanmış: 4744 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 357
+- Kalıp denetimi: 1753 kalıp izleniyor; karantinada: 4
 
 ## Karantinadaki kalıplar (otomatik, 14 gün sonra yeniden denenir)
 
