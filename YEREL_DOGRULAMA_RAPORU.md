@@ -1,9 +1,9 @@
 # Yerel havuz otomatik doğrulama raporu
 
-_2026-12-23_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
+_2026-12-24_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
-- Bu çalışmada denetlenen: **240** soru · doğrulanan: **223** · kesin hatalı: **17** · doğrulayıcıya ulaşılamayan: 0
-- Toplam doğrulanmış: 4744 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 357
+- Bu çalışmada denetlenen: **240** soru · doğrulanan: **227** · kesin hatalı: **13** · doğrulayıcıya ulaşılamayan: 0
+- Toplam doğrulanmış: 4971 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 370
 - Kalıp denetimi: 1753 kalıp izleniyor; karantinada: 4
 
 ## Karantinadaki kalıplar (otomatik, 14 gün sonra yeniden denenir)
@@ -66,6 +66,10 @@ Bu bilgil → Yüzey |
 | `_df_yn_r_kuran` | 5 | 4 | %80 | hayır | Buna göre aşağıdaki yargılardan hangileri doğrudur? → I ve III |
 | `_fdn_cami2` | 4 | 3 | %75 | evet (yalnız rapor) | Aşağıdaki görsele göre sorulanı bulunuz.
 Şekilde bir caminin bölümleri → Kubbe |
+| `_mf_yv_hangisine` | 6 | 4 | %67 | evet (yalnız rapor) | Bir okul yazılısında şu soru yer almıştır.
+Yandaki sayı doğrusunda uçl → 100 000 |
+| `_ftr_yuz2` | 6 | 4 | %67 | evet (yalnız rapor) | Şekilde verilenleri dikkate alarak sorulanı bulunuz.
+Şekilde T harfiyl → Kızgınlık |
 | `_ff_dh_isk_sirala` | 6 | 4 | %67 | evet (yalnız rapor) | Aşağıdaki görselde verilen bilgiler doğrultusunda sorulanı bulunuz.
 Bi → M - R - P - K |
 | `_tf_gn_halk_oyunu` | 5 | 3 | %60 | hayır | Tabloda halk oyunu, özelliği ve yöresi ile ilgili dört satır verilmişt → L satırı |
@@ -84,7 +88,3 @@ Verilen şekilde farklı göst → L |
 | `_ff_lt_kart_say` | 5 | 3 | %60 | evet (yalnız rapor) | Verilen şekildeki düzenekte lambadan çıkan ışık, kartlardaki deliklerd → 0 |
 | `_ff_lt_kart_dur` | 5 | 3 | %60 | evet (yalnız rapor) | Aşağıdaki görselde verilen bilgiler doğrultusunda sorulanı bulunuz.
 Şe → M |
-| `_ff_kv_etki_cift` | 5 | 3 | %60 | evet (yalnız rapor) | Verilen şekilde verilenleri dikkate alarak şu soruyu yanıtlayınız.
-Şek → M ve T |
-| `_ff_el_sembol_ad` | 5 | 3 | %60 | evet (yalnız rapor) | Şekilde verilenleri dikkate alarak sorulanı bulunuz.
-Şekilde dört devr → K |
