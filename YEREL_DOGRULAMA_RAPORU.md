@@ -1,9 +1,9 @@
 # Yerel havuz otomatik doğrulama raporu
 
-_2026-12-24_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
+_2026-12-25_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
-- Bu çalışmada denetlenen: **240** soru · doğrulanan: **227** · kesin hatalı: **13** · doğrulayıcıya ulaşılamayan: 0
-- Toplam doğrulanmış: 4971 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 370
+- Bu çalışmada denetlenen: **240** soru · doğrulanan: **220** · kesin hatalı: **20** · doğrulayıcıya ulaşılamayan: 0
+- Toplam doğrulanmış: 5191 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 390
 - Kalıp denetimi: 1753 kalıp izleniyor; karantinada: 4
 
 ## Karantinadaki kalıplar (otomatik, 14 gün sonra yeniden denenir)
@@ -70,6 +70,7 @@ Bu bilgil → Yüzey |
 Yandaki sayı doğrusunda uçl → 100 000 |
 | `_ftr_yuz2` | 6 | 4 | %67 | evet (yalnız rapor) | Şekilde verilenleri dikkate alarak sorulanı bulunuz.
 Şekilde T harfiyl → Kızgınlık |
+| `_ff_kv_yay_uzama` | 6 | 4 | %67 | evet (yalnız rapor) | Şekilde aynı yaya özdeş 100 g'lık cisimler art arda asılmış ve yayın b → 8 cm |
 | `_ff_dh_isk_sirala` | 6 | 4 | %67 | evet (yalnız rapor) | Aşağıdaki görselde verilen bilgiler doğrultusunda sorulanı bulunuz.
 Bi → M - R - P - K |
 | `_tf_gn_halk_oyunu` | 5 | 3 | %60 | hayır | Tabloda halk oyunu, özelliği ve yöresi ile ilgili dört satır verilmişt → L satırı |
@@ -86,5 +87,3 @@ Verilen şekilde farklı göst → L |
 | `_ff_uz_buy_en` | 5 | 3 | %60 | evet (yalnız rapor) | Görselde verilen bilgilere göre soruya cevap veriniz.
 Şekilde Güneş, D → T |
 | `_ff_lt_kart_say` | 5 | 3 | %60 | evet (yalnız rapor) | Verilen şekildeki düzenekte lambadan çıkan ışık, kartlardaki deliklerd → 0 |
-| `_ff_lt_kart_dur` | 5 | 3 | %60 | evet (yalnız rapor) | Aşağıdaki görselde verilen bilgiler doğrultusunda sorulanı bulunuz.
-Şe → M |
