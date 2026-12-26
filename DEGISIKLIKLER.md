@@ -807,3 +807,6 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 
 ## Özel Deneme: kazanım seçimi kart menüsü
 - Seçili her ünitenin altında açılır menü/çoklu seçim yerine kazanım kartları (2 sütun, dokun-seç, seçili kartlar vurgulu) + "Hepsini seç" / "Seçimi kaldır (tümü gelir)" düğmeleri. Seçim yoksa ünitenin tamamı gelir (eski davranış).
+
+## Özel Deneme: adım adım sayfalar
+- 4 ayrı sayfa: 1) Dersler 2) Konular (seçili tüm dersler için, "Tüm konuları seç/Temizle") 3) Kazanımlar (yalnız seçili konular, kart menü, isteğe bağlı) 4) Soru sayısı + zorluk + özet + "Soruları Üret". Her sayfada Geri/İleri; ders seçilmeden ilerlenemez.

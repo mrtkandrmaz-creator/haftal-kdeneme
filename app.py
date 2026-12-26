@@ -48442,6 +48442,20 @@ def _ozel_plan(sel, total, by_units, per_item=10):
     return plan, counts
 
 
+OZ_STEPS = ["Dersler", "Konular", "Kazanımlar", "Soru sayısı"]
+
+
+def _oz_go(n):
+    wz()["oz"] = n
+
+
+def _oz_nav(step, can_next=True, nxt_label="İleri →"):
+    c1, c2 = st.columns(2)
+    c1.button("← Geri", key=f"oz_prev_{step}", on_click=_oz_go, args=(step - 1,), use_container_width=True)
+    if nxt_label:
+        c2.button(nxt_label, key=f"oz_next_{step}", on_click=_oz_go, args=(step + 1,), disabled=not can_next, type="primary", use_container_width=True)
+
+
 def ozel():
     g = st.session_state.grade
     gl = cur.GRADE_LABELS[g]
@@ -48450,47 +48464,78 @@ def ozel():
     w.setdefault("subs", [])
     w.setdefault("usel", {})
     w.setdefault("kz", {})
-    st.button("⬅ Sınav türleri", key="oz_back", on_click=back, args=("modes",))
-    st.markdown(f"<div class='wz-head'><div class='wz-title'>🧩 {gl} • Özel Deneme</div><div class='wz-sub'>Dersleri ve konuları sen seç • 20 / 40 / 60 / 80 soru</div></div>", unsafe_allow_html=True)
-
-    st.markdown("<div class='pick-lbl'>1️⃣ Hangi dersler? <small style='color:#64748b;font-weight:600'>(birden fazla seçebilirsin)</small></div>", unsafe_allow_html=True)
+    stp = int(w.get("oz") or 1)
     subs = cur.subjects_for(g)
-    cards = [(s, cur.SUBJECT_ICONS.get(s, ""), s) for s in subs]
-    theme.cells(cards, 4, lambda c: choice(f"oz_s_{c[0]}", c[1], c[2], "seçildi ✓" if c[0] in w["subs"] else "dokun ve seç", c[0] in w["subs"], toggle_in, args=("subs", c[0])))
-    c1, c2 = st.columns(2)
-    c1.button("🌟 Tüm dersler", key="oz_all", on_click=setv, kwargs=dict(subs=list(subs)), use_container_width=True)
-    c2.button("🧹 Seçimi temizle", key="oz_none", on_click=setv, kwargs=dict(subs=[], usel={}, kz={}), use_container_width=True)
-    w["subs"] = [s for s in w["subs"] if s in subs]
+    w["subs"] = [x for x in w["subs"] if x in subs]
+    if stp > 1 and not w["subs"]:
+        stp = w["oz"] = 1
+    if stp == 1:
+        st.button("⬅ Sınav türleri", key="oz_back", on_click=back, args=("modes",))
+    st.markdown(f"<div class='wz-head'><div class='wz-title'>🧩 {gl} • Özel Deneme</div><div class='wz-sub'>Adım {stp}/4 • " + " › ".join(f"<b>{x}</b>" if i + 1 == stp else x for i, x in enumerate(OZ_STEPS)) + "</div></div>", unsafe_allow_html=True)
 
-    for sj in [s for s in subs if s in w["subs"]]:
-        us = cur.units(g, sj)
-        sel_u = [u for u in (w["usel"].get(sj) or []) if u in dict(us)]
-        w["usel"][sj] = sel_u
-        st.markdown(f"<div class='pick-lbl'>2️⃣ {cur.SUBJECT_ICONS.get(sj, '')} {sj} • hangi konular? <small style='color:#64748b;font-weight:600'>(seçmezsen dersin tüm konuları gelir)</small></div>", unsafe_allow_html=True)
+    if stp == 1:
+        st.markdown("<div class='pick-lbl'>Hangi derslerden soru gelsin? <small style='color:#64748b;font-weight:600'>(birden fazla seçebilirsin)</small></div>", unsafe_allow_html=True)
+        cards = [(x, cur.SUBJECT_ICONS.get(x, ""), x) for x in subs]
+        theme.cells(cards, 4, lambda c: choice(f"oz_s_{c[0]}", c[1], c[2], "seçildi ✓" if c[0] in w["subs"] else "dokun ve seç", c[0] in w["subs"], toggle_in, args=("subs", c[0])))
+        c1, c2 = st.columns(2)
+        c1.button("🌟 Tüm dersler", key="oz_all", on_click=setv, kwargs=dict(subs=list(subs)), use_container_width=True)
+        c2.button("🧹 Seçimi temizle", key="oz_none", on_click=setv, kwargs=dict(subs=[], usel={}, kz={}), use_container_width=True)
+        st.caption(f"Seçili ders: **{len(w['subs'])}**")
+        st.button(f"İleri → Konular ({len(w['subs'])} ders)", key="oz_next_1", on_click=_oz_go, args=(2,), disabled=not w["subs"], type="primary", use_container_width=True)
+        return
 
-        def _unit(it, sj=sj, sel_u=sel_u):
-            i, (un, tps) = it
-            choice(f"oz_u_{sj}_{i}", "📚", un.split(" (MAT")[0][:60], f"{len(tps)} kazanım" + (" • seçildi ✓" if un in sel_u else ""), un in sel_u,
-                   lambda sj=sj, un=un: _toggle_unit(sj, un))
-        theme.cells(list(enumerate(us)), 3, _unit)
-        for ui, un in enumerate(sel_u):
-            tps = dict(us)[un]
-            kk = f"{sj}|{un}"
-            cur_k = [t for t in (w["kz"].get(kk) or []) if t in tps]
-            w["kz"][kk] = cur_k
-            ui_i = [x[0] for x in us].index(un)
-            st.markdown(f"<div class='pick-lbl' style='font-size:.95rem'>🎯 {un.split(' (MAT')[0]} • kazanım seç <small style='color:#64748b;font-weight:600'>(seçmezsen ünitenin tamamı • {len(cur_k) or 'hepsi'} {'seçili' if cur_k else ''})</small></div>", unsafe_allow_html=True)
+    if stp == 2:
+        st.markdown("<div class='pick-lbl'>Hangi konulardan (ünitelerden) soru gelsin? <small style='color:#64748b;font-weight:600'>(bir dersten hiç seçmezsen o dersin tüm konuları gelir)</small></div>", unsafe_allow_html=True)
+        for sj in [x for x in subs if x in w["subs"]]:
+            us = cur.units(g, sj)
+            sel_u = [u for u in (w["usel"].get(sj) or []) if u in dict(us)]
+            w["usel"][sj] = sel_u
+            st.markdown(f"<div class='pick-lbl' style='font-size:1rem'>{cur.SUBJECT_ICONS.get(sj, '')} {sj} <small style='color:#64748b;font-weight:600'>• {len(sel_u) or 'tüm'} konu seçili</small></div>", unsafe_allow_html=True)
+
+            def _unit(it, sj=sj, sel_u=sel_u):
+                i, (un, tps) = it
+                choice(f"oz_u_{sj}_{i}", "📚", un.split(" (MAT")[0][:60], f"{len(tps)} kazanım" + (" • seçildi ✓" if un in sel_u else ""), un in sel_u,
+                       lambda sj=sj, un=un: _toggle_unit(sj, un))
+            theme.cells(list(enumerate(us)), 3, _unit)
             k1, k2 = st.columns(2)
-            k1.button("✅ Hepsini seç", key=f"oz_ka_{sj}_{ui_i}", on_click=_set_kz, args=(kk, list(tps)), use_container_width=True)
-            k2.button("🧹 Seçimi kaldır (tümü gelir)", key=f"oz_kn_{sj}_{ui_i}", on_click=_set_kz, args=(kk, []), use_container_width=True)
+            k1.button("✅ Tüm konuları seç", key=f"oz_ua_{sj}", on_click=_set_units, args=(sj, [u[0] for u in us]), use_container_width=True)
+            k2.button("🧹 Temizle (tümü gelir)", key=f"oz_un_{sj}", on_click=_set_units, args=(sj, []), use_container_width=True)
+        _oz_nav(2, True, "İleri → Kazanımlar")
+        return
 
-            def _kzc(it, sj=sj, kk=kk, ui_i=ui_i, cur_k=cur_k):
-                j, t = it
-                on = t in cur_k
-                choice(f"oz_k_{sj}_{ui_i}_{j}", "🎯", t[:150], "seçildi ✓" if on else "dokun ve seç", on, lambda kk=kk, t=t: _toggle_kz(kk, t))
-            theme.cells(list(enumerate(tps)), 2, _kzc)
+    if stp == 3:
+        st.markdown("<div class='pick-lbl'>İstersen kazanım da seç <small style='color:#64748b;font-weight:600'>(isteğe bağlı: seçmezsen seçtiğin konunun tamamı gelir)</small></div>", unsafe_allow_html=True)
+        any_ = False
+        for sj in [x for x in subs if x in w["subs"]]:
+            us = cur.units(g, sj)
+            sel_u = [u for u in (w["usel"].get(sj) or []) if u in dict(us)]
+            if not sel_u:
+                st.caption(f"{cur.SUBJECT_ICONS.get(sj, '')} {sj}: tüm konular gelecek (kazanım seçmek için 2. adımda konu seç).")
+                continue
+            any_ = True
+            st.markdown(f"<div class='pick-lbl' style='font-size:1.05rem'>{cur.SUBJECT_ICONS.get(sj, '')} {sj}</div>", unsafe_allow_html=True)
+            for un in sel_u:
+                tps = dict(us)[un]
+                kk = f"{sj}|{un}"
+                cur_k = [t for t in (w["kz"].get(kk) or []) if t in tps]
+                w["kz"][kk] = cur_k
+                ui_i = [x[0] for x in us].index(un)
+                st.markdown(f"<div class='pick-lbl' style='font-size:.95rem'>🎯 {un.split(' (MAT')[0]} <small style='color:#64748b;font-weight:600'>• {len(cur_k) or 'hepsi'} {'seçili' if cur_k else ''}</small></div>", unsafe_allow_html=True)
+                k1, k2 = st.columns(2)
+                k1.button("✅ Hepsini seç", key=f"oz_ka_{sj}_{ui_i}", on_click=_set_kz, args=(kk, list(tps)), use_container_width=True)
+                k2.button("🧹 Seçimi kaldır (tümü gelir)", key=f"oz_kn_{sj}_{ui_i}", on_click=_set_kz, args=(kk, []), use_container_width=True)
 
-    st.markdown("<div class='pick-lbl'>3️⃣ Kaç soru?</div>", unsafe_allow_html=True)
+                def _kzc(it, sj=sj, kk=kk, ui_i=ui_i, cur_k=cur_k):
+                    j, t = it
+                    on = t in cur_k
+                    choice(f"oz_k_{sj}_{ui_i}_{j}", "🎯", t[:150], "seçildi ✓" if on else "dokun ve seç", on, lambda kk=kk, t=t: _toggle_kz(kk, t))
+                theme.cells(list(enumerate(tps)), 2, _kzc)
+        if not any_:
+            st.info("Konu seçmediğin için tüm konular gelecek. İstersen geri dönüp konu seçebilir ya da doğrudan devam edebilirsin.")
+        _oz_nav(3, True, "İleri → Soru sayısı")
+        return
+
+    st.markdown("<div class='pick-lbl'>Kaç soru?</div>", unsafe_allow_html=True)
     n = theme.pick_cards("v_ozel_n", OZEL_N, 40, 4, "cnt", label_fn=lambda x: f"{x}\nsoru")
     sel = _ozel_selection(g, w)
     by_units = False
@@ -48498,9 +48543,6 @@ def ozel():
         mode_ = st.radio("Dersler arası dağılım", ["Derslere eşit", "Konu sayısına göre"], horizontal=True, key="oz_dist")
         by_units = mode_ == "Konu sayısına göre"
     diff = su.difficulty_select("diff_oz")
-    if not sel:
-        st.info("Başlamak için en az bir ders seç.")
-        return
     plan, counts = _ozel_plan(sel, n, by_units)
     minutes = max(1, n * su.SEC_PER_Q // 60)
     rows = []
@@ -48513,12 +48555,18 @@ def ozel():
     st.caption(f"Toplam **{sum(counts.values())} soru** • süre **{minutes} dk**")
     if sum(counts.values()) < n:
         st.warning("Seçimine göre soru sayısı tam dağıtılamadı; daha az ders/konu seç.")
-    if st.button("🚀 Soruları Üret", key="gen_oz", type="primary", use_container_width=True):
+    c1, c2 = st.columns(2)
+    c1.button("← Geri", key="oz_prev_4", on_click=_oz_go, args=(3,), use_container_width=True)
+    if c2.button("🚀 Soruları Üret", key="gen_oz", type="primary", use_container_width=True):
         label = "Özel Deneme • " + ", ".join(counts)
         meta = su._meta_common(gl, "ozel", f"{gl} Özel Deneme ({sum(counts.values())} soru)", ", ".join(counts), diff, plan)
         meta["duration_sec"] = minutes * 60
         meta["info_line"] = f"{sum(counts.values())} soru • {minutes} dk"
         su._gen_mc(plan, meta, label)
+
+
+def _set_units(sj, lst):
+    wz()["usel"][sj] = list(lst)
 
 
 def _toggle_unit(sj, un):
