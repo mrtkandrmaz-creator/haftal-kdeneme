@@ -804,3 +804,6 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## API kullanımını azaltma
 - Sınav sonrası arka plan yapay zekâ doldurmaları (`bank_topup_async`, `like_refill_async`) varsayılan KAPALI (`DENEMEMATIK_ARKA_AI=1` ile açılır). Sınav sorusu zaten havuz → şablon → banka sırasıyla gelir, yapay zekâ yalnız eksik kalan için.
 - Anahtarsız ölçüm (40 soruluk, 3 rastgele ünite, "4. Güçlendirilmiş"): 5. sınıf Almanca hariç tüm dersler 40/40; 8. sınıf Fen 20, İnkılap 12–16, Almanca 6–8. sınıf 24 soru yalnız havuz+şablonla dolar.
+
+## Özel Deneme: kazanım seçimi kart menüsü
+- Seçili her ünitenin altında açılır menü/çoklu seçim yerine kazanım kartları (2 sütun, dokun-seç, seçili kartlar vurgulu) + "Hepsini seç" / "Seçimi kaldır (tümü gelir)" düğmeleri. Seçim yoksa ünitenin tamamı gelir (eski davranış).

@@ -48473,14 +48473,22 @@ def ozel():
             choice(f"oz_u_{sj}_{i}", "📚", un.split(" (MAT")[0][:60], f"{len(tps)} kazanım" + (" • seçildi ✓" if un in sel_u else ""), un in sel_u,
                    lambda sj=sj, un=un: _toggle_unit(sj, un))
         theme.cells(list(enumerate(us)), 3, _unit)
-        if sel_u:
-            with st.expander(f"🎯 {sj}: kazanım seç (isteğe bağlı — seçmezsen seçili ünitelerin tamamı)", expanded=False):
-                for un in sel_u:
-                    tps = dict(us)[un]
-                    key = f"oz_k_{sj}_{un}"
-                    cur_k = [t for t in (w["kz"].get(f"{sj}|{un}") or []) if t in tps]
-                    pick = st.multiselect(un.split(" (MAT")[0], tps, default=cur_k, key=key, format_func=lambda t: t[:120])
-                    w["kz"][f"{sj}|{un}"] = pick
+        for ui, un in enumerate(sel_u):
+            tps = dict(us)[un]
+            kk = f"{sj}|{un}"
+            cur_k = [t for t in (w["kz"].get(kk) or []) if t in tps]
+            w["kz"][kk] = cur_k
+            ui_i = [x[0] for x in us].index(un)
+            st.markdown(f"<div class='pick-lbl' style='font-size:.95rem'>🎯 {un.split(' (MAT')[0]} • kazanım seç <small style='color:#64748b;font-weight:600'>(seçmezsen ünitenin tamamı • {len(cur_k) or 'hepsi'} {'seçili' if cur_k else ''})</small></div>", unsafe_allow_html=True)
+            k1, k2 = st.columns(2)
+            k1.button("✅ Hepsini seç", key=f"oz_ka_{sj}_{ui_i}", on_click=_set_kz, args=(kk, list(tps)), use_container_width=True)
+            k2.button("🧹 Seçimi kaldır (tümü gelir)", key=f"oz_kn_{sj}_{ui_i}", on_click=_set_kz, args=(kk, []), use_container_width=True)
+
+            def _kzc(it, sj=sj, kk=kk, ui_i=ui_i, cur_k=cur_k):
+                j, t = it
+                on = t in cur_k
+                choice(f"oz_k_{sj}_{ui_i}_{j}", "🎯", t[:150], "seçildi ✓" if on else "dokun ve seç", on, lambda kk=kk, t=t: _toggle_kz(kk, t))
+            theme.cells(list(enumerate(tps)), 2, _kzc)
 
     st.markdown("<div class='pick-lbl'>3️⃣ Kaç soru?</div>", unsafe_allow_html=True)
     n = theme.pick_cards("v_ozel_n", OZEL_N, 40, 4, "cnt", label_fn=lambda x: f"{x}\nsoru")
@@ -48521,6 +48529,20 @@ def _toggle_unit(sj, un):
     else:
         lst.append(un)
     w["usel"][sj] = lst
+
+
+def _toggle_kz(kk, t):
+    w = wz()
+    lst = list(w["kz"].get(kk) or [])
+    if t in lst:
+        lst.remove(t)
+    else:
+        lst.append(t)
+    w["kz"][kk] = lst
+
+
+def _set_kz(kk, lst):
+    wz()["kz"][kk] = list(lst)
 
 
 # ------------------------------------------------------------------ SORU BANKASI
