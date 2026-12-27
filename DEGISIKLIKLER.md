@@ -817,3 +817,6 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `_norm_q`/`coherent_shape`: bu şekiller kuvvet konusunda geçerli (önceden Fen'de 'geo' şekli sessizce düşüyordu).
 - `spread_order`: sınav sonunda aynı kalıp/kök/şekil art arda gelmesin diye dersler blok kalarak sıra açılır (soru eklenmez/çıkarılmaz).
 - Tekrar ölçümü (6 ders × 2 seed × 3 art arda sınav, 40 soru): birebir aynı soru 0; aynı sınavda 0–2 benzer, önceki sınavlarla 0–5 benzer (kök aynı, sayı farklı).
+
+## Fen tekrar filtresi
+- `_fen5_dupkey`: Fen sorularında (pasaj + soru + şekil verisi, sayılar maskelenmiş) imza; aynı sınavda imzası aynı olan soru yalnızca son çare kademesinde alınır (`take` ve `_greedy_fill`). Sayısı farklı kopyalar böylece engellenir; soru sayısı yine tamamlanır.

@@ -44721,6 +44721,12 @@ def spread_order(qs):
     return out
 
 
+def _fen5_dupkey(q):
+    """5. sınıf Fen tekrar filtresi: sayıları maskelenmiş (pasaj + soru + şekil verisi) imzası; yalnızca sayısı farklı kopyalar aynı sayılır."""
+    t = str(q.get("passage", ""))[:120] + "|" + str(q.get("question", ""))[:120] + "|" + json.dumps(q.get("shape"), sort_keys=True, ensure_ascii=False, default=str)[:200]
+    return "§" + re.sub(r"\W+", " ", re.sub(r"\d+", "0", t.lower())).strip()
+
+
 def _greedy_fill(qs_, cands, n, hsets, seen_, allow_hist=False, allow_seen=False, need_ready=False, items=None):
     """Eksik soruları, aynı kalıptan çok soru girmeyecek ve geçmişe en az benzeyecek biçimde tek tek seçerek tamamlar.
     Önce her kalıptan en çok 2 soru, olmazsa sınır kalkar; aday sırası: (aynı kalıp sayısı, geçmişe benzerlik)."""
@@ -44746,6 +44752,8 @@ def _greedy_fill(qs_, cands, n, hsets, seen_, allow_hist=False, allow_seen=False
                 elif any(h and w and len(h & w) / len(h | w) > 0.85 for h in have):
                     continue
                 s_in = _stem(q) in seen_
+                if q.get("subject") == "Fen Bilimleri" and _fen5_dupkey(q) in seen_:
+                    s_in = True  # 5. sınıf Fen tekrar filtresi (Fen; özellikle 5. sınıf)
                 if s_in and not allow_seen:
                     continue
                 ms = _hist_maxsim(q, hsets)
@@ -44761,6 +44769,8 @@ def _greedy_fill(qs_, cands, n, hsets, seen_, allow_hist=False, allow_seen=False
             if best is None:
                 break
             qs_.append(best)
+            if best.get("subject") == "Fen Bilimleri":
+                seen_.add(_fen5_dupkey(best))
             sigs.add((best.get("question"), tuple((best.get("options") or {}).values())))
             pool.remove(best)
             cnt[_fam_of(best)] += 1
@@ -44842,12 +44852,17 @@ def generate_mc(plan, grade_label, difficulty, scope_label, avoid=None, focus=""
                 if not relax and not like and ix >= 0 and st_["icnt"].get(ix, 0) >= st_["icap"]:
                     res_.append(q)  # aynı kazanım/alt konudan yeterince soru var: yalnızca son çare
                     continue
-                if s in seen:
+                _fk = _fen5_dupkey(q) if p.get("subject") == "Fen Bilimleri" else None
+                if _fk and _fk in seen:
+                    res_.append(q)  # 5. sınıf Fen: aynı sınavda ya da önceki sınavda çıkan sorunun (yalnız sayısı farklı) kopyası: son çare yedeği
+                elif s in seen:
                     res_.append(q)
                 elif not like and _hist_similar(q, hist.get(p.get("subject"))):
                     res_.append(q)  # önceki sınavlarda gördüğün bir sorunun aynısı (yalnız sayı/harf farkı): son çare yedeği
                 elif (_relaxed_ok(q, qs_) if relax else accept_diverse(q, qs_, p["n"])):
                     seen.add(s)
+                    if _fk:
+                        seen.add(_fk)
                     qs_.append(q)
                     st_["styles"].add(sk)
                     if ix >= 0:
