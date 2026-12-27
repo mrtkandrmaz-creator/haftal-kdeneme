@@ -7451,7 +7451,7 @@ def recent_stems():
     """Son soru gövdeleri (rakamlar maskeli: yalnızca sayıları değişen sorular da 'görülmüş' sayılır)."""
     import re
     d = _load("stems.json", {})
-    return {k: [re.sub(r"\W+", " ", re.sub(r"\d+", "0", str(x))).strip()[:70] for x in v] for k, v in d.items()}
+    return {k: [str(x) if str(x).startswith("§") else re.sub(r"\W+", " ", re.sub(r"\d+", "0", str(x))).strip()[:70] for x in v] for k, v in d.items()}
 
 
 def _sig_tokens(q):
@@ -7504,13 +7504,16 @@ def add_stems(questions):
     for q in questions:
         s = re.sub(r"\W+", " ", re.sub(r"\d+", "0", str(q.get("question", "")).lower())).strip()[:70]
         d.setdefault(q.get("subject", "Genel"), []).append(s)
+        if q.get("subject") == "Fen Bilimleri":  # Fen tekrar filtresi: pasaj+soru+şekil imzası (sayılar maskeli); ai_engine._fen5_dupkey ile aynı biçim
+            _t = str(q.get("passage", ""))[:120] + "|" + str(q.get("question", ""))[:120] + "|" + json.dumps(q.get("shape"), sort_keys=True, ensure_ascii=False, default=str)[:200]
+            d["Fen Bilimleri"].append("§" + re.sub(r"\W+", " ", re.sub(r"\d+", "0", _t.lower())).strip())
         tk = _sig_tokens(q)
         if len(tk) >= 4 and q.get("tpl"):  # hazır kalıp (sayıları kodla seçilir): sayı belirteçleri de saklanır; yalnız sayısı farklı olan soru "aynı" sayılmaz
             tk = tk + _num_tokens(q)
         if len(tk) >= 4:
             sg.setdefault(q.get("subject", "Genel"), []).append(" ".join(tk))
     for k in d:
-        d[k] = d[k][-400:]
+        d[k] = d[k][-(800 if k == "Fen Bilimleri" else 400):]
     for k in sg:
         sg[k] = sg[k][-800:]
     _save("stems.json", d)
@@ -44876,7 +44879,7 @@ def generate_mc(plan, grade_label, difficulty, scope_label, avoid=None, focus=""
         try:
             if demo_mode():
                 return _demo_mc(subj, c_ask, p["topics"]), None
-            av = list(avoid.get(subj, [])) + list(extra_avoid)
+            av = [x for x in avoid.get(subj, []) if not str(x).startswith("§")] + list(extra_avoid)
             prompt = mc_prompt(grade_label, subj, c_ask, p["topics"], difficulty, scope_label, av, focus if use_focus else "", plain=plain, like=like)
 
             def validate(items):
@@ -45733,7 +45736,7 @@ def generate_oyss(subject_tables, grade_label, difficulty, avoid=None, on_progre
                            "answer": "Demo cevap", "rubric": [{"step": "Adım 1", "points": 5}, {"step": "Adım 2", "points": 5}]})
         else:
             filled = [None] * total
-            av = list(avoid.get(subj, []))
+            av = [x for x in avoid.get(subj, []) if not str(x).startswith("§")]
             last_err, fails = None, 0
 
             def ask(batch):

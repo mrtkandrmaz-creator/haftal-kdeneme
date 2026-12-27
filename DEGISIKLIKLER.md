@@ -820,3 +820,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 
 ## Fen tekrar filtresi
 - `_fen5_dupkey`: Fen sorularında (pasaj + soru + şekil verisi, sayılar maskelenmiş) imza; aynı sınavda imzası aynı olan soru yalnızca son çare kademesinde alınır (`take` ve `_greedy_fill`). Sayısı farklı kopyalar böylece engellenir; soru sayısı yine tamamlanır.
+
+## Fen tekrar filtresi: geçmiş sınavlar
+- `store.add_stems` Fen soruları için pasaj+soru+şekil imzasını (`§…`) da geçmişe yazar (Fen için 800 kayıt tutulur); `recent_stems` bu kayıtları olduğu gibi döndürür, böylece önceki sınavlarda çıkan sorunun yalnızca sayısı farklı kopyası da son çareye kalır. Yapay zekâ istemine `§` kayıtları girmez.
+- Ölçüm (5. sınıf Fen, 4 art arda 40 soruluk sınav, 3 seçim): önceki sınavlarla benzer 0–2 (önce 3–5).
