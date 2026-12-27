@@ -1,9 +1,9 @@
 # Yerel havuz otomatik doğrulama raporu
 
-_2026-12-26_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
+_2026-12-27_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
-- Bu çalışmada denetlenen: **240** soru · doğrulanan: **226** · kesin hatalı: **14** · doğrulayıcıya ulaşılamayan: 0
-- Toplam doğrulanmış: 5417 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 404
+- Bu çalışmada denetlenen: **240** soru · doğrulanan: **227** · kesin hatalı: **13** · doğrulayıcıya ulaşılamayan: 0
+- Toplam doğrulanmış: 5644 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 417
 - Kalıp denetimi: 1753 kalıp izleniyor; karantinada: 2
 
 ## Karantinadaki kalıplar (otomatik, 14 gün sonra yeniden denenir)
@@ -70,6 +70,7 @@ Bu bilgil → Yüzey |
 Yandaki sayı doğrusunda uçl → 100 000 |
 | `_ftr_yuz2` | 6 | 4 | %67 | evet (yalnız rapor) | Şekilde verilenleri dikkate alarak sorulanı bulunuz.
 Şekilde T harfiyl → Kızgınlık |
+| `_ff_uz_gec_sonra` | 6 | 4 | %67 | evet (yalnız rapor) | Şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı gösterilmiştir → Gündüz olur. |
 | `_ff_kv_yay_uzama` | 6 | 4 | %67 | evet (yalnız rapor) | Şekilde aynı yaya özdeş 100 g'lık cisimler art arda asılmış ve yayın b → 8 cm |
 | `_ff_dh_isk_sirala` | 6 | 4 | %67 | evet (yalnız rapor) | Aşağıdaki görselde verilen bilgiler doğrultusunda sorulanı bulunuz.
 Bi → M - R - P - K |
@@ -86,4 +87,3 @@ Verilen şekilde farklı göst → L |
 | `_ff_uz_gec_oglen` | 5 | 3 | %60 | evet (yalnız rapor) | Verilen şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → K |
 | `_ff_uz_buy_en` | 5 | 3 | %60 | evet (yalnız rapor) | Görselde verilen bilgilere göre soruya cevap veriniz.
 Şekilde Güneş, D → T |
-| `_ff_lt_kart_say` | 5 | 3 | %60 | evet (yalnız rapor) | Verilen şekildeki düzenekte lambadan çıkan ışık, kartlardaki deliklerd → 0 |
