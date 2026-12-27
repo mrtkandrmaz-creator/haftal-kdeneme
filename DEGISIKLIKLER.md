@@ -810,3 +810,10 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 
 ## Özel Deneme: adım adım sayfalar
 - 4 ayrı sayfa: 1) Dersler 2) Konular (seçili tüm dersler için, "Tüm konuları seç/Temizle") 3) Kazanımlar (yalnız seçili konular, kart menü, isteğe bağlı) 4) Soru sayısı + zorluk + özet + "Soruları Üret". Her sayfada Geri/İleri; ders seçilmeden ilerlenemez.
+
+## 5. sınıf Fen: kütle–ağırlık şekilli sorular + sıra dağılımı
+- Yeni çizimler `agirlik_kure` (Dünya üzerinde I/II/III konumları + yay; kutup/ekvator) ve `agirlik_dag` (dağ yamacında K-L-M-N, deniz seviyesi; metindeki değer şekilde de yazılı).
+- Yeni aileler `_ff5_agr_kure` (uzama / dinamometre değeri / kütle ilişkisi) ve `_ff5_agr_dag` (dinamometre N, yay uzaması cm, kütle kg; doğrulayıcıyla tek doğru). Ünite "Kuvvetin Ölçülmesi ve Sürtünme"; havuza 120 şekilli soru eklendi.
+- `_norm_q`/`coherent_shape`: bu şekiller kuvvet konusunda geçerli (önceden Fen'de 'geo' şekli sessizce düşüyordu).
+- `spread_order`: sınav sonunda aynı kalıp/kök/şekil art arda gelmesin diye dersler blok kalarak sıra açılır (soru eklenmez/çıkarılmaz).
+- Tekrar ölçümü (6 ders × 2 seed × 3 art arda sınav, 40 soru): birebir aynı soru 0; aynı sınavda 0–2 benzer, önceki sınavlarla 0–5 benzer (kök aynı, sayı farklı).

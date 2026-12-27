@@ -1922,6 +1922,71 @@ def _par_draw(ax, d):
 _POLY_N = {"üçgen": 3, "dörtgen": 4, "beşgen": 5, "altıgen": 6, "yedigen": 7, "sekizgen": 8}
 
 
+def _geo_agirlik_kure(ax, d):
+    """Dünya üzerinde I, II, III konumları (enlem/boylam) + yay. pts: [{name, lat, lon}] | spring: bool."""
+    import math as _m
+    R, cx, cy, tl = 2.0, -1.6, 0.0, _m.radians(14)
+    ax.add_patch(Circle((cx, cy), R, fc="#2a7bc4", ec="#1e3a5f", lw=1.6, zorder=1))
+    for (bx, by, bw, bh, ang) in ((-.5, .7, 1.5, .9, 20), (.55, -.15, .9, 1.4, -15), (-.9, -.9, 1.0, .8, 10), (.2, 1.1, .8, .5, 0), (-1.0, .1, .7, .5, 30)):
+        from matplotlib.patches import Ellipse
+        e = Ellipse((cx + bx, cy + by), bw, bh, angle=ang, fc="#9ccc3c", ec="#5a8f1e", lw=1, zorder=2)
+        ax.add_patch(e)
+        e.set_clip_path(Circle((cx, cy), R, transform=ax.transData))
+
+    def proj(lat, lon):
+        la, lo = _m.radians(lat), _m.radians(lon)
+        y = _m.sin(la) * _m.cos(tl) - _m.cos(la) * _m.cos(lo) * _m.sin(tl)
+        z = _m.sin(la) * _m.sin(tl) * -1 + _m.cos(la) * _m.cos(lo) * _m.cos(tl)
+        return cx + R * _m.cos(la) * _m.sin(lo), cy + R * y, z
+    xs = [proj(0, lo)[:2] for lo in range(-90, 91, 5)]
+    ax.plot([p[0] for p in xs], [p[1] for p in xs], color="#b91c1c", lw=1.8, zorder=3)
+    ax.plot([cx, cx - .05], [cy + R * _m.cos(tl), cy + R * _m.cos(tl) + .32], color="#dc2626", lw=1.6, zorder=3)
+    ax.plot([cx + .2, cx + .25], [cy - R * .985, cy - R * .985 - .32], color="#dc2626", lw=1.6, zorder=3)
+    ax.text(cx, cy + R + .62, "Kuzey Kutup Noktası", ha="center", va="center", fontsize=10.5, color=INK)
+    ax.text(cx + .15, cy - R - .62, "Güney Kutup Noktası", ha="center", va="center", fontsize=10.5, color=INK)
+    ax.text(cx + R + .15, cy - .12 * R - .1, "Ekvator", ha="left", va="center", fontsize=10.5, color=INK)
+    for p in d.get("pts") or []:
+        x, y, z = proj(float(p.get("lat", 0)), float(p.get("lon", 0)))
+        ax.plot(x, y, "o", color="#111827", ms=6, zorder=6)
+        ax.text(x + .12, y + .02, str(p.get("name", "")), fontsize=14, fontweight="bold", color="#111827", ha="left", va="center", zorder=7,
+                bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="#111827", lw=.6, alpha=.92))
+    if d.get("spring", True):
+        sx, top = 3.1, 2.0
+        ax.plot([sx - .6, sx + .6], [top, top], color=INK, lw=2)
+        for k in range(10):
+            ax.plot([sx - .5 + k * .11, sx - .42 + k * .11], [top, top + .16], color=INK, lw=1)
+        ys = np.linspace(top - .15, top - 2.4, 15)
+        zx = [sx + (.28 if i % 2 else -.28) for i in range(15)]
+        ax.plot([sx] + zx + [sx], [top] + list(ys) + [top - 2.55], color="#0f766e", lw=2.4, zorder=4)
+        ax.plot([sx, sx], [top - 2.55, top - 2.8], color=INK, lw=2)
+        _t = np.linspace(np.pi / 2, 2 * np.pi, 20)
+        ax.plot(sx + .15 * np.cos(_t), top - 2.95 + .15 * np.sin(_t), color=INK, lw=2)
+        ax.text(sx + .6, top - 1.2, "yay", fontsize=12, color=INK, va="center")
+    ax.set_xlim(-4.2, 4.6)
+    ax.set_ylim(-3.2, 3.2)
+
+
+def _geo_agirlik_dag(ax, d):
+    """Dağın yamacında deniz seviyesinden yükselen konumlar. order: alttan üste isimler | vals: {isim: yazı} | sea: deniz seviyesi yazısı."""
+    ax.add_patch(Rectangle((0, 0), 10, 6.2, fc="#bae6fd", ec="none", zorder=0))
+    ax.add_patch(Rectangle((6.0, 0), 4.0, 1.45, fc="#0ea5e9", ec="none", zorder=1))
+    ax.add_patch(Polygon([[0, 0], [0, 5.3], [.7, 5.6], [1.8, 5.0], [3.0, 3.6], [4.2, 2.5], [5.3, 1.55], [6.3, 1.3], [6.8, .9], [6.0, 0]], closed=True,
+                         fc="#a8541f", ec="#6b3410", lw=1.5, zorder=2))
+    ax.add_patch(Polygon([[0, 0], [0, 1.2], [3.2, 1.2], [5.4, 1.5], [6.4, 1.2], [6.8, .9], [6.0, 0]], closed=True, fc="#84cc16", ec="none", alpha=.8, zorder=3))
+    ordr = list(d.get("order") or [])
+    pts = [(5.55, 1.62), (4.3, 2.58), (3.05, 3.68), (1.9, 4.95)][: len(ordr)] if len(ordr) <= 4 else []
+    vals = d.get("vals") if isinstance(d.get("vals"), dict) else {}
+    for nm, (x, y) in zip(ordr, pts):
+        ax.plot(x, y, "o", color="#dc2626", ms=8, zorder=8)
+        txt = str(nm) + (f" ({vals[nm]})" if nm in vals else "")
+        ax.text(x + .14, y + .2, txt, fontsize=12.5, fontweight="bold", color="#111827", zorder=9, ha="left", va="bottom",
+                bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=.6))
+    ax.plot([6.4, 10], [1.45, 1.45], color="#0369a1", lw=1, ls="--", zorder=2)
+    ax.text(9.8, 1.3, d.get("sea", "deniz seviyesi"), ha="right", va="top", fontsize=9.5, color="#075985", zorder=9)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 6.2)
+
+
 def _geo(ax, d):
     sub = str(d.get("sub_type", "polygon")).lower()
     L = [str(x) for x in (d.get("labels") or [])]
@@ -2902,7 +2967,8 @@ def _geo(ax, d):
     sub = str(d.get("sub_type", "polygon")).lower()
     ax.set_aspect("equal")
     _NEWGEO = {"protractor": _geo_protractor, "clock": _geo_clock, "grid": _geo_grid, "polyfree": _geo_polyfree, "rays": _geo_rays,
-               "ptsline": _geo_ptsline, "ptsscatter": _geo_ptsscatter, "lines3": _geo_lines3, "cember_kesisim": _geo_cember_kes, "cember_dizi": _geo_cember_dizi}
+               "ptsline": _geo_ptsline, "ptsscatter": _geo_ptsscatter, "lines3": _geo_lines3, "cember_kesisim": _geo_cember_kes, "cember_dizi": _geo_cember_dizi,
+               "agirlik_kure": _geo_agirlik_kure, "agirlik_dag": _geo_agirlik_dag}
     if sub in _NEWGEO:
         return _NEWGEO[sub](ax, d)
     if sub in ("nested_triangles", "iç_içe_üçgen"):
@@ -9706,7 +9772,7 @@ _FEN_KINDS = set(_FEN_REQ)
 _MOON_KINDS = {"moon_single", "moon_phases", "moon_sequence", "phases", "moon_orbit", "moon_positions", "solar_eclipse", "lunar_eclipse", "eclipse", "orbit", "space_orbit"}
 _TOPIC_RULES = [  # (ad, konu regex, izinli görsel türleri)
     ("ay", _MOON, _MOON_KINDS | {"mevsim"}),
-    ("kuvvet", re.compile(r"dinamometre|kuvvet|sürtünme|newton|ağırlık|dengelen", re.I), {"dynamometer", "forces", "line_chart", "bar_chart", "table"} | _FEN_KINDS),
+    ("kuvvet", re.compile(r"dinamometre|kuvvet|sürtünme|newton|ağırlık|dengelen", re.I), {"dynamometer", "forces", "line_chart", "bar_chart", "table", "agirlik"} | _FEN_KINDS),
     ("ısı", re.compile(r"sıcaklık|termometre|\bısı|\b(?:erime|donma|kaynama|buharlaş)", re.I), {"thermometer", "line_chart", "bar_chart", "table", "cylinder"}),
 ]
 _REQUIRE = {  # özel görsel -> metinde bulunması gereken anahtarlar
@@ -9729,6 +9795,8 @@ _FIG = re.compile(r"\b(şekil|şekle|şekilde|şekildeki|grafik|grafiğe|grafikt
 
 def _kind(shape):
     t = shape.get("type")
+    if t == "geo" and str(shape.get("sub_type") or "").startswith("agirlik"):
+        return "agirlik"  # kütle-ağırlık (küre/dağ) şekilleri: kuvvet konusunda geçerli
     if t == "fen":
         return str(shape.get("sub_type") or "").lower()
     return str(shape.get("sub_type") or t).lower() if t == "science_space" else t
@@ -11567,7 +11635,7 @@ def _norm_q(q, subject):
         ans = [k for k, v in opts.items() if v == correct][0]
     from . import visuals
     shape = visuals.normalize_shape(q.get("shape"))
-    if shape and shape.get("type") not in ALLOWED_SHAPES.get(subject, {"table"}):
+    if shape and not (subject == "Fen Bilimleri" and _kind(shape) == "agirlik") and shape.get("type") not in ALLOWED_SHAPES.get(subject, {"table"}):
         shape = None
     shape, bad = coherent_shape(shape, f"{q.get('topic', '')} {q.get('question', '')} {q.get('passage', '')}", subject)
     if not shape and re.search(_FIG, _FIGSTRIP.sub(" ", str(q.get("question", "")))) and not str(q.get("passage") or "").count("|"):
@@ -39331,6 +39399,150 @@ def _reg5(fn, subject_reg, kws, d=2):
     _G5_ONLY.add(fn.__name__)
 
 
+
+# ---- 5. sınıf Fen: Kütle, yer çekimi ve ağırlık — konuma bağlı ağırlık (kutup/ekvator, deniz seviyesi/dağ) şekilli sorular
+def _agr_rel(vals, names):
+    """vals {isim: sayı} -> 'I > III = II' biçiminde büyükten küçüğe ilişki."""
+    gr = {}
+    for n in names:
+        gr.setdefault(vals[n], []).append(n)
+    return " > ".join(" = ".join(gr[k]) for k in sorted(gr, reverse=True))
+
+
+def _agr_rel_opts(correct_vals, names):
+    cor = _agr_rel(correct_vals, names)
+    cands = []
+    perms = [list(p) for p in __import__("itertools").permutations(names)]
+    for p in perms:
+        cands.append(" > ".join(p))
+    cands += [" = ".join(names)]
+    for a in names:
+        rest = [n for n in names if n != a]
+        cands += [f"{a} > " + " = ".join(rest), " = ".join(rest) + f" > {a}"]
+    cands = [c for c in dict.fromkeys(cands) if c != cor]
+    random.shuffle(cands)
+    _lk = lambda t: tuple(w for w in t.replace(">", " ").replace("=", " ").split())  # şık denetimi simgeleri yok saydığı için etiket sıraları farklı olmalı
+    wr, used = [], {_lk(cor)}
+    for c_ in cands:
+        if _lk(c_) not in used:
+            used.add(_lk(c_))
+            wr.append(c_)
+        if len(wr) == 3:
+            break
+    ol = wr + [cor]
+    random.shuffle(ol)
+    return ol, cor
+
+
+def _ff5_agr_kure(subject):
+    names = ["I", "II", "III"]
+    random.shuffle(names)
+    lats = [0, 25, 45, 70]
+    if random.random() < .35:  # eş enlemli (karşı yarım küre) iki konum + bir farklı
+        a, b = random.sample(lats[1:], 2)
+        pl = [a, -a, random.choice([x for x in lats if x != a])]
+        pl[2] *= random.choice([1, -1]) if pl[2] else 1
+    else:
+        pl = [x * random.choice([1, -1]) for x in random.sample(lats, 3)]
+    random.shuffle(pl)
+    lons = [-30, 10, 38]
+    random.shuffle(lons)
+    pts = [{"name": n, "lat": la, "lon": lo} for n, la, lo in zip(names, pl, lons)]
+    gv = {n: abs(la) for n, la in zip(names, pl)}  # enlem büyüdükçe (kutba yaklaştıkça) yer çekimi/ağırlık artar
+    mode = random.choice(["uzama", "agirlik", "kutle"])
+    lead = ("Bir cisim yaya asılıyor. Yay, her biri deniz seviyesinde olan I, II ve III olarak numaralandırılan şekildeki konumlara götürülerek yaylardaki uzamalar gözleniyor."
+            if mode == "uzama" else
+            "Bir cisim, her biri deniz seviyesinde olan I, II ve III olarak numaralandırılan şekildeki konumlara götürülüyor ve her konumda özdeş dinamometrelerle ölçülüyor." if mode == "agirlik" else
+            "Kütlesi sabit bir cisim, her biri deniz seviyesinde olan I, II ve III olarak numaralandırılan şekildeki konumlara götürülüyor.")
+    pre = random.choice(["Buna göre", "Bu bilgilere göre", "Şekle ve verilenlere göre", "Verilenlere göre", "Yukarıdaki duruma göre"])
+    en = " (Yayın esnekliğinde bozulma olmamıştır.)" if random.random() < .5 else ""
+    if mode == "kutle":
+        q = random.choice([f"{pre} cismin bu konumlardaki kütleleri arasındaki ilişki aşağıdakilerin hangisinde doğru verilmiştir?",
+                           f"{pre} cismin I, II ve III konumlarındaki kütleleri için aşağıdakilerden hangisi söylenebilir?"])
+        cv = {n: 1 for n in names}
+        ex = "Kütle, maddenin miktarıdır; bulunduğu yere göre değişmez. Bu yüzden üç konumda da kütle eşittir."
+    elif mode == "agirlik":
+        q = random.choice([f"{pre} bu konumlarda dinamometrelerde okunan değerler arasındaki ilişki aşağıdakilerin hangisinde doğru verilmiştir?",
+                           f"{pre} cismin bu konumlardaki ağırlıkları arasındaki ilişki aşağıdakilerden hangisidir?"])
+        cv = gv
+        ex = "Kutuplara yaklaştıkça yer çekimi kuvveti artar, ekvatorda en azdır; ağırlık da aynı sırayla değişir. Enlemler: " + ", ".join(f"{n}: {abs(la)}°" for n, la in zip(names, pl)) + "."
+    else:
+        q = random.choice([f"{pre} bu konumlarda yayda gerçekleşen uzama miktarları arasındaki ilişki aşağıdakilerin hangisinde doğru verilmiştir?{en}",
+                           f"{pre} yaydaki uzama miktarları arasındaki ilişki aşağıdakilerden hangisidir?{en}"])
+        cv = gv
+        ex = "Yer çekimi kuvveti kutuplarda en büyük, ekvatorda en küçüktür. Ağırlık arttıkça yay daha çok uzar. Enlemler: " + ", ".join(f"{n}: {abs(la)}°" for n, la in zip(names, pl)) + "."
+    ol, cor = _agr_rel_opts(cv, sorted(names, key=lambda x: ["I", "II", "III"].index(x)))
+    sh = {"type": "geo", "sub_type": "agirlik_kure", "pts": pts, "spring": mode != "agirlik"}
+    return _mf_raw(subject, "Kütle ve ağırlık", q, (ol, cor), ex, shape=sh, passage=lead)
+
+
+def _ff5_agr_dag(subject):
+    letters = random.choice([list("KLMN"), list("KLMN"), list("KLNP"), list("MNPR"), list("ABCD")])
+    order = list(letters) if random.random() < .6 else random.sample(letters, 4)  # alttan üste
+    mode = random.choice(["dina", "dina", "uzama", "kutle"])
+    ki = random.choice([1, 2])
+    kn = order[ki]
+    others = [n for n in order if n != kn]
+    unit, base = {"dina": ("N", random.choice([30, 35, 40, 45, 50, 60])), "uzama": ("cm", random.choice([6, 8, 9, 10, 12])), "kutle": ("kg", random.choice([2, 3, 4, 5, 6]))}[mode]
+    step = {"dina": random.choice([1, 2]), "uzama": 1, "kutle": 0}[mode]
+    cv = {n: base - step * (order.index(n) - ki) for n in order}
+    asked = sorted(others, key=lambda x: letters.index(x))
+
+    def fmt(vs):
+        return ", ".join(f"{n}: {vs[n]} {unit}" for n in asked)
+    cor = fmt(cv)
+    wr = []
+    if step:
+        sw = dict(cv)
+        a, b = random.sample(asked, 2)
+        sw[a], sw[b] = sw[b], sw[a]
+        wr.append(fmt(sw))
+        inc = {n: base + step * (order.index(n) - ki) for n in order}
+        wr.append(fmt(inc))
+        wr.append(fmt({n: (base + step if order.index(n) < ki else base) if n in asked else base for n in order}))
+        wr.append(fmt({n: base - step * (ki - order.index(n)) if order.index(n) < ki else base - step * (order.index(n) - ki) + 2 * step for n in order}))
+        wr.append(fmt({n: base for n in order}))
+        wr.append(fmt({n: base + step * 2 * (1 if order.index(n) < ki else 0) + (0 if order.index(n) < ki else -step) for n in order}))
+    else:
+        for dlt in (1, 2, 3):
+            wr.append(fmt({n: base - dlt * (order.index(n) - ki) for n in order}))
+            wr.append(fmt({n: base + dlt * (order.index(n) - ki) for n in order}))
+    def _valid(txt):  # yalnız doğru seçenek, konum sırasına uygun olmalı (dinamometre/uzama: yükseldikçe kesin azalır; kütle: hep aynı)
+        try:
+            vv = {a.split(":")[0].strip(): int(a.split(":")[1].split()[0]) for a in txt.split(", ")}
+        except Exception:
+            return False
+        vv[kn] = base
+        seq = [vv[n] for n in order]
+        return all(x == base for x in seq) if not step else all(seq[i] > seq[i + 1] for i in range(len(seq) - 1))
+    wr = [w for w in dict.fromkeys(wr) if w != cor and not _valid(w) and all(int(v.split(":")[1].split()[0]) > 0 for v in w.split(", "))]
+    # tek doğru: konumdan bağımsız ayrıca eşit/artan/yer değiştirmiş seçenekler yukarıda; yinelenenleri ayıkla
+    if len(wr) < 3:
+        return None
+    random.shuffle(wr)
+    ol = wr[:3] + [cor]
+    random.shuffle(ol)
+    vals = {kn: f"{base} {unit}"}
+    if mode == "dina":
+        lead = f"Bir cismin ağırlığı {', '.join(order[:-1])} ve {order[-1]} ile gösterilen konumlarda özdeş dinamometreler ile ölçülüyor."
+        q = f"Cismin {kn} konumunda dinamometrede okunan ağırlığı {base} N olduğuna göre, {', '.join(asked[:-1])} ve {asked[-1]} konumlarında dinamometrede okunan değerler aşağıdakilerden hangisi olabilir?"
+        ex = f"Deniz seviyesinden yükseldikçe yer çekimi kuvveti azalır; ağırlık da azalır. En alttaki konumda değer en büyük, en üstte en küçüktür. Sıra (alttan üste): {', '.join(order)}."
+    elif mode == "uzama":
+        lead = f"Bir cisim yaya asılıyor ve {', '.join(order[:-1])} ve {order[-1]} ile gösterilen konumlarda özdeş yaylardaki uzamalar gözleniyor. (Yayların esnekliğinde bozulma olmamıştır.)"
+        q = f"Cisim {kn} konumunda yayı {base} cm uzattığına göre, {', '.join(asked[:-1])} ve {asked[-1]} konumlarında yaydaki uzama miktarları aşağıdakilerden hangisi olabilir?"
+        ex = f"Yükseldikçe ağırlık azaldığı için yaydaki uzama da azalır. Sıra (alttan üste): {', '.join(order)}."
+    else:
+        lead = f"Kütlesi {base} kg olan bir cisim, {', '.join(order[:-1])} ve {order[-1]} ile gösterilen konumlara götürülüyor."
+        q = f"Cismin {', '.join(asked[:-1])} ve {asked[-1]} konumlarındaki kütleleri aşağıdakilerden hangisidir?"
+        ex = "Kütle, bulunduğu yere göre değişmez; her konumda " + f"{base} kg'dır."
+    sh = {"type": "geo", "sub_type": "agirlik_dag", "order": order, "vals": vals, "sea": "deniz seviyesi"}
+    return _mf_raw(subject, "Kütle ve ağırlık", q, (ol, cor), ex, shape=sh, passage=lead)
+
+
+for _f, _kw, _d in ((_ff5_agr_kure, ("kuvvet", "ağırlık", "dinamometre", "kütle", "yer çekimi"), 4), (_ff5_agr_dag, ("kuvvet", "ağırlık", "dinamometre", "kütle", "yer çekimi"), 4)):
+    _f.ITEM = "Kütle, yer çekimi ve ağırlık"
+    _reg5(_f, _FF_GENS, _kw, _d)
+
 _N = random.choice
 # --- FEN
 _P5_FEN = [
@@ -44471,6 +44683,44 @@ def _fam_of(q):
     return str(q.get("tpl") or q.get("_sty") or _style_key(q))
 
 
+def spread_order(qs):
+    """Dersleri (ilk görülme sırasıyla) bloklar halinde tutar; her blokta art arda aynı kalıp / aynı kök / aynı şekil türü gelmesin diye soruları açar.
+    Hiçbir soru çıkarılmaz ya da eklenmez; yalnızca sıra değişir (kararlı, açgözlü)."""
+    qs = list(qs or [])
+    if len(qs) < 3:
+        return qs
+    blocks, order = {}, []
+    for q in qs:
+        k = q.get("subject", "")
+        if k not in blocks:
+            blocks[k] = []
+            order.append(k)
+        blocks[k].append(q)
+
+    def pen(a, b):
+        if a is None:
+            return 0
+        p = 0
+        if _fam_of(a) == _fam_of(b):
+            p += 4
+        if _stem(a) == _stem(b):
+            p += 3
+        sa, sb = a.get("shape"), b.get("shape")
+        if sa and sb and isinstance(sa, dict) and isinstance(sb, dict) and (sa.get("type"), sa.get("sub_type")) == (sb.get("type"), sb.get("sub_type")):
+            p += 2
+        if not sa and not sb:
+            p += .5
+        return p
+    out = []
+    for k in order:
+        rest, prev, prev2 = list(blocks[k]), None, None
+        while rest:
+            best = min(range(len(rest)), key=lambda i: (pen(prev, rest[i]) + .5 * pen(prev2, rest[i]), i))
+            prev2, prev = prev, rest.pop(best)
+            out.append(prev)
+    return out
+
+
 def _greedy_fill(qs_, cands, n, hsets, seen_, allow_hist=False, allow_seen=False, need_ready=False, items=None):
     """Eksik soruları, aynı kalıptan çok soru girmeyecek ve geçmişe en az benzeyecek biçimde tek tek seçerek tamamlar.
     Önce her kalıptan en çok 2 soru, olmazsa sınır kalkar; aday sırası: (aynı kalıp sayısı, geçmişe benzerlik)."""
@@ -47758,6 +48008,13 @@ def _finish(qs, errs, meta):
     reset_exam()
     meta["id"] = uuid.uuid4().hex[:8]
     meta["n"] = len(qs)
+    if meta.get("kind") == "mc" and not meta.get("sessions_def"):
+        try:
+            qs = ai.spread_order(qs)  # art arda aynı kalıp/kök gelmesin (ders blokları korunur)
+            for _i, _q in enumerate(qs):
+                _q["id"] = _i + 1
+        except Exception:
+            pass
     if meta.get("sessions_def") and meta["kind"] == "mc":  # LGS / Genel Değerlendirme: Sözel + Sayısal oturumlar
         qs, sess = cur.build_sessions(qs, meta["sessions_def"])
         for i, q in enumerate(qs):
