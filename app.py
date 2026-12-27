@@ -7505,7 +7505,12 @@ def add_stems(questions):
         s = re.sub(r"\W+", " ", re.sub(r"\d+", "0", str(q.get("question", "")).lower())).strip()[:70]
         d.setdefault(q.get("subject", "Genel"), []).append(s)
         if q.get("subject") == "Fen Bilimleri":  # Fen tekrar filtresi: pasaj+soru+şekil imzası (sayılar maskeli); ai_engine._fen5_dupkey ile aynı biçim
-            _t = str(q.get("passage", ""))[:120] + "|" + str(q.get("question", ""))[:120] + "|" + json.dumps(q.get("shape"), sort_keys=True, ensure_ascii=False, default=str)[:200]
+            _geo = isinstance(q.get("shape"), dict) and q["shape"].get("type") == "geo"
+            _ps = str(q.get("passage", ""))
+            if len(_ps) >= 40 and not _geo:
+                _t = _ps[:120]
+            else:
+                _t = _ps[:120] + "|" + str(q.get("question", ""))[:120] + "|" + (json.dumps(q.get("shape"), sort_keys=True, ensure_ascii=False, default=str)[:200] if _geo else "")
             d["Fen Bilimleri"].append("§" + re.sub(r"\W+", " ", re.sub(r"\d+", "0", _t.lower())).strip())
         tk = _sig_tokens(q)
         if len(tk) >= 4 and q.get("tpl"):  # hazır kalıp (sayıları kodla seçilir): sayı belirteçleri de saklanır; yalnız sayısı farklı olan soru "aynı" sayılmaz
@@ -44726,7 +44731,12 @@ def spread_order(qs):
 
 def _fen5_dupkey(q):
     """5. sınıf Fen tekrar filtresi: sayıları maskelenmiş (pasaj + soru + şekil verisi) imzası; yalnızca sayısı farklı kopyalar aynı sayılır."""
-    t = str(q.get("passage", ""))[:120] + "|" + str(q.get("question", ""))[:120] + "|" + json.dumps(q.get("shape"), sort_keys=True, ensure_ascii=False, default=str)[:200]
+    _geo = isinstance(q.get("shape"), dict) and q["shape"].get("type") == "geo"
+    _ps = str(q.get("passage", ""))
+    if len(_ps) >= 40 and not _geo:  # senaryo (pasaj) aynıysa soru cümlesi başka kelimelerle yazılsa da aynı soru sayılır
+        t = _ps[:120]
+    else:
+        t = _ps[:120] + "|" + str(q.get("question", ""))[:120] + "|" + (json.dumps(q.get("shape"), sort_keys=True, ensure_ascii=False, default=str)[:200] if _geo else "")
     return "§" + re.sub(r"\W+", " ", re.sub(r"\d+", "0", t.lower())).strip()
 
 

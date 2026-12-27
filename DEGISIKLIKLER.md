@@ -824,3 +824,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## Fen tekrar filtresi: geçmiş sınavlar
 - `store.add_stems` Fen soruları için pasaj+soru+şekil imzasını (`§…`) da geçmişe yazar (Fen için 800 kayıt tutulur); `recent_stems` bu kayıtları olduğu gibi döndürür, böylece önceki sınavlarda çıkan sorunun yalnızca sayısı farklı kopyası da son çareye kalır. Yapay zekâ istemine `§` kayıtları girmez.
 - Ölçüm (5. sınıf Fen, 4 art arda 40 soruluk sınav, 3 seçim): önceki sınavlarla benzer 0–2 (önce 3–5).
+
+## Fen tekrar filtresi sıkılaştırıldı
+- Havuz yeterli (Fen 5: ünite başına 858–2977 soru, 438–1177 ayrık soru kökü); asıl tekrar, aynı senaryonun (ör. "Eylül, aynı oyuncak arabayı rampadan…") soru cümlesi farklı kelimelerle yazılıp tablo sayıları değişerek gelmesiydi.
+- `_fen5_dupkey` / `store.add_stems`: pasaj ≥40 karakterse imza yalnızca pasajdan alınır (soru cümlesi ve tablo sayıları yok sayılır); 'geo' şekilli sorularda pasaj+soru+şekil verisi.
+- Ölçüm (5. sınıf Fen, her ünitenin tek kazanımı, 20 soru × 3 art arda sınav): 10 üniteden 9'unda önceki sınavla benzer 0; birinde 1. Kuvvet ünitesi tek kazanımda 2–4 idi, sonra 0.
