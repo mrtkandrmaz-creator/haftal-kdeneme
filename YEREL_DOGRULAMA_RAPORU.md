@@ -1,10 +1,10 @@
 # Yerel havuz otomatik doğrulama raporu
 
-_2026-12-27_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
+_2026-12-28_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 
-- Bu çalışmada denetlenen: **240** soru · doğrulanan: **227** · kesin hatalı: **13** · doğrulayıcıya ulaşılamayan: 0
-- Toplam doğrulanmış: 5644 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 417
-- Kalıp denetimi: 1753 kalıp izleniyor; karantinada: 2
+- Bu çalışmada denetlenen: **240** soru · doğrulanan: **223** · kesin hatalı: **17** · doğrulayıcıya ulaşılamayan: 0
+- Toplam doğrulanmış: 5867 soru · havuzdan çıkarılan kesin hatalı soru–cevap: 434
+- Kalıp denetimi: 1755 kalıp izleniyor; karantinada: 3
 
 ## Karantinadaki kalıplar (otomatik, 14 gün sonra yeniden denenir)
 
@@ -16,6 +16,7 @@ _2026-12-27_ · bağımsız yapay zekâ ile çözdürme (iki geçiş)
 - `_mf_ac_cift` — 2026-12-05 tarihinden beri · hata 5/5
 - `_mf_yn_aci_cift_roman` — 2026-12-19 tarihinden beri · hata 4/5
 - `_mf_yn_yuzde_roman` — 2026-12-06 tarihinden beri · hata 3/5
+- `_tf_at_bayram` — 2026-12-28 tarihinden beri · hata 4/6
 - `_tf_gn_halk_oyunu` — 2026-12-12 tarihinden beri · hata 3/5
 
 ## Hata oranı yüksek kalıplar (en az 1 kesin hatalı soru)
@@ -33,7 +34,7 @@ Yandaki şekilde üç doğru O  → 80° |
 Ölçüleri 27° ve 63° olan iki açı → Tümler açılardır |
 | `_ftr_yuz` | 5 | 5 | %100 | evet (yalnız rapor) | Şekle göre aşağıdaki soruyu cevaplayınız.
 Arkadaşı sözünü tutmayınca M → T |
-| `_ff_yn2_dina_ay` | 3 | 3 | %100 | hayır | Bu cisim Ay'a götürülüp dinamometreyle ölçülürse dinamometre kaç N gös → 10 N |
+| `_ff_yn2_dina_ay` | 4 | 4 | %100 | hayır | Bu cisim Ay'a götürülüp dinamometreyle ölçülürse dinamometre kaç N gös → 10 N |
 | `_ff_uz_gec_gece` | 5 | 5 | %100 | evet (yalnız rapor) | Verilen şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → R |
 | `_ff_el_sembol_isim` | 5 | 5 | %100 | evet (yalnız rapor) | Şekilde bir devre elemanının sembolü K harfiyle gösterilmiştir.
 Verile → Açık anahtar |
@@ -66,6 +67,7 @@ Bu bilgil → Yüzey |
 | `_df_yn_r_kuran` | 5 | 4 | %80 | hayır | Buna göre aşağıdaki yargılardan hangileri doğrudur? → I ve III |
 | `_fdn_cami2` | 4 | 3 | %75 | evet (yalnız rapor) | Aşağıdaki görsele göre sorulanı bulunuz.
 Şekilde bir caminin bölümleri → Kubbe |
+| `_tf_at_bayram` | 6 | 4 | %67 | hayır | Tabloda millî bayram, andığı olay ve tarihi ile ilgili dört satır veri → L satırı |
 | `_mf_yv_hangisine` | 6 | 4 | %67 | evet (yalnız rapor) | Bir okul yazılısında şu soru yer almıştır.
 Yandaki sayı doğrusunda uçl → 100 000 |
 | `_ftr_yuz2` | 6 | 4 | %67 | evet (yalnız rapor) | Şekilde verilenleri dikkate alarak sorulanı bulunuz.
@@ -85,5 +87,3 @@ Verilen şekilde farklı göst → L |
 | `_mf_ac_but_cift` | 5 | 3 | %60 | hayır | Bir öğrenci konu tekrarı yapıyor.
 Ölçüleri 81° ve 99° olan iki açı içi → Bütünler açılardır |
 | `_ff_uz_gec_oglen` | 5 | 3 | %60 | evet (yalnız rapor) | Verilen şekilde Dünya'nın Güneş'ten ışık alan ve almayan yarısı göster → K |
-| `_ff_uz_buy_en` | 5 | 3 | %60 | evet (yalnız rapor) | Görselde verilen bilgilere göre soruya cevap veriniz.
-Şekilde Güneş, D → T |

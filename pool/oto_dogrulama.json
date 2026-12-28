@@ -1,5 +1,7 @@
 {
 "bad": [
+"232 200 sayısının çözümlenmesi 2 × 100 000 + □ × 10 000 + 2 × 1 000 + 2 × 100 biçiminde yazılıyor. buna göre □ yerine hangi rakam gelmelidir?|3",
+"500 905 sayısının çözümlenmesi □ × 100 000 + 9 × 100 + 5 × 1 biçiminde yazılıyor. buna göre □ yerine hangi rakam gelmelidir?|5",
 "967 000 sayısının çözümlenmesi □ × 100 000 + 6 × 10 000 + 7 × 1 000 biçiminde yazılıyor. buna göre □ yerine hangi rakam gelmelidir?|9",
 "___ there a map on the wall?|is",
 "a ve b merkezli iki çember c noktasında kesişmektedir. a merkezli çemberin yarıçapı 4,5 br, |ab| = 10 br ve abc üçgeninin çevresi 24 br'dir. buna göre b merkezli çemberin yarıçapı kaç br'dir?|9,5 br",
@@ -39,6 +41,7 @@
 "aşağıdaki soruyu dikkatle okuyunuz. şekilde i., ii. ve iii. ile numaralandırılmış çizimlerden hangisi bir doğrudur?|iii",
 "aşağıdakilerden hangisi atatürk'ü tanımak ünitesine ait doğru bir bilgidir?|konu metinde neyin anlatıldığıdır, ana fikir ise verilmek istenen mesajdır.",
 "bir deneme sınavında şu soru sorulmuştur. buna göre aşağıdaki yargılardan hangileri doğrudur?|ii ve iii",
+"bir deneme sınavında şu soru sorulmuştur. pergelin iki ucu arasındaki açıklık 4 cm olarak ayarlanıp bir çember çiziliyor. çizilen çemberin çapı kaç cm’dir?|8",
 "bir deneme sınavında şu soru sorulmuştur. verilen şekilde eş parçalara bölünmüş dört bütünün taralı kısımları görülmektedir. buna göre kaç şekilde taralı kısım 0,3 değerine eşittir?|2",
 "bir deneme sınavında şu soru sorulmuştur. yandaki şekilde aynı bütünün eş parçalara bölünmüş iki kopyasının taralı kısımları verilmiştir. buna göre birinci şekildeki taralı kısımdan ikinci şekildeki taralı kısım çıkarılırsa kalan kısım bütünün kaçı olur?|4/10",
 "bir deneme sınavında şu soru sorulmuştur. ölçüleri 39° ve 51° olan iki açı için aşağıdakilerden hangisi doğrudur?|tümler açılardır",
@@ -90,6 +93,7 @@
 "bu cisim ay'a götürülüp dinamometreyle ölçülürse dinamometre kaç n gösterir?|10 n",
 "bu cisim ay'a götürülüp dinamometreyle ölçülürse dinamometre kaç n gösterir?|20 n",
 "bu cisim ay'a götürülüp dinamometreyle ölçülürse dinamometre kaç n gösterir?|30 n",
+"bu cisim ay'a götürülüp dinamometreyle ölçülürse dinamometre kaç n gösterir?|40 n",
 "bu parçadan aşağıdakilerden hangisi çıkarılabilir?|beyza’nın anlattığı haber yanlış çıkmıştır.",
 "buna göre aşağıdaki yargılardan hangileri doğrudur?|i ve ii",
 "buna göre aşağıdaki yargılardan hangileri doğrudur?|i ve iii",
@@ -99,6 +103,7 @@
 "choose the best reply to the question: “is there a cinema in your city?”|no, there isn't.",
 "choose the correct sentence about “planet earth”.|mars is called the red planet.",
 "choose the correct sentence about “question tags”.|you are a student, aren’t you?",
+"cismin a konumunda dinamometrede okunan ağırlığı 35 n olduğuna göre, b, c ve d konumlarında dinamometrede okunan değerler aşağıdakilerden hangisi olabilir?|b: 33 n, c: 37 n, d: 31 n",
 "ders sonunda küçük bir değerlendirme yapılıyor. 797 789 sayısının 10 fazlası kaçtır?|797 799",
 "ders sonunda küçük bir değerlendirme yapılıyor. merkezi o olan bir çemberde yarıçaplardan biri 10 cm’dir. bu çemberdeki en uzun kirişin uzunluğu kaç cm’dir?|20",
 "ders sonunda küçük bir değerlendirme yapılıyor. şekilde eş parçalara bölünmüş dört bütünün taralı kısımları görülmektedir. buna göre kaç şekilde taralı kısım 0,8 değerine eşittir?|3",
@@ -115,6 +120,7 @@
 "fişe göre yapılan alışverişin toplam tutarı kaç ₺’dir?|360 ₺",
 "fişteki ürünlerden hangisi ihtiyaçtan çok istek niteliğindedir?|çikolata",
 "görselde 10 eş parçaya bölünmüş bir bütünün taralı kısmı verilmiştir. buna göre taralı kısım hangi ondalık gösterimle ifade edilir?|0,3",
+"görselde 100 eş kareye bölünmüş bir bütünün taralı kısmı gösterilmiştir. buna göre taralı kısım yüzde kaçtır?|%20",
 "görselde eş parçalara bölünmüş özdeş bütünlerin taralı kısımları verilmiştir. buna göre taralı bölümlerin tamamı hangi tam sayılı kesirle ifade edilir?|2 1/4",
 "görselde verilen bilgilere göre aşağıdaki soruyu çözünüz. zaman şeridinde bazı yerleşimlerin yaklaşık yaşları gösterilmiştir (s = truva, l = hattuşa (hitit başkenti), r = göbeklitepe, m = çatalhöyük). bu yerleşimlerden en yeni olanı hangi harfle gösterilmiştir?|l",
 "görselde verilen bilgilere göre aşağıdaki soruyu çözünüz. şekilde bir caminin bölümleri harflerle gösterilmiştir. ezanın okunduğu, caminin yanındaki yüksek kuledir olan bölüm hangi harfle gösterilmiştir?|m",
@@ -141,6 +147,7 @@
 "i. gözlem sırasında cam malzemeler dikkatli kullanılmalıdır. ii. çam bitkiler, tavşan hayvanlar, şapkalı mantar mantarlar, amip mikroskobik canlılar grubundandır. iii. canlıları ortak özelliklerine göre gruplandırmaya ölçme denir. yukarıda “canlılar dünyası” ile ilgili verilen bilgilerden hangileri doğrudur?|i ve ii",
 "i. hz. i̇brahim, putlara tapmayı insanlara öğütlemiştir. ii. hz. eyüp, hastalığında sabrıyla örnek olmuştur. iii. peygamberler insanlara allah’ın mesajını ileten kişilerdir. “peygamber kıssaları” hakkında yazılan yukarıdaki ifadelerden hangileri doğrudur?|ii ve iii",
 "i. i̇stiklal marşı okunurken saygıyla ayakta ve dik durulur. ii. i̇stiklal marşı, kurtuluş savaşı sırasında yazılmıştır. iii. mustafa kemal’e “gazi” soyadı verilmiştir. yukarıda “atatürk'ü tanımak” ile ilgili verilen bilgilerden hangileri doğrudur?|i ve ii",
+"i. i̇stiklal marşı, türk milletinin okul şarkısıdır. ii. başkomutan meydan muharebesi 30 ağustos 1922’de kazanılmıştır. iii. atatürk, 29 ekim’i çocuklara armağan etmiştir. yukarıda “atatürk'ü tanımak” ile ilgili verilen bilgilerden hangileri doğrudur?|yalnız ii",
 "i. karşımızdakinin yüzüne bakmak ilgisizliği gösterir. ii. komşuları görmezden gelmek iyi iletişimdir. iii. bu söz empati kurmayı gösterir. yukarıda “i̇letişim ve sosyal i̇lişkiler” ile ilgili verilen bilgilerden hangileri doğrudur?|yalnız iii",
 "i. kevser suresinde namaz kılmak ve kurban kesmek, gösteriş yapmak için emredilir. ii. kur’an-ı kerim, insanlara haksızlık yapmayı tavsiye eder. iii. kur’an-ı kerim’de surelerin her bir cümlesine ayet denir. yukarıda “kur'an-ı kerim” ile ilgili verilen bilgilerden hangileri doğrudur?|yalnız iii",
 "i. kilim, suyun üzerine boya damlatılarak yapılan el sanatımızdır. ii. bu atasözü sabırlı olanın sonunda amacına ulaşacağını anlatır. iii. bu atasözü, birlikte çalışmanın gücünü vurgular. yukarıda “geleneklerimiz” ile ilgili verilen bilgilerden hangileri doğrudur?|ii ve iii",
@@ -152,6 +159,7 @@
 "i. misafirperverlik, konuğu iyi ağırlama ve konuk sever olma demektir. ii. bu atasözü, tek başına çalışmanın daha iyi olduğunu vurgular. iii. ebru, kumaşa iğneyle işlenen bir sanattır. yukarıda “geleneklerimiz” ile ilgili verilen bilgilerden hangileri doğrudur?|yalnız i",
 "i. mustafa kemal atatürk 1923 yılında doğmuştur. ii. cumhuriyet’in ilan edildiği 29 ekim, cumhuriyet bayramı olarak kutlanır. iii. türkiye cumhuriyeti’nin ilk cumhurbaşkanı i̇smet i̇nönü’dür. yukarıda “atatürk'ü tanımak” ile ilgili verilen bilgilerden hangileri doğrudur?|yalnız ii",
 "i. peygamber kıssalarından ibret ve ders alınır. ii. peygamberler insanlara allah’ın mesajını ileten kişilerdir. iii. hz. i̇brahim, putlara tapmayı insanlara öğütlemiştir. “peygamber kıssaları” konusunda numaralanmış ifadelerden hangileri doğrudur?|i ve ii",
+"i. plastikler doğada uzun yıllar çözünmez ve çevre kirliliğine yol açar. ii. rüzgâr, tükenebilen bir enerji kaynağıdır. iii. atık piller normal çöpe atılmalıdır. yukarıda “i̇nsan ve çevre” ile ilgili verilen bilgilerden hangileri doğrudur?|yalnız i",
 "i. seçimlerde aday olabilme hakkına seçilme hakkı denir. ii. vergi vermek bir vatandaşlık sorumluluğudur. iii. mahalle temizliğine gönüllü katılan kişi kayıtsız vatandaştır. yukarıda “yaşayan demokrasimiz” ile ilgili verilen bilgilerden hangileri doğrudur?|i ve ii",
 "i. uzun eşek, oyuncuların eğilen arkadaşlarının üzerinden atlayarak geçtiği geleneksel bir oyundur. ii. oyunun kuralları, yalnızca bir oyuncunun kazanması için önceden belirlenir. iii. anahtar kelimeler metnin konusunu hatırlatmaya yardımcı olur. yukarıda “oyun dünyası” ile ilgili verilen bilgilerden hangileri doğrudur?|i ve iii",
 "i. şiirde dize ve kıta bulunur. ii. “hep senin suçun!” sözü olumlu dil kullanımına örnektir. iii. bu söz empati kurmayı gösterir. yukarıda “i̇letişim ve sosyal i̇lişkiler” ile ilgili verilen bilgilerden hangileri doğrudur?|i ve iii",
@@ -197,6 +205,7 @@
 "oyun dünyası konusunda verilen bilgilerden hangisi doğrudur?|birdirbir, geleneksel çocuk oyunlarımızdandır.",
 "paramesyum hangi canlı grubunda yer alır?|mikroskobik canlılar",
 "read the question and look at the picture. where is the apple?|it is next to the box.",
+"seçeneklerde verilen ölçülerden hangisi bir geniş açının ölçüsü olabilir?|167°",
 "tabloda atık, maddesi ve geri dönüşümü ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme doğrudur?|k satırı",
 "tabloda atık, maddesi ve geri dönüşümü ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme yanlıştır?|n satırı",
 "tabloda büyüklük, birimi ve ölçü aracı ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme yanlıştır?|n satırı",
@@ -223,9 +232,13 @@
 "tabloda komşu devlet, konumu ve başkenti ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme doğrudur?|l satırı",
 "tabloda kurum ve görevi ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme yanlıştır?|l satırı",
 "tabloda millî bayram, andığı olay ve tarihi ile ilgili beş satır verilmiştir. bu satırların ikisinde eşleştirme yanlış yapılmıştır. buna göre hangi iki satırdaki eşleştirme yanlıştır?|m ve n",
+"tabloda millî bayram, andığı olay ve tarihi ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme yanlıştır?|k satırı",
 "tabloda millî bayram, andığı olay ve tarihi ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme yanlıştır?|l satırı",
+"tabloda millî bayram, andığı olay ve tarihi ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme yanlıştır?|m satırı",
 "tabloda millî bayram, andığı olay ve tarihi ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme yanlıştır?|n satırı",
+"tabloda namaz ve kılınma zamanı ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme doğrudur?|l satırı",
 "tabloda namaz ve kılınma zamanı ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme yanlıştır?|m satırı",
+"tabloda namaz ve kılınma zamanı ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme yanlıştır?|n satırı",
 "tabloda olay ve hâl değişimi ile ilgili beş satır verilmiştir. bu satırların ikisinde eşleştirme yanlış yapılmıştır. buna göre hangi iki satırdaki eşleştirme yanlıştır?|l ve n",
 "tabloda olay ve hâl değişimi ile ilgili dört satır verilmiştir. buna göre hangi satırdaki eşleştirme doğrudur?|m satırı",
 "tabloda olay ve tarihi ile ilgili beş satır verilmiştir. bu satırların ikisinde eşleştirme yanlış yapılmıştır. buna göre hangi iki satırdaki eşleştirme yanlıştır?|m ve n",
@@ -299,6 +312,7 @@
 "which statement about “clubs” is true?|art club is for people who like painting.",
 "which statement about “wild animals” is true?|the lion is the king of the jungle.",
 "yandaki görsele göre aşağıdaki soruyu çözünüz. fen dersinde kullanılan iskelet modelinde bazı yapılar harflerle işaretlenmiştir. verilenlere göre bu yapılar baştan ayağa doğru (yukarıdan aşağıya) hangi sırayla dizilmiştir?|l - n - p - r",
+"yandaki görsele göre sorulanı bulunuz. şekildeki abaküste her çubuk bir basamağı göstermektedir. buna göre k ile gösterilen çubuktaki boncukların temsil ettiği değer kaçtır?|6 000",
 "yandaki görsele göre sorulanı bulunuz. şekildeki krokide hastane yerinin güney yönünde (aynı hat üzerinde) toplam kaç yapı bulunmaktadır?|1",
 "yandaki görsele göre soruya cevap veriniz. zaman şeridinde bazı olayların yılları verilmiştir (m = büyük zafer, r = tbmm'nin açılışı, t = cumhuriyet'in ilanı). buna göre m ile r harfleriyle gösterilen olaylar arasında kaç yıl vardır?|2 yıl",
 "yandaki görsele göre soruya cevap veriniz. şekilde cisimlere kuvvet uygulanan dört durum gösterilmiştir. bu bilgilere göre hangi iki durumda uygulanan kuvvet durgun cismi hareket ettirmiştir?|m ve p",
@@ -381,6 +395,8 @@
 "şekilde güneş, dünya ve ay'ın büyüklükleri karşılaştırmalı olarak gösterilmiştir. gök cisimleri harflerle belirtilmiştir. bu bilgilere göre l ile gösterilen gök cismi aşağıdakilerden hangisidir?|ay",
 "şekilde güneş, dünya ve ay'ın büyüklükleri karşılaştırmalı olarak gösterilmiştir. gök cisimleri harflerle belirtilmiştir. buna göre dünya'nın doğal uydusu olan gök cismi hangi harfle gösterilmiştir?|l",
 "şekilde k ve l merkezli iki çember m noktasında kesişmektedir. uzunluklar şekilde verilmiştir. klm üçgeninin en uzun kenarı hangisidir?||km|",
+"şekilde mikroskopla incelenen dört canlı harflerle gösterilmiştir. kamçısıyla hareket eden ve yeşil renkli olan canlı hangi harfle gösterilmiştir?|k",
+"şekilde mikroskopla incelenen dört canlı harflerle gösterilmiştir. kamçısıyla hareket eden ve yeşil renkli olan canlı hangi harfle gösterilmiştir?|t",
 "şekilde mikroskopta incelenmek üzere hazırlanan bir örnek gösterilmiştir. r ile gösterilen kısmın görevi aşağıdakilerden hangisidir?|i̇ncelenecek canlıların bulunduğu su damlası",
 "şekilde mikroskopta incelenmek üzere hazırlanan bir örnek gösterilmiştir. r ile gösterilen kısmın görevi aşağıdakilerden hangisidir?|i̇ncelenecek örneğin üzerine konulduğu ince cam",
 "şekilde p ve r merkezli iki çember s noktasında kesişmektedir. uzunluklar şekilde verilmiştir. prs üçgeninin en kısa kenarı hangisidir?||rs|",
@@ -408,6 +424,7 @@
 "şekle göre sorulanı bulunuz. şekilde altı basamaklı bir doğal sayı basamak tablosunda gösterilmiştir. n ile gösterilen basamaktaki rakamın basamak değeri ile t ile gösterilen basamaktaki rakamın basamak değerinin toplamı kaçtır?|30 300",
 "şekle göre sorulanı bulunuz. şekilde ay'ın dünya çevresindeki dört konumu harflerle gösterilmiştir. ay, dünya çevresindeki turunu oklarla gösterilen yönde yaklaşık 29,5 günde tamamlar. buna göre ay p konumundayken yaklaşık 7 gün sonra hangi evrede olur?|dolunay",
 "şekle göre sorulanı bulunuz. şekilde dört ayrı düzenekte, bir gözlemci ile ağaç arasına farklı biçimlerde borular yerleştirilmiştir. bu bilgilere göre gözlemci ağacı hangi harfle gösterilen borudan bakarak görebilir?|k",
+"şekle göre soruya cevap veriniz. şekilde dört farklı durumda cisimlere kuvvet uygulanmaktadır. buna göre hangi harfle gösterilen durumda uygulanan kuvvet durgun cismi hareket ettirmiştir?|k",
 "şekle göre soruya cevap veriniz. şekilde evde biriken bazı atıklar gösterilmiştir. buna göre şekildeki atıkların kaç tanesi geri dönüşüm kutusuna atılabilir?|5",
 "şekle göre soruyu çözünüz. şekilde güneş, dünya ve ay'ın büyüklükleri karşılaştırmalı olarak gösterilmiştir (ölçekli değildir). verilenlere göre en büyük gök cismi hangi harfle gösterilmiştir?|t",
 "şekle göre soruyu çözünüz. şekilde m harfiyle gösterilen yüz ifadesi aşağıdaki duygulardan hangisini yansıtmaktadır?|üzüntü",
@@ -446,7 +463,7 @@
 "_bkd0_1_onc": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkd0_1_tek": {
@@ -494,7 +511,7 @@
 "_bkd1_0_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkd1_0_onc": {
@@ -614,13 +631,13 @@
 "_bkd2_2_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkd2_3_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkd2_3_onc": {
@@ -656,7 +673,7 @@
 "_bkd3_1_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkd3_1_onc": {
@@ -698,7 +715,7 @@
 "_bkd4_0_onc": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkd4_0_tek": {
@@ -998,7 +1015,7 @@
 "_bke3_3_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bke3_4_dogru": {
@@ -1016,7 +1033,7 @@
 "_bke4_0_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bke4_0_tek": {
@@ -1046,7 +1063,7 @@
 "_bke4_2_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bke4_3_dogru": {
@@ -1352,7 +1369,7 @@
 "_bkf1_0_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkf1_1_dogru": {
@@ -1364,7 +1381,7 @@
 "_bkf1_1_onc": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkf1_1_tek": {
@@ -1544,7 +1561,7 @@
 "_bkf3_4_onc": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkf3_4_tek": {
@@ -1568,7 +1585,7 @@
 "_bkf3_5_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkf4_0_dogru": {
@@ -1604,7 +1621,7 @@
 "_bkf4_1_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkf4_2_dogru": {
@@ -1686,15 +1703,15 @@
 "unv": 0
 },
 "_bkf5_2_onc": {
-"bad": 0,
+"bad": 1,
 "fig": 0,
-"ok": 2,
+"ok": 3,
 "unv": 0
 },
 "_bkf5_2_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkf5_3_dogru": {
@@ -1772,7 +1789,7 @@
 "_bkf6_2_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkf6_2_onc": {
@@ -1790,7 +1807,7 @@
 "_bkf6_3_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkf6_3_onc": {
@@ -2024,7 +2041,7 @@
 "_bks3_1_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bks3_1_onc": {
@@ -2060,7 +2077,7 @@
 "_bks3_3_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 2
 },
 "_bks3_3_onc": {
@@ -2126,13 +2143,13 @@
 "_bks4_2_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bks5_0_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bks5_0_onc": {
@@ -2270,7 +2287,7 @@
 "_bkt0_4_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkt1_0_dogru": {
@@ -2298,9 +2315,9 @@
 "unv": 0
 },
 "_bkt1_1_onc": {
-"bad": 0,
+"bad": 1,
 "fig": 0,
-"ok": 2,
+"ok": 3,
 "unv": 0
 },
 "_bkt1_1_tek": {
@@ -2348,7 +2365,7 @@
 "_bkt1_4_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkt1_4_onc": {
@@ -2540,7 +2557,7 @@
 "_bkt3_4_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkt3_5_dogru": {
@@ -2612,7 +2629,7 @@
 "_bkt4_1_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkt4_2_dogru": {
@@ -2636,7 +2653,7 @@
 "_bkt4_3_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkt4_3_onc": {
@@ -2684,7 +2701,7 @@
 "_bkt5_0_tek": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkt5_1_dogru": {
@@ -2708,7 +2725,7 @@
 "_bkt5_2_dogru": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_bkt5_2_onc": {
@@ -2834,7 +2851,7 @@
 "_df5_rekat": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_df5_sure": {
@@ -2858,7 +2875,7 @@
 "_df_cami": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_df_cami2": {
@@ -2990,7 +3007,7 @@
 "_df_sifat": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_df_tab_abdest": {
@@ -3044,7 +3061,7 @@
 "_df_tab_kuran_kavram": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_df_tab_kuran_kavram_5": {
@@ -3078,7 +3095,7 @@
 "unv": 0
 },
 "_df_tab_namaz_vakit": {
-"bad": 1,
+"bad": 3,
 "fig": 0,
 "ok": 3,
 "unv": 2
@@ -3188,7 +3205,7 @@
 "_df_yn_sen_kuran": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 2
 },
 "_df_yn_sen_namaz": {
@@ -3368,7 +3385,7 @@
 "_en5_menu": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en5_order": {
@@ -3416,7 +3433,7 @@
 "_en5_rd_routine": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en5_rd_school": {
@@ -3464,7 +3481,7 @@
 "_en_cl_time": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en_cl_week": {
@@ -3620,7 +3637,7 @@
 "_en_hop_club": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en_hop_fl_chore": {
@@ -3644,7 +3661,7 @@
 "_en_hop_pet_food": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en_hop_places": {
@@ -3788,7 +3805,7 @@
 "_en_neg_fl_routine": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en_neg_food": {
@@ -3836,7 +3853,7 @@
 "_en_neg_recreation": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en_neg_rules2": {
@@ -3896,7 +3913,7 @@
 "_en_ord_cafe": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 2
 },
 "_en_ord_greet": {
@@ -3992,7 +4009,7 @@
 "_en_table": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en_tag": {
@@ -4070,19 +4087,19 @@
 "_en_yn_house": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en_yn_invite": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en_yn_menu": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en_yn_natday": {
@@ -4106,7 +4123,7 @@
 "_en_yn_photo": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_en_yn_places": {
@@ -4343,6 +4360,18 @@
 "ok": 4,
 "unv": 0
 },
+"_ff5_agr_dag": {
+"bad": 1,
+"fig": 1,
+"ok": 1,
+"unv": 0
+},
+"_ff5_agr_kure": {
+"bad": 0,
+"fig": 1,
+"ok": 2,
+"unv": 0
+},
 "_ff5_dh_gorev": {
 "bad": 0,
 "fig": 0,
@@ -4358,7 +4387,7 @@
 "_ff5_org_gorev": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff5_yd_gorev": {
@@ -4478,7 +4507,7 @@
 "_ff_cd_gr_en": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_cd_gr_fark": {
@@ -4628,7 +4657,7 @@
 "_ff_cd_kart_say2": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_cd_kart_tek": {
@@ -4734,7 +4763,7 @@
 "unv": 0
 },
 "_ff_cd_mk_harf_oz": {
-"bad": 0,
+"bad": 2,
 "fig": 1,
 "ok": 2,
 "unv": 0
@@ -4826,7 +4855,7 @@
 "_ff_cd_ozellik_tab": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_cd_ozellik_tab2": {
@@ -4946,7 +4975,7 @@
 "_ff_cv_geri": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_cv_kirli": {
@@ -5114,7 +5143,7 @@
 "_ff_dh_kas_tab": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_dh_olay_sekil": {
@@ -5168,7 +5197,7 @@
 "_ff_el_kart_en": {
 "bad": 1,
 "fig": 1,
-"ok": 3,
+"ok": 5,
 "unv": 2
 },
 "_ff_el_kart_esit": {
@@ -5258,7 +5287,7 @@
 "_ff_el_sembol_gorev": {
 "bad": 2,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_el_sembol_isim": {
@@ -5276,7 +5305,7 @@
 "_ff_elek2": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 3,
 "unv": 0
 },
 "_ff_elek2_onc": {
@@ -5336,7 +5365,7 @@
 "_ff_gr_elk": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_gr_hc": {
@@ -5528,7 +5557,7 @@
 "_ff_kuvvet": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_kuvvet_onc": {
@@ -5574,9 +5603,9 @@
 "unv": 0
 },
 "_ff_kv_etki_tek": {
-"bad": 0,
+"bad": 1,
 "fig": 1,
-"ok": 2,
+"ok": 3,
 "unv": 0
 },
 "_ff_kv_yay_boy": {
@@ -5684,7 +5713,7 @@
 "_ff_lt_k_degil": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_lt_k_dogal": {
@@ -5744,7 +5773,7 @@
 "_ff_lt_madde_harf": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_lt_madde_olabilir": {
@@ -5768,7 +5797,7 @@
 "_ff_madde2": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_madde2_onc": {
@@ -5846,7 +5875,7 @@
 "_ff_md_iletim_en": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_md_iletim_isim": {
@@ -5972,7 +6001,7 @@
 "_ff_mk_buyut": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_mk_hijyen": {
@@ -6092,13 +6121,13 @@
 "_ff_ortam": {
 "bad": 1,
 "fig": 0,
-"ok": 3,
+"ok": 4,
 "unv": 0
 },
 "_ff_props": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_quarter": {
@@ -6218,13 +6247,13 @@
 "_ff_tb_hc_duzey": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_tb_hc_duzey_5": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 2
 },
 "_ff_tb_hc_sistem": {
@@ -6272,7 +6301,7 @@
 "_ff_tb_og_gorev_5": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 2
 },
 "_ff_tb_olcme": {
@@ -6446,7 +6475,7 @@
 "_ff_uz_yor_hafta": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 2
 },
 "_ff_uz_yor_konum": {
@@ -6474,7 +6503,7 @@
 "unv": 0
 },
 "_ff_yn2_dina_ay": {
-"bad": 3,
+"bad": 4,
 "fig": 0,
 "ok": 0,
 "unv": 0
@@ -6548,7 +6577,7 @@
 "_ff_yn2_sen_cevre": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_yn2_sen_elektrik": {
@@ -6626,7 +6655,7 @@
 "_ff_yn_mikro": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_ff_yn_stop": {
@@ -6662,7 +6691,7 @@
 "_fgd_cami_il": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_fgd_isim": {
@@ -6692,7 +6721,7 @@
 "_fgd_kissa": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_fgd_kissa_ters": {
@@ -6752,7 +6781,7 @@
 "_ftg_empati": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 2
 },
 "_ftg_halk": {
@@ -7142,7 +7171,7 @@
 "_mf5_kes_onerme": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf5_kes_ters": {
@@ -7232,7 +7261,7 @@
 "_mf5_pr_kesir": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf5_pr_kutu": {
@@ -7274,7 +7303,7 @@
 "_mf5_pr_torba_kars": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf5_pr_zar_say": {
@@ -7310,13 +7339,13 @@
 "_mf6n_abk_buyuk": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf6n_abk_deger": {
-"bad": 0,
+"bad": 1,
 "fig": 1,
-"ok": 2,
+"ok": 3,
 "unv": 0
 },
 "_mf6n_abk_oku": {
@@ -7394,7 +7423,7 @@
 "_mf6s_basamak_say": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf6s_bd_fark": {
@@ -7410,7 +7439,7 @@
 "unv": 0
 },
 "_mf6s_cozum_bos": {
-"bad": 1,
+"bad": 3,
 "fig": 0,
 "ok": 3,
 "unv": 0
@@ -7502,7 +7531,7 @@
 "_mf_aci_cikar": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_aci_donme": {
@@ -7512,9 +7541,9 @@
 "unv": 0
 },
 "_mf_aci_hangi": {
-"bad": 0,
+"bad": 1,
 "fig": 0,
-"ok": 2,
+"ok": 3,
 "unv": 0
 },
 "_mf_aci_kalan": {
@@ -7538,7 +7567,7 @@
 "_mf_aci_saat": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_aci_say": {
@@ -7712,7 +7741,7 @@
 "_mf_bd_oku": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_bd_rakam": {
@@ -7860,9 +7889,9 @@
 "unv": 0
 },
 "_mf_cem_pergel": {
-"bad": 0,
+"bad": 1,
 "fig": 1,
-"ok": 2,
+"ok": 3,
 "unv": 0
 },
 "_mf_cem_yaricap": {
@@ -7934,7 +7963,7 @@
 "_mf_cg_koseler": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_cg_ozellik": {
@@ -8024,7 +8053,7 @@
 "_mf_dg_aci_say": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_dg_alet": {
@@ -8078,7 +8107,7 @@
 "_mf_dik_par": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_dik_problem": {
@@ -8408,7 +8437,7 @@
 "_mf_kes_buyuk_say": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_kes_esit": {
@@ -8426,7 +8455,7 @@
 "_mf_kes_okuma": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_kes_para": {
@@ -8456,7 +8485,7 @@
 "_mf_kes_tam_say": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_kes_tamtopla": {
@@ -8546,7 +8575,7 @@
 "_mf_ks_esd_hangi": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_ks_esitdegil": {
@@ -8576,7 +8605,7 @@
 "_mf_ks_hangi": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_ks_oku": {
@@ -8796,9 +8825,9 @@
 "unv": 0
 },
 "_mf_od_yuzde": {
-"bad": 0,
+"bad": 1,
 "fig": 1,
-"ok": 2,
+"ok": 3,
 "unv": 0
 },
 "_mf_ond_aralik": {
@@ -8864,7 +8893,7 @@
 "_mf_order": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 3,
 "unv": 0
 },
 "_mf_order2": {
@@ -9008,7 +9037,7 @@
 "_mf_say_carpim": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_say_cikar": {
@@ -9068,7 +9097,7 @@
 "_mf_tab_alan_hangisi": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 2
 },
 "_mf_tab_cevre_enbuyuk": {
@@ -9104,7 +9133,7 @@
 "_mf_tab_yorum": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_ters_cebir": {
@@ -9158,7 +9187,7 @@
 "_mf_veri_mod": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_veri_ort": {
@@ -9290,7 +9319,7 @@
 "_mf_yn_fidan": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_yn_indirim_kars": {
@@ -9380,7 +9409,7 @@
 "_mf_yn_tum_kat": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_mf_yn_tum_rampa": {
@@ -9536,7 +9565,7 @@
 "_sf5_yd_kurum": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_sf_afet": {
@@ -9572,7 +9601,7 @@
 "_sf_bg_rol_gorev_5": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_sf_budget": {
@@ -9716,7 +9745,7 @@
 "_sf_evimiz_onc": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_sf_grup": {
@@ -9830,7 +9859,7 @@
 "_sf_rol": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_sf_rol_onc": {
@@ -9854,7 +9883,7 @@
 "_sf_ss_fark": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_sf_ss_ihtiyac_bar": {
@@ -10004,7 +10033,7 @@
 "_sf_tk_eski_yeni_5": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_sf_tk_urun_katki": {
@@ -10070,7 +10099,7 @@
 "_sf_yn_butce": {
 "bad": 1,
 "fig": 0,
-"ok": 3,
+"ok": 5,
 "unv": 0
 },
 "_sf_yn_ekran": {
@@ -10100,7 +10129,7 @@
 "_sf_yn_oy": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_sf_yn_r_afet": {
@@ -10278,7 +10307,7 @@
 "unv": 0
 },
 "_tf_at_bayram": {
-"bad": 2,
+"bad": 4,
 "fig": 0,
 "ok": 2,
 "unv": 0
@@ -10412,7 +10441,7 @@
 "_tf_dk_kermes": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_tf_dk_kitap": {
@@ -10424,7 +10453,7 @@
 "_tf_dk_menu": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_tf_dk_program": {
@@ -10442,7 +10471,7 @@
 "_tf_dk_tarif": {
 "bad": 0,
 "fig": 1,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_tf_dk_tarife": {
@@ -10502,7 +10531,7 @@
 "_tf_gelenek_onc": {
 "bad": 0,
 "fig": 0,
-"ok": 2,
+"ok": 4,
 "unv": 0
 },
 "_tf_gn_atasozu": {
@@ -11138,6 +11167,14 @@
 "ok": 227,
 "t": "2026-12-27",
 "unv": 0
+},
+{
+"anahtar": true,
+"bad": 17,
+"n": 240,
+"ok": 223,
+"t": "2026-12-28",
+"unv": 0
 }
 ],
 "karantina": {
@@ -11149,11 +11186,13 @@
 "_mf_ac_cift": "2026-12-05",
 "_mf_yn_aci_cift_roman": "2026-12-19",
 "_mf_yn_yuzde_roman": "2026-12-06",
+"_tf_at_bayram": "2026-12-28",
 "_tf_gn_halk_oyunu": "2026-12-12"
 },
 "ok": [
 "00093ae67949fc",
 "000edda3f0080e",
+"00105db5264e67",
 "001bea6fece584",
 "00475a635432ae",
 "004ea6c8fb73aa",
@@ -11185,6 +11224,7 @@
 "01323ac3f357cc",
 "013384f196b559",
 "014e48cf96f1e8",
+"018714d1569acf",
 "019264a119254c",
 "01a31e79c5b286",
 "01a4e1114ed7f6",
@@ -11200,6 +11240,7 @@
 "02018f2c6ae838",
 "0202ad426ebb92",
 "02101f5ab017ed",
+"0219744118c2ef",
 "0220f051050642",
 "023323ffed1f13",
 "0233febac38a6f",
@@ -11283,6 +11324,7 @@
 "05498690896467",
 "05567866f6b5dc",
 "0578a038aa85cd",
+"059e2473f8dd17",
 "059fd8a1c400e2",
 "05aeb2f46e0986",
 "05bc77c1e8e532",
@@ -11304,6 +11346,7 @@
 "06580c104e0c1a",
 "0667510b8450d9",
 "066de64d65d0a1",
+"066fa6e06e8ac8",
 "06967500c8cf3e",
 "069bc5b9b93ee8",
 "06b95e5fb2776f",
@@ -11330,6 +11373,7 @@
 "07ad1ed413ab9e",
 "07b56a48c14daa",
 "07ccf372e4a78d",
+"07cf4eeeb4b70c",
 "07d6a8c1a3956a",
 "07d6cdfe9758bc",
 "07d837b5f8cee3",
@@ -11343,6 +11387,7 @@
 "08275e2109c8f1",
 "082b0bda34db0a",
 "082c6a18d0c90c",
+"08442cf6d7d7ee",
 "084732f74de419",
 "0855bf3c4a614e",
 "085c536709a781",
@@ -11417,6 +11462,7 @@
 "0b4e6fa2f27471",
 "0b623d28a5babd",
 "0b62da56f7f17d",
+"0b68148ecbe3d0",
 "0b698ed2a43f13",
 "0b79745639687e",
 "0b7b07a3d1dac0",
@@ -11448,9 +11494,11 @@
 "0cce23f1de150c",
 "0cd97e35a29775",
 "0cdc3df34f26c3",
+"0ce4d42969f7f3",
 "0ce75d501c61a2",
 "0ce9ed0cce572e",
 "0cf9bf71c0b70b",
+"0d0c75b2f016bf",
 "0d1b36d7e6e6f5",
 "0d44c1add142d1",
 "0d4d447c9136f2",
@@ -11471,6 +11519,7 @@
 "0de12712a9ef22",
 "0df8836352d274",
 "0e07aacfb0663e",
+"0e09a0e5aaecc7",
 "0e178d7c97fff3",
 "0e17dd2da122d5",
 "0e1b5ac8719fe8",
@@ -11500,6 +11549,7 @@
 "0f8c8151e23bad",
 "0f9e27e9275b9b",
 "0fc01cb42f9104",
+"0fd8e8386f7187",
 "0fe7a50e96cc40",
 "0fec58a93ba55e",
 "0ff72c4f742c75",
@@ -11535,6 +11585,7 @@
 "113011c03fb29a",
 "113137691e1100",
 "113751dd00f776",
+"113d0af08e89bf",
 "114af02741afd6",
 "11634192db7d5b",
 "1165272cfb1232",
@@ -11580,10 +11631,12 @@
 "12d2e4005263a1",
 "12d7f5d318d734",
 "12d91ce698cc25",
+"12db0ab5cdcc93",
 "12e03d568466dd",
 "12e26875fa8030",
 "12f77496f4a84b",
 "1307fd6b092d37",
+"1308c130c1a665",
 "130d88ac736ea7",
 "1310676b49cfab",
 "131d92ad8e16c7",
@@ -11604,6 +11657,7 @@
 "13a7594791caa9",
 "13ac32200b7bce",
 "13b006f32b9bc9",
+"13d54964bbf46b",
 "13deedd984b24d",
 "13e2aff4ee6bd0",
 "13e9fbae52e9af",
@@ -11642,6 +11696,7 @@
 "157ad9773fc7d1",
 "157d414720a68f",
 "158cd47aa933e9",
+"1595774c890b9d",
 "159602a4813e82",
 "15add530795efa",
 "15b95fe181ceb8",
@@ -11660,6 +11715,7 @@
 "166cb4e51aa7fd",
 "166e5eff54016d",
 "1684f8d8dfcc53",
+"168b1367c717b4",
 "16b8607096dd46",
 "16bdff5ef95585",
 "16d1b1700f631a",
@@ -11710,6 +11766,7 @@
 "189762929d848d",
 "1897c941e06c77",
 "18b6ae7aaddaa4",
+"18bc1a77e02511",
 "18bdae7ab9ba38",
 "18ce809df1a0e2",
 "18d1e57861a62d",
@@ -11717,6 +11774,7 @@
 "18dbdb5bed9904",
 "18dcdb3f72165c",
 "18e2e333ce8181",
+"1917bddb1f6d2b",
 "1922ae6ab573b4",
 "192824d640942f",
 "1936a8eef02102",
@@ -11790,11 +11848,13 @@
 "1c8f3a83356cdc",
 "1c939c37c05148",
 "1c96822cbc7354",
+"1c9ca71223328a",
 "1ca64f0a5fc492",
 "1caf9ff5a3c528",
 "1cb27cbe5f7397",
 "1cb423f0352b19",
 "1cc16dbda9f1d0",
+"1cd28bd50cdbf6",
 "1cd74a5c74873a",
 "1cfe627dc8390b",
 "1d0a1eb9103510",
@@ -11849,6 +11909,7 @@
 "1f76daa530ad9f",
 "1f796f3f4ef0e3",
 "1f845ef44950d5",
+"1fa9147c1a96e0",
 "1fb11988dd8f57",
 "1fb7ec53e624fe",
 "1fb89b9452b8e0",
@@ -11895,6 +11956,7 @@
 "2191133c67a760",
 "2191702be0b69f",
 "219e4da6df7400",
+"219efd511d45c0",
 "21a565e3b5c3ce",
 "21aade6830e529",
 "21b31c711dbbd9",
@@ -11907,6 +11969,7 @@
 "22035866eee682",
 "2226746bb8687c",
 "22299874d5db6a",
+"2233bd4387be96",
 "2235ce60d55bc8",
 "224b53e5e9b7e5",
 "225d86f1d26557",
@@ -11926,6 +11989,7 @@
 "2327de39a11311",
 "2334393ae89bab",
 "23345a11374ec7",
+"233532bf4ffb2c",
 "233ab3c8ffc855",
 "2347ddf4543f3d",
 "234e549fd10879",
@@ -11962,7 +12026,12 @@
 "247a6193c5242a",
 "247d09218fe05d",
 "24815799dcc855",
+"24882f4cd1976f",
+"24908b1913484f",
+"2494e8d4263a21",
 "2499ed07ceda70",
+"24c268969956dc",
+"24ca67cb999fb0",
 "24d23f0d293c60",
 "24e3322bfe96db",
 "24e85be9fc36d8",
@@ -11975,6 +12044,7 @@
 "253c07c98bc93a",
 "253fea9297143c",
 "2542c3f40b5ce8",
+"25433539d53dea",
 "2546f243b2f409",
 "2550ca36e926eb",
 "255a9306246154",
@@ -12011,6 +12081,7 @@
 "26b7e080599913",
 "26c5bdc625e2ea",
 "26c8ea5880ca0b",
+"26d0eecf251acd",
 "26d272e5d4ddc8",
 "26d5974768715a",
 "26e354e25f7f1f",
@@ -12019,6 +12090,7 @@
 "27183d622a66e0",
 "271ec0142fee55",
 "2749da86a88116",
+"275bb62a18b874",
 "275d38e7770750",
 "27630719412114",
 "277d2b8bbb51a7",
@@ -12045,6 +12117,7 @@
 "282bf4c1143d09",
 "284579847a4aef",
 "284718aa6d3086",
+"284b36bf15141b",
 "2858f9e5db2f99",
 "285be25d1a3ab6",
 "2872be5122999f",
@@ -12080,6 +12153,7 @@
 "29a9c51e6787dc",
 "29ad4bb13b6e17",
 "29b3d3b613896f",
+"29b584f3edeff2",
 "29c48b6f5e60a3",
 "29ca6ca6a6c147",
 "29d64deb69219a",
@@ -12131,6 +12205,7 @@
 "2bd1de67e3a3ec",
 "2bd70fc1ef9663",
 "2be0c4a3ca0f71",
+"2be37a93d0fa40",
 "2be4d4ca152b69",
 "2be896b2f18340",
 "2beb65d292c543",
@@ -12161,6 +12236,7 @@
 "2cfbb77fea6242",
 "2d04f1ae49ec4f",
 "2d0a601e012f11",
+"2d14845f6fb851",
 "2d17282c8a8850",
 "2d1f9185ddf022",
 "2d2cca6d0b2fc4",
@@ -12175,8 +12251,10 @@
 "2d972a2faf2f5e",
 "2d9e07234b7638",
 "2db22d7b282598",
+"2db67cbfe9055b",
 "2dc2a0540133dc",
 "2dcab516e0d364",
+"2dcd04d1172656",
 "2ddd9b67ae3996",
 "2deb209d3c8da1",
 "2ded3a227b17ae",
@@ -12213,6 +12291,7 @@
 "2eea6adbb869b2",
 "2ef9bfa96cb5ca",
 "2efc760431276b",
+"2efece718039ab",
 "2f058f6d8c5297",
 "2f0ee89b3de4b7",
 "2f0fa3ed6f5046",
@@ -12225,6 +12304,7 @@
 "2f58c461e0b432",
 "2f7210bcaa0b50",
 "2f7e8063a7a11a",
+"2f8998513095ef",
 "2f8a25079119dc",
 "2f9b3fb226062a",
 "2f9d2692310c28",
@@ -12259,6 +12339,7 @@
 "313625dad27b14",
 "313cd1dacff0b7",
 "31427cd892e40d",
+"3159d659eeee0e",
 "31674c1358db52",
 "316c87f3f96de0",
 "317412cb0b9f0d",
@@ -12311,6 +12392,7 @@
 "336df4e01e1147",
 "337785317d0a09",
 "337d7ef39ba0d8",
+"3382ec4cd00f4b",
 "3385e04d2d4af0",
 "33914a4d7e6a3c",
 "33957b6731e605",
@@ -12394,6 +12476,7 @@
 "372553f1fb699e",
 "3732030c476b60",
 "3743e416851cfe",
+"374784b6fd57c9",
 "3753cbcba99b5b",
 "37569aa2ab8b45",
 "3757bac462146e",
@@ -12442,6 +12525,7 @@
 "38c5e389ad651f",
 "38d7bfce85fa8a",
 "38e1b5d0714dba",
+"38f769dbbbf5c9",
 "390ea2ee33bed7",
 "3910622db0c541",
 "3921cc720d1c93",
@@ -12457,6 +12541,7 @@
 "3998bb1d0ff505",
 "399b486471e1be",
 "399ccd6ab01904",
+"39a927570e3ba3",
 "39b9d5d5edb9cf",
 "39d900de95e1df",
 "39f695bee18df2",
@@ -12507,15 +12592,18 @@
 "3c21294329de3e",
 "3c2d8ab91ce6ac",
 "3c3b7b68873cbc",
+"3c509cb5883a04",
 "3c5232f10b03b9",
 "3c7756556d5eca",
 "3c7db719271072",
 "3c7dc923bf808a",
+"3c848b7cb12307",
 "3c8b90ef18e003",
 "3c9b6a0694b3ea",
 "3ca2ff4ebf8df8",
 "3ca9cdcf86b779",
 "3cb012b4fe2344",
+"3cb1277256c375",
 "3cb34ecb600839",
 "3cb3867b97abd2",
 "3cb94173e464d0",
@@ -12536,6 +12624,7 @@
 "3d79a0351178f4",
 "3d79aaf7788b1c",
 "3d7ce624d3dd02",
+"3d8b1d60ccf832",
 "3d8da678d2b35f",
 "3dae04820daf5d",
 "3ddaa6d1e8f154",
@@ -12564,6 +12653,7 @@
 "3f0e6df6d5bc42",
 "3f1005ac0a321e",
 "3f17da5b71034b",
+"3f1f8eefd5dff7",
 "3f32d2422793c4",
 "3f3c3cc4ed2534",
 "3f4c12d8c928ae",
@@ -12679,6 +12769,7 @@
 "43c9544dc36c62",
 "43e262b4dad092",
 "43ecf9c0fecb58",
+"43f548c4c6de02",
 "43f6c02a562d4a",
 "43febec3d614b8",
 "4404572569a94d",
@@ -12813,6 +12904,7 @@
 "48f5ec24aae762",
 "4901de8b969142",
 "490f5b1bdd8298",
+"49152978183b7e",
 "49262377a30f48",
 "4939f2b73d5857",
 "493d8c87df16d6",
@@ -12837,11 +12929,14 @@
 "4a1c69b191dec4",
 "4a2a30791fd3c6",
 "4a32f1e8750f16",
+"4a338848aafe7e",
+"4a42effd5a79ae",
 "4a52809036a371",
 "4a55c2a8a07527",
 "4a62dbd92bf12c",
 "4a66202f617886",
 "4a6716bbcaecd0",
+"4a6c049932d5ea",
 "4a933b67cae33a",
 "4a9f68f15344af",
 "4ab17be5bcf858",
@@ -12874,10 +12969,12 @@
 "4c29cc7477bd8a",
 "4c2b65e5884eca",
 "4c2e2040712273",
+"4c57060cbc027e",
 "4c57ba85de9df9",
 "4c690277d88785",
 "4c6ddbdc47092d",
 "4c74867f5bdcea",
+"4c7f632ec21150",
 "4c863b3b984bbb",
 "4ca85ccae8e277",
 "4caadff44f8d7d",
@@ -12886,7 +12983,9 @@
 "4cb0cf015213b9",
 "4cb26170eee469",
 "4cbfa2651da1c9",
+"4ccae7c133fc82",
 "4cce8ede1ee943",
+"4cdb31c8191c66",
 "4cdf9abcdb356c",
 "4cdff965d0fe54",
 "4cfd9c8781d933",
@@ -12914,14 +13013,17 @@
 "4de1d454ae0b9f",
 "4e05585f981bb8",
 "4e06603edc565e",
+"4e086eb787a60d",
 "4e090d1004e5aa",
 "4e14c5c9678c3d",
 "4e276068f55a7d",
 "4e28ecbae3ab55",
 "4e29afe96090c3",
+"4e2b9006e18320",
 "4e32a2e7cb552b",
 "4e371d9923258f",
 "4e4264371d972e",
+"4e5111f78339fd",
 "4e7a55b7dab2a2",
 "4e843b9bf2d036",
 "4e92daa1ef553c",
@@ -12934,6 +13036,7 @@
 "4eb3e9a87f754b",
 "4ef1bf85de9a0e",
 "4efe0ad5158df9",
+"4f1a7ffceb458b",
 "4f1f9c0ca2de9f",
 "4f219fd9bd7333",
 "4f3fd82529bc96",
@@ -12951,6 +13054,7 @@
 "4fb68dc1472c72",
 "4fbed437ac7a94",
 "4fc90b7f368f86",
+"4fd056feff8e61",
 "4fe7405fd11199",
 "4fefe17838c69e",
 "500e2b21bd283f",
@@ -13025,6 +13129,7 @@
 "53413eb91fbba8",
 "53442be64958f7",
 "535488735df12b",
+"53838d30bc61a9",
 "53877cea3b6264",
 "539816c222a2a5",
 "53adb6bd44793d",
@@ -13053,6 +13158,7 @@
 "54df28449c14b8",
 "54eeac3f6a3a24",
 "54f2b1f01b5fc1",
+"55030526d6dfa7",
 "55043d50fda400",
 "55117ba8e72c11",
 "5512d0f7f38946",
@@ -13064,16 +13170,19 @@
 "5547f41059e9df",
 "554f84479f0aee",
 "555190bf69aaa2",
+"5551c380cdd722",
 "555a6facf85b34",
 "557ccb176e63a3",
 "55841c57f73f9b",
 "5585aebed3bc67",
 "5591bc83c73819",
 "55a9ab3b8ca23d",
+"55b2781705eb06",
 "55dde08cd864b0",
 "55e9239bcca684",
 "55f3d9d696e391",
 "56077a732b2854",
+"560b07a3d44010",
 "560d569e19c349",
 "560fd6cad22603",
 "562f270a02e7dd",
@@ -13171,6 +13280,7 @@
 "5a4974d4fa539a",
 "5a535c56a51af7",
 "5a5694fa5f3e7b",
+"5a6ae34a9b215d",
 "5a7c0a694c4223",
 "5a9c7369ff283b",
 "5a9e9d05f4e0a0",
@@ -13314,6 +13424,7 @@
 "6071c91e7a3c08",
 "6089e62ad44624",
 "60a80cd168d0dc",
+"60a9f5ca7df634",
 "60aa0b90fbeb25",
 "60c3a693dcf5fc",
 "60d0cc1e72bb8d",
@@ -13329,6 +13440,7 @@
 "610354e8928e24",
 "610ae6b0e29706",
 "610b4c375b44ea",
+"610cbdf2e7a4bc",
 "6110521914507f",
 "6110724392abaf",
 "611ae2bdde00c6",
@@ -13355,6 +13467,7 @@
 "61f664f3b69a95",
 "61f7e950552843",
 "61fff764d2b090",
+"620a92037c6a94",
 "6211ba7df3bdb9",
 "62131abbd52ed9",
 "621b05abd5f704",
@@ -13372,6 +13485,7 @@
 "629d1c24454362",
 "62a6a6b454ee59",
 "62a9694b617750",
+"62ab1b08861993",
 "62bf894bab9e09",
 "62e8fb6f66bc53",
 "62ef111d9b13de",
@@ -13379,12 +13493,14 @@
 "62f4374ac2c820",
 "62f601849bb02f",
 "631da401b808a1",
+"6322b6f8a416de",
 "63235d4b4b5a74",
 "63356ec8f2a28b",
 "6342d4abbb878c",
 "6348415d7ca884",
 "634dd828db13a7",
 "635ce20ba13568",
+"637d7d919446a4",
 "637ff8b15dc242",
 "638a9de98a8611",
 "638ada3c5774c4",
@@ -13398,12 +13514,14 @@
 "63c7cd759e208a",
 "63cb9e2e7b1862",
 "63d26680315e72",
+"63de68ad1717b6",
 "63e8dcd47365b2",
 "63ea87da1baa5d",
 "63f002c23f6969",
 "63f622486b6477",
 "63f98b23617aea",
 "63faf8c144dc9d",
+"640739e4ea38b8",
 "64092e31791097",
 "64140c02696047",
 "64199b2be5ffa7",
@@ -13432,12 +13550,14 @@
 "65681c3fdecc2b",
 "657d52cc3a1b36",
 "658e97f0d8660f",
+"659660ad854974",
 "659fc8f7e3e72a",
 "65c67eca10cdfd",
 "65c97c56623eff",
 "65d9be8d08ef16",
 "65db35cadcd8e3",
 "65df1bedeb4d2c",
+"65ed39a701f0c6",
 "6600d96f2771af",
 "6612913a75b9b1",
 "663c38db216406",
@@ -13485,6 +13605,7 @@
 "67f40089fbdb57",
 "68054b06ca8994",
 "681026e51d2a35",
+"681a708751d3c0",
 "6821afe8ffdf4d",
 "68223144007e89",
 "68283848c901b1",
@@ -13614,12 +13735,15 @@
 "6db457cd18de04",
 "6dbaa4b73ea141",
 "6dbdc552531b5b",
+"6dbf4363641a2e",
 "6dd207c770acd5",
+"6de0ac3ca257ab",
 "6df3320c47cb7a",
 "6dfa53732ce192",
 "6dfe0b5cea02a0",
 "6e0e8171da4cf2",
 "6e335210528e00",
+"6e33bad14e67ae",
 "6e398fa28fa848",
 "6e4a32e868ce55",
 "6e5422c5fcf157",
@@ -13646,6 +13770,7 @@
 "6f827afb9c7eda",
 "6f85de39a3befb",
 "6f8b5eaa425fdf",
+"6f8f527778cc09",
 "6f9ee10d4fe8de",
 "6fba70d49cebb2",
 "6fbb79ea42374f",
@@ -13658,6 +13783,7 @@
 "6fd68fb9740c57",
 "6fdb47fb380e94",
 "6fe2e1d0c853e4",
+"6ff55e581a7680",
 "7003a77d727c95",
 "7037918115b715",
 "7041c649996a28",
@@ -13693,6 +13819,7 @@
 "71c82244c87357",
 "71cf9a792d27b3",
 "71e60aab128abe",
+"71f8b5e76e3151",
 "71fe2421d4a088",
 "72050343ef6918",
 "72057f79dfad61",
@@ -13717,6 +13844,7 @@
 "7328f7c8912b77",
 "732b5995f3e701",
 "733850b20ee198",
+"733c9694cd2252",
 "734c45130cf6cd",
 "7354ba9bc1ca5f",
 "7356fa9c6033f6",
@@ -13737,6 +13865,7 @@
 "73f64d44cf2b06",
 "741a932db7018b",
 "742ffa4d32e944",
+"7435a9ad149552",
 "744a2292061a3c",
 "744b47523d84aa",
 "745520212609d6",
@@ -13813,9 +13942,11 @@
 "77670bb1eef52d",
 "7767b5d2172e63",
 "77800f6cd806de",
+"7780751565a271",
 "778809f2776f47",
 "778a87294ff36c",
 "778fd63bd67cbf",
+"77aa1683ae48a1",
 "77aa6edc881e2d",
 "77bbbbd9367da7",
 "77bbda1a5b59fc",
@@ -13831,6 +13962,7 @@
 "783f5996433667",
 "7841c5ea11c1b5",
 "78440607202ba5",
+"784fdea1a8d0af",
 "785b48020d3a03",
 "78629d9e1af835",
 "786e4277b6269b",
@@ -13854,6 +13986,7 @@
 "7964e10cf79027",
 "7970e2a3c54ca1",
 "79744bfed9153e",
+"799253d7cd8f88",
 "79ad2d29e15f17",
 "79b55400795a5c",
 "79bf1c81163ad3",
@@ -13889,6 +14022,7 @@
 "7b17de0ca1998c",
 "7b1d82d2497afb",
 "7b354cc8f8e25b",
+"7b3a55e1892c75",
 "7b443f64192bbe",
 "7b5170d0fae2ca",
 "7b55d061dc7770",
@@ -13898,8 +14032,10 @@
 "7b7cc494d01458",
 "7b7ff026788c61",
 "7b9a0c7ee372ee",
+"7bc013cba7f29f",
 "7bc071c32696a9",
 "7bc81c23fbb917",
+"7bdb0e3cb677cc",
 "7beb1e1cfee44e",
 "7bff9b02a4d2c6",
 "7c17a7c4bb1e4b",
@@ -13946,13 +14082,17 @@
 "7dff1493632180",
 "7e0e70b164ee69",
 "7e138f58dc878c",
+"7e20125d24c59a",
 "7e2c8f83227e06",
 "7e2ec3af2d59ab",
 "7e3231f8c2ef36",
 "7e3af7610cd9ce",
 "7e51a085319408",
 "7e6b41bb80469e",
+"7e76a5428b2fc9",
+"7e80922665dc6a",
 "7e8213a1fb2843",
+"7e9ee13ae35b3d",
 "7ea0d43b6356f7",
 "7ea3b17c1ea0dd",
 "7eb2b4b68c390b",
@@ -13961,7 +14101,9 @@
 "7eda5e1e25bac8",
 "7eee1a7e81c936",
 "7ef1ac6c51176e",
+"7ef333a4dfb60e",
 "7efbdcb129e005",
+"7efd3b86ee11f6",
 "7eff4a5e7ae577",
 "7f3dcd35e7a7da",
 "7f461ed9b8aba8",
@@ -14028,15 +14170,18 @@
 "82128269a45e5c",
 "821428184b707d",
 "821afc5d9c50da",
+"8232fb026cf03b",
 "82492a002622d6",
 "824a7812e97d15",
 "82678cc91f5b03",
 "826b484251426c",
+"826cbcdc3e945a",
 "826e0921859acd",
 "8283ab6d2c4f99",
 "828fa99c1c2910",
 "8294f4a8046794",
 "82b5b96f8ead9d",
+"82b82c587c8f42",
 "82c18abf2ce254",
 "82c3dd7f8613b6",
 "82d6d02a058a7c",
@@ -14084,6 +14229,7 @@
 "8522e06f851f4e",
 "85293eed34d64b",
 "8548ab9794bf8d",
+"854b425a824fce",
 "8558e8420c66ec",
 "8560c35ec97629",
 "8575514788843e",
@@ -14109,12 +14255,16 @@
 "86243bfd579cd3",
 "86299086c3610c",
 "8635fc580ad3bd",
+"86363dcdc7a101",
+"8636a9602a46e2",
+"863aed2b3a12a4",
 "864a171e48d8fd",
 "864d11ef3c1ed7",
 "865c6e251c8f60",
 "8663d8ebe51b95",
 "866ed4fcd8723f",
 "8670526f59e73a",
+"86853197e8d5c6",
 "8695e3f79af0e7",
 "869c7f2ea52bf0",
 "86bcbf2b31460c",
@@ -14135,10 +14285,12 @@
 "874f4cc506eeac",
 "875ff40b89116b",
 "87637a2ece8ada",
+"876b5e6febbc67",
 "8776c99bd6b4b6",
 "877c534bbe55d5",
 "8783b043e71c64",
 "879aae140cceeb",
+"87aa1f8543333d",
 "87aa79ea629ed0",
 "87bc63cad093ef",
 "87bea332a8cb2d",
@@ -14150,6 +14302,7 @@
 "87efbb9984b252",
 "87fcdcf3fc341c",
 "87fe71f195ca9b",
+"880bc8f4b97210",
 "8816f2b1076ed1",
 "882c2865427562",
 "882cfa9446256a",
@@ -14213,9 +14366,11 @@
 "8a9f741b8c64e0",
 "8aa3892af660dd",
 "8aa38d4592246d",
+"8aabbb19deada2",
 "8ab38a2ddca785",
 "8ab65bf010d7b2",
 "8ab915d4ea1356",
+"8abc23a55f0da3",
 "8ac5875a917417",
 "8acba215c05b10",
 "8acbf1a7f907d1",
@@ -14255,6 +14410,7 @@
 "8c22b6160b057b",
 "8c37f67aab6a16",
 "8c51404bfc03ca",
+"8c5cc4548ca759",
 "8c62b02c53ede5",
 "8c6b8523dd4e2c",
 "8c6d2a4a995805",
@@ -14265,6 +14421,7 @@
 "8cb789f4a183af",
 "8cd740cb45e50b",
 "8cda490541815f",
+"8cdb90611cd4bc",
 "8cdc5fbe888365",
 "8cee2b4aad2f94",
 "8cf9fcb9025cda",
@@ -14303,6 +14460,7 @@
 "8e183dc01de603",
 "8e246247f7b7f0",
 "8e54f4bbd2d880",
+"8e5b8a2cf31215",
 "8e7ad1bb494d9c",
 "8e7b0140c905a6",
 "8e88a57a02efa6",
@@ -14339,6 +14497,7 @@
 "8ff1a71b317a09",
 "8ff2052f3081e9",
 "8ff89c04f07440",
+"902d316cc13517",
 "90301da028e8e7",
 "903b5481387bc8",
 "90430298fbd31a",
@@ -14400,6 +14559,7 @@
 "9292765e4973a6",
 "929ed0a982de23",
 "92a312b94f6283",
+"92b7a063356e1e",
 "92c74e2a20b210",
 "92e3cccb0a5bf2",
 "92e6facca88e18",
@@ -14407,6 +14567,7 @@
 "93030493895edf",
 "930a245c4be76f",
 "930fc6fa01394d",
+"93132dfa51a9c2",
 "931354af19b94a",
 "93353d43c3cce4",
 "9347f5f05726af",
@@ -14417,18 +14578,22 @@
 "9372e3754968d4",
 "9376e00d4a7afc",
 "937a842acca36c",
+"937d2a378e9c52",
 "9387ef942017dd",
 "938db6cfd9df9a",
+"939714999cbc88",
 "93a6314ad5caf7",
 "93a8c6339002e5",
 "93aa9ae5ac0386",
 "93ac140441710d",
+"93c7f3db547d22",
 "93d1677ceeb303",
 "93e93f2d10a21f",
 "93f5ed064d74a9",
 "93fa57e531e545",
 "93fc5ba91759fb",
 "93fda5a9c64a51",
+"941410513e6ba1",
 "9423e55ae1dd0a",
 "943e0ebf16d491",
 "9441e9b108bf34",
@@ -14436,11 +14601,13 @@
 "946bf4b146dd51",
 "94827a9d926075",
 "9485928aa02fa8",
+"948ee3bb35db13",
 "949a49b62248fc",
 "94a2d45a832c46",
 "94ae65bc9ad8f1",
 "94ae7a527df2d3",
 "94b7629c49e719",
+"94bbfa1db28133",
 "94c2a2098da3c4",
 "94c646628d0878",
 "94dfe8fea490a0",
@@ -14482,6 +14649,8 @@
 "9652d0ce8176e5",
 "96578a160bc9a8",
 "965c2009746310",
+"965ef53b2e1c40",
+"966e452c1a30ca",
 "967077481c9d9d",
 "96780ee7da87aa",
 "96861fc76a4923",
@@ -14499,6 +14668,7 @@
 "97055e06d4d964",
 "9709ae9e0a33f7",
 "9710d92eef8fad",
+"97155df1fe619b",
 "971ce9418cda4e",
 "972d08be79c615",
 "9732abfacfdf55",
@@ -14534,10 +14704,12 @@
 "987a2294a388db",
 "987fae341d78bd",
 "988284b1f1b60d",
+"988807384a02ec",
 "9888c8c7e60b7a",
 "98897647abe2ba",
 "9899fe6a9cab87",
 "98a4816ac56175",
+"98bd235220e2b5",
 "98c8852d84a2c8",
 "98d6a6386b8878",
 "98f07addbd4954",
@@ -14585,6 +14757,7 @@
 "9ad7dc827ad761",
 "9adf04be2d7fdc",
 "9afe17ab41e7a8",
+"9b189a6885c939",
 "9b1e6d9ee7f411",
 "9b4285e422b064",
 "9b5ad7809a30a0",
@@ -14592,6 +14765,7 @@
 "9b87865c220848",
 "9b8eb5faf9e2d2",
 "9b915488cf22df",
+"9b9cac00a28d54",
 "9babb87675d61b",
 "9baee0aa37d8a8",
 "9bb53a822498ec",
@@ -14635,6 +14809,7 @@
 "9d6388d58f3bc8",
 "9d7689e840e57d",
 "9d7e32c1c078e0",
+"9d8be5b953c8cf",
 "9d9af8b4c703c5",
 "9d9d00f9db1a77",
 "9da31cc7f48139",
@@ -14644,8 +14819,11 @@
 "9dcf59f603eb41",
 "9e216911fa8642",
 "9e394eb0011081",
+"9e4367881362c9",
 "9e44cc2befbc1a",
+"9e4987da839b75",
 "9e4d5172abbec6",
+"9e567946e44e29",
 "9e718f5124af08",
 "9e7d18d2469ac9",
 "9e826e218eec07",
@@ -14692,7 +14870,9 @@
 "a0768b1371e13f",
 "a0859ffb306fd6",
 "a099e2007975a7",
+"a09ccd4597b666",
 "a0ef86fc97adca",
+"a10700c31fa157",
 "a107d423dee1d4",
 "a1107f211ef0bc",
 "a1138d8918aa94",
@@ -14796,6 +14976,7 @@
 "a5a0e1eaad5b31",
 "a5bf77acdac241",
 "a5c0c57498d9a5",
+"a5c39e61d0b928",
 "a5dbf1d60cded0",
 "a5ef479d32487a",
 "a5fc4bceb64973",
@@ -14804,6 +14985,7 @@
 "a621ebc788fda2",
 "a621fe2acd5da6",
 "a6260a77e64738",
+"a62aafc6085ab0",
 "a63424cbf06b01",
 "a664e17b82b5f8",
 "a66980c1c1d85e",
@@ -14818,6 +15000,7 @@
 "a6d6849732e5f5",
 "a6f137d7e0ea9f",
 "a725e13698826c",
+"a72b06b89fef0a",
 "a7466e61d6b76f",
 "a754f738ffd1d3",
 "a75e48e736bad3",
@@ -14830,18 +15013,21 @@
 "a79f2b3db39174",
 "a7c6b2d4db561f",
 "a7d2dd04075077",
+"a7d3752a6d6575",
 "a80108d79b0d6e",
 "a8104e64af57e8",
 "a8191485c0b1a9",
 "a81c394608f58d",
 "a8231e47b50d0e",
 "a82e4e9d332924",
+"a8329bdca2596f",
 "a8476b84e6f796",
 "a84a77e317a4a6",
 "a863b7c90fd32f",
 "a86e8803eab51e",
 "a8780e97044f3d",
 "a87a14d334dabc",
+"a87a1eb3d5d1d3",
 "a889ef24aa0220",
 "a88a807718eebf",
 "a88bf66999c8a6",
@@ -14875,11 +15061,14 @@
 "aa009a37091845",
 "aa16f88df8f830",
 "aa2c2e021c8539",
+"aa3151918acbba",
 "aa31ade54d4bde",
 "aa445e068c0048",
+"aa44803aa53a2b",
 "aa4779ce3d56ad",
 "aa51120134a33d",
 "aa575855c9a2bc",
+"aa680e7fdc0e07",
 "aa72bb4d4971b5",
 "aa78e196fbdc32",
 "aa7ca42fe68b7b",
@@ -14922,6 +15111,7 @@
 "ac774c93252298",
 "ac85eee42d4500",
 "ac9feb76339f6c",
+"acb74425253c1b",
 "acc6cb800f10ee",
 "acc793f091fe83",
 "acce7e65263329",
@@ -14959,6 +15149,7 @@
 "ae5e711a07f933",
 "ae699169a6dac7",
 "ae6dc9e74908a9",
+"ae711745ee4148",
 "ae7ca71b4fb305",
 "ae7cc3121d105a",
 "ae7fd31b6595d3",
@@ -15042,10 +15233,12 @@
 "b14cab4e9f814b",
 "b1573bb0693695",
 "b15a6073b07ff0",
+"b1669cc630a253",
 "b169fe8294f784",
 "b171fa82914b08",
 "b1811d0a9323ee",
 "b18f5df354da2b",
+"b194149de5c1a8",
 "b19f4393d1f1ce",
 "b1a68bd974065c",
 "b1b2a524d4fdda",
@@ -15110,6 +15303,7 @@
 "b4b0377093d75b",
 "b4c810e34afeda",
 "b4d98331a75935",
+"b4e660332cf9d5",
 "b4f1557812a2eb",
 "b50675d4f18eae",
 "b512ac459283a5",
@@ -15121,11 +15315,13 @@
 "b552772c3b3931",
 "b55cbd1459adcf",
 "b57582070e7eac",
+"b57bdf4b25fc48",
 "b588b8550ede27",
 "b58c40a476f99c",
 "b597de6f96ed6c",
 "b59e153f181598",
 "b5a97af9a0761f",
+"b5aacc500ea3b7",
 "b5b7a9cf13be6d",
 "b5bbc05be778b7",
 "b5c2513cf44e95",
@@ -15151,7 +15347,9 @@
 "b71bf183304411",
 "b7293ee51728c6",
 "b72c7475535b7b",
+"b73eb0abb811fb",
 "b74704f2eed61b",
+"b7492253f20906",
 "b758538f4cdf8e",
 "b75db69f1ebebd",
 "b76043145f0aff",
@@ -15198,6 +15396,7 @@
 "b962e4e10a557f",
 "b967d2035ad150",
 "b9828420c5cca2",
+"b985be72baf7cf",
 "b9863cac9f7c10",
 "b9a140be2d830a",
 "b9b0015a86325e",
@@ -15221,6 +15420,7 @@
 "ba72a93b58c59a",
 "ba7c86138c5849",
 "ba871a3ca3522e",
+"ba8923ac231332",
 "ba8c53278abc52",
 "ba8ebde3918ba9",
 "ba916d234152ea",
@@ -15264,6 +15464,7 @@
 "bc2d53fe508d15",
 "bc2d7e3242e4c1",
 "bc2fa2c1aad0f2",
+"bc3cc1bbcbdae9",
 "bc5034ed3f5b70",
 "bc51cb3a5d84af",
 "bc5a00fc701a67",
@@ -15274,6 +15475,7 @@
 "bc7ea0fad5f14f",
 "bc85fc742106ac",
 "bc8fd66a855bc2",
+"bc9b03846815c5",
 "bcb8fe33736616",
 "bcbe785513634d",
 "bcc5384a170b39",
@@ -15303,6 +15505,7 @@
 "be730ee5f7b4af",
 "be74b96b347ef6",
 "be7a581dbda2af",
+"be825940a59957",
 "be848fd8b4c5ab",
 "be9e35537aeb6b",
 "bea11c706745c9",
@@ -15403,6 +15606,7 @@
 "c29b133f1d3163",
 "c29c544723014f",
 "c2a5ad8527dab8",
+"c2a60b0879d0f0",
 "c2a61897366ade",
 "c2b21ff0ec35c1",
 "c2b934da93518a",
@@ -15454,6 +15658,7 @@
 "c4db9210a5ada6",
 "c4ea987d6e5577",
 "c4efb9e8b8b234",
+"c4fb3efce792ae",
 "c503f035339266",
 "c50bcc83760c39",
 "c513f0730221de",
@@ -15473,6 +15678,7 @@
 "c5b40ec96559ec",
 "c5c8a4a6c46254",
 "c5e68292d9b67b",
+"c5fdd60c6e737e",
 "c60e20ae86e39e",
 "c60e56724fc84f",
 "c61a113d7e4314",
@@ -15494,6 +15700,7 @@
 "c6bcd719e09c85",
 "c6d596b7390775",
 "c6e7faea874b8e",
+"c6f5b5fb730eaf",
 "c6f76d15e8977a",
 "c702618db8adec",
 "c702b023e6bda1",
@@ -15512,6 +15719,7 @@
 "c79e75f6e87e88",
 "c7a4c5daf18563",
 "c7b5719c9b194d",
+"c7bbbab57605af",
 "c7d6bf0cd7b758",
 "c7e92bd8de580d",
 "c7eb3f6e8fe5de",
@@ -15541,12 +15749,14 @@
 "c8d454096306b7",
 "c8dc7a11076ae9",
 "c8df9f0cee673a",
+"c8e5f176d49ef1",
 "c8e86d15cb3c50",
 "c8fb276d912091",
 "c9115baefbf422",
 "c93135dd28871e",
 "c93c3a51d4719a",
 "c9467ddf03de13",
+"c95a758afd7f37",
 "c9625433030fa2",
 "c965e5701fd705",
 "c971421a5f9e52",
@@ -15559,8 +15769,10 @@
 "c991c280c03b5f",
 "c9a0868921a61a",
 "c9c02d6c0f480d",
+"c9d2bc2860ec8c",
 "c9db2bf570d037",
 "c9df3423d5f47c",
+"c9df7aee6776e1",
 "c9e4c991c3f0f1",
 "c9f01736884cf3",
 "c9fa78c5bb8bea",
@@ -15578,6 +15790,7 @@
 "ca707b15740ed5",
 "ca7e6ca98661c4",
 "ca8f3f1e74d317",
+"ca9b33b594e2e7",
 "ca9c85354a0260",
 "ca9fcad5d0cb3d",
 "caa4e2d7aedaab",
@@ -15596,6 +15809,7 @@
 "cb2e2d97c8fa78",
 "cb3b956b7bded0",
 "cb3dbd5a30377c",
+"cb60747c0d4ef3",
 "cb76970d5011f1",
 "cb7e40e400c61b",
 "cb8be17d3bb241",
@@ -15635,6 +15849,7 @@
 "cd2b1f8a760966",
 "cd347484d6bcd1",
 "cd351fce16515c",
+"cd478bf543cb87",
 "cd492554305014",
 "cd4f7c9580b3e0",
 "cd52fe1d77f2f8",
@@ -15662,6 +15877,8 @@
 "ce0b2a389456f2",
 "ce21e51482084d",
 "ce2524cf0542b7",
+"ce25903dcfc445",
+"ce2fdce2f73b5d",
 "ce35365f01d64e",
 "ce40f315d35b66",
 "ce425a02d96e8a",
@@ -15672,6 +15889,7 @@
 "ce76c475a72a90",
 "ce79af16696d57",
 "ce7db16aa5e8b4",
+"ce88c85b8605a3",
 "ce8cabefd41627",
 "ce9041735ae631",
 "ce916bce334749",
@@ -15760,6 +15978,7 @@
 "d27f626fcc8d07",
 "d2821eadb960d8",
 "d282397b8c0606",
+"d297f364c7ce97",
 "d29c49971b9b57",
 "d2a52139a054e3",
 "d2b2385f35d48e",
@@ -15772,6 +15991,7 @@
 "d2fc3f632f1e94",
 "d31122dd95b61e",
 "d318d2b08ec8e2",
+"d330cd4634e33d",
 "d33ecd7c304377",
 "d34051e400bee1",
 "d3406e1dcf7e55",
@@ -15818,6 +16038,7 @@
 "d59546dc6db66b",
 "d5abf17e35f71b",
 "d5b423a19eff95",
+"d5b59599535637",
 "d5ba5e849fa682",
 "d5c1f30190aa70",
 "d5cfb48077dd5e",
@@ -15843,9 +16064,11 @@
 "d67a6ab5a87b9c",
 "d67cfda8a282ed",
 "d6817cccc534c5",
+"d6818c2c24e2cf",
 "d683e95539c850",
 "d68e61dd81bcbd",
 "d69bc9cc0ab409",
+"d6a7ecaeba12f5",
 "d6b5106f3a4d27",
 "d6bcb6a0c5ecb5",
 "d6bd7f256c63a3",
@@ -15854,11 +16077,13 @@
 "d6f70116442128",
 "d705e843e73a00",
 "d7067b5b74c8dc",
+"d70b4e63ac5493",
 "d711e482d5b870",
 "d71d7b5b29794c",
 "d72e80daa70fe8",
 "d731ce50200778",
 "d735938767f66b",
+"d736994eb655df",
 "d7416757579aa4",
 "d758d93dad4c1e",
 "d762c08646125b",
@@ -15874,6 +16099,7 @@
 "d7ed2f97b5675f",
 "d7f69d8a6ff7b6",
 "d80485e22c74e0",
+"d804db535bd9a1",
 "d80e838ed411a9",
 "d829f86d081ab5",
 "d835ee2c53eecb",
@@ -15908,12 +16134,14 @@
 "d93b8ff7cbc52e",
 "d93bc28fcd9121",
 "d93bf662324524",
+"d93d8f7303a268",
 "d94882b3eadc11",
 "d949b2cd702bc7",
 "d959e66c52ef0a",
 "d96c5a32658810",
 "d96ed0cfa27cd2",
 "d97d6000098bf0",
+"d9869113779264",
 "d986b9be82245e",
 "d9bec3644db354",
 "d9c113d49e40e6",
@@ -15922,6 +16150,7 @@
 "d9d349d953aac1",
 "d9db9a6c68e590",
 "d9e352636a420b",
+"d9e993c5dba030",
 "d9ee7532cfd600",
 "d9f1cc8cc06d44",
 "da15586baaff07",
@@ -15933,6 +16162,7 @@
 "da47fcc7d2874c",
 "da485049a9d873",
 "da539ff8f1b1bd",
+"da57ed87547b9b",
 "da5d14bb1eda3d",
 "da6df3ae83e716",
 "da6f75108ecb7e",
@@ -15983,10 +16213,12 @@
 "dcb5ab47f3c69c",
 "dcba287840b21c",
 "dcbfa20b6eb7bc",
+"dcc67317006e43",
 "dccdfd302b5bfc",
 "dcdd3278d947e8",
 "dce88e0ef289e5",
 "dcf6f6b7876789",
+"dcfc558b941b2e",
 "dcfe9e79750210",
 "dd1041ca869a6b",
 "dd186737ad73f9",
@@ -15994,6 +16226,7 @@
 "dd47c7bb78a48d",
 "dd48d047b425ad",
 "dd49d111b9e127",
+"dd607bd1525d19",
 "dd615a28a79851",
 "dd64f336c258ef",
 "dd671dff00559a",
@@ -16165,8 +16398,10 @@
 "e4c3389c62e291",
 "e4c8491f69799a",
 "e4c9f8bb7d879a",
+"e4cc1772fb1b24",
 "e4d25113ef911d",
 "e4e290a13db774",
+"e4e7d4117e0d3a",
 "e4f95ab4014eb7",
 "e4fe6d2cca1f64",
 "e5042fe7d87b3a",
@@ -16207,6 +16442,7 @@
 "e6a52abe44ead7",
 "e6bacb2ed69dcf",
 "e6cb67bce6cee2",
+"e6e147e73932c6",
 "e6f546a73a08fa",
 "e6f59b4e727c87",
 "e70e6414f461df",
@@ -16242,6 +16478,7 @@
 "e856d02cf02522",
 "e85edd792b6e4e",
 "e86727795a4229",
+"e86db19b3566c0",
 "e87e05430bf9ac",
 "e88ddf8fe41901",
 "e89a93cd4be5fa",
@@ -16265,6 +16502,7 @@
 "e9364997fa1d9d",
 "e9376f51776712",
 "e93db909ea17f4",
+"e94bbec0a17644",
 "e95c595aa0cc01",
 "e973172b6aef11",
 "e9732577b17975",
@@ -16275,11 +16513,13 @@
 "e9a14a21ee2c14",
 "e9a17a03b2b666",
 "e9b34f9857fe51",
+"e9b6a01bfd4d9c",
 "e9bd5c6137b62e",
 "e9bddd720a870a",
 "e9c17e1e7859a9",
 "e9d26d49a012f0",
 "e9df7742ecb67f",
+"e9f1be708dc133",
 "e9fb109fdf5fc6",
 "ea0e2bd474d6ed",
 "ea15d66e770945",
@@ -16303,6 +16543,7 @@
 "eaf963f6228527",
 "eafa5a86b534b9",
 "eafa7dd2278dff",
+"eb0872014ad16a",
 "eb0b5334caa07f",
 "eb0fd7ba6e85da",
 "eb14521c514a75",
@@ -16318,6 +16559,8 @@
 "eb485ea3235367",
 "eb4d63901d37f8",
 "eb5658bd178c8b",
+"eb57a96aa5c458",
+"eb659ffdc6b1d0",
 "eb6b1ba43b31b9",
 "eb7af2431f61a5",
 "eb9fe8e0be3d8a",
@@ -16378,6 +16621,7 @@
 "edbcdce596aa92",
 "edf26824b4495a",
 "edff583ab48506",
+"ee02bc90a0c7ef",
 "ee235e09b821db",
 "ee2c331a85e093",
 "ee328b8e402ce3",
@@ -16419,6 +16663,7 @@
 "ef51b8b76a81df",
 "ef73495a2d0fdb",
 "ef91263154d8ec",
+"ef9ddadfc2a2bd",
 "efb8bf52292710",
 "efccefcb7fd957",
 "efdb2e87aad43a",
@@ -16439,6 +16684,7 @@
 "f0b830878d6509",
 "f0bb6afc26142d",
 "f0bf0dce667ebd",
+"f0c981616b1437",
 "f0e5aa477a7781",
 "f105af34410692",
 "f105be2e2a1db6",
@@ -16462,6 +16708,7 @@
 "f173ca968c63e1",
 "f17651273b7a4c",
 "f18052baf45095",
+"f1828094cdb2c9",
 "f19093b979efab",
 "f1a2524c1072c5",
 "f1a5c9ec71a6b0",
@@ -16480,10 +16727,13 @@
 "f22050e5203ad3",
 "f221d1e3436515",
 "f224ff7428986c",
+"f2258a063534f3",
 "f23caa91e59306",
 "f24373414e8868",
 "f24f0387443b3f",
+"f24fea3e5235b5",
 "f25952f42ff3df",
+"f289cab8466427",
 "f29def7b725e63",
 "f2af15ba411527",
 "f2b0fa3d843130",
@@ -16521,6 +16771,7 @@
 "f415f1d0f7ee4b",
 "f42e5fb6eae3ac",
 "f4524255eec7ed",
+"f466011ff8c015",
 "f46e620ce3cb47",
 "f4a60ae6705bfb",
 "f4a9eef91945fa",
@@ -16552,6 +16803,7 @@
 "f6055f99b073be",
 "f61193d6457478",
 "f61948e84a6d49",
+"f61b20b6825a0f",
 "f626733ba46a6f",
 "f62b5203c3b6a5",
 "f62efa1706bb0f",
@@ -16607,11 +16859,13 @@
 "f7f8bc776a35ea",
 "f7fc19eb8b6966",
 "f7fc8d35461076",
+"f801a3e564a786",
 "f81dcaaaab72f8",
 "f821559c904868",
 "f821e63d5dd02a",
 "f837e8cbac1839",
 "f83cb3c847dd28",
+"f83cf3c7f0f41a",
 "f83e6e5a4ffaef",
 "f8447409480e9f",
 "f85bc17ea82b5e",
@@ -16632,6 +16886,7 @@
 "f8fe828a88e109",
 "f8ffa682540701",
 "f90eb5fa2cd794",
+"f9134721ca762c",
 "f913d9799f1adc",
 "f919570df8fa22",
 "f9215912359e75",
@@ -16644,6 +16899,7 @@
 "f957d3aad48034",
 "f95dd9006034b1",
 "f9605a4d2ca840",
+"f966dc3e09aae4",
 "f969ba4449b9e9",
 "f9740326c3dd2c",
 "f97d0ddbf499d3",
@@ -16675,6 +16931,7 @@
 "fa883ced25ac05",
 "fa8d799cafe876",
 "fa8e91e4160fb8",
+"fa9303124acc03",
 "fa9c9b602ddc89",
 "faa4f19cd3b0be",
 "faabc425128082",
@@ -16704,6 +16961,7 @@
 "fbfa6e25cf108a",
 "fbfd9ae5e56fdc",
 "fc040e98b68b4a",
+"fc235507c972d1",
 "fc25f5b0ab4119",
 "fc2bebe7b6474f",
 "fc3190be1d5096",
@@ -16733,6 +16991,7 @@
 "fd534d78defd09",
 "fd5ec6321840f0",
 "fd605d29cc51e9",
+"fd626c62ea3f43",
 "fd68560d58d2ea",
 "fd69b040741d96",
 "fd7835f1dfe251",
@@ -16759,8 +17018,10 @@
 "fe57f3607ffb7d",
 "fe5d597de6883a",
 "fe61048fdddebb",
+"fe627267dc110e",
 "fe643c9219b1aa",
 "fe69e5011de43e",
+"fe7293a3b43df5",
 "fe76b01738e223",
 "fe8073b94357ee",
 "fe8fb91725d0b9",
@@ -16897,6 +17158,13 @@
 "q": "Madde ve Değişim ile ilgili aşağıdaki ifadelerden hangisi doğrudur?"
 }
 ],
+"_bkf5_2_onc": [
+{
+"a": "Yalnız I",
+"d": "2026-12-28",
+"q": "I. Plastikler doğada uzun yıllar çözünmez ve çevre kirliliğine yol açar.\nII. Rüzgâr, tükenebilen bir enerji kaynağıdır.\nIII. Atık piller normal çöpe atılmalıdır"
+}
+],
 "_bkf6_0_onc": [
 {
 "a": "I ve II",
@@ -16968,6 +17236,13 @@
 "a": "Yalnız II",
 "d": "2026-12-13",
 "q": "I. Mustafa Kemal Atatürk 1923 yılında doğmuştur.\nII. Cumhuriyet’in ilan edildiği 29 Ekim, Cumhuriyet Bayramı olarak kutlanır.\nIII. Türkiye Cumhuriyeti’nin ilk c"
+}
+],
+"_bkt1_1_onc": [
+{
+"a": "Yalnız II",
+"d": "2026-12-28",
+"q": "I. İstiklal Marşı, Türk milletinin okul şarkısıdır.\nII. Başkomutan Meydan Muharebesi 30 Ağustos 1922’de kazanılmıştır.\nIII. Atatürk, 29 Ekim’i çocuklara armağan"
 }
 ],
 "_bkt1_1_tek": [
@@ -17140,6 +17415,16 @@
 {
 "a": "M satırı",
 "d": "2026-12-27",
+"q": "Tabloda namaz ve kılınma zamanı ile ilgili dört satır verilmiştir.\nBuna göre hangi satırdaki eşleştirme yanlıştır?"
+},
+{
+"a": "L satırı",
+"d": "2026-12-28",
+"q": "Tabloda namaz ve kılınma zamanı ile ilgili dört satır verilmiştir.\nBuna göre hangi satırdaki eşleştirme doğrudur?"
+},
+{
+"a": "N satırı",
+"d": "2026-12-28",
 "q": "Tabloda namaz ve kılınma zamanı ile ilgili dört satır verilmiştir.\nBuna göre hangi satırdaki eşleştirme yanlıştır?"
 }
 ],
@@ -17336,6 +17621,13 @@
 "q": "Look at the picture. How many km/h faster is the horse than the elephant?"
 }
 ],
+"_ff5_agr_dag": [
+{
+"a": "B: 33 N, C: 37 N, D: 31 N",
+"d": "2026-12-28",
+"q": "Cismin A konumunda dinamometrede okunan ağırlığı 35 N olduğuna göre, B, C ve D konumlarında dinamometrede okunan değerler aşağıdakilerden hangisi olabilir?"
+}
+],
 "_ff_cd_agac_iki": [
 {
 "a": "K: Mikroskobik canlılar, L: Hayvanlar",
@@ -17477,6 +17769,18 @@
 "a": "P",
 "d": "2026-12-18",
 "q": "Yandaki şekilde mikroskopla incelenen dört canlı harflerle gösterilmiştir. Amip hangi harfle gösterilen canlıdır?"
+}
+],
+"_ff_cd_mk_harf_oz": [
+{
+"a": "T",
+"d": "2026-12-28",
+"q": "Şekilde mikroskopla incelenen dört canlı harflerle gösterilmiştir. Kamçısıyla hareket eden ve yeşil renkli olan canlı hangi harfle gösterilmiştir?"
+},
+{
+"a": "K",
+"d": "2026-12-28",
+"q": "Şekilde mikroskopla incelenen dört canlı harflerle gösterilmiştir. Kamçısıyla hareket eden ve yeşil renkli olan canlı hangi harfle gösterilmiştir?"
 }
 ],
 "_ff_cd_mk_ozellik2": [
@@ -17761,6 +18065,13 @@
 "a": "2",
 "d": "2026-12-05",
 "q": "Yandaki görsele göre şu soruyu yanıtlayınız.\nŞekilde cisimlere kuvvet uygulanan 6 durum gösterilmiştir.\nVerilenlere göre kaç tanesinde uygulanan kuvvet durgun c"
+}
+],
+"_ff_kv_etki_tek": [
+{
+"a": "K",
+"d": "2026-12-28",
+"q": "Şekle göre soruya cevap veriniz.\nŞekilde dört farklı durumda cisimlere kuvvet uygulanmaktadır.\nBuna göre hangi harfle gösterilen durumda uygulanan kuvvet durgun"
 }
 ],
 "_ff_kv_yay_boy": [
@@ -18301,6 +18612,13 @@
 "q": "Bir düzlemde birbirine paralel olmayan ve aynı noktadan geçmeyen 4 doğru çiziliyor. Bu doğrular en çok kaç farklı noktada kesişir?"
 }
 ],
+"_mf6n_abk_deger": [
+{
+"a": "6 000",
+"d": "2026-12-28",
+"q": "Yandaki görsele göre sorulanı bulunuz.\nŞekildeki abaküste her çubuk bir basamağı göstermektedir.\nBuna göre K ile gösterilen çubuktaki boncukların temsil ettiği "
+}
+],
 "_mf6s_bd_fark": [
 {
 "a": "30 300",
@@ -18318,6 +18636,16 @@
 "a": "9",
 "d": "2026-12-27",
 "q": "967 000 sayısının çözümlenmesi □ × 100 000 + 6 × 10 000 + 7 × 1 000 biçiminde yazılıyor.\nBuna göre □ yerine hangi rakam gelmelidir?"
+},
+{
+"a": "3",
+"d": "2026-12-28",
+"q": "232 200 sayısının çözümlenmesi 2 × 100 000 + □ × 10 000 + 2 × 1 000 + 2 × 100 biçiminde yazılıyor.\nBuna göre □ yerine hangi rakam gelmelidir?"
+},
+{
+"a": "5",
+"d": "2026-12-28",
+"q": "500 905 sayısının çözümlenmesi □ × 100 000 + 9 × 100 + 5 × 1 biçiminde yazılıyor.\nBuna göre □ yerine hangi rakam gelmelidir?"
 }
 ],
 "_mf_abk_deger": [
@@ -18364,6 +18692,13 @@
 "a": "Tümler açılardır",
 "d": "2026-12-05",
 "q": "Bir okul yazılısında şu soru yer almıştır.\nÖlçüleri 36° ve 54° olan iki açı için aşağıdakilerden hangisi doğrudur?"
+}
+],
+"_mf_aci_hangi": [
+{
+"a": "167°",
+"d": "2026-12-28",
+"q": "Seçeneklerde verilen ölçülerden hangisi bir geniş açının ölçüsü olabilir?"
 }
 ],
 "_mf_aci_yarim": [
@@ -18426,6 +18761,13 @@
 "a": "4",
 "d": "2026-12-26",
 "q": "Aşağıdaki soruyu dikkatle okuyunuz.\nMerkezi O olan bir çemberde yarıçaplardan biri 2 cm’dir. Bu çemberdeki en uzun kirişin uzunluğu kaç cm’dir?"
+}
+],
+"_mf_cem_pergel": [
+{
+"a": "8",
+"d": "2026-12-28",
+"q": "Bir deneme sınavında şu soru sorulmuştur.\nPergelin iki ucu arasındaki açıklık 4 cm olarak ayarlanıp bir çember çiziliyor. Çizilen çemberin çapı kaç cm’dir?"
 }
 ],
 "_mf_cember_ad": [
@@ -18684,6 +19026,13 @@
 "a": "%75",
 "d": "2026-12-11",
 "q": "Bir matematik ödevinde şu soru yer alıyor.\nGörseldeki şerit 4 eş parçaya bölünmüş ve uçları %0 ve %100 olarak işaretlenmiştir.\nBuna göre taralı kısım yüzde kaçt"
+}
+],
+"_mf_od_yuzde": [
+{
+"a": "%20",
+"d": "2026-12-28",
+"q": "Görselde 100 eş kareye bölünmüş bir bütünün taralı kısmı gösterilmiştir.\nBuna göre taralı kısım yüzde kaçtır?"
 }
 ],
 "_mf_ond_buyuk": [
@@ -19047,6 +19396,11 @@
 "a": "N satırı",
 "d": "2026-12-27",
 "q": "Tabloda millî bayram, andığı olay ve tarihi ile ilgili dört satır verilmiştir.\nBuna göre hangi satırdaki eşleştirme yanlıştır?"
+},
+{
+"a": "K satırı",
+"d": "2026-12-28",
+"q": "Tabloda millî bayram, andığı olay ve tarihi ile ilgili dört satır verilmiştir.\nBuna göre hangi satırdaki eşleştirme yanlıştır?"
 }
 ],
 "_tf_at_bayram_5": [
@@ -19126,6 +19480,6 @@
 }
 ]
 },
-"son": "2026-12-27",
+"son": "2026-12-28",
 "v": 1
 }
