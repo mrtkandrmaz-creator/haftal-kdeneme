@@ -54037,10 +54037,162 @@ show(0);
 </script></body></html>
 """
 
+_ANL_BASE = r"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#1f2a44;--a:#1d4ed8;--b:#7c3aed;--g:#15803d;--y:#facc15;--r:#dc2626;--mut:#64748b;--bg:#ffffff;--card:#f8fafc;--line:#cbd5e1}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:10px 12px 14px}
+.top{display:flex;justify-content:space-between;align-items:center;font:700 13px/1 system-ui,sans-serif;letter-spacing:.04em;color:var(--ink);border-bottom:3px solid var(--y);padding-bottom:8px;margin-bottom:8px}
+.top span:last-child{color:var(--mut);font-weight:600}
+h2{margin:6px 0 2px;font-size:26px;line-height:1.15;text-align:center}
+.sub{text-align:center;color:var(--b);font-size:17px;min-height:22px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:8px 0;padding:6px}
+svg{width:100%;height:auto;display:block}
+.cap{min-height:92px;padding:4px 6px}
+.cap p{margin:5px 0;font-size:18px;line-height:1.4;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
+.cap p.on{opacity:1;transform:none}
+.cap b{color:var(--a)}.cap .k{color:var(--g);font-weight:700}
+.mv{transition:transform 1.8s ease-in-out .6s}.dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease}.dr.on{stroke-dashoffset:0}
+.fd{opacity:0;transition:opacity .7s}.fd.on{opacity:1}
+.pop{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.pop.on{transform:scale(1)}
+.ctl{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:6px}
+button{font:700 15px system-ui,sans-serif;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:var(--a);color:#fff;min-width:48px}
+button.sec{background:#e2e8f0;color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.dots i{width:9px;height:9px;border-radius:50%;background:#cbd5e1;display:block;cursor:pointer}.dots i.on{background:var(--a);transform:scale(1.25)}.dots i.done{background:#93c5fd}
+table.ozet{width:100%;border-collapse:collapse;font-size:16px;margin:6px 0}
+table.ozet th{background:#eef2ff;padding:8px;border:1px solid var(--line);font:700 14px system-ui,sans-serif}
+table.ozet td{padding:8px;border:1px solid var(--line);background:#fff}
+table.ozet tr:first-child{opacity:1}table.ozet tr{opacity:0;transition:opacity .6s}table.ozet tr.on{opacity:1}
+.q{padding:6px 4px}.q .qt{font-size:18px;line-height:1.4;margin:6px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#fff;color:var(--ink);border:2px solid var(--line);font:600 16px Georgia,serif}
+.opt.ok{border-color:#16a34a;background:#dcfce7}.opt.no{border-color:#dc2626;background:#fee2e2}
+.fb{font:600 15px system-ui,sans-serif;margin:6px 0;min-height:22px}
+.score{font-size:22px;text-align:center;margin:12px 0}
+@media(max-width:520px){h2{font-size:22px}.cap p{font-size:16px}}
+</style></head><body><div class="wrap">
+<div class="top"><span id="tg">__TAG__</span><span id="cnt"></span></div>
+<h2 id="ti"></h2><div class="sub" id="su"></div>
+<div class="stage" id="st"></div>
+<div class="cap" id="cap"></div>
+<div class="ctl"><button class="sec" id="pv">◀ Önceki</button><button class="sec" id="pl">▶ Oynat</button><button id="nx">Sonraki ▶</button></div>
+<div class="dots" id="dots"></div>
+</div>
+<script>
+var NS="http://www.w3.org/2000/svg";
+function F(v){return String(v).replace(".",",")}
+function sc(r1,r2,d,X,Y,W,H){var s=Math.min((W-40)/(r1+d+r2),(H-30)/(2*Math.max(r1,r2)));var tw=(r1+d+r2)*s;var ax=X+(W-tw)/2+r1*s,bx=ax+d*s,cy=Y+H/2;var a=(r1*r1-r2*r2+d*d)/(2*d),h=Math.sqrt(Math.max(0,r1*r1-a*a));
+ return {s:s,A:[ax,cy],B:[bx,cy],C:[ax+a*s,cy-h*s],D:[ax+a*s,cy+h*s],R1:r1*s,R2:r2*s}}
+function circ(c,r,col,dl,w){return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="'+(w||3)+'" pathLength="1" class="dr" data-d="'+dl+'"/>'}
+function ln(p,q,col,dl,w,dash){return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+col+'" stroke-width="'+(w||3)+'" stroke-linecap="round" pathLength="1" class="dr" data-d="'+dl+'"'+(dash?' style="stroke-dasharray:.04 .03"':'')+'/>'}
+function dot(p,dl,col){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.5" fill="'+(col||"#111827")+'" class="pop" data-d="'+dl+'"/>'}
+function lab(p,t,dx,dy,dl,col,sz,anc){return '<text x="'+(p[0]+dx)+'" y="'+(p[1]+dy)+'" font-size="'+(sz||21)+'" font-weight="700" fill="'+(col||"#1f2a44")+'" text-anchor="'+(anc||"middle")+'" class="fd" data-d="'+dl+'" font-family="Georgia,serif" style="paint-order:stroke;stroke:#f8fafc;stroke-width:5px;stroke-linejoin:round">'+t+'</text>'}
+function poly(P,fill,dl){return '<polygon points="'+P.map(function(p){return p[0]+","+p[1]}).join(" ")+'" fill="'+fill+'" class="fd" data-d="'+dl+'"/>'}
+function side(P,Q,G,t,col,dl,off,sz){var m=[(P[0]+Q[0])/2,(P[1]+Q[1])/2],vx=m[0]-G[0],vy=m[1]-G[1],n=Math.hypot(vx,vy)||1;off=(off||20)+6;return lab([m[0]+vx/n*off,m[1]+vy/n*off+6],t,0,0,dl,col,sz||19)}
+function tick(P,Q,n,col,dl){var m=[(P[0]+Q[0])/2,(P[1]+Q[1])/2],dx=Q[0]-P[0],dy=Q[1]-P[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,px=-uy,py=ux,o='';for(var i=0;i<n;i++){var k=(i-(n-1)/2)*7;o+='<line x1="'+(m[0]+ux*k-px*7)+'" y1="'+(m[1]+uy*k-py*7)+'" x2="'+(m[0]+ux*k+px*7)+'" y2="'+(m[1]+uy*k+py*7)+'" stroke="'+col+'" stroke-width="3" class="fd" data-d="'+dl+'"/>'}return o}
+function box(x,y,w,h,t,col,dl,sz,t2){return '<g class="fd" data-d="'+dl+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="#fff" stroke="'+col+'" stroke-width="2.5"/><text x="'+(x+w/2)+'" y="'+(y+h/2+(t2?-3:6))+'" font-size="'+(sz||17)+'" font-weight="700" fill="#1f2a44" text-anchor="middle" font-family="Georgia,serif">'+t+'</text>'+(t2?'<text x="'+(x+w/2)+'" y="'+(y+h/2+17)+'" font-size="14" fill="'+col+'" text-anchor="middle" font-family="Georgia,serif">'+t2+'</text>':'')+'</g>'}
+function svgw(inner,H){return '<svg viewBox="0 0 600 '+(H||320)+'" xmlns="'+NS+'">'+inner+'</svg>'}
+function G3(S){return [(S.A[0]+S.B[0]+S.C[0])/3,(S.A[1]+S.B[1]+S.C[1])/3]}
+function scene(r1,r2,d,o){o=o||{};var S=sc(r1,r2,d,0,0,600,320),s='';
+ s+=circ(S.A,S.R1,"#1d4ed8",0)+circ(S.B,S.R2,"#7c3aed",o.bd||250);
+ if(o.fill)s+=poly([S.A,S.B,S.C],"rgba(250,204,21,.35)",o.fill);
+ if(o.tri){s+=ln(S.A,S.B,o.cab||"#15803d",o.tri,4)+ln(S.A,S.C,o.cac||"#1d4ed8",o.tri+300,4)+ln(S.B,S.C,o.cbc||"#7c3aed",o.tri+600,4)}
+ s+=dot(S.A,1200)+dot(S.B,1300);
+ s+=lab(S.A,"A",-2,-12,1300,"#1f2a44",22)+lab(S.B,"B",2,-12,1400,"#1f2a44",22);
+ if(o.pts){s+=dot(S.C,o.pts)+dot(S.D,o.pts+200)+lab(S.C,"C",0,-12,o.pts+100,"#1f2a44",22)+lab(S.D,"D",0,28,o.pts+300,"#1f2a44",22)}
+ return {S:S,svg:s}}
+function dimscene(r1,r2,d,o){var q=scene(r1,r2,d,{tri:o.t||400,fill:o.f||300,pts:o.p||300,cab:o.cab,cac:o.cac,cbc:o.cbc,bd:150}),S=q.S,G=G3(S),s=q.svg,u=" cm";
+ s+=side(S.A,S.B,G,F(d)+u,"#15803d",2200,22)+side(S.A,S.C,G,F(r1)+u,"#1d4ed8",2400,22)+side(S.B,S.C,G,F(r2)+u,"#7c3aed",2600,22);
+ if(o.tk){if(o.tk.ab)s+=tick(S.A,S.B,o.tk.ab,"#15803d",2800);if(o.tk.ac)s+=tick(S.A,S.C,o.tk.ac,"#1d4ed8",2800);if(o.tk.bc)s+=tick(S.B,S.C,o.tk.bc,"#7c3aed",2800)}
+ return {S:S,svg:s}}
+function mini(cx,cy,w,h,r1,r2,d,idx,col){var S=sc(r1,r2,d,cx,cy,w,h),dl=idx*1400,G=G3(S),s='';
+ s+=circ(S.A,S.R1,"#1d4ed8",dl,2.5)+circ(S.B,S.R2,"#7c3aed",dl+200,2.5)+poly([S.A,S.B,S.C],"rgba(250,204,21,.4)",dl+700);
+ s+=ln(S.A,S.B,"#15803d",dl+600,3)+ln(S.A,S.C,"#1d4ed8",dl+800,3)+ln(S.B,S.C,"#7c3aed",dl+1000,3);
+ s+='<circle cx="'+S.A[0]+'" cy="'+S.A[1]+'" r="3.5" fill="#111" class="fd" data-d="'+dl+'"/><circle cx="'+S.B[0]+'" cy="'+S.B[1]+'" r="3.5" fill="#111" class="fd" data-d="'+dl+'"/>';
+ s+=lab(S.A,"A",-2,-8,dl,"#1f2a44",15)+lab(S.B,"B",2,-8,dl,"#1f2a44",15)+lab(S.C,"C",0,-8,dl+900,"#1f2a44",15);return s}
+/*STEPS*/
+var qi=0,qs=0,answered=false;
+function quizHTML(){if(qi>=QZ.length){return '<div class="q"><div class="score">'+(qs==QZ.length?"🏆 ":"")+'Sonuç: <b>'+qs+' / '+QZ.length+'</b></div><div style="text-align:center"><button id="again">Tekrar dene</button></div></div>'}
+ var z=QZ[qi];if(z.fig){var h0='<div class="q"><div style="font:700 13px system-ui;color:#64748b">Soru '+(qi+1)+' / '+QZ.length+'</div>'+svgw(z.fig(),z.H||240)+'<div class="qt">'+z.q+'</div>';z.o.forEach(function(t,i){h0+='<button class="opt" data-i="'+i+'">'+"ABC"[i]+") "+t+'</button>'});return h0+'<div class="fb" id="fb"></div></div>'}var S=sc(z.r[0],z.r[1],z.r[2],0,0,600,240),G=G3(S),s='';
+ s+=circ(S.A,S.R1,"#1d4ed8",0)+circ(S.B,S.R2,"#7c3aed",150)+poly([S.A,S.B,S.C],"rgba(250,204,21,.35)",300)+ln(S.A,S.B,"#15803d",300,3)+ln(S.A,S.C,"#1d4ed8",400,3)+ln(S.B,S.C,"#7c3aed",500,3)+dot(S.A,200)+dot(S.B,200)+dot(S.C,300)+lab(S.A,"A",-2,-12,300,"#1f2a44",20)+lab(S.B,"B",2,-12,300,"#1f2a44",20)+lab(S.C,"C",0,-12,400,"#1f2a44",20);
+ var u=" cm";if(qi!=1){s+=side(S.A,S.B,G,F(z.r[2])+u,"#15803d",600,20,17)+side(S.A,S.C,G,F(z.r[0])+u,"#1d4ed8",700,20,17)+side(S.B,S.C,G,F(z.r[1])+u,"#7c3aed",800,20,17)}else{s+=side(S.A,S.B,G,"5 cm","#15803d",600,20,17)+side(S.A,S.C,G,"5 cm","#1d4ed8",700,20,17)+side(S.B,S.C,G,"5 cm","#7c3aed",800,20,17)}
+ var h='<div class="q"><div style="font:700 13px system-ui;color:#64748b">Soru '+(qi+1)+' / '+QZ.length+'</div>'+svgw(s,240)+'<div class="qt">'+z.q+'</div>';z.o.forEach(function(t,i){h+='<button class="opt" data-i="'+i+'">'+"ABC"[i]+") "+t+'</button>'});h+='<div class="fb" id="fb"></div></div>';return h}
+var cur=0,N=STEPS.length+1;
+function show(i){cur=Math.max(0,Math.min(N-1,i));var st=document.getElementById("st"),cap=document.getElementById("cap");document.getElementById("cnt").textContent=(cur+1)+" / "+N;
+ var quiz=cur==STEPS.length;document.getElementById("ti").textContent=quiz?"Mini sınama":STEPS[cur].ti;document.getElementById("su").textContent=quiz?"Öğrendiklerini dene":STEPS[cur].su;
+ if(quiz){qi=0;qs=0;answered=false;renderQuiz();cap.innerHTML=""}else{var b=STEPS[cur].build();st.innerHTML=b.svg?b.svg:b.html;cap.innerHTML=b.cap.map(function(t){return "<p>"+t+"</p>"}).join("");
+  requestAnimationFrame(function(){requestAnimationFrame(function(){st.querySelectorAll("[data-d]").forEach(function(e){e.style.transitionDelay=e.getAttribute("data-d")+"ms";e.classList.add("on")});st.querySelectorAll("[data-mv]").forEach(function(e){e.style.transform="translateY("+e.getAttribute("data-mv")+"px)"});var base=Math.max(600,(b.svg?2000:900));cap.querySelectorAll("p").forEach(function(p,k){setTimeout(function(){p.classList.add("on")},base+k*900)})})})}
+ document.getElementById("pv").disabled=cur==0;document.getElementById("nx").disabled=cur==N-1;
+ var ds=document.getElementById("dots");ds.innerHTML="";for(var k=0;k<N;k++){var d=document.createElement("i");d.className=k==cur?"on":(k<cur?"done":"");d.onclick=(function(k){return function(){stop();show(k)}})(k);ds.appendChild(d)}
+ clearTimeout(tm);if(playing&&!quiz){var dur=STEPS[cur].dur||(6500+ (STEPS[cur].build?0:0));tm=setTimeout(function(){show(cur+1)},dur+2500)}else if(playing&&quiz){stop()}}
+function renderQuiz(){var st=document.getElementById("st");st.innerHTML=quizHTML();
+ requestAnimationFrame(function(){requestAnimationFrame(function(){st.querySelectorAll("[data-d]").forEach(function(e){e.style.transitionDelay=e.getAttribute("data-d")+"ms";e.classList.add("on")});st.querySelectorAll("[data-mv]").forEach(function(e){e.style.transform="translateY("+e.getAttribute("data-mv")+"px)"})})});
+ st.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){if(answered)return;answered=true;var i=+b.getAttribute("data-i"),z=QZ[qi],ok=i==z.c;if(ok)qs++;b.classList.add(ok?"ok":"no");if(!ok)st.querySelectorAll(".opt")[z.c].classList.add("ok");
+  document.getElementById("fb").innerHTML=(ok?"✅ Doğru! ":"❌ Yanlış. ")+z.e+' <button id="nq" style="margin-left:8px;padding:6px 12px">'+(qi==QZ.length-1?"Sonucu gör":"Sonraki soru")+'</button>';document.getElementById("nq").onclick=function(){qi++;answered=false;renderQuiz()}}});
+ var ag=document.getElementById("again");if(ag)ag.onclick=function(){qi=0;qs=0;answered=false;renderQuiz()}}
+var playing=false,tm=null;
+function stop(){playing=false;clearTimeout(tm);document.getElementById("pl").textContent="▶ Oynat"}
+document.getElementById("pv").onclick=function(){stop();show(cur-1)};
+document.getElementById("nx").onclick=function(){stop();show(cur+1)};
+document.getElementById("pl").onclick=function(){if(playing){stop();return}playing=true;this.textContent="⏸ Duraklat";if(cur>=N-1)cur=-1;show(cur+1)};
+document.addEventListener("keydown",function(e){if(e.key=="ArrowRight"){stop();show(cur+1)}if(e.key=="ArrowLeft"){stop();show(cur-1)}});
+show(0);
+</script></body></html>
+"""
+
+_KUVVET_STEPS = r"""function dyn(x,y0,mx,val,dl,mass,mv){var st=130/mx,s='',i;
+ s+='<g class="fd" data-d="'+dl+'"><rect x="'+(x-20)+'" y="'+y0+'" width="40" height="170" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>';
+ for(i=0;i<=mx;i++){s+='<line x1="'+(x+20)+'" y1="'+(y0+14+i*st)+'" x2="'+(x+30)+'" y2="'+(y0+14+i*st)+'" stroke="#0369a1" stroke-width="2"/><text x="'+(x+34)+'" y="'+(y0+19+i*st)+'" font-size="15" font-weight="700" fill="#1f2a44" font-family="Georgia,serif">'+i+'</text>'}
+ s+='<text x="'+x+'" y="'+(y0+164)+'" font-size="14" font-weight="700" fill="#0369a1" text-anchor="middle" font-family="Georgia,serif">N</text><line x1="'+x+'" y1="'+(y0-14)+'" x2="'+x+'" y2="'+y0+'" stroke="#475569" stroke-width="3"/><circle cx="'+x+'" cy="'+(y0-16)+'" r="5" fill="none" stroke="#475569" stroke-width="3"/></g>';
+ var d=mv?val*st:0;
+ s+='<g class="'+(mv?'mv':'')+'" '+(mv?'data-mv="'+d+'"':'')+(mv?'':' style="transform:translateY('+val*st+'px)"')+'><g class="fd" data-d="'+dl+'"><line x1="'+x+'" y1="'+(y0+14)+'" x2="'+x+'" y2="'+(y0+192)+'" stroke="#334155" stroke-width="4"/><polygon points="'+(x-24)+','+(y0+14)+' '+(x-14)+','+(y0+9)+' '+(x-14)+','+(y0+19)+'" fill="#dc2626"/><line x1="'+(x-20)+'" y1="'+(y0+14)+'" x2="'+(x+20)+'" y2="'+(y0+14)+'" stroke="#dc2626" stroke-width="2"/>';
+ if(mass)s+='<rect x="'+(x-30)+'" y="'+(y0+192)+'" width="60" height="38" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/><text x="'+x+'" y="'+(y0+216)+'" font-size="16" font-weight="700" fill="#1f2a44" text-anchor="middle" font-family="Georgia,serif">'+mass+'</text>';
+ return s+'</g></g>'}
+function arrow(x1,y1,x2,y2,col,dl,t,tx,ty){var a=Math.atan2(y2-y1,x2-x1),h=11,p1=[x2-h*Math.cos(a-.45),y2-h*Math.sin(a-.45)],p2=[x2-h*Math.cos(a+.45),y2-h*Math.sin(a+.45)];
+ return '<g class="fd" data-d="'+dl+'"><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="5" stroke-linecap="round"/><polygon points="'+x2+','+y2+' '+p1+' '+p2+'" fill="'+col+'"/>'+(t?'<text x="'+tx+'" y="'+ty+'" font-size="17" font-weight="700" fill="'+col+'" text-anchor="middle" font-family="Georgia,serif" style="paint-order:stroke;stroke:#f8fafc;stroke-width:4px">'+t+'</text>':'')+'</g>'}
+function blk(x,y,w,h,t,dl,col){return '<g class="fd" data-d="'+dl+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+(col||"#fcd34d")+'" stroke="#b45309" stroke-width="2.5"/>'+(t?'<text x="'+(x+w/2)+'" y="'+(y+h/2+6)+'" font-size="16" font-weight="700" fill="#1f2a44" text-anchor="middle" font-family="Georgia,serif">'+t+'</text>':'')+'</g>'}
+function ground(x1,x2,y,col,dl,t){return '<g class="fd" data-d="'+dl+'"><rect x="'+x1+'" y="'+y+'" width="'+(x2-x1)+'" height="14" fill="'+col+'" stroke="#475569" stroke-width="2"/><text x="'+((x1+x2)/2)+'" y="'+(y+34)+'" font-size="16" font-weight="700" fill="#1f2a44" text-anchor="middle" font-family="Georgia,serif">'+t+'</text></g>'}
+var STEPS=[];
+STEPS.push({ti:"Kuvvet nedir?",su:"İtme ya da çekme",build:function(){var s=ground(20,580,190,"#d6d3d1",0,"Zemin")+blk(80,140,50,50,"Kutu",300)+arrow(40,165,78,165,"#dc2626",800,"İtme",58,130)+blk(380,140,50,50,"Kutu",300)+arrow(500,165,434,165,"#1d4ed8",1200,"Çekme",470,130);
+ return {svg:svgw(s,240),cap:["Cisimleri <b>itme</b> ya da <b>çekme</b> işlemine <span class='k'>kuvvet</span> denir.","Kuvvet bir ok ile gösterilir: okun yönü kuvvetin yönünü, uzunluğu büyüklüğünü anlatır."]}}});
+STEPS.push({ti:"Kuvvetin etkileri",su:"Kuvvet neler yapar?",build:function(){var s=box(20,20,270,80,"Durağan cismi hareket ettirir","#dc2626",100,16,"top tekmelenir")+box(310,20,270,80,"Hareketli cismi durdurur","#1d4ed8",600,16,"kaleci topu tutar")+box(20,120,270,80,"Hareketin yönünü değiştirir","#15803d",1100,16,"raket topa vurur")+box(310,120,270,80,"Şeklini değiştirir","#7c3aed",1600,16,"hamur sıkılır, yay gerilir");
+ return {svg:svgw(s,220),cap:["Cisme uygulanan kuvvet; cismi <b>hareket ettirebilir</b>, <b>durdurabilir</b>, <b>yönünü</b> ya da <b>şeklini değiştirebilir</b>.","Kuvvetin etkisi, büyüklüğüne de bağlıdır."]}}});
+STEPS.push({ti:"Kuvvet nasıl ölçülür?",su:"Birim: Newton (N) • Araç: dinamometre",build:function(){var s=box(190,10,220,50,"Kuvvet","#1f2a44",0)+ln([300,60],[300,86],"#64748b",400,2)+ln([150,86],[450,86],"#64748b",500,2)+ln([150,86],[150,108],"#64748b",600,2)+ln([450,86],[450,108],"#64748b",700,2)+box(50,108,200,60,"Birimi: Newton","#dc2626",800,17,"simgesi N")+box(350,108,200,60,"Aracı: Dinamometre","#1d4ed8",1100,17,"yaylı kuvvet ölçer");
+ return {svg:svgw(s,190),cap:["Kuvvetin birimi <b>Newton</b>'dur, <b>N</b> ile gösterilir.","Kuvvet <span class='k'>dinamometre</span> ile ölçülür."]}}});
+STEPS.push({ti:"Dinamometre nasıl çalışır?",su:"Kuvvet büyüdükçe yay daha çok uzar",build:function(){var s=dyn(180,10,5,3,300,"300 g",true)+lab([440,130],"Cisim asılınca yay uzar",0,0,1400,"#475569",16);
+ return {svg:svgw(s,395),cap:["Dinamometrenin içinde bir <b>yay</b> vardır. Cisim asılınca yay uzar, gösterge aşağı iner.","Yayın uzama miktarı, uygulanan kuvvetle <span class='k'>doğru orantılıdır</span>: kuvvet büyürse uzama da büyür."]}}});
+STEPS.push({ti:"Dinamometreyi okuyalım",su:"Göstergenin hizasındaki çizgiye bak",build:function(){var s=dyn(130,10,5,4,200,"400 g",false)+dyn(430,10,5,2,200,"200 g",false)+lab([130,385],"Gösterge: 4 N",0,0,1400,"#dc2626",19)+lab([430,385],"Gösterge: 2 N",0,0,1700,"#dc2626",19);
+ return {svg:svgw(s,395),cap:["Göstergenin tam hizasındaki sayı <b>kuvvetin büyüklüğüdür</b>.","Soldaki dinamometre <b>4 N</b>, sağdaki <b>2 N</b> göstermektedir. Kütle iki katı olunca uzama da iki katı olmuştur."]}}});
+STEPS.push({ti:"Kütle ve ağırlık",su:"Aynı şey değil!",build:function(){var s=box(20,15,270,60,"Kütle","#15803d",100,19,"madde miktarı")+box(310,15,270,60,"Ağırlık","#dc2626",600,19,"yer çekiminin uyguladığı kuvvet")+box(20,95,270,60,"Birimi: kg ve g","#15803d",1100,17)+box(310,95,270,60,"Birimi: N","#dc2626",1400,17)+box(20,175,270,60,"Terazi ile ölçülür","#15803d",1700,17)+box(310,175,270,60,"Dinamometre ile ölçülür","#dc2626",2000,17);
+ return {svg:svgw(s,250),cap:["<b>Kütle</b> madde miktarıdır; bulunduğu yere göre <span class='k'>değişmez</span>.","<b>Ağırlık</b> ise cisme uygulanan yer çekimi kuvvetidir; bulunduğu yere göre <span class='k'>değişebilir</span>."]}}});
+STEPS.push({ti:"Yer çekimi ve ağırlık",su:"Yaklaşık olarak 1 kg → 10 N",build:function(){var s=dyn(130,10,6,3,200,"300 g",true)+dyn(470,10,6,5,200,"500 g",true)+lab([130,385],"300 g → 3 N",0,0,1500,"#dc2626",19)+lab([470,385],"500 g → 5 N",0,0,1800,"#dc2626",19);
+ return {svg:svgw(s,395),cap:["Yer çekimi cisimleri <b>Dünya'nın merkezine</b> doğru çeker.","Dünya'da yaklaşık olarak <b>100 g</b>'lık cismin ağırlığı <b>1 N</b>'dur: 300 g → 3 N, 500 g → 5 N.","Cismin ağırlığı arttıkça dinamometredeki uzama da artar."]}}});
+STEPS.push({ti:"Dünya'da ve Ay'da",su:"Kütle sabit, ağırlık değişir",build:function(){var s=dyn(130,10,6,6,200,"600 g",true)+dyn(470,10,6,1,200,"600 g",true)+lab([130,385],"Dünya: 6 N",0,0,1500,"#dc2626",19)+lab([470,385],"Ay: 1 N",0,0,1800,"#dc2626",19)+lab([300,110],"→",0,0,1200,"#475569",34);
+ return {svg:svgw(s,395),cap:["Aynı cisim Ay'a götürülürse <b>kütlesi 600 g olarak kalır</b>.","Ay'ın yer çekimi daha küçüktür; bu yüzden <span class='k'>ağırlık azalır</span> (6 N → 1 N)."]}}});
+STEPS.push({ti:"Sürtünme kuvveti",su:"Hareketi zorlaştıran kuvvet",build:function(){var s=ground(20,580,190,"#d6d3d1",0,"Pürüzlü yüzey")+blk(230,140,70,50,"Kutu",300)+arrow(305,165,420,165,"#1d4ed8",900,"Çekme kuvveti",365,130)+arrow(226,165,130,165,"#dc2626",1500,"Sürtünme",178,130);
+ return {svg:svgw(s,240),cap:["Birbirine temas eden yüzeyler arasında, <b>hareketin tersi yönde</b> oluşan kuvvete <span class='k'>sürtünme kuvveti</span> denir.","Sürtünme hareketi zorlaştırır, cisimleri yavaşlatır ve durdurabilir."]}}});
+STEPS.push({ti:"Sürtünme neye bağlı?",su:"Yüzey pürüzlüyse sürtünme artar",build:function(){var s=ground(10,200,150,"#bae6fd",0,"Buz")+blk(60,100,60,50,"",200)+arrow(125,125,175,125,"#1d4ed8",500,"2 N",150,92)+ground(210,400,150,"#fcd34d",900,"Tahta")+blk(260,100,60,50,"",1000)+arrow(325,125,375,125,"#1d4ed8",1300,"5 N",350,92)+ground(410,590,150,"#a16207",1700,"Halı")+blk(460,100,60,50,"",1800)+arrow(525,125,575,125,"#1d4ed8",2100,"8 N",550,92);
+ return {svg:svgw(s,220),cap:["Kutuyu çekmek için gereken kuvvet buzda <b>2 N</b>, tahtada <b>5 N</b>, halıda <b>8 N</b>'dur.","Yüzey ne kadar <b>pürüzlüyse</b> sürtünme o kadar <span class='k'>büyüktür</span>."]}}});
+STEPS.push({ti:"Sürtünmeyi artıralım / azaltalım",su:"Günlük hayattan örnekler",build:function(){var h='<table class="ozet"><tr><th>Sürtünme istenir (artırılır)</th><th>Sürtünme istenmez (azaltılır)</th></tr><tr><td>Lastik / ayakkabı tabanı oyukları</td><td>Makinelerin yağlanması</td></tr><tr><td>Kışın karlı yola kum, tuz serilmesi</td><td>Kayak ve buz pateni takımları</td></tr><tr><td>Fren balataları</td><td>Tekerlek ve rulmanlar</td></tr></table>';
+ return {html:h,cap:["Sürtünmeyi artırmak için yüzeyi <b>pürüzlü</b> yaparız.","Azaltmak için yüzeyi <b>düzgün</b> hale getirir, <b>yağlarız</b> ya da <b>tekerlek</b> kullanırız."]}}});
+STEPS.push({ti:"Özet",su:"Kuvvet • Newton • Dinamometre • Ağırlık • Sürtünme",build:function(){var h='<table class="ozet"><tr><th>Kavram</th><th>Hatırla</th></tr><tr><td>Kuvvet</td><td>İtme ya da çekme; birimi N</td></tr><tr><td>Dinamometre</td><td>Kuvveti ölçer; yay uzaması kuvvetle artar</td></tr><tr><td>Kütle</td><td>Madde miktarı (kg, g) — her yerde aynı</td></tr><tr><td>Ağırlık</td><td>Yer çekimi kuvveti (N) — yere göre değişir</td></tr><tr><td>Sürtünme</td><td>Harekete ters yönlü; pürüz arttıkça artar</td></tr></table>';
+ return {html:h,cap:["Bu bilgilerle şimdi <b>mini sınamaya</b> hazırsın!"]}}});
+var QZ=[
+ {H:395,fig:function(){return dyn(300,10,5,3,0,"300 g",false)+lab([300,385],"Gösterge: 3 N",0,0,0,"#dc2626",18)},q:"Şekildeki dinamometreye kütlesi 300 g olan cisim asılmıştır. Gösterge 3 N'u göstermektedir. Cismin ağırlığı kaç N'dur?",o:["3 N","300 N","30 N"],c:0,e:"Dinamometre ağırlığı (kuvveti) N ile gösterir: 3 N. Kütle ise 300 g'dır."},
+ {H:395,fig:function(){return dyn(130,10,6,6,0,"600 g",false)+dyn(470,10,6,1,0,"600 g",false)+lab([130,385],"Dünya: 6 N",0,0,0,"#dc2626",18)+lab([470,385],"Ay: 1 N",0,0,0,"#dc2626",18)},q:"Şekilde kütlesi 600 g olan cisim Dünya'da ve Ay'da dinamometreyle ölçülmüştür. Cismin Ay'daki kütlesi kaç g'dır?",o:["100 g","600 g","1 g"],c:1,e:"Kütle değişmez; Ay'da da 600 g'dır. Değişen ağırlıktır (6 N → 1 N)."},
+ {H:230,fig:function(){return ground(10,200,150,"#bae6fd",0,"Buz")+blk(60,100,60,50,"",0)+arrow(125,125,175,125,"#1d4ed8",0,"2 N",150,92)+ground(210,400,150,"#fcd34d",0,"Tahta")+blk(260,100,60,50,"",0)+arrow(325,125,375,125,"#1d4ed8",0,"5 N",350,92)+ground(410,590,150,"#a16207",0,"Halı")+blk(460,100,60,50,"",0)+arrow(525,125,575,125,"#1d4ed8",0,"8 N",550,92)},q:"Şekilde aynı kutuyu hareket ettirmek için gereken kuvvet buzda 2 N, tahtada 5 N, halıda 8 N'dur. Sürtünme kuvveti en büyük olan yüzey hangisidir?",o:["Buz","Tahta","Halı"],c:2,e:"Kutuyu en zor halıda hareket ettiriyoruz (8 N): sürtünme en çok halıdadır."},
+ {H:395,fig:function(){return dyn(300,10,5,4,0,"400 g",false)+lab([300,385],"Gösterge: 4 N",0,0,0,"#dc2626",18)},q:"Şekildeki dinamometre 400 g'lık cisimle 4 N göstermektedir. Aynı dinamometreye kütlesi 200 g olan cisim asılırsa gösterge kaç N'u gösterir?",o:["2 N","4 N","8 N"],c:0,e:"Kütle yarıya inince ağırlık da yarıya iner: 2 N."}];
+"""
+
+_KUVVET_HTML = _ANL_BASE.replace("/*STEPS*/", _KUVVET_STEPS)
+
 LESSONS = [
     {"id": "cember_kes", "grade": "5", "subject": "Matematik", "kz": "MAT.5.3.7", "icon": "⭕",
      "title": "İki Çemberin Kesişmesi", "tag": "5. SINIF · KESİŞEN ÇEMBERLER", "html": _CEMBER_HTML,
      "desc": "4 durum • 3 çeşit üçgen • adım adım animasyon • mini sınama"},
+    {"id": "fen5_kuvvet", "grade": "5", "subject": "Fen Bilimleri", "kz": "Kuvvetin etkileri", "all": True, "icon": "🧲",
+     "title": "Kuvvetin Ölçülmesi ve Sürtünme", "tag": "5. SINIF · KUVVET", "html": _KUVVET_HTML,
+     "desc": "kuvvet • dinamometre • kütle-ağırlık • sürtünme • adım adım animasyon • mini sınama"},
 ]
 
 
@@ -54060,6 +54212,8 @@ def _unit_plan(L, n):
     for u, t in cur.units(L["grade"], L["subject"]):
         for x in t:
             if L["kz"] in x:
+                if L.get("all"):  # ünitenin tüm kazanımları
+                    return [{"subject": L["subject"], "n": n, "topics": f"{u}: " + ", ".join(t), "short": L["title"]}]
                 return [{"subject": L["subject"], "n": n, "topics": u + ": " + x, "short": L["title"]}]
     return None
 

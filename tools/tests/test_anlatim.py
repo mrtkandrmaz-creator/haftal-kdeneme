@@ -18,3 +18,11 @@ assert html.count("STEPS.push") >= 13
 kz = "MAT.5.3.7"
 assert any(kz in x for u, t in cur.units("5", "Matematik") for x in t), "kazanım müfredatta yok"
 print("OK anlatim")
+
+# --- Fen 5 Kuvvet dersi
+kh = re.search(r'_KUVVET_STEPS = r"""(.*?)"""', body, re.S).group(1)
+assert kh.count("STEPS.push") >= 11 and "QZ=[" in kh and "Dinamometre" in kh and "Sürtünme" in kh
+assert 'id": "fen5_kuvvet"' in body and "/*STEPS*/" in body
+us = [(u, t) for u, t in cur.units("5", "Fen Bilimleri") if any("Kuvvetin etkileri" in x for x in t)]
+assert us and len(us[0][1]) >= 4, "Fen kuvvet kazanımları"
+print("OK anlatim kuvvet")

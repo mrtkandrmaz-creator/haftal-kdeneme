@@ -836,3 +836,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Altta "🎯 Bu konudan 10/20/30 soru çöz": yalnızca MAT.5.3.7 kazanımından (şekilli) soru üretir.
 - Yeni anlatım eklemek için `LESSONS`'a kayıt + HTML eklemek yeterli. Streamlit'te `st.iframe` varsa o, yoksa `components.html` kullanılır.
 - Test: `tools/tests/test_anlatim.py`.
+
+## Konu Anlatımı: 5. sınıf Fen – Kuvvetin Ölçülmesi ve Sürtünme
+- `ui/anlatim` içine ikinci ders eklendi: kuvvet (itme/çekme, etkileri), newton ve dinamometre (yay uzaması animasyonlu, değerler şekilde), kütle–ağırlık, Dünya/Ay, sürtünme (yüzeye göre 2/5/8 N), özet ve 4 soruluk şekilli mini sınama.
+- Ortak motor `_ANL_BASE`; ders yalnızca `STEPS`/`QZ` verir (`fig()` ile şekil). "Bu konudan soru çöz" ünitenin 4 kazanımından üretir.
+- Tarayıcıda (Playwright) ekran görüntüleriyle kontrol edildi; uygulama içi gerçek tarayıcıda görülmedi.
