@@ -26,3 +26,5 @@ assert 'id": "fen5_kuvvet"' in body and "/*STEPS*/" in body
 us = [(u, t) for u, t in cur.units("5", "Fen Bilimleri") if any("Kuvvetin etkileri" in x for x in t)]
 assert us and len(us[0][1]) >= 4, "Fen kuvvet kazanımları"
 print("OK anlatim kuvvet")
+assert "_ANL_SES" in body and "speechSynthesis" in body and "tr-TR" in body and "_ANL_SES +" in body
+print("OK anlatim ses")

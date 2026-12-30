@@ -54037,6 +54037,24 @@ show(0);
 </script></body></html>
 """
 
+
+_ANL_SES = r"""<script>
+(function(){var on=false,SS=window.speechSynthesis,vo=null;
+var ctl=document.querySelector(".ctl");if(!ctl||!SS){return}
+var b=document.createElement("button");b.className="sec";b.id="sesb";b.textContent="🔇 Ses kapalı";ctl.appendChild(b);
+function pick(){var v=SS.getVoices()||[];vo=null;for(var i=0;i<v.length;i++){if((v[i].lang||"").toLowerCase().indexOf("tr")==0){vo=v[i];break}}}
+pick();if(SS.onvoiceschanged!==undefined)SS.onvoiceschanged=pick;
+function tr(t){return t.replace(/(\d)\s*N\b/g,"$1 newton").replace(/\|/g,"").replace(/=/g," eşittir ").replace(/[→]/g," olur ").replace(/\s+/g," ").trim()}
+function say(parts,done){SS.cancel();var k=0;(function nx(){if(!on)return;if(k>=parts.length){if(done)done();return}var u=new SpeechSynthesisUtterance(tr(parts[k++]));u.lang="tr-TR";if(vo)u.voice=vo;u.rate=.95;u.onend=nx;u.onerror=function(){};SS.speak(u)})()}
+function texts(){var o=[],t=document.getElementById("ti"),su=document.getElementById("su");o.push(t.textContent);if(su.textContent)o.push(su.textContent);
+ if(cur<STEPS.length){document.querySelectorAll("#cap p").forEach(function(p){o.push(p.textContent)})}return o}
+var o0=show;show=function(i){o0(i);if(!on)return;var q=cur>=STEPS.length;say(q?["Mini sınama. Öğrendiklerini dene."]:texts(),function(){if(playing&&cur<STEPS.length-0&&cur<N-1){show(cur+1)}else if(playing){stop()}});
+ if(playing){clearTimeout(tm);tm=null}};
+b.onclick=function(){on=!on;b.textContent=on?"🔊 Ses açık":"🔇 Ses kapalı";if(on){show(cur)}else{SS.cancel()}};
+var o1=stop;stop=function(){o1();if(on)SS.cancel()};
+})();
+</script>"""
+
 _ANL_BASE = r"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--ink:#1f2a44;--a:#1d4ed8;--b:#7c3aed;--g:#15803d;--y:#facc15;--r:#dc2626;--mut:#64748b;--bg:#ffffff;--card:#f8fafc;--line:#cbd5e1}
@@ -54242,7 +54260,7 @@ def home():
         return
     st.button("📚 Tüm konu anlatımları", key="anl_all", on_click=_close)
     st.markdown(f"#### {L['icon']} {L['title']} <small style='color:#64748b'>• {cur.GRADE_LABELS[L['grade']]} • {L['subject']} • {L['kz']}</small>", unsafe_allow_html=True)
-    _h = L["html"].replace("__TAG__", L["tag"])
+    _h = L["html"].replace("__TAG__", L["tag"]).replace("</body></html>", _ANL_SES + "</body></html>")
     if hasattr(st, "iframe"):  # yeni Streamlit: components.html kaldırılıyor
         st.iframe(_h, height=800)
     else:

@@ -841,3 +841,7 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - `ui/anlatim` içine ikinci ders eklendi: kuvvet (itme/çekme, etkileri), newton ve dinamometre (yay uzaması animasyonlu, değerler şekilde), kütle–ağırlık, Dünya/Ay, sürtünme (yüzeye göre 2/5/8 N), özet ve 4 soruluk şekilli mini sınama.
 - Ortak motor `_ANL_BASE`; ders yalnızca `STEPS`/`QZ` verir (`fig()` ile şekil). "Bu konudan soru çöz" ünitenin 4 kazanımından üretir.
 - Tarayıcıda (Playwright) ekran görüntüleriyle kontrol edildi; uygulama içi gerçek tarayıcıda görülmedi.
+
+## Konu Anlatımı: sesli anlatım
+- Her derste "🔊 Ses" düğmesi: tarayıcının Türkçe sesiyle başlık + alt yazılar okunur (API yok). "Oynat" açıkken konuşma bitince sonraki adıma geçilir. Sesli okumada "3 N" → "3 newton", "=" → "eşittir".
+- Sahte konuşma motoruyla Playwright'ta denendi (13 adım, 45 cümle sırayla); gerçek hoparlör sesi ve ses kalitesi denenmedi.
