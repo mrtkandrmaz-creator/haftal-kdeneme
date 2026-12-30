@@ -28,3 +28,8 @@ assert us and len(us[0][1]) >= 4, "Fen kuvvet kazanımları"
 print("OK anlatim kuvvet")
 assert "_ANL_SES" in body and "speechSynthesis" in body and "tr-TR" in body and "_ANL_SES +" in body
 print("OK anlatim ses")
+ch = re.search(r'_CANLI_STEPS = r"""(.*?)"""', body, re.S).group(1)
+assert ch.count("STEPS.push") >= 8 and "QZ=[" in ch and 'id": "fen5_canli"' in body and 'tr:not([data-d])' in body
+us = [(u, t) for u, t in cur.units("5", "Fen Bilimleri") if any("Canlıları benzerlik ve farklılıklarına göre" in x for x in t)]
+assert us and us[0][0] == "Canlılar Dünyası"
+print("OK anlatim canli")

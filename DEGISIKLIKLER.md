@@ -845,3 +845,8 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 ## Konu Anlatımı: sesli anlatım
 - Her derste "🔊 Ses" düğmesi: tarayıcının Türkçe sesiyle başlık + alt yazılar okunur (API yok). "Oynat" açıkken konuşma bitince sonraki adıma geçilir. Sesli okumada "3 N" → "3 newton", "=" → "eşittir".
 - Sahte konuşma motoruyla Playwright'ta denendi (13 adım, 45 cümle sırayla); gerçek hoparlör sesi ve ses kalitesi denenmedi.
+
+## Konu Anlatımı: 5. sınıf Fen – Canlılar Dünyası
+- Üçüncü ders: 4 canlı grubu (bitki, hayvan, mantar, mikroskobik canlı), bitki/hayvan gruplama, şapkalı mantar (zehirli yenmez), bakteri/amip/öglena/paramesyum çizimleri, mikroskop güvenliği, özet, 4 soruluk şekilli sınama. "Soru çöz" ünitenin 5 kazanımından üretir.
+- Hata düzeltildi: motorda tablo satırları (özet vb.) görünmüyordu; artık sırayla beliriyor (Kuvvet dersindeki tablolar da düzeldi).
+- Playwright ekran görüntüleriyle denendi; uygulama içi gerçek tarayıcıda görülmedi.

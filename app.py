@@ -54138,7 +54138,7 @@ function quizHTML(){if(qi>=QZ.length){return '<div class="q"><div class="score">
 var cur=0,N=STEPS.length+1;
 function show(i){cur=Math.max(0,Math.min(N-1,i));var st=document.getElementById("st"),cap=document.getElementById("cap");document.getElementById("cnt").textContent=(cur+1)+" / "+N;
  var quiz=cur==STEPS.length;document.getElementById("ti").textContent=quiz?"Mini sınama":STEPS[cur].ti;document.getElementById("su").textContent=quiz?"Öğrendiklerini dene":STEPS[cur].su;
- if(quiz){qi=0;qs=0;answered=false;renderQuiz();cap.innerHTML=""}else{var b=STEPS[cur].build();st.innerHTML=b.svg?b.svg:b.html;cap.innerHTML=b.cap.map(function(t){return "<p>"+t+"</p>"}).join("");
+ if(quiz){qi=0;qs=0;answered=false;renderQuiz();cap.innerHTML=""}else{var b=STEPS[cur].build();st.innerHTML=b.svg?b.svg:b.html;st.querySelectorAll("tr:not([data-d])").forEach(function(r,k){r.setAttribute("data-d",k*600)});cap.innerHTML=b.cap.map(function(t){return "<p>"+t+"</p>"}).join("");
   requestAnimationFrame(function(){requestAnimationFrame(function(){st.querySelectorAll("[data-d]").forEach(function(e){e.style.transitionDelay=e.getAttribute("data-d")+"ms";e.classList.add("on")});st.querySelectorAll("[data-mv]").forEach(function(e){e.style.transform="translateY("+e.getAttribute("data-mv")+"px)"});var base=Math.max(600,(b.svg?2000:900));cap.querySelectorAll("p").forEach(function(p,k){setTimeout(function(){p.classList.add("on")},base+k*900)})})})}
  document.getElementById("pv").disabled=cur==0;document.getElementById("nx").disabled=cur==N-1;
  var ds=document.getElementById("dots");ds.innerHTML="";for(var k=0;k<N;k++){var d=document.createElement("i");d.className=k==cur?"on":(k<cur?"done":"");d.onclick=(function(k){return function(){stop();show(k)}})(k);ds.appendChild(d)}
@@ -54204,6 +54204,43 @@ var QZ=[
 
 _KUVVET_HTML = _ANL_BASE.replace("/*STEPS*/", _KUVVET_STEPS)
 
+_CANLI_STEPS = r"""function arrow(x1,y1,x2,y2,col,dl,t,tx,ty){var a=Math.atan2(y2-y1,x2-x1),h=11,p1=[x2-h*Math.cos(a-.45),y2-h*Math.sin(a-.45)],p2=[x2-h*Math.cos(a+.45),y2-h*Math.sin(a+.45)];
+ return '<g class="fd" data-d="'+dl+'"><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="5" stroke-linecap="round"/><polygon points="'+x2+','+y2+' '+p1+' '+p2+'" fill="'+col+'"/>'+(t?'<text x="'+tx+'" y="'+ty+'" font-size="17" font-weight="700" fill="'+col+'" text-anchor="middle" font-family="Georgia,serif" style="paint-order:stroke;stroke:#f8fafc;stroke-width:4px">'+t+'</text>':'')+'</g>'}
+function G(x,y,s,dl,inner){return '<g class="fd" data-d="'+dl+'" transform="translate('+x+','+y+') scale('+s+')">'+inner+'</g>'}
+function bitki(x,y,s,dl){return G(x,y,s,dl,'<line x1="0" y1="0" x2="0" y2="-70" stroke="#15803d" stroke-width="5"/><ellipse cx="-16" cy="-30" rx="16" ry="7" fill="#22c55e" transform="rotate(-25 -16 -30)"/><ellipse cx="16" cy="-45" rx="16" ry="7" fill="#22c55e" transform="rotate(25 16 -45)"/><circle cx="0" cy="-80" r="9" fill="#facc15"/><circle cx="-11" cy="-80" r="7" fill="#f9a8d4"/><circle cx="11" cy="-80" r="7" fill="#f9a8d4"/><circle cx="0" cy="-91" r="7" fill="#f9a8d4"/><circle cx="0" cy="-69" r="7" fill="#f9a8d4"/><circle cx="0" cy="-80" r="8" fill="#facc15"/><path d="M-10 0 l-8 12 M0 0 v14 M10 0 l8 12" stroke="#a16207" stroke-width="3" fill="none"/>')}
+function balik(x,y,s,dl){return G(x,y,s,dl,'<ellipse cx="0" cy="0" rx="34" ry="19" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/><polygon points="30,0 52,-17 52,17" fill="#0ea5e9" stroke="#0369a1" stroke-width="3"/><circle cx="-18" cy="-5" r="4" fill="#111827"/>')}
+function mantar(x,y,s,dl,z){return G(x,y,s,dl,'<rect x="-9" y="-40" width="18" height="42" rx="6" fill="#fef3c7" stroke="#a16207" stroke-width="2.5"/><path d="M-38 -38 A38 34 0 0 1 38 -38 Z" fill="'+(z?'#dc2626':'#b45309')+'" stroke="#7f1d1d" stroke-width="2.5"/>'+(z?'<circle cx="-16" cy="-56" r="5" fill="#fff"/><circle cx="6" cy="-62" r="5" fill="#fff"/><circle cx="22" cy="-48" r="4" fill="#fff"/><circle cx="-4" cy="-48" r="3.5" fill="#fff"/>':''))}
+function bakteri(x,y,s,dl){return G(x,y,s,dl,'<rect x="-30" y="-12" width="60" height="24" rx="12" fill="#a78bfa" stroke="#5b21b6" stroke-width="3"/><path d="M30 0 q14 -10 22 0 q8 10 16 0" stroke="#5b21b6" stroke-width="3" fill="none"/>')}
+function amip(x,y,s,dl){return G(x,y,s,dl,'<path d="M-30 -5 Q-38 -28 -12 -30 Q4 -44 22 -28 Q48 -22 34 0 Q42 22 14 26 Q-6 40 -22 22 Q-46 14 -30 -5 Z" fill="#fde68a" stroke="#b45309" stroke-width="3"/><circle cx="0" cy="-2" r="9" fill="#f59e0b"/>')}
+function oglena(x,y,s,dl){return G(x,y,s,dl,'<ellipse cx="0" cy="0" rx="34" ry="15" fill="#4ade80" stroke="#15803d" stroke-width="3"/><path d="M-34 0 q-20 -18 -36 -6 q-8 6 -16 -2" stroke="#15803d" stroke-width="3" fill="none"/><circle cx="-24" cy="-3" r="3.5" fill="#dc2626"/>')}
+function parame(x,y,s,dl){var c='';for(var i=-3;i<=3;i++)c+='<line x1="'+(i*9)+'" y1="-17" x2="'+(i*9)+'" y2="-24" stroke="#0f766e" stroke-width="2"/><line x1="'+(i*9)+'" y1="17" x2="'+(i*9)+'" y2="24" stroke="#0f766e" stroke-width="2"/>';return G(x,y,s,dl,'<ellipse cx="0" cy="0" rx="40" ry="16" fill="#99f6e4" stroke="#0f766e" stroke-width="3"/>'+c+'<ellipse cx="6" cy="0" rx="8" ry="5" fill="#14b8a6"/>')}
+function cap(x,y,t,dl,col){return '<text x="'+x+'" y="'+y+'" font-size="17" font-weight="700" fill="'+(col||"#1f2a44")+'" text-anchor="middle" class="fd" data-d="'+dl+'" font-family="Georgia,serif">'+t+'</text>'}
+var STEPS=[];
+STEPS.push({ti:"Canlılar dünyası",su:"4 büyük grup",build:function(){var s=bitki(80,150,1,100)+balik(235,115,1,700)+mantar(385,150,1.1,1300)+amip(520,110,1,1900)+cap(80,190,"Bitkiler",300,"#15803d")+cap(235,190,"Hayvanlar",900,"#0369a1")+cap(385,190,"Mantarlar",1500,"#b91c1c")+cap(520,190,"Mikroskobik canlılar",2100,"#7c3aed");
+ return {svg:svgw(s,215),cap:["Canlıları benzerlik ve farklılıklarına göre gruplara ayırırız.","Bu derste 4 grup var: <b>bitkiler</b>, <b>hayvanlar</b>, <b>mantarlar</b> ve <b>mikroskobik canlılar</b>."]}}});
+STEPS.push({ti:"Bitkiler",su:"Kendi besinini kendisi üretir",build:function(){var s=bitki(300,230,2.1,100)+arrow(430,115,365,115,"#15803d",900,"Yaprak",470,121)+arrow(430,185,330,185,"#15803d",1200,"Gövde",472,191)+arrow(430,245,345,245,"#15803d",1500,"Kök",462,251);
+ return {svg:svgw(s,270),cap:["Bitkilerin <b>kök, gövde ve yaprak</b> gibi kısımları vardır.","Yeşil bitkiler <b>güneş ışığıyla</b> kendi besinini kendisi üretir."]}}});
+STEPS.push({ti:"Bitkileri gruplayalım",su:"Çiçekli ve çiçeksiz bitkiler",build:function(){var s=box(190,10,220,46,"Bitkiler","#15803d",0)+ln([300,56],[300,76],"#64748b",400,2)+ln([150,76],[450,76],"#64748b",500,2)+ln([150,76],[150,96],"#64748b",600,2)+ln([450,76],[450,96],"#64748b",700,2)+box(40,96,220,56,"Çiçekli bitkiler","#15803d",800,17,"gül, papatya, elma")+box(340,96,220,56,"Çiçeksiz bitkiler","#65a30d",1100,17,"yosun, eğrelti otu, çam");
+ return {svg:svgw(s,170),cap:["Bitkiler <b>çiçek açıp açmamalarına</b> göre gruplanabilir.","Gül, papatya ve elma çiçekli; yosun, eğrelti otu ve çam çiçeksiz bitkilerdir."]}}});
+STEPS.push({ti:"Hayvanları gruplayalım",su:"Omurgalılar ve omurgasızlar",build:function(){var s=box(190,10,220,46,"Hayvanlar","#0369a1",0)+ln([300,56],[300,76],"#64748b",400,2)+ln([150,76],[450,76],"#64748b",500,2)+ln([150,76],[150,96],"#64748b",600,2)+ln([450,76],[450,96],"#64748b",700,2)+box(40,96,220,56,"Omurgalılar","#0369a1",800,17,"balık, kuş, kedi")+box(340,96,220,56,"Omurgasızlar","#7c3aed",1100,17,"solucan, salyangoz, böcek");
+ return {svg:svgw(s,170),cap:["Hayvanlar <b>omurgaları olup olmamasına</b> göre gruplanır.","Balık, kuş ve kedi omurgalı; solucan, salyangoz ve böcek omurgasızdır."]}}});
+STEPS.push({ti:"Mantarlar",su:"Şapkalı mantarlar",build:function(){var s=mantar(160,200,2.4,100,false)+mantar(440,200,2.4,900,true)+arrow(255,60,215,100,"#b45309",300,"Şapka",300,52)+arrow(255,170,185,170,"#b45309",500,"Sap",285,176)+cap(160,255,"Şapkalı mantar",700,"#15803d")+cap(440,255,"Zehirli mantar",1500,"#dc2626");
+ return {svg:svgw(s,275),cap:["Şapkalı mantarların <b>şapka</b> ve <b>sap</b> kısımları vardır.","Bazı mantarlar <span class='k'>zehirlidir</span>. Tanımadığımız mantarları <b>asla yememeliyiz</b>."]}}});
+STEPS.push({ti:"Mikroskobik canlılar",su:"Çıplak gözle görülemezler",build:function(){var s=bakteri(95,70,1.2,100)+amip(300,70,1.2,600)+oglena(500,70,1.1,1100)+parame(200,175,1.2,1600)+cap(95,125,"Bakteri",300,"#5b21b6")+cap(300,125,"Amip",800,"#b45309")+cap(500,125,"Öglena",1300,"#15803d")+cap(200,230,"Paramesyum",1800,"#0f766e");
+ return {svg:svgw(s,250),cap:["Bakteri, amip, öglena ve paramesyum <b>mikroskobik canlılardır</b>.","Bunları ancak <span class='k'>mikroskopla</span> görebiliriz."]}}});
+STEPS.push({ti:"Mikroskopla gözlem",su:"Güvenlik ve hijyen",build:function(){var h='<table class="ozet"><tr><th>Yapmalıyız</th><th>Yapmamalıyız</th></tr><tr><td>Mikroskobu iki elle taşımak</td><td>Kırık lam ve lameli çıplak elle toplamak</td></tr><tr><td>Lam ve lameli dikkatle kullanmak</td><td>Mikroskobu yaslanarak ya da koşarak taşımak</td></tr><tr><td>Gözlemden sonra ellerimizi yıkamak</td><td>Deney malzemelerini ağzımıza götürmek</td></tr></table>';
+ return {html:h,cap:["Mikroskopla gözlem yaparken <b>güvenlik ve hijyen</b> kurallarına uyarız.","Gözlemden sonra malzemeleri temizler, <b>ellerimizi yıkarız</b>."]}}});
+STEPS.push({ti:"Özet",su:"Canlıların 4 grubu",build:function(){var h='<table class="ozet"><tr><th>Grup</th><th>Hatırla</th></tr><tr><td>Bitkiler</td><td>Kök, gövde, yaprak • çiçekli / çiçeksiz</td></tr><tr><td>Hayvanlar</td><td>Omurgalı / omurgasız</td></tr><tr><td>Mantarlar</td><td>Şapka ve sap • zehirliler yenmez</td></tr><tr><td>Mikroskobik canlılar</td><td>Bakteri, amip, öglena, paramesyum • mikroskopla görülür</td></tr></table>';
+ return {html:h,cap:["Şimdi <b>mini sınamaya</b> geçelim!"]}}});
+var QZ=[
+ {H:270,fig:function(){return mantar(300,200,2.4,0,true)+cap(300,255,"Kırmızı şapkalı, beyaz benekli mantar",0,"#1f2a44")},q:"Şekildeki gibi kırmızı şapkalı, beyaz benekli bir mantarı ormanda gören Ali ne yapmalıdır?",o:["Mantarı yememeli, zehirli olabilir","Kırmızı olduğu için güvenle yemeli","Mantarı pişirmeden yemeli"],c:0,e:"Tanımadığımız mantarlar zehirli olabilir; asla yenmemelidir."},
+ {H:200,fig:function(){return oglena(300,90,2.2,0)+cap(300,170,"Öglena",0,"#15803d")},q:"Şekilde mikroskopla görülen, kamçısı olan yeşil bir canlı verilmiştir (Öglena). Bu canlı hangi gruptadır?",o:["Mikroskobik canlılar","Şapkalı mantarlar","Omurgalı hayvanlar"],c:0,e:"Öglena, bakteri, amip ve paramesyum gibi mikroskobik canlılardandır."},
+ {H:200,fig:function(){return bitki(100,150,1,0)+balik(300,100,1,0)+parame(500,100,1,0)+cap(100,185,"K: Papatya",0)+cap(300,185,"L: Balık",0)+cap(500,185,"M: Paramesyum",0)},q:"Şekilde K, L ve M canlıları verilmiştir. Bunlardan hangisini görmek için mikroskop gerekir?",o:["Yalnız K","Yalnız L","Yalnız M"],c:2,e:"Paramesyum mikroskobik bir canlıdır; papatya ve balık çıplak gözle görülür."},
+ {H:200,fig:function(){return amip(300,85,2.2,0)+cap(300,170,"Amip",0,"#b45309")},q:"Şekildeki amibi gözlemlemek için hangi araç kullanılır?",o:["Mikroskop","Dinamometre","Termometre"],c:0,e:"Amip mikroskobik bir canlıdır; mikroskopla gözlemlenir."}];
+"""
+
+_CANLI_HTML = _ANL_BASE.replace("/*STEPS*/", _CANLI_STEPS)
+
 LESSONS = [
     {"id": "cember_kes", "grade": "5", "subject": "Matematik", "kz": "MAT.5.3.7", "icon": "⭕",
      "title": "İki Çemberin Kesişmesi", "tag": "5. SINIF · KESİŞEN ÇEMBERLER", "html": _CEMBER_HTML,
@@ -54211,6 +54248,9 @@ LESSONS = [
     {"id": "fen5_kuvvet", "grade": "5", "subject": "Fen Bilimleri", "kz": "Kuvvetin etkileri", "all": True, "icon": "🧲",
      "title": "Kuvvetin Ölçülmesi ve Sürtünme", "tag": "5. SINIF · KUVVET", "html": _KUVVET_HTML,
      "desc": "kuvvet • dinamometre • kütle-ağırlık • sürtünme • adım adım animasyon • mini sınama"},
+    {"id": "fen5_canli", "grade": "5", "subject": "Fen Bilimleri", "kz": "Canlıları benzerlik ve farklılıklarına göre", "all": True, "icon": "🌱",
+     "title": "Canlılar Dünyası", "tag": "5. SINIF · CANLILAR DÜNYASI", "html": _CANLI_HTML,
+     "desc": "bitki • hayvan • mantar • mikroskobik canlılar • adım adım animasyon • mini sınama"},
 ]
 
 
