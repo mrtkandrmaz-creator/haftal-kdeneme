@@ -829,3 +829,10 @@ Kalan: zorluk-5 (çok aşamalı muhakeme) Sosyal/Türkçe/Din'de yok; harita ve 
 - Havuz yeterli (Fen 5: ünite başına 858–2977 soru, 438–1177 ayrık soru kökü); asıl tekrar, aynı senaryonun (ör. "Eylül, aynı oyuncak arabayı rampadan…") soru cümlesi farklı kelimelerle yazılıp tablo sayıları değişerek gelmesiydi.
 - `_fen5_dupkey` / `store.add_stems`: pasaj ≥40 karakterse imza yalnızca pasajdan alınır (soru cümlesi ve tablo sayıları yok sayılır); 'geo' şekilli sorularda pasaj+soru+şekil verisi.
 - Ölçüm (5. sınıf Fen, her ünitenin tek kazanımı, 20 soru × 3 art arda sınav): 10 üniteden 9'unda önceki sınavla benzer 0; birinde 1. Kuvvet ünitesi tek kazanımda 2–4 idi, sonra 0.
+
+## 📖 Konu Anlatımı (yeni mod) — ilk konu: 5. sınıf MAT.5.3.7 İki Çemberin Kesişmesi
+- Sınav türleri ekranında yeni kart "📖 Konu Anlatımı". `ui/anlatim` modülü: anlatım listesi (`LESSONS`) → seçilen anlatım adım adım animasyonlu (SVG çizim animasyonu, Önceki/Oynat/Sonraki, ok tuşları, nokta göstergesi).
+- 14 adım: çember çizimi → kesişim noktaları → üçgen → kenarların anlamı → karar ağacı → 4 durum → her durum (ölçüler şekilde) → kenar/açı ilişkisi → özet tablosu → 4 soruluk mini sınama. Metindeki her ölçü şekilde de yazılı.
+- Altta "🎯 Bu konudan 10/20/30 soru çöz": yalnızca MAT.5.3.7 kazanımından (şekilli) soru üretir.
+- Yeni anlatım eklemek için `LESSONS`'a kayıt + HTML eklemek yeterli. Streamlit'te `st.iframe` varsa o, yoksa `components.html` kullanılır.
+- Test: `tools/tests/test_anlatim.py`.

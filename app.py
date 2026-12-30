@@ -47957,6 +47957,9 @@ def pick_mode(m):
     if m == "youtube":  # sınav değil: video sayfasına git
         st.session_state.page = "videos"
         return
+    if m == "anlatim":  # sınav değil: konu anlatımı sayfası
+        st.session_state.page = "anlatim"
+        return
     st.session_state.mode = m
     st.session_state.page = "setup"
     st.session_state.wz = {"step": 1}
@@ -47982,6 +47985,7 @@ def modes():
         ("topic", "violet", "🎯 Konu Tarama", "Ünite ve kazanım seç • 10-30 soru"),
         ("bank", "pink", "🧠 Yeni Nesil Soru Bankası", "Beceri temelli • görsel ve veri yoğun karma sorular"),
         ("leaf", "green", "📄 Yaprak Test", "Tek kazanım • 5-25 soru • PDF'e hazır"),
+        ("anlatim", "orange", "📖 Konu Anlatımı", "Adım adım çizilen animasyonlu şemalar • mini sınama • konudan soru çöz"),
         ("youtube", "red", "▶️ YouTube Video", "Konuna uygun ders videoları • burada izle • sonra izlemek için kaydet"),
     ]
     theme.cells(items, 3, lambda x: theme.card(f"m_{x[0]}", x[1], x[2], x[3], pick_mode, (x[0],)))
@@ -53882,7 +53886,222 @@ def done():
 
 
 
-ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli', 'core/challenge', 'ui/challenge', 'ui/oyun', 'ui/motivasyon', 'core/dil', 'ui/dil']
+MODULES['ui/anlatim'] = r'''# -*- coding: utf-8 -*-
+"""📖 Konu Anlatımı: adım adım çizilen animasyonlu şemalar + mini sınama. Her anlatım ilgili ünite/kazanıma bağlıdır; altından o konudan soru çözülebilir."""
+import streamlit as st
+import streamlit.components.v1 as components
+from core import curriculum as cur
+from .state import nav
+from . import theme, setup as su
+
+_CEMBER_HTML = r"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#1f2a44;--a:#1d4ed8;--b:#7c3aed;--g:#15803d;--y:#facc15;--r:#dc2626;--mut:#64748b;--bg:#ffffff;--card:#f8fafc;--line:#cbd5e1}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:10px 12px 14px}
+.top{display:flex;justify-content:space-between;align-items:center;font:700 13px/1 system-ui,sans-serif;letter-spacing:.04em;color:var(--ink);border-bottom:3px solid var(--y);padding-bottom:8px;margin-bottom:8px}
+.top span:last-child{color:var(--mut);font-weight:600}
+h2{margin:6px 0 2px;font-size:26px;line-height:1.15;text-align:center}
+.sub{text-align:center;color:var(--b);font-size:17px;min-height:22px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:8px 0;padding:6px}
+svg{width:100%;height:auto;display:block}
+.cap{min-height:92px;padding:4px 6px}
+.cap p{margin:5px 0;font-size:18px;line-height:1.4;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
+.cap p.on{opacity:1;transform:none}
+.cap b{color:var(--a)}.cap .k{color:var(--g);font-weight:700}
+.dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease}.dr.on{stroke-dashoffset:0}
+.fd{opacity:0;transition:opacity .7s}.fd.on{opacity:1}
+.pop{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.pop.on{transform:scale(1)}
+.ctl{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:6px}
+button{font:700 15px system-ui,sans-serif;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:var(--a);color:#fff;min-width:48px}
+button.sec{background:#e2e8f0;color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.dots i{width:9px;height:9px;border-radius:50%;background:#cbd5e1;display:block;cursor:pointer}.dots i.on{background:var(--a);transform:scale(1.25)}.dots i.done{background:#93c5fd}
+table.ozet{width:100%;border-collapse:collapse;font-size:16px;margin:6px 0}
+table.ozet th{background:#eef2ff;padding:8px;border:1px solid var(--line);font:700 14px system-ui,sans-serif}
+table.ozet td{padding:8px;border:1px solid var(--line);background:#fff}
+table.ozet tr:first-child{opacity:1}table.ozet tr{opacity:0;transition:opacity .6s}table.ozet tr.on{opacity:1}
+.q{padding:6px 4px}.q .qt{font-size:18px;line-height:1.4;margin:6px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#fff;color:var(--ink);border:2px solid var(--line);font:600 16px Georgia,serif}
+.opt.ok{border-color:#16a34a;background:#dcfce7}.opt.no{border-color:#dc2626;background:#fee2e2}
+.fb{font:600 15px system-ui,sans-serif;margin:6px 0;min-height:22px}
+.score{font-size:22px;text-align:center;margin:12px 0}
+@media(max-width:520px){h2{font-size:22px}.cap p{font-size:16px}}
+</style></head><body><div class="wrap">
+<div class="top"><span id="tg">__TAG__</span><span id="cnt"></span></div>
+<h2 id="ti"></h2><div class="sub" id="su"></div>
+<div class="stage" id="st"></div>
+<div class="cap" id="cap"></div>
+<div class="ctl"><button class="sec" id="pv">◀ Önceki</button><button class="sec" id="pl">▶ Oynat</button><button id="nx">Sonraki ▶</button></div>
+<div class="dots" id="dots"></div>
+</div>
+<script>
+var NS="http://www.w3.org/2000/svg";
+function F(v){return String(v).replace(".",",")}
+function sc(r1,r2,d,X,Y,W,H){var s=Math.min((W-40)/(r1+d+r2),(H-30)/(2*Math.max(r1,r2)));var tw=(r1+d+r2)*s;var ax=X+(W-tw)/2+r1*s,bx=ax+d*s,cy=Y+H/2;var a=(r1*r1-r2*r2+d*d)/(2*d),h=Math.sqrt(Math.max(0,r1*r1-a*a));
+ return {s:s,A:[ax,cy],B:[bx,cy],C:[ax+a*s,cy-h*s],D:[ax+a*s,cy+h*s],R1:r1*s,R2:r2*s}}
+function circ(c,r,col,dl,w){return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="'+(w||3)+'" pathLength="1" class="dr" data-d="'+dl+'"/>'}
+function ln(p,q,col,dl,w,dash){return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+col+'" stroke-width="'+(w||3)+'" stroke-linecap="round" pathLength="1" class="dr" data-d="'+dl+'"'+(dash?' style="stroke-dasharray:.04 .03"':'')+'/>'}
+function dot(p,dl,col){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.5" fill="'+(col||"#111827")+'" class="pop" data-d="'+dl+'"/>'}
+function lab(p,t,dx,dy,dl,col,sz,anc){return '<text x="'+(p[0]+dx)+'" y="'+(p[1]+dy)+'" font-size="'+(sz||21)+'" font-weight="700" fill="'+(col||"#1f2a44")+'" text-anchor="'+(anc||"middle")+'" class="fd" data-d="'+dl+'" font-family="Georgia,serif" style="paint-order:stroke;stroke:#f8fafc;stroke-width:5px;stroke-linejoin:round">'+t+'</text>'}
+function poly(P,fill,dl){return '<polygon points="'+P.map(function(p){return p[0]+","+p[1]}).join(" ")+'" fill="'+fill+'" class="fd" data-d="'+dl+'"/>'}
+function side(P,Q,G,t,col,dl,off,sz){var m=[(P[0]+Q[0])/2,(P[1]+Q[1])/2],vx=m[0]-G[0],vy=m[1]-G[1],n=Math.hypot(vx,vy)||1;off=(off||20)+6;return lab([m[0]+vx/n*off,m[1]+vy/n*off+6],t,0,0,dl,col,sz||19)}
+function tick(P,Q,n,col,dl){var m=[(P[0]+Q[0])/2,(P[1]+Q[1])/2],dx=Q[0]-P[0],dy=Q[1]-P[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,px=-uy,py=ux,o='';for(var i=0;i<n;i++){var k=(i-(n-1)/2)*7;o+='<line x1="'+(m[0]+ux*k-px*7)+'" y1="'+(m[1]+uy*k-py*7)+'" x2="'+(m[0]+ux*k+px*7)+'" y2="'+(m[1]+uy*k+py*7)+'" stroke="'+col+'" stroke-width="3" class="fd" data-d="'+dl+'"/>'}return o}
+function box(x,y,w,h,t,col,dl,sz,t2){return '<g class="fd" data-d="'+dl+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="#fff" stroke="'+col+'" stroke-width="2.5"/><text x="'+(x+w/2)+'" y="'+(y+h/2+(t2?-3:6))+'" font-size="'+(sz||17)+'" font-weight="700" fill="#1f2a44" text-anchor="middle" font-family="Georgia,serif">'+t+'</text>'+(t2?'<text x="'+(x+w/2)+'" y="'+(y+h/2+17)+'" font-size="14" fill="'+col+'" text-anchor="middle" font-family="Georgia,serif">'+t2+'</text>':'')+'</g>'}
+function svgw(inner,H){return '<svg viewBox="0 0 600 '+(H||320)+'" xmlns="'+NS+'">'+inner+'</svg>'}
+function G3(S){return [(S.A[0]+S.B[0]+S.C[0])/3,(S.A[1]+S.B[1]+S.C[1])/3]}
+function scene(r1,r2,d,o){o=o||{};var S=sc(r1,r2,d,0,0,600,320),s='';
+ s+=circ(S.A,S.R1,"#1d4ed8",0)+circ(S.B,S.R2,"#7c3aed",o.bd||250);
+ if(o.fill)s+=poly([S.A,S.B,S.C],"rgba(250,204,21,.35)",o.fill);
+ if(o.tri){s+=ln(S.A,S.B,o.cab||"#15803d",o.tri,4)+ln(S.A,S.C,o.cac||"#1d4ed8",o.tri+300,4)+ln(S.B,S.C,o.cbc||"#7c3aed",o.tri+600,4)}
+ s+=dot(S.A,1200)+dot(S.B,1300);
+ s+=lab(S.A,"A",-2,-12,1300,"#1f2a44",22)+lab(S.B,"B",2,-12,1400,"#1f2a44",22);
+ if(o.pts){s+=dot(S.C,o.pts)+dot(S.D,o.pts+200)+lab(S.C,"C",0,-12,o.pts+100,"#1f2a44",22)+lab(S.D,"D",0,28,o.pts+300,"#1f2a44",22)}
+ return {S:S,svg:s}}
+function dimscene(r1,r2,d,o){var q=scene(r1,r2,d,{tri:o.t||400,fill:o.f||300,pts:o.p||300,cab:o.cab,cac:o.cac,cbc:o.cbc,bd:150}),S=q.S,G=G3(S),s=q.svg,u=" cm";
+ s+=side(S.A,S.B,G,F(d)+u,"#15803d",2200,22)+side(S.A,S.C,G,F(r1)+u,"#1d4ed8",2400,22)+side(S.B,S.C,G,F(r2)+u,"#7c3aed",2600,22);
+ if(o.tk){if(o.tk.ab)s+=tick(S.A,S.B,o.tk.ab,"#15803d",2800);if(o.tk.ac)s+=tick(S.A,S.C,o.tk.ac,"#1d4ed8",2800);if(o.tk.bc)s+=tick(S.B,S.C,o.tk.bc,"#7c3aed",2800)}
+ return {S:S,svg:s}}
+function mini(cx,cy,w,h,r1,r2,d,idx,col){var S=sc(r1,r2,d,cx,cy,w,h),dl=idx*1400,G=G3(S),s='';
+ s+=circ(S.A,S.R1,"#1d4ed8",dl,2.5)+circ(S.B,S.R2,"#7c3aed",dl+200,2.5)+poly([S.A,S.B,S.C],"rgba(250,204,21,.4)",dl+700);
+ s+=ln(S.A,S.B,"#15803d",dl+600,3)+ln(S.A,S.C,"#1d4ed8",dl+800,3)+ln(S.B,S.C,"#7c3aed",dl+1000,3);
+ s+='<circle cx="'+S.A[0]+'" cy="'+S.A[1]+'" r="3.5" fill="#111" class="fd" data-d="'+dl+'"/><circle cx="'+S.B[0]+'" cy="'+S.B[1]+'" r="3.5" fill="#111" class="fd" data-d="'+dl+'"/>';
+ s+=lab(S.A,"A",-2,-8,dl,"#1f2a44",15)+lab(S.B,"B",2,-8,dl,"#1f2a44",15)+lab(S.C,"C",0,-8,dl+900,"#1f2a44",15);return s}
+var STEPS=[];
+STEPS.push({ti:"Kesişen çemberler",su:"4 durum, 3 çeşit üçgen",build:function(){var q=scene(5,6,7,{});return {svg:svgw(q.svg),cap:["Bir çemberin merkezi ve yarıçapı vardır.","Aynı düzlemde iki çember çizersek bu çemberler <b>iki noktada kesişebilir</b>.","Bu derste kesişen çemberlerden <span class='k'>üçgenler</span> elde edeceğiz."]}}});
+STEPS.push({ti:"İki çember çizelim",su:"A merkezli ve B merkezli çemberler",build:function(){var q=scene(5,6,7,{});return {svg:svgw(q.svg),cap:["Mavi çemberin merkezi <b>A</b>, mor çemberin merkezi <b>B</b>'dir.","Çemberlerin yarıçapları aynı olabilir de, farklı da olabilir."]}}});
+STEPS.push({ti:"Kesişim noktaları",su:"Çemberler iki noktada kesişir",build:function(){var q=scene(5,6,7,{pts:200});return {svg:svgw(q.svg),cap:["Çemberlerin ortak olduğu iki noktaya <b>kesişim noktaları</b> denir.","Bu noktaları <b>C</b> ve <b>D</b> ile gösterelim."]}}});
+STEPS.push({ti:"Üçgen oluşturalım",su:"Merkezleri ve bir kesişim noktasını birleştir",build:function(){var q=scene(5,6,7,{pts:0,tri:900,fill:2800});return {svg:svgw(q.svg),cap:["<b>A</b> ile <b>B</b>'yi, <b>A</b> ile <b>C</b>'yi, <b>B</b> ile <b>C</b>'yi birleştirelim.","Böylece <span class='k'>ABC üçgeni</span> oluşur."]}}});
+STEPS.push({ti:"Kenarlar neyi gösterir?",su:"Yarıçaplar ve merkezler arası uzaklık",build:function(){var q=dimscene(5,6,7,{t:100,f:0,p:0});return {svg:svgw(q.svg),cap:["<b>C</b> noktası iki çemberin de üzerindedir.","Bu yüzden <b>|AC| = 5 cm</b> mavi çemberin, <b>|BC| = 6 cm</b> mor çemberin yarıçapıdır.","<b>|AB| = 7 cm</b> ise iki merkez arasındaki uzaklıktır."]}}});
+STEPS.push({ti:"Hangi üçgen oluşur?",su:"Önce yarıçaplara bak",build:function(){var s='';
+ s+=box(215,8,170,40,"Kesişen çemberler","#1f2a44",0);
+ s+=ln([300,48],[300,70],"#64748b",500,2)+ln([150,70],[450,70],"#64748b",600,2)+ln([150,70],[150,92],"#64748b",800,2)+ln([450,70],[450,92],"#64748b",900,2);
+ s+=box(60,92,180,50,"Eş çemberler","#1d4ed8",1100,17,"yarıçaplar eşit")+box(360,92,180,50,"Farklı çemberler","#7c3aed",1300,17,"yarıçaplar farklı");
+ s+=ln([150,142],[150,160],"#64748b",1700,2)+ln([75,160],[225,160],"#64748b",1800,2)+ln([75,160],[75,182],"#64748b",1900,2)+ln([225,160],[225,182],"#64748b",2000,2);
+ s+=ln([450,142],[450,160],"#64748b",2200,2)+ln([375,160],[525,160],"#64748b",2300,2)+ln([375,160],[375,182],"#64748b",2400,2)+ln([525,160],[525,182],"#64748b",2500,2);
+ s+=box(10,182,130,66,"① Merkezinden","#1d4ed8",2100,15,"geçer")+box(160,182,130,66,"② Merkezinden","#1d4ed8",2200,15,"geçmez")+box(310,182,130,66,"③ Biri diğerinin","#7c3aed",2600,15,"merkezinden geçer")+box(460,182,130,66,"④ Birbirinin","#7c3aed",2700,15,"merkezinden geçmez");
+ s+=lab([300,285],"Yarıçaplar eşit mi? Çemberler birbirinin merkezinden geçiyor mu?",0,0,3200,"#475569",16);
+ return {svg:svgw(s,300),cap:["Önce <b>yarıçaplar eşit mi</b> diye bakarız: eş çemberler / farklı çemberler.","Sonra çemberlerden birinin ya da her ikisinin diğerinin merkezinden geçip geçmediğine bakarız.","Böylece <b>4 durum</b> ortaya çıkar."]}}});
+STEPS.push({ti:"4 durum, 3 çeşit üçgen",su:"Her durumda ABC üçgenine bakalım",build:function(){var s='';
+ var C=[[5,5,5,"① Eş • geçer","Eşkenar üçgen","#15803d"],[5,5,7,"② Eş • geçmez","İkizkenar üçgen","#b45309"],[5,7,5,"③ Farklı • biri geçer","İkizkenar üçgen","#b45309"],[4,6,7,"④ Farklı • geçmez","Çeşitkenar üçgen","#b91c1c"]];
+ for(var i=0;i<4;i++){var x=(i%2)*300+8,y=Math.floor(i/2)*170+2;s+='<rect x="'+x+'" y="'+y+'" width="284" height="164" rx="12" fill="#fff" stroke="#cbd5e1"/>';s+=mini(x+4,y+22,276,92,C[i][0],C[i][1],C[i][2],i,"");
+  s+=lab([x+142,y+130],C[i][3],0,0,i*1400+900,"#1f2a44",16)+lab([x+142,y+152],C[i][4],0,0,i*1400+1100,C[i][5],17)}
+ return {svg:svgw(s,340),cap:["Her durumda merkezleri ve bir kesişim noktasını birleştirince bir üçgen oluşur.","Üçgenin <b>türü</b> durumdan belli olur. Şimdi sırayla inceleyelim."],dur:11000}}});
+STEPS.push({ti:"① Eş çemberler • birbirinin merkezinden geçer",su:"Sonuç: eşkenar üçgen",build:function(){var q=dimscene(5,5,5,{tk:{ab:3,ac:3,bc:3},cab:"#15803d",cac:"#15803d",cbc:"#15803d"});return {svg:svgw(q.svg),cap:["Çemberler eştir: <b>|AC| = |BC| = 5 cm</b>.","Her çember diğerinin merkezinden geçer: <b>|AB| = 5 cm</b>.","Üç kenar da eşittir → <span class='k'>eşkenar üçgen</span> (her açı 60°)."]}}});
+STEPS.push({ti:"② Eş çemberler • birbirinin merkezinden geçmez",su:"Sonuç: ikizkenar üçgen",build:function(){var q=dimscene(6,6,8,{tk:{ac:2,bc:2}});return {svg:svgw(q.svg),cap:["Çemberler eştir: <b>|AC| = |BC| = 6 cm</b>.","Çemberler birbirinin merkezinden geçmez: <b>|AB| = 8 cm</b>, yarıçaptan farklıdır.","İki kenar eşit, üçüncüsü farklı → <span class='k'>ikizkenar üçgen</span>."]}}});
+STEPS.push({ti:"③ Farklı çemberler • biri diğerinin merkezinden geçer",su:"Sonuç: ikizkenar üçgen",build:function(){var q=dimscene(5,7,5,{tk:{ab:2,ac:2}});return {svg:svgw(q.svg),cap:["Mavi çember <b>B</b> merkezinden geçiyor: <b>|AB| = |AC| = 5 cm</b>.","Mor çemberin yarıçapı farklıdır: <b>|BC| = 7 cm</b>.","İki kenar eşit, üçüncüsü farklı → <span class='k'>ikizkenar üçgen</span>."]}}});
+STEPS.push({ti:"④ Farklı çemberler • birbirinin merkezinden geçmez",su:"Sonuç: çeşitkenar üçgen",build:function(){var q=dimscene(4,6,7,{});return {svg:svgw(q.svg),cap:["Yarıçaplar farklıdır: <b>|AC| = 4 cm</b>, <b>|BC| = 6 cm</b>.","Hiçbir çember diğerinin merkezinden geçmez: <b>|AB| = 7 cm</b>.","Üç kenar da farklı → <span class='k'>çeşitkenar üçgen</span>."]}}});
+STEPS.push({ti:"Kenarlara göre açılar",su:"Kenarlar ile açılar arasındaki ilişki",build:function(){
+ function arc(P,Q,R,rad,col,dl,n){var a1=Math.atan2(Q[1]-P[1],Q[0]-P[0]),a2=Math.atan2(R[1]-P[1],R[0]-P[0]);var d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;var o='';for(var i=0;i<n;i++){var r=rad+i*5,x1=P[0]+r*Math.cos(a1),y1=P[1]+r*Math.sin(a1),x2=P[0]+r*Math.cos(a1+d),y2=P[1]+r*Math.sin(a1+d);o+='<path d="M'+x1+' '+y1+' A'+r+' '+r+' 0 0 '+(d>0?1:0)+' '+x2+' '+y2+'" fill="none" stroke="'+col+'" stroke-width="2.5" class="fd" data-d="'+dl+'"/>'}return o}
+ var s='',T=[{p:[[40,170],[180,170],[110,50]],n:["60°","60°","60°"],ar:[1,1,1],t:"Eşkenar",c:"#15803d",ex:"üç açı da 60°"},{p:[[220,170],[380,170],[300,40]],ar:[1,1,2],t:"İkizkenar",c:"#b45309",ex:"eş kenarların karşısındaki açılar eşit"},{p:[[420,170],[580,170],[520,70]],ar:[1,2,3],t:"Çeşitkenar",c:"#b91c1c",ex:"üç açı da farklı"}];
+ T.forEach(function(t,i){var dl=i*1500,P=t.p;s+=poly(P,"rgba(250,204,21,.3)",dl)+ln(P[0],P[1],t.c,dl,3)+ln(P[1],P[2],t.c,dl+200,3)+ln(P[2],P[0],t.c,dl+400,3);
+  for(var k=0;k<3;k++){s+=arc(P[k],P[(k+1)%3],P[(k+2)%3],20,t.c,dl+900,t.ar[k])}
+  if(t.n){s+=lab(P[0],t.n[0],38,-12,dl+1000,t.c,15)+lab(P[1],t.n[1],-38,-12,dl+1000,t.c,15)+lab(P[2],t.n[2],0,46,dl+1000,t.c,15)}
+  s+=lab([(P[0][0]+P[1][0])/2,205],t.t+" üçgen",0,0,dl+1100,t.c,17)});
+ s+=lab([300,250],"Aynı sayıda yay işareti = eşit açı",0,0,5200,"#475569",15);
+ return {svg:svgw(s,270),cap:["<b>Eşkenar üçgende</b> üç açı da eşittir: 60°.","<b>İkizkenar üçgende</b> eşit kenarların karşısındaki iki açı eşittir.","<b>Çeşitkenar üçgende</b> açıların hepsi farklıdır; en uzun kenarın karşısındaki açı en büyüktür."],dur:11000}}});
+STEPS.push({ti:"Özetle",su:"Çemberlerin durumuna göre üçgen",build:function(){var rows=[["① Eş • merkezinden geçer","|AC| = |BC| = |AB|","Eşkenar"],["② Eş • merkezinden geçmez","|AC| = |BC| ≠ |AB|","İkizkenar"],["③ Farklı • biri diğerinin merkezinden geçer","|AB| = |AC| (veya |BC|) ≠ diğeri","İkizkenar"],["④ Farklı • merkezinden geçmez","Üç kenar da farklı","Çeşitkenar"]];
+ var h='<table class="ozet"><tr><th>Durum</th><th>Kenarlar</th><th>Üçgen</th></tr>';rows.forEach(function(r,i){h+='<tr data-d="'+(i*900+300)+'"><td>'+r[0]+'</td><td>'+r[1]+'</td><td><b>'+r[2]+'</b></td></tr>'});h+='</table>';
+ return {html:h,cap:["Kesişen çemberlerde <b>yarıçaplara</b> ve <b>merkezlerden geçip geçmediklerine</b> bakarak üçgenin türünü bulabilirsin.","Şimdi mini sınamayla kendini dene!"]}}});
+var QZ=[
+ {r:[6,6,8],q:"Şekilde A ve B merkezli iki çember C noktasında kesişmektedir. |AC| = |BC| = 6 cm ve |AB| = 8 cm'dir. ABC üçgeni hangisidir?",o:["Eşkenar üçgen","İkizkenar üçgen","Çeşitkenar üçgen"],c:1,e:"İki kenar eşit (6 cm), üçüncü kenar farklı (8 cm): ikizkenar."},
+ {r:[5,5,5],q:"Şekilde A ve B merkezli eş çemberler birbirinin merkezinden geçmektedir. ABC üçgeni hangisidir?",o:["Eşkenar üçgen","İkizkenar üçgen","Çeşitkenar üçgen"],c:0,e:"Eş çemberler ve merkezden geçme: |AC| = |BC| = |AB| = 5 cm, eşkenar."},
+ {r:[6,9,6],q:"Şekilde A merkezli çember B noktasından geçmektedir. |AB| = |AC| = 6 cm ve |BC| = 9 cm'dir. ABC üçgeni hangisidir?",o:["Çeşitkenar üçgen","Eşkenar üçgen","İkizkenar üçgen"],c:2,e:"|AB| = |AC| = 6 cm iki kenar eşit: ikizkenar."},
+ {r:[4,6,7],q:"Şekilde A ve B merkezli çemberler C noktasında kesişmektedir. |AC| = 4 cm, |BC| = 6 cm ve |AB| = 7 cm'dir. ABC üçgeni hangisidir?",o:["İkizkenar üçgen","Çeşitkenar üçgen","Eşkenar üçgen"],c:1,e:"Üç kenar da farklı (4, 6, 7 cm): çeşitkenar."}];
+var qi=0,qs=0,answered=false;
+function quizHTML(){if(qi>=QZ.length){return '<div class="q"><div class="score">'+(qs==QZ.length?"🏆 ":"")+'Sonuç: <b>'+qs+' / '+QZ.length+'</b></div><div style="text-align:center"><button id="again">Tekrar dene</button></div></div>'}
+ var z=QZ[qi],S=sc(z.r[0],z.r[1],z.r[2],0,0,600,240),G=G3(S),s='';
+ s+=circ(S.A,S.R1,"#1d4ed8",0)+circ(S.B,S.R2,"#7c3aed",150)+poly([S.A,S.B,S.C],"rgba(250,204,21,.35)",300)+ln(S.A,S.B,"#15803d",300,3)+ln(S.A,S.C,"#1d4ed8",400,3)+ln(S.B,S.C,"#7c3aed",500,3)+dot(S.A,200)+dot(S.B,200)+dot(S.C,300)+lab(S.A,"A",-2,-12,300,"#1f2a44",20)+lab(S.B,"B",2,-12,300,"#1f2a44",20)+lab(S.C,"C",0,-12,400,"#1f2a44",20);
+ var u=" cm";if(qi!=1){s+=side(S.A,S.B,G,F(z.r[2])+u,"#15803d",600,20,17)+side(S.A,S.C,G,F(z.r[0])+u,"#1d4ed8",700,20,17)+side(S.B,S.C,G,F(z.r[1])+u,"#7c3aed",800,20,17)}else{s+=side(S.A,S.B,G,"5 cm","#15803d",600,20,17)+side(S.A,S.C,G,"5 cm","#1d4ed8",700,20,17)+side(S.B,S.C,G,"5 cm","#7c3aed",800,20,17)}
+ var h='<div class="q"><div style="font:700 13px system-ui;color:#64748b">Soru '+(qi+1)+' / '+QZ.length+'</div>'+svgw(s,240)+'<div class="qt">'+z.q+'</div>';z.o.forEach(function(t,i){h+='<button class="opt" data-i="'+i+'">'+"ABC"[i]+") "+t+'</button>'});h+='<div class="fb" id="fb"></div></div>';return h}
+var cur=0,N=STEPS.length+1;
+function show(i){cur=Math.max(0,Math.min(N-1,i));var st=document.getElementById("st"),cap=document.getElementById("cap");document.getElementById("cnt").textContent=(cur+1)+" / "+N;
+ var quiz=cur==STEPS.length;document.getElementById("ti").textContent=quiz?"Mini sınama":STEPS[cur].ti;document.getElementById("su").textContent=quiz?"Öğrendiklerini dene":STEPS[cur].su;
+ if(quiz){qi=0;qs=0;answered=false;renderQuiz();cap.innerHTML=""}else{var b=STEPS[cur].build();st.innerHTML=b.svg?b.svg:b.html;cap.innerHTML=b.cap.map(function(t){return "<p>"+t+"</p>"}).join("");
+  requestAnimationFrame(function(){requestAnimationFrame(function(){st.querySelectorAll("[data-d]").forEach(function(e){e.style.transitionDelay=e.getAttribute("data-d")+"ms";e.classList.add("on")});var base=Math.max(600,(b.svg?2000:900));cap.querySelectorAll("p").forEach(function(p,k){setTimeout(function(){p.classList.add("on")},base+k*900)})})})}
+ document.getElementById("pv").disabled=cur==0;document.getElementById("nx").disabled=cur==N-1;
+ var ds=document.getElementById("dots");ds.innerHTML="";for(var k=0;k<N;k++){var d=document.createElement("i");d.className=k==cur?"on":(k<cur?"done":"");d.onclick=(function(k){return function(){stop();show(k)}})(k);ds.appendChild(d)}
+ clearTimeout(tm);if(playing&&!quiz){var dur=STEPS[cur].dur||(6500+ (STEPS[cur].build?0:0));tm=setTimeout(function(){show(cur+1)},dur+2500)}else if(playing&&quiz){stop()}}
+function renderQuiz(){var st=document.getElementById("st");st.innerHTML=quizHTML();
+ requestAnimationFrame(function(){requestAnimationFrame(function(){st.querySelectorAll("[data-d]").forEach(function(e){e.style.transitionDelay=e.getAttribute("data-d")+"ms";e.classList.add("on")})})});
+ st.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){if(answered)return;answered=true;var i=+b.getAttribute("data-i"),z=QZ[qi],ok=i==z.c;if(ok)qs++;b.classList.add(ok?"ok":"no");if(!ok)st.querySelectorAll(".opt")[z.c].classList.add("ok");
+  document.getElementById("fb").innerHTML=(ok?"✅ Doğru! ":"❌ Yanlış. ")+z.e+' <button id="nq" style="margin-left:8px;padding:6px 12px">'+(qi==QZ.length-1?"Sonucu gör":"Sonraki soru")+'</button>';document.getElementById("nq").onclick=function(){qi++;answered=false;renderQuiz()}}});
+ var ag=document.getElementById("again");if(ag)ag.onclick=function(){qi=0;qs=0;answered=false;renderQuiz()}}
+var playing=false,tm=null;
+function stop(){playing=false;clearTimeout(tm);document.getElementById("pl").textContent="▶ Oynat"}
+document.getElementById("pv").onclick=function(){stop();show(cur-1)};
+document.getElementById("nx").onclick=function(){stop();show(cur+1)};
+document.getElementById("pl").onclick=function(){if(playing){stop();return}playing=true;this.textContent="⏸ Duraklat";if(cur>=N-1)cur=-1;show(cur+1)};
+document.addEventListener("keydown",function(e){if(e.key=="ArrowRight"){stop();show(cur+1)}if(e.key=="ArrowLeft"){stop();show(cur-1)}});
+show(0);
+</script></body></html>
+"""
+
+LESSONS = [
+    {"id": "cember_kes", "grade": "5", "subject": "Matematik", "kz": "MAT.5.3.7", "icon": "⭕",
+     "title": "İki Çemberin Kesişmesi", "tag": "5. SINIF · KESİŞEN ÇEMBERLER", "html": _CEMBER_HTML,
+     "desc": "4 durum • 3 çeşit üçgen • adım adım animasyon • mini sınama"},
+]
+
+
+def _open(lid):
+    st.session_state["anl_id"] = lid
+    for L in LESSONS:
+        if L["id"] == lid:
+            st.session_state.grade = L["grade"]
+
+
+def _close():
+    st.session_state.pop("anl_id", None)
+
+
+def _unit_plan(L, n):
+    """Konu anlatımının kazanımına (kz kodu) bağlı soru planı: yalnızca o kazanımdan soru gelir."""
+    for u, t in cur.units(L["grade"], L["subject"]):
+        for x in t:
+            if L["kz"] in x:
+                return [{"subject": L["subject"], "n": n, "topics": u + ": " + x, "short": L["title"]}]
+    return None
+
+
+def _solve(L, n):
+    plan = _unit_plan(L, n)
+    if not plan:
+        st.warning("Bu konu için soru planı bulunamadı.")
+        return
+    gl = cur.GRADE_LABELS[L["grade"]]
+    diff = cur.DIFFICULTIES[3]
+    meta = su._meta_common(gl, "topic", f"{gl} • {L['title']} ({L['kz']})", L["title"], diff, plan)
+    su._gen_mc(plan, meta, f"{L['title']} ({L['kz']})")
+
+
+def home():
+    st.button("⬅ Sınav türleri", key="anl_back", on_click=nav, args=("modes",))
+    lid = st.session_state.get("anl_id")
+    L = next((x for x in LESSONS if x["id"] == lid), None)
+    if not L:
+        st.markdown("<div class='hero'><h1>📖 Konu Anlatımı</h1><p>Konuyu adım adım çizilen şemalarla öğren, sonra mini sınamayla dene.</p></div>", unsafe_allow_html=True)
+        items = [(x["id"], x) for x in LESSONS]
+        theme.cells(items, 3, lambda it: theme.card(f"anl_{it[0]}", "teal", f"{it[1]['icon']} {it[1]['title']}",
+                                                      f"{cur.GRADE_LABELS[it[1]['grade']]} • {it[1]['subject']} • {it[1]['kz']}\n{it[1]['desc']}", _open, (it[0],)))
+        st.caption("Yeni konu anlatımları zamanla eklenecek.")
+        return
+    st.button("📚 Tüm konu anlatımları", key="anl_all", on_click=_close)
+    st.markdown(f"#### {L['icon']} {L['title']} <small style='color:#64748b'>• {cur.GRADE_LABELS[L['grade']]} • {L['subject']} • {L['kz']}</small>", unsafe_allow_html=True)
+    _h = L["html"].replace("__TAG__", L["tag"])
+    if hasattr(st, "iframe"):  # yeni Streamlit: components.html kaldırılıyor
+        st.iframe(_h, height=800)
+    else:
+        components.html(_h, height=800, scrolling=False)
+    st.markdown("##### 🎯 Bu konudan soru çöz")
+    c1, c2, c3 = st.columns(3)
+    for col, n in ((c1, 10), (c2, 20), (c3, 30)):
+        if col.button(f"{n} soru", key=f"anl_q_{n}", use_container_width=True):
+            _solve(L, n)
+'''
+
+
+ORDER = ['core/curriculum', 'core/oyss', 'core/fenfig', 'core/visuals', 'core/pdf_export', 'core/store', 'core/meb_live', 'core/ai_engine', 'core/coach', 'ui/theme', 'ui/state', 'ui/setup', 'ui/wizard', 'ui/exam', 'ui/reports', 'ui/extras', 'ui/study', 'ui/videos', 'core/hizli', 'ui/hizli', 'core/challenge', 'ui/challenge', 'ui/oyun', 'ui/motivasyon', 'core/dil', 'ui/dil', 'ui/anlatim']
 
 
 def _onbellek_temizle():
@@ -53929,7 +54148,7 @@ try:  # veri klasörü boşsa (Streamlit Cloud yeniden başlatması) GitHub yede
 except Exception:
     pass
 from core import ai_engine, curriculum as cur, meb_live
-from ui import theme, state, setup, wizard, exam, reports, extras, study, videos, hizli as hizli_ui, challenge as challenge_ui, oyun as oyun_ui, motivasyon as motiv_ui, dil as dil_ui
+from ui import theme, state, setup, wizard, exam, reports, extras, study, videos, hizli as hizli_ui, challenge as challenge_ui, oyun as oyun_ui, motivasyon as motiv_ui, dil as dil_ui, anlatim as anlatim_ui
 
 theme.inject()
 
@@ -54295,7 +54514,7 @@ if PAGE not in ("dil", "dil_play", "dil_done"):
 if PAGE in ("exam", "ready", "sess_break"):  # soru çözerken dikkat dağıtan hiçbir şey olmasın
     st.markdown("<style>[data-testid='stSidebar'],[data-testid='stSidebarCollapsedControl'],[data-testid='collapsedControl']{display:none !important}</style>", unsafe_allow_html=True)
 ROUTES = {
-    "home": setup.home, "modes": setup.modes, "setup": wizard.run, "ready": setup.ready, "pre": setup.pre,
+    "home": setup.home, "modes": setup.modes, "anlatim": anlatim_ui.home, "setup": wizard.run, "ready": setup.ready, "pre": setup.pre,
     "exam": exam.exam, "sess_break": exam.sess_break, "selfscore": exam.selfscore, "result": exam.result,
     "today": study.today, "hizli": hizli_ui.home, "challenge": challenge_ui.home, "oyun": oyun_ui.home, "motiv": motiv_ui.home, "dil": dil_ui.home, "dil_play": dil_ui.play, "dil_done": dil_ui.done, "zihin": setup.zihin_home, "zihin_play": setup.zihin_play, "zihin_sonuc": setup.zihin_sonuc, "zihin_ders": setup.zihin_ders, "olimp": setup.olimp_home, "olimp_play": setup.olimp_play, "olimp_sonuc": setup.olimp_sonuc, "olimp_menu": setup.olimp_menu, "olimp_detail": setup.olimp_detail, "reports": reports.reports, "review": study.review, "plan": study.plan, "archive": extras.archive, "badges": extras.badges, "videos": videos.videos,
 }
